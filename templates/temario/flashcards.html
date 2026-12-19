@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Flashcards{% endblock %}
+{% block contenido %}
+<h1>Flashcards</h1>
+<form class="filtros">
+  <label>Tema
+    <select name="tema" onchange="this.form.submit()">
+      <option value="">Todos</option>
+      {% for t in temas_menu %}<option value="{{ t.slug }}"{% if t.slug == tema_slug %} selected{% endif %}>{{ t.numero }}. {{ t.titulo }}</option>{% endfor %}
+    </select>
+  </label>
+</form>
+
+{% if tarjetas %}
+<div class="flashcard-zona">
+  <p class="meta" id="fc-contador" aria-live="polite"></p>
+  <button type="button" class="flashcard" id="fc-tarjeta" aria-live="polite">
+    <span class="fc-cara" id="fc-texto"></span>
+    <span class="fc-pista">Pulsa (o barra espaciadora) para girar</span>
+  </button>
+  <p class="acciones">
+    <button type="button" class="boton secundario" id="fc-anterior">← Anterior</button>
+    <button type="button" class="boton secundario" id="fc-barajar">🔀 Barajar</button>
+    <button type="button" class="boton" id="fc-siguiente">Siguiente →</button>
+  </p>
+</div>
+{{ tarjetas|json_script:"datos-tarjetas" }}
+{% else %}
+<p>No hay tarjetas para este filtro.</p>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/flashcards.js' %}"></script>{% endblock %}

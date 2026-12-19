@@ -1,0 +1,665 @@
+# =====================================================================
+# Tema 2 · Software
+# Fuente: apuntes del módulo (licencias, sistemas de archivos, RAID,
+# gestor de arranque, virtualización). Redactado con palabras propias.
+#
+# Formato:
+#   tema:       datos del tema
+#   secciones:  teoría en Markdown (admite tablas y diagramas ```mermaid)
+#   conceptos:  glosario / flashcards (seccion = slug de una sección)
+#   comandos:   chuleta (sistema: linux | cmd | powershell | diskpart)
+#   preguntas:  test (correcta = índice desde 0, o lista si hay varias)
+#   retos:      incidencias simuladas (patrones = regex, fullmatch)
+# =====================================================================
+tema:
+  numero: 2
+  slug: software
+  titulo: Software
+  resumen: |
+    Licencias de software, sistemas de archivos, volúmenes y RAID, el proceso
+    de arranque (BIOS/UEFI, MBR/GPT, gestores de arranque) y virtualización.
+
+secciones:
+  - slug: licencias
+    titulo: Licencias de software
+    contenido: |
+      Una **licencia** es el contrato entre el autor de un programa y quien lo usa:
+      fija qué puede hacer el usuario (ejecutar, copiar, modificar, distribuir…).
+      El **copyright** (derecho de autor) es la protección legal que tiene el autor
+      sobre su obra.
+
+      Según lo que permiten, hablamos de tres grandes familias:
+
+      - **Software propietario**: el autor conserva casi todos los derechos. Normalmente
+        solo puedes ejecutarlo. Variantes: *freeware* (gratis, pero cerrado),
+        *shareware* (prueba limitada) y *freemium*.
+      - **Software libre / FOSS**: garantiza las 4 libertades (usar, estudiar,
+        distribuir y mejorar). Dentro hay licencias:
+          - **Permisivas** (MIT, BSD, Apache): puedes crear obras derivadas cerradas.
+          - **Copyleft fuerte** (GPL): las obras derivadas deben usar la misma licencia.
+          - **Copyleft débil** (LGPL, MPL): las modificaciones del original mantienen
+            la licencia, pero puedes enlazarlo desde software con otra licencia.
+      - **Dominio público**: sin derechos de autor; se puede hacer cualquier cosa.
+
+      | Derecho | Dominio público | Permisiva (BSD) | Copyleft (GPL) | Freeware | Propietaria |
+      |---|---|---|---|---|---|
+      | Ejecutar | Sí | Sí | Sí | Sí | Sí |
+      | Copiar | Sí | Sí | Sí | A menudo | No |
+      | Modificar | Sí | Sí | Sí | No | No |
+      | Distribuir | Sí | Sí | Misma licencia | A menudo | No |
+      | Sublicenciar | Sí | Sí | No | No | No |
+      | Ejemplo | SQLite | Apache | Linux, GIMP | Irfanview | Windows |
+
+      ### Creative Commons
+      Para obras que no son software (textos, imágenes, música) se usan las
+      licencias **Creative Commons**, que combinan cuatro condiciones:
+      **BY** (reconocer autoría), **SA** (compartir igual), **NC** (no comercial)
+      y **ND** (sin obras derivadas). La más abierta es *CC BY*; la más restrictiva,
+      *CC BY-NC-ND*. *CC0* equivale a dominio público.
+
+  - slug: sistemas-archivos
+    titulo: Sistemas de archivos
+    contenido: |
+      Un **sistema de archivos** organiza los bytes del disco: sabe qué bloques
+      pertenecen a cada fichero y cuáles están libres. Un **directorio** es, en el
+      fondo, un fichero especial con la lista de lo que contiene.
+
+      | Sistema | Dónde se usa | Puntos clave |
+      |---|---|---|
+      | **FAT32** | USB pequeños, tarjetas | Muy compatible. Ficheros de **máx. 4 GB**. Sin journaling. |
+      | **exFAT** | USB y tarjetas grandes | Sin el límite de 4 GB. Muy compatible. Sin journaling. |
+      | **NTFS** | Windows | Journaling, permisos (ACL), compresión, cifrado. Usa la **MFT**. |
+      | **HFS+ / APFS** | macOS | Catálogo en árbol B+. |
+      | **ext4** | Linux | Journaling, **inodos**. |
+
+      ### Journaling
+      Antes de modificar el disco, el sistema apunta en un **diario (journal)** lo
+      que va a hacer. Si se va la luz a mitad, al arrancar solo tiene que revisar el
+      diario para dejar todo coherente, en vez de comprobar el disco entero.
+
+      ```mermaid
+      flowchart LR
+        A[Petición de escritura] --> B[Se anota en el journal]
+        B --> C[Se escribe en disco]
+        C --> D[Se borra la entrada del journal]
+        C -. corte de luz .-> E[Al arrancar: se lee el journal y se deshace o completa]
+      ```
+
+      ### ¿Qué sistema elijo?
+      - **USB o tarjeta**: FAT32 si es < 4 GB; exFAT si es mayor o vas a guardar
+        ficheros de más de 4 GB.
+      - **Disco externo**: uno con journaling. NTFS si lo usas en Windows y Linux;
+        ext4 si solo es Linux.
+      - **Instalar un SO**: Windows → NTFS (obligatorio); Linux → ext4.
+
+  - slug: volumenes
+    titulo: Volúmenes y discos dinámicos
+    contenido: |
+      Un **volumen** es una zona de almacenamiento formateada con un sistema de
+      archivos, creada a partir de uno o varios discos. En Windows, con **discos
+      dinámicos**, existen estos tipos:
+
+      | Volumen | Discos | Tolerante a fallos | Equivale a |
+      |---|---|---|---|
+      | Simple | 1 | No | — |
+      | Distribuido | 2–32 (se van llenando uno tras otro) | No | JBOD |
+      | Seccionado | 2+ (datos intercalados) | No | RAID 0 |
+      | Reflejado | 2 (copia exacta) | Sí | RAID 1 |
+      | RAID-5 | 3+ (datos + paridad) | Sí | RAID 5 |
+
+      Para crear volúmenes que no sean simples el disco debe convertirse a
+      **dinámico** (`convert dynamic` en diskpart).
+
+  - slug: raid
+    titulo: RAID
+    contenido: |
+      **RAID** combina varios discos para ganar velocidad, tolerancia a fallos o
+      ambas cosas. ⚠️ **RAID no es una copia de seguridad**: si borras un fichero,
+      se borra en todos los discos.
+
+      | RAID | Mín. discos | Lectura | Escritura | Capacidad útil | Fallos que aguanta |
+      |---|---|---|---|---|---|
+      | **0** (striping) | 2 | N× | N× | 100 % | 0 |
+      | **1** (espejo) | 2 | N× | 1× | 100/N % | N−1 |
+      | **5** (paridad distribuida) | 3 | (N−1)× | < 1× | (N−1)/N | 1 |
+      | **6** (doble paridad) | 4 | (N−2)× | < 1× | (N−2)/N | 2 |
+      | **10** (1+0) | 4 | 4× | 2× | 50 % | 1 (o 2 si son de espejos distintos) |
+
+      **Truco para calcular la capacidad**: con discos iguales de tamaño *T*,
+      RAID 5 da `(N−1)·T` y RAID 6 da `(N−2)·T`. Ejemplo: 4 discos de 2 TB en
+      RAID 5 → 6 TB útiles.
+
+      ```mermaid
+      flowchart TB
+        subgraph RAID1[RAID 1 · espejo]
+          D1[Disco 1: A B C] --- D2[Disco 2: A B C]
+        end
+        subgraph RAID0[RAID 0 · striping]
+          E1[Disco 1: A C E] --- E2[Disco 2: B D F]
+        end
+      ```
+
+  - slug: arranque
+    titulo: Arranque del sistema
+    contenido: |
+      ### Firmware: BIOS vs UEFI
+      | | BIOS | UEFI |
+      |---|---|---|
+      | Año | 1975 | 2007 |
+      | Bits | 16 | 32/64 |
+      | Interfaz | Texto, solo teclado | Gráfica, ratón, red |
+      | Esquema de particiones | MBR | GPT (y MBR) |
+      | Seguridad | Contraseñas | Contraseñas + **Secure Boot** |
+      | Dónde guarda el cargador | Sector 0 del disco (MBR) | Partición **EFI** (FAT32) |
+
+      ### Esquemas de particiones: MBR vs GPT
+      - **MBR**: 512 bytes en el sector 0 (código de arranque 446 B aprox.,
+        tabla de particiones de **64 B** y firma de 2 B). Máximo **4 primarias**
+        (o 3 primarias + 1 extendida con lógicas dentro) y particiones de hasta
+        **2 TiB**. No está replicado: si se daña, se pierde la tabla.
+      - **GPT**: identifica particiones con **GUID**. Hasta **128 particiones**,
+        tamaños enormes, tabla **replicada al final del disco** y comprobación CRC.
+        Incluye un **MBR protector** para que herramientas antiguas no vean el
+        disco como vacío.
+
+      ### Gestor de arranque vs cargador
+      El **cargador** (*boot loader*) solo carga un SO en memoria. El **gestor de
+      arranque** (*boot manager*) ofrece un menú y opciones previas (elegir SO,
+      modo de recuperación…). GRUB hace las dos cosas. En Windows se configura con
+      `bcdedit`; en Linux, GRUB con `/etc/default/grub` y `update-grub`.
+
+      ```mermaid
+      flowchart LR
+        A[Encendido] --> B[POST]
+        B --> C{Firmware}
+        C -- BIOS --> D[Lee MBR del sector 0]
+        C -- UEFI --> E[Lee la partición EFI]
+        D --> F[Gestor de arranque: GRUB / Bootmgr]
+        E --> F
+        F --> G[Carga el kernel del SO]
+      ```
+
+  - slug: virtualizacion
+    titulo: Virtualización y cloud (XaaS)
+    contenido: |
+      **Virtualizar** es crear por software versiones virtuales de hardware, SO,
+      almacenamiento o red. El **hipervisor (VMM)** reparte CPU, memoria, disco y
+      red entre las máquinas virtuales (*guests*) que corren sobre la física (*host*).
+
+      ```mermaid
+      flowchart TB
+        subgraph T1[Tipo 1 · bare metal]
+          H1[Hardware] --> V1[Hipervisor: ESXi, Hyper-V, KVM, Xen] --> G1[VM 1] & G2[VM 2]
+        end
+        subgraph T2[Tipo 2 · hosted]
+          H2[Hardware] --> S2[SO anfitrión] --> V2[Hipervisor: VirtualBox, VMware Workstation] --> G3[VM]
+        end
+      ```
+
+      **Ventajas**: mejor aprovechamiento del hardware, ahorro de energía y espacio,
+      aislamiento, clonado y *snapshots*, migración en caliente y alta disponibilidad.
+
+      ### Modelos de servicio en la nube
+      | Modelo | Qué te dan | Tú gestionas | Ejemplo |
+      |---|---|---|---|
+      | **IaaS** | Infraestructura (VMs, red, disco) | SO, apps y datos | AWS EC2 |
+      | **PaaS** | Plataforma para desplegar código | Tu aplicación y datos | Heroku, Google App Engine |
+      | **SaaS** | La aplicación lista para usar | Solo tus datos | Gmail, Office 365 |
+
+conceptos:
+  - {termino: Licencia de software, seccion: licencias, definicion: "Contrato entre autor y usuario que define qué derechos tiene el usuario sobre el programa."}
+  - {termino: Copyleft, seccion: licencias, definicion: "Cláusula que obliga a que las obras derivadas se distribuyan con la **misma licencia** libre. Ejemplo: GPL."}
+  - {termino: Licencia permisiva, seccion: licencias, definicion: "Licencia libre que permite crear obras derivadas incluso cerradas. Ejemplos: MIT, BSD, Apache."}
+  - {termino: Freeware, seccion: licencias, definicion: "Software gratuito pero **no libre**: no tienes acceso al código ni permiso para modificarlo."}
+  - {termino: Shareware, seccion: licencias, definicion: "Software que se distribuye gratis para probarlo con limitaciones de tiempo o funciones."}
+  - {termino: Dominio público, seccion: licencias, definicion: "Obra sin derechos de autor: cualquiera puede usarla, modificarla y redistribuirla sin condiciones."}
+  - {termino: Creative Commons BY-SA, seccion: licencias, definicion: "Licencia CC que obliga a citar al autor (BY) y a compartir las obras derivadas con la misma licencia (SA)."}
+  - {termino: Journaling, seccion: sistemas-archivos, definicion: "Registro previo de cada cambio en un diario para recuperar la coherencia del sistema de archivos tras un fallo."}
+  - {termino: FAT32, seccion: sistemas-archivos, definicion: "Sistema de archivos simple y muy compatible. Limita los ficheros a **4 GB** y no tiene journaling."}
+  - {termino: exFAT, seccion: sistemas-archivos, definicion: "Evolución de FAT para memorias extraíbles grandes. Sin límite práctico de 4 GB por fichero."}
+  - {termino: NTFS, seccion: sistemas-archivos, definicion: "Sistema de archivos de Windows con journaling, permisos ACL, compresión y cifrado. Se basa en la MFT."}
+  - {termino: MFT, seccion: sistemas-archivos, definicion: "*Master File Table*: base de datos de NTFS con una entrada por fichero y sus atributos. Reserva ~12,5 % del volumen."}
+  - {termino: Inodo, seccion: sistemas-archivos, definicion: "Estructura de ext que guarda los metadatos de un fichero (permisos, dueño, bloques…) **excepto su nombre**."}
+  - {termino: Enlace duro (hard link), seccion: sistemas-archivos, definicion: "Otro nombre que apunta al mismo inodo. El fichero existe mientras quede algún enlace."}
+  - {termino: Volumen distribuido, seccion: volumenes, definicion: "Une espacio de varios discos (hasta 32) uno tras otro. No es tolerante a fallos."}
+  - {termino: Volumen seccionado, seccion: volumenes, definicion: "Intercala los datos entre 2 o más discos (RAID 0). Rápido pero sin tolerancia a fallos."}
+  - {termino: Volumen reflejado, seccion: volumenes, definicion: "Copia idéntica de los datos en dos discos (RAID 1). Tolerante a fallos."}
+  - {termino: RAID 0, seccion: raid, definicion: "Striping: reparte los datos entre discos. Máxima velocidad y capacidad, **cero** tolerancia a fallos."}
+  - {termino: RAID 1, seccion: raid, definicion: "Espejo: todos los discos guardan lo mismo. Aguanta N−1 fallos; capacidad de un solo disco."}
+  - {termino: RAID 5, seccion: raid, definicion: "Datos + paridad distribuida. Mínimo 3 discos, aguanta 1 fallo, capacidad (N−1)/N."}
+  - {termino: RAID 6, seccion: raid, definicion: "Doble paridad. Mínimo 4 discos, aguanta 2 fallos, capacidad (N−2)/N."}
+  - {termino: RAID 10, seccion: raid, definicion: "Espejos (RAID 1) combinados en striping (RAID 0). Mínimo 4 discos, 50 % de capacidad."}
+  - {termino: Paridad, seccion: raid, definicion: "Valor calculado (XOR) a partir de los datos que permite reconstruir el contenido de un disco que falla."}
+  - {termino: BIOS, seccion: arranque, definicion: "Firmware de 16 bits (1975) que hace el POST y arranca desde el MBR. Obsoleto."}
+  - {termino: UEFI, seccion: arranque, definicion: "Firmware moderno de 32/64 bits con interfaz gráfica, soporte GPT y Secure Boot."}
+  - {termino: POST, seccion: arranque, definicion: "*Power-On Self-Test*: comprobación del hardware que hace el firmware al encender."}
+  - {termino: MBR, seccion: arranque, definicion: "Sector 0 del disco (512 B) con código de arranque y tabla de particiones. Máx. 4 primarias y 2 TiB."}
+  - {termino: GPT, seccion: arranque, definicion: "Tabla de particiones GUID del estándar UEFI. Hasta 128 particiones y copia de seguridad al final del disco."}
+  - {termino: Secure Boot, seccion: arranque, definicion: "Función de UEFI que solo permite arrancar cargadores firmados, para evitar malware de arranque."}
+  - {termino: Partición EFI, seccion: arranque, definicion: "Partición FAT32 donde UEFI busca los cargadores de arranque (`.efi`)."}
+  - {termino: GRUB, seccion: arranque, definicion: "Gestor y cargador de arranque habitual en Linux. Permite elegir entre varios SO."}
+  - {termino: Hipervisor tipo 1, seccion: virtualizacion, definicion: "Se ejecuta directamente sobre el hardware (*bare metal*). Ej.: VMware ESXi, Hyper-V, KVM, Xen."}
+  - {termino: Hipervisor tipo 2, seccion: virtualizacion, definicion: "Se ejecuta sobre un SO anfitrión (*hosted*). Ej.: VirtualBox, VMware Workstation."}
+  - {termino: IaaS, seccion: virtualizacion, definicion: "Infraestructura como servicio: alquilas máquinas virtuales, red y almacenamiento."}
+  - {termino: PaaS, seccion: virtualizacion, definicion: "Plataforma como servicio: despliegas tu código sin gestionar servidores."}
+  - {termino: SaaS, seccion: virtualizacion, definicion: "Software como servicio: usas la aplicación final por Internet."}
+
+comandos:
+  - sistema: linux
+    seccion: sistemas-archivos
+    nombre: lsblk
+    descripcion: Lista los discos y particiones (dispositivos de bloque) en forma de árbol.
+    sintaxis: lsblk [-f]
+    ejemplo: |
+      lsblk -f   # muestra también el sistema de archivos y la etiqueta
+  - sistema: linux
+    seccion: sistemas-archivos
+    nombre: fdisk
+    descripcion: Crea, borra y lista particiones (MBR y GPT). `-l` solo lista.
+    sintaxis: sudo fdisk [-l] /dev/sdX
+    ejemplo: |
+      sudo fdisk -l
+      sudo fdisk /dev/sdb   # n = nueva, p = ver, w = guardar y salir
+  - sistema: linux
+    seccion: sistemas-archivos
+    nombre: mkfs
+    descripcion: Formatea una partición con un sistema de archivos.
+    sintaxis: sudo mkfs.<tipo> [-L etiqueta] /dev/sdXN
+    ejemplo: |
+      sudo mkfs.ext4 -L DATOS /dev/sdb1
+      sudo mkfs.exfat /dev/sdc1
+  - sistema: linux
+    seccion: sistemas-archivos
+    nombre: mount / umount
+    descripcion: Monta o desmonta un sistema de archivos en un directorio (punto de montaje).
+    sintaxis: sudo mount /dev/sdXN /punto/montaje
+    ejemplo: |
+      sudo mkdir -p /mnt/datos
+      sudo mount /dev/sdb1 /mnt/datos
+      sudo umount /mnt/datos
+  - sistema: linux
+    seccion: sistemas-archivos
+    nombre: df
+    descripcion: Muestra el espacio usado y libre de los sistemas de archivos montados.
+    sintaxis: df [-h] [-T]
+    ejemplo: df -hT
+  - sistema: linux
+    seccion: arranque
+    nombre: update-grub
+    descripcion: Regenera la configuración de GRUB tras editar `/etc/default/grub`.
+    sintaxis: sudo update-grub
+    ejemplo: |
+      sudo nano /etc/default/grub   # GRUB_TIMEOUT=5
+      sudo update-grub
+  - sistema: diskpart
+    seccion: volumenes
+    nombre: list disk / select disk
+    descripcion: Lista los discos y selecciona uno para trabajar sobre él.
+    sintaxis: select disk <n>
+    ejemplo: |
+      list disk
+      select disk 2
+  - sistema: diskpart
+    seccion: volumenes
+    nombre: create partition / create volume
+    descripcion: Crea una partición primaria en un disco básico o un volumen en discos dinámicos. `size` va en **MB**.
+    sintaxis: create volume simple|stripe|mirror|raid [size=<MB>] disk=<n>[,<n>...]
+    ejemplo: |
+      create partition primary size=1024
+      create volume simple size=3072 disk=2
+      create volume raid disk=1,2,3
+  - sistema: diskpart
+    seccion: volumenes
+    nombre: format
+    descripcion: Formatea el volumen o partición seleccionado.
+    sintaxis: format fs=ntfs|fat32|exfat [label=<nombre>] [quick]
+    ejemplo: format fs=ntfs label=DATOS quick
+  - sistema: diskpart
+    seccion: volumenes
+    nombre: assign
+    descripcion: Asigna una letra de unidad al volumen seleccionado.
+    sintaxis: assign letter=<L>
+    ejemplo: assign letter=K
+  - sistema: diskpart
+    seccion: volumenes
+    nombre: convert dynamic
+    descripcion: Convierte el disco seleccionado de básico a dinámico (necesario para volúmenes distribuidos, seccionados, reflejados o RAID-5).
+    sintaxis: convert dynamic
+    ejemplo: |
+      select disk 3
+      convert dynamic
+  - sistema: cmd
+    seccion: arranque
+    nombre: bcdedit
+    descripcion: Consulta y modifica el almacén de configuración de arranque de Windows (BCD). Requiere consola de administrador.
+    sintaxis: bcdedit [/enum] [/timeout <seg>] [/default <id>]
+    ejemplo: |
+      bcdedit /enum
+      bcdedit /timeout 5
+      bcdedit /set {current} description "Windows 11 trabajo"
+
+preguntas:
+  - enunciado: ¿Qué licencia obliga a que las obras derivadas mantengan la misma licencia?
+    opciones: [GPL, MIT, BSD, Freeware]
+    correcta: 0
+    explicacion: GPL es copyleft fuerte. MIT y BSD son permisivas y el freeware ni siquiera es libre.
+  - enunciado: Un programa gratuito cuyo código no puedes ver ni modificar es…
+    opciones: [Freeware, Software libre, Dominio público, Copyleft]
+    correcta: 0
+    explicacion: Gratis no significa libre. Freeware es propietario aunque no cueste dinero.
+  - enunciado: ¿Qué condición Creative Commons prohíbe hacer obras derivadas?
+    opciones: [ND, SA, NC, BY]
+    correcta: 0
+  - enunciado: Quieres copiar un fichero de 6 GB en un pendrive formateado en FAT32. ¿Qué ocurre?
+    opciones: [No se puede porque FAT32 limita los ficheros a 4 GB, Se copia sin problema, Se copia pero comprimido, Solo funciona en Linux]
+    correcta: 0
+  - enunciado: ¿Qué sistemas de archivos tienen journaling? (varias correctas)
+    opciones: [NTFS, ext4, FAT32, exFAT]
+    correcta: [0, 1]
+  - enunciado: En ext4, ¿qué información NO guarda el inodo?
+    opciones: [El nombre del fichero, Los permisos, El propietario, Los bloques que ocupa]
+    correcta: 0
+    explicacion: El nombre está en el directorio, que apunta al inodo. Por eso existen los enlaces duros.
+  - enunciado: ¿Qué tipo de volumen de Windows equivale a RAID 1?
+    opciones: [Reflejado, Seccionado, Distribuido, Simple]
+    correcta: 0
+  - enunciado: Tienes 4 discos de 2 TB en RAID 5. ¿Cuánta capacidad útil tienes?
+    opciones: [6 TB, 8 TB, 4 TB, 2 TB]
+    correcta: 0
+    explicacion: "RAID 5 pierde un disco para paridad: (4−1) × 2 TB = 6 TB."
+  - enunciado: ¿Qué nivel RAID aguanta el fallo de dos discos cualesquiera?
+    opciones: [RAID 6, RAID 5, RAID 0, RAID 10]
+    correcta: 0
+    explicacion: RAID 10 solo aguanta dos fallos si están en espejos distintos; RAID 6 aguanta dos cualesquiera.
+  - enunciado: ¿Por qué RAID no sustituye a una copia de seguridad?
+    opciones: [Porque un borrado o un ransomware afecta a todos los discos a la vez, Porque RAID es más lento, Porque RAID solo funciona en servidores, Porque RAID no guarda datos]
+    correcta: 0
+  - enunciado: ¿Cuántas particiones primarias admite un disco MBR?
+    opciones: ["4", "128", "2", Ilimitadas]
+    correcta: 0
+  - enunciado: ¿Qué ventajas tiene GPT frente a MBR? (varias correctas)
+    opciones: [Copia de la tabla al final del disco, Hasta 128 particiones, Particiones mayores de 2 TiB, Funciona en cualquier BIOS antigua sin problemas]
+    correcta: [0, 1, 2]
+  - enunciado: ¿Qué función de UEFI impide arrancar cargadores no firmados?
+    opciones: [Secure Boot, POST, Legacy mode, CSM]
+    correcta: 0
+  - enunciado: VirtualBox instalado sobre Windows es un hipervisor…
+    opciones: [Tipo 2, Tipo 1, Bare metal, Paravirtualizado]
+    correcta: 0
+  - enunciado: Despliegas tu app Django en una plataforma que gestiona servidores y SO por ti. ¿Qué modelo es?
+    opciones: [PaaS, IaaS, SaaS, On-premise]
+    correcta: 0
+
+retos:
+  - slug: pendrive-video-6gb
+    titulo: El pendrive no acepta un vídeo de 6 GB
+    dificultad: 1
+    sistema: linux
+    prompt: "soporte@aula:~$"
+    contexto: |
+      **Ticket #1042 · Prioridad media**
+
+      > Hola, tengo que entregar un vídeo de 6 GB y al copiarlo a mi pendrive de
+      > 32 GB me dice *"Fichero demasiado grande"*, pero ¡el pendrive está vacío!
+      > Lo necesito para poder usarlo en Windows y en Mac. — Laura, 1º DAW
+
+      Te conectas al portátil de Laura (Linux) para resolverlo.
+    pasos:
+      - enunciado: Lista los discos y particiones **mostrando el sistema de archivos** de cada uno para localizar el pendrive.
+        patrones:
+          - '(sudo )?lsblk -f'
+          - '(sudo )?lsblk (-o \S+ )?-f.*'
+          - '(sudo )?blkid'
+        salida: |
+          NAME   FSTYPE LABEL   MOUNTPOINT
+          sda
+          ├─sda1 vfat           /boot/efi
+          └─sda2 ext4           /
+          sdb
+          └─sdb1 vfat   LAURA   /media/laura/LAURA
+        pista: Hay un comando que lista dispositivos de bloque; con una opción también muestra el FSTYPE.
+        solucion: lsblk -f
+      - enunciado: "El pendrive es `sdb1` y está en **vfat (FAT32)**. ¿Cuál es el tamaño máximo de fichero que admite? Escribe la respuesta (por ejemplo: `2 GB`)."
+        patrones:
+          - '4 ?(GB|GiB|gigas?)'
+          - '4'
+        pista: Es la gran limitación de FAT32 y la razón del error.
+        solucion: 4 GB
+      - enunciado: Antes de formatear hay que **desmontar** la partición. Hazlo.
+        patrones:
+          - '(sudo )?umount /dev/sdb1'
+          - '(sudo )?umount /media/laura/LAURA/?'
+        salida: ""
+        pista: El comando es parecido a «mount» pero sin la primera n.
+        solucion: sudo umount /dev/sdb1
+      - enunciado: Formatea `sdb1` con el sistema de archivos que permite ficheros grandes **y** funciona en Windows y macOS, con la etiqueta `LAURA`.
+        patrones:
+          - 'sudo mkfs\.exfat (-n|-L) LAURA /dev/sdb1'
+          - 'sudo mkfs\.exfat /dev/sdb1 (-n|-L) LAURA'
+          - 'sudo mkfs -t exfat (-n|-L) LAURA /dev/sdb1'
+          - 'sudo mkfs\.exfat /dev/sdb1'
+        salida: |
+          exfatprogs version : 1.2.2
+          Creating exFAT filesystem(/dev/sdb1, cluster size=131072)
+          Writing volume boot record: done
+          Writing backup volume boot record: done
+          Creating allocation bitmap: done
+          Creating upcase table: done
+          Creating root directory entry: done
+          Synchronizing...
+          exFAT format complete!
+        pista: Necesitas permisos de administrador y el formateador es mkfs.<tipo>. NTFS iría lento en Mac; ext4 no se lee en Windows.
+        solucion: sudo mkfs.exfat -n LAURA /dev/sdb1
+    cierre: |
+      FAT32 no admite ficheros de más de **4 GB**. **exFAT** elimina ese límite
+      y lo leen Windows, macOS y Linux, así que es la mejor opción para memorias
+      extraíbles. NTFS sería de solo lectura en Mac sin software extra, y ext4 no
+      lo lee Windows. Recuerda: **formatear borra los datos**, haz copia antes.
+
+  - slug: disco-nuevo-servidor-linux
+    titulo: Disco nuevo para el servidor de ficheros
+    dificultad: 2
+    sistema: linux
+    prompt: "admin@srv-ficheros:~$"
+    contexto: |
+      **Ticket #1077 · Prioridad alta**
+
+      > Hemos instalado un disco nuevo de 500 GB en el servidor porque el
+      > departamento de diseño se ha quedado sin espacio. Ya tiene una partición
+      > creada (`/dev/sdb1`). Necesitamos que esté formateada con un sistema
+      > **con journaling** y disponible en `/srv/diseno`. — Jefe de sistemas
+    pasos:
+      - enunciado: Comprueba que el sistema ve el disco y su partición.
+        patrones:
+          - '(sudo )?lsblk( -f)?'
+          - 'sudo fdisk -l( /dev/sdb)?'
+        salida: |
+          NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+          sda      8:0    0   120G  0 disk
+          ├─sda1   8:1    0     1G  0 part /boot/efi
+          └─sda2   8:2    0   119G  0 part /
+          sdb      8:16   0 465,8G  0 disk
+          └─sdb1   8:17   0 465,8G  0 part
+        pista: Usa el comando que lista dispositivos de bloque, o fdisk en modo listado.
+        solucion: lsblk
+      - enunciado: Formatea `/dev/sdb1` con el sistema de archivos con journaling típico de Linux, poniéndole la etiqueta `DISENO`.
+        patrones:
+          - 'sudo mkfs\.ext4 (-L DISENO )?/dev/sdb1( -L DISENO)?'
+          - 'sudo mkfs -t ext4 (-L DISENO )?/dev/sdb1'
+        salida: |
+          mke2fs 1.47.0 (5-Feb-2023)
+          Creating filesystem with 122096384 4k blocks and 30531584 inodes
+          Allocating group tables: done
+          Writing inode tables: done
+          Creating journal (262144 blocks): done
+          Writing superblocks and filesystem accounting information: done
+        pista: mkfs.<tipo> -L <etiqueta> <partición>, y no olvides sudo.
+        solucion: sudo mkfs.ext4 -L DISENO /dev/sdb1
+      - enunciado: Crea el punto de montaje `/srv/diseno`.
+        patrones:
+          - 'sudo mkdir (-p )?/srv/diseno/?'
+        pista: Es solo crear un directorio, pero en /srv necesitas permisos de root.
+        solucion: sudo mkdir -p /srv/diseno
+      - enunciado: Monta la partición en ese directorio.
+        patrones:
+          - 'sudo mount (-t ext4 )?/dev/sdb1 /srv/diseno/?'
+        pista: mount <dispositivo> <directorio>
+        solucion: sudo mount /dev/sdb1 /srv/diseno
+      - enunciado: Verifica el espacio disponible en formato legible por humanos.
+        patrones:
+          - 'df -h.*'
+          - 'df -[a-zA-Z]*h[a-zA-Z]*.*'
+        salida: |
+          S.ficheros     Tamaño Usados  Disp Uso% Montado en
+          /dev/sda2        117G    41G   70G  37% /
+          /dev/sda1        1,0G   6,1M 1018M   1% /boot/efi
+          /dev/sdb1        458G    28K  435G   1% /srv/diseno
+        pista: df con la opción de tamaños «human readable».
+        solucion: df -h
+    cierre: |
+      El flujo para añadir almacenamiento en Linux es siempre:
+      **identificar** (`lsblk`) → **particionar** (`fdisk`) → **formatear**
+      (`mkfs.ext4`) → **crear punto de montaje** (`mkdir`) → **montar** (`mount`)
+      → **verificar** (`df -h`).
+
+      Ojo: este montaje se pierde al reiniciar. Para hacerlo permanente hay que
+      añadir una línea en **`/etc/fstab`** (mejor usando el UUID que da `blkid`).
+
+  - slug: volumen-diskpart-windows
+    titulo: Unidad K para la contabilidad (diskpart)
+    dificultad: 2
+    sistema: diskpart
+    prompt: "DISKPART>"
+    contexto: |
+      **Ticket #1103 · Prioridad media**
+
+      > En el equipo de contabilidad hemos añadido un segundo disco de 3 GiB
+      > (es el **disco 2**). Queremos una unidad **K:** formateada en **NTFS**
+      > llamada `CONTABILIDAD` que ocupe todo el disco. — Administración
+
+      Abres un `cmd` como administrador y ejecutas `diskpart`.
+    pasos:
+      - enunciado: Muestra los discos del equipo.
+        patrones:
+          - 'list disk'
+          - 'lis dis'
+        salida: |
+            Núm Disco  Estado      Tamaño   Disp     Din  Gpt
+            ---------- ----------  -------  -------  ---  ---
+            Disco 0    En línea      60 GB      0 B        *
+            Disco 1    En línea       2 GB  2048 MB
+            Disco 2    En línea       3 GB  3072 MB
+        pista: «list» seguido de lo que quieres listar.
+        solucion: list disk
+      - enunciado: Selecciona el disco 2.
+        patrones:
+          - 'sel(ect)? dis(k)? 2'
+        salida: El disco 2 es ahora el disco seleccionado.
+        solucion: select disk 2
+      - enunciado: Crea una partición primaria que ocupe todo el disco.
+        patrones:
+          - 'create partition primary'
+          - 'cre(ate)? par(tition)? pri(mary)?'
+        salida: DiskPart creó satisfactoriamente la partición especificada.
+        pista: create partition <tipo>. Si no indicas size, usa todo el espacio libre.
+        solucion: create partition primary
+      - enunciado: Formatea la partición en NTFS con la etiqueta `CONTABILIDAD` en modo rápido.
+        patrones:
+          - 'format (fs=ntfs label="?CONTABILIDAD"? quick|label="?CONTABILIDAD"? fs=ntfs quick|fs=ntfs quick label="?CONTABILIDAD"?|quick fs=ntfs label="?CONTABILIDAD"?)'
+          - 'format fs=ntfs label="?CONTABILIDAD"?'
+        salida: |
+          100 por ciento completado
+          DiskPart formateó el volumen correctamente.
+        pista: format fs=<sistema> label=<nombre> quick
+        solucion: format fs=ntfs label=CONTABILIDAD quick
+      - enunciado: Asígnale la letra K.
+        patrones:
+          - 'assign letter=K:?'
+          - 'assign letter K'
+        salida: DiskPart asignó correctamente una letra de unidad o punto de montaje.
+        solucion: assign letter=K
+    cierre: |
+      Secuencia típica en **diskpart**: `list disk` → `select disk` →
+      `create partition primary` (o `create volume …` en discos dinámicos) →
+      `format fs=ntfs label=… quick` → `assign letter=…`.
+
+      Si quisieras un volumen **seccionado, reflejado o RAID-5**, primero tendrías
+      que pasar los discos a dinámicos con `convert dynamic`.
+
+  - slug: elegir-raid-cliente
+    titulo: ¿Qué RAID le recomiendo al cliente?
+    dificultad: 2
+    sistema: teoria
+    prompt: "respuesta>"
+    contexto: |
+      **Consulta de un cliente · Asesoría**
+
+      > Somos un estudio de arquitectura. Tenemos un NAS con **4 discos de 4 TB**.
+      > Guardamos proyectos que no podemos perder. Necesitamos saber qué
+      > configuración usar. — Estudio Sol
+
+      Responde a cada pregunta escribiendo la respuesta (por ejemplo `raid 1` o `8 TB`).
+    pasos:
+      - enunciado: Si quisieran **la máxima capacidad y velocidad**, sin importarles perder datos, ¿qué RAID usarían?
+        patrones: ['raid ?0', '0']
+        pista: El que reparte los datos sin redundancia.
+        solucion: RAID 0
+      - enunciado: ¿Cuánta capacidad útil tendrían con RAID 5?
+        patrones: ['12 ?(tb|tib)?']
+        pista: (N−1) × tamaño del disco.
+        solucion: 12 TB
+      - enunciado: Quieren que el NAS **siga funcionando aunque fallen dos discos cualesquiera**. ¿Qué RAID recomiendas?
+        patrones: ['raid ?6', '6']
+        pista: Es como RAID 5 pero con doble paridad.
+        solucion: RAID 6
+      - enunciado: ¿Cuánta capacidad útil tendrían con esa opción?
+        patrones: ['8 ?(tb|tib)?']
+        pista: (N−2) × tamaño del disco.
+        solucion: 8 TB
+      - enunciado: "Última: el cliente dice *«Con RAID 6 ya no necesito copias de seguridad»*. ¿Es verdad? (sí/no)"
+        patrones: ['no.*']
+        pista: Piensa en un borrado accidental o un ransomware.
+        solucion: "No"
+    cierre: |
+      **RAID 6** con 4 × 4 TB da **8 TB útiles** y aguanta dos fallos. Pero
+      **RAID no es backup**: un borrado, un virus o un incendio afectan a todos los
+      discos. Recomienda siempre la regla **3-2-1**: 3 copias, en 2 soportes
+      distintos, 1 fuera de la oficina.
+
+  - slug: arranque-windows-timeout
+    titulo: El menú de arranque tarda 30 segundos
+    dificultad: 1
+    sistema: cmd
+    prompt: "C:\\Windows\\system32>"
+    contexto: |
+      **Ticket #1120 · Prioridad baja**
+
+      > En el PC del aula 3 hay dos Windows instalados y cada vez que arranca se
+      > queda 30 segundos en el menú de elegir sistema. ¿Se puede bajar a 5
+      > segundos? — Profesor de FOL
+
+      Abres un **cmd como administrador**.
+    pasos:
+      - enunciado: Muestra las entradas del gestor de arranque de Windows.
+        patrones: ['bcdedit( /enum( all)?)?', 'bcdedit /v']
+        salida: |
+          Administrador de arranque de Windows
+          ------------------------------------
+          identificador           {bootmgr}
+          device                  partition=\Device\HarddiskVolume1
+          default                 {current}
+          displayorder            {current}
+                                  {a1b2c3d4-0000-0000-0000-000000000001}
+          timeout                 30
+        pista: La herramienta que edita el BCD (Boot Configuration Data).
+        solucion: bcdedit /enum
+      - enunciado: Cambia el tiempo de espera a 5 segundos.
+        patrones: ['bcdedit /timeout 5']
+        salida: La operación se completó correctamente.
+        pista: bcdedit /<opción> <valor>
+        solucion: bcdedit /timeout 5
+    cierre: |
+      En Windows el arranque se configura en el **BCD** con `bcdedit`
+      (`/enum`, `/timeout`, `/default`, `/set … description`). El equivalente en
+      Linux es editar `GRUB_TIMEOUT` en `/etc/default/grub` y ejecutar
+      `sudo update-grub`.

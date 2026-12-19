@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<section class="hero">
+  <h1>Estudia Sistemas Informáticos</h1>
+  <p>Resúmenes por tema, glosario, chuleta de comandos de Windows y Linux, flashcards y tests autocorregidos.</p>
+</section>
+
+<div class="rejilla">
+  {% for t in temas %}
+    <article class="tarjeta">
+      <h2><a href="{{ t.get_absolute_url }}">Tema {{ t.numero }} · {{ t.titulo }}</a></h2>
+      <p class="meta">{{ t.n_conceptos }} conceptos · {{ t.n_comandos }} comandos · {{ t.n_preguntas }} preguntas</p>
+      <p class="acciones">
+        <a class="boton" href="{{ t.get_absolute_url }}">Repasar</a>
+        {% if t.n_conceptos %}<a class="boton secundario" href="{% url 'temario:flashcards' %}?tema={{ t.slug }}">Flashcards</a>{% endif %}
+        {% if t.n_preguntas %}<a class="boton secundario" href="{% url 'quiz:test' t.slug %}">Test</a>{% endif %}
+      </p>
+    </article>
+  {% empty %}
+    <p>No hay temas. Ejecuta <code>python manage.py cargar_contenido</code>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load markdown_extras %}
+{% block titulo %}Tema {{ tema.numero }}{% endblock %}
+{% block contenido %}
+<h1>Tema {{ tema.numero }} · {{ tema.titulo }}</h1>
+<div class="prosa">{{ tema.resumen|markdown }}</div>
+
+{% if secciones %}
+<nav class="indice" aria-label="Índice del tema">
+  <strong>Índice:</strong>
+  {% for s in secciones %}<a href="#{{ s.slug }}">{{ s.titulo }}</a>{% endfor %}
+</nav>
+{% endif %}
+
+{% for s in secciones %}
+  <section id="{{ s.slug }}" class="seccion">
+    <h2>{{ s.titulo }}</h2>
+    <div class="prosa">{{ s.contenido|markdown }}</div>
+
+    {% if s.conceptos.all %}
+      <details class="bloque" open>
+        <summary>Conceptos clave ({{ s.conceptos.all|length }})</summary>
+        <dl class="glosario">
+          {% for c in s.conceptos.all %}
+            <dt>{{ c.termino }}</dt><dd>{{ c.definicion|markdown }}</dd>
+          {% endfor %}
+        </dl>
+      </details>
+    {% endif %}
+
+    {% if s.comandos.all %}
+      <details class="bloque">
+        <summary>Comandos ({{ s.comandos.all|length }})</summary>
+        {% for cmd in s.comandos.all %}{% include "temario/_comando.html" %}{% endfor %}
+      </details>
+    {% endif %}
+  </section>
+{% endfor %}
+
+<p class="acciones">
+  <a class="boton" href="{% url 'temario:flashcards' %}?tema={{ tema.slug }}">Repasar con flashcards</a>
+  {% if n_preguntas %}<a class="boton" href="{% url 'quiz:test' tema.slug %}">Hacer el test ({{ n_preguntas }} preguntas)</a>{% endif %}
+</p>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/copiar.js' %}"></script>{% endblock %}

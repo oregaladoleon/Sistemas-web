@@ -1,0 +1,166 @@
+# =====================================================================
+# Tema 3 · Administración local de sistemas operativos (1)
+# Primera versión: permisos en GNU/Linux. Pendiente: rutas, comandos de
+# ficheros, redirecciones, find/grep, scripting bash, cmd de Windows.
+# =====================================================================
+tema:
+  numero: 3
+  slug: administracion-local-1
+  titulo: Administración local (1)
+  resumen: |
+    Comandos básicos de Linux (bash) y Windows (cmd), rutas, permisos,
+    redirecciones, búsqueda de ficheros y scripting en bash.
+
+secciones:
+  - slug: permisos-linux
+    titulo: Permisos en GNU/Linux
+    contenido: |
+      `ls -l` muestra el tipo de elemento y 9 caracteres de permisos agrupados
+      de 3 en 3: **usuario (u)**, **grupo (g)** y **otros (o)**.
+
+      ```
+      -rw-r----- 1 ana contabilidad 21896 jul 12 19:15 nominas.ods
+      │└┬┘└┬┘└┬┘   └┬┘ └────┬─────┘
+      │ u  g  o   dueño   grupo
+      └ tipo: - fichero, d directorio, l enlace
+      ```
+
+      | Permiso | En un fichero | En un directorio | Valor |
+      |---|---|---|---|
+      | **r** | Leer | Listar el contenido | 4 |
+      | **w** | Modificar | Crear, borrar y renombrar dentro | 2 |
+      | **x** | Ejecutar | Entrar (acceder) | 1 |
+
+      En **octal** se suma cada grupo: `rw-r-----` = 6 4 0 → `640`.
+
+      | Octal | Uso típico |
+      |---|---|
+      | 600 | Fichero privado |
+      | 640 / 644 | Documento que lee el grupo / todos |
+      | 755 | Script o directorio que todos pueden usar pero solo el dueño modifica |
+      | 750 / 770 | Directorio de equipo |
+
+      Se cambian con `chmod` (octal `chmod 640 f` o simbólico `chmod g+r,o-rwx f`),
+      el dueño con `chown usuario:grupo f`, y los permisos por defecto con `umask`.
+
+conceptos:
+  - {termino: chmod, seccion: permisos-linux, definicion: "Cambia los permisos. Octal (`chmod 640 f`) o simbólico (`chmod u+x f`). `-R` recursivo."}
+  - {termino: chown, seccion: permisos-linux, definicion: "Cambia el propietario y/o grupo: `chown ana:contabilidad fichero`."}
+  - {termino: umask, seccion: permisos-linux, definicion: "Máscara que se resta a los permisos por defecto al crear ficheros (666) y directorios (777). Con umask 022 → 644 y 755."}
+  - {termino: Permiso x en directorio, seccion: permisos-linux, definicion: "Permite **entrar** en el directorio (cd) y acceder a su contenido."}
+  - {termino: Permiso X mayúscula, seccion: permisos-linux, definicion: "`chmod a+X` añade x solo a directorios (y a ficheros que ya eran ejecutables). Útil con `-R`."}
+
+comandos:
+  - sistema: linux
+    seccion: permisos-linux
+    nombre: chmod
+    descripcion: Cambia los permisos de ficheros y directorios. `-R` recursivo, `-v` muestra todo, `-c` solo lo que cambia.
+    sintaxis: chmod [-R] <modo> <fichero>
+    ejemplo: |
+      chmod 640 informe.txt
+      chmod u+x script.sh
+      chmod -R g+rX,o-rwx /srv/proyecto
+      find . -type f -exec chmod 640 {} \;
+  - sistema: linux
+    seccion: permisos-linux
+    nombre: chown
+    descripcion: Cambia el propietario y el grupo.
+    sintaxis: sudo chown [-R] usuario[:grupo] <fichero>
+    ejemplo: sudo chown -R ana:diseno /srv/diseno
+  - sistema: linux
+    seccion: permisos-linux
+    nombre: stat
+    descripcion: Muestra todos los metadatos de un fichero; con `-c` eliges el formato (p. ej. `%a` = permisos en octal).
+    sintaxis: stat [-c formato] <fichero>
+    ejemplo: stat -c "%a %U %G %n" *
+
+preguntas:
+  - enunciado: ¿Qué permisos octales corresponden a rwxr-xr-x?
+    opciones: ["755", "644", "775", "711"]
+    correcta: 0
+  - enunciado: Un documento muy confidencial que solo tú puedes leer y modificar
+    opciones: ["600", "644", "660", "700"]
+    correcta: 0
+  - enunciado: ¿Qué permite el permiso w en un directorio?
+    opciones: [Crear, borrar y renombrar elementos dentro, Leer los ficheros, Entrar en el directorio, Ejecutar los scripts]
+    correcta: 0
+  - enunciado: ¿Por qué es peligroso `chmod -R 777` sobre un directorio?
+    opciones: [Da todos los permisos a todo el mundo y vuelve ejecutables los documentos, Borra los ficheros, Cambia el propietario, No es peligroso]
+    correcta: 0
+
+retos:
+  - slug: script-backup-no-ejecuta
+    titulo: El script de copias no se ejecuta
+    dificultad: 1
+    sistema: linux
+    prompt: "ana@oficina:~/scripts$"
+    contexto: |
+      **Ticket #1150 · Prioridad alta**
+
+      > He descargado el script `backup.sh` que me pasó sistemas, pero al
+      > lanzarlo con `./backup.sh` me sale **Permiso denegado**. Esta noche
+      > tiene que hacerse la copia. — Ana, contabilidad
+    pasos:
+      - enunciado: Mira los permisos del script en formato largo.
+        patrones: ['ls -l( backup\.sh)?', 'ls -la?( backup\.sh)?', 'ls -al( backup\.sh)?', 'stat backup\.sh']
+        salida: |
+          -rw-r--r-- 1 ana ana 1203 dic 18 10:02 backup.sh
+        pista: El listado largo de ls.
+        solucion: ls -l backup.sh
+      - enunciado: "¿Qué permiso le falta al propietario para poder lanzarlo? Escribe la letra."
+        patrones: ['x', 'ejecuci[oó]n', 'execute']
+        pista: "Las tres letras posibles son r, w y x."
+        solucion: x
+      - enunciado: Dale permiso de ejecución **solo a su propietario**, sin tocar el resto.
+        patrones: ['chmod u\+x backup\.sh', 'chmod 744 backup\.sh']
+        pista: "Notación simbólica: quién (u/g/o) + o - y el permiso."
+        solucion: chmod u+x backup.sh
+      - enunciado: Ejecuta el script.
+        patrones: ['\./backup\.sh', 'bash backup\.sh', 'sh backup\.sh']
+        salida: |
+          [backup] Comprimiendo /home/ana/documentos...
+          [backup] Copia guardada en /mnt/backup/ana-2026-12-18.tar.gz
+          [backup] OK
+        solucion: ./backup.sh
+    cierre: |
+      Un fichero descargado normalmente llega con permisos **644** (`rw-r--r--`):
+      se puede leer pero no ejecutar. Con `chmod u+x` solo el propietario gana la
+      **x**. Evita «arreglarlo» con `chmod 777`: daría permiso de escritura a
+      cualquiera, que podría meter código malicioso en tu script.
+
+  - slug: nominas-visibles
+    titulo: Cualquiera puede leer las nóminas
+    dificultad: 2
+    sistema: linux
+    prompt: "admin@srv:/srv/rrhh$"
+    contexto: |
+      **Ticket #1162 · Prioridad crítica 🔥**
+
+      > Un becario ha podido abrir `nominas.ods` desde su usuario. Solo debería
+      > poder modificarlo la responsable (**marta**) y leerlo el grupo **rrhh**.
+      > Nadie más. — Dirección
+    pasos:
+      - enunciado: Revisa permisos, propietario y grupo del fichero.
+        patrones: ['ls -la?( nominas\.ods)?', 'ls -al( nominas\.ods)?', 'stat nominas\.ods']
+        salida: |
+          -rw-rw-rw- 1 root root 48211 dic 17 09:12 nominas.ods
+        solucion: ls -l nominas.ods
+      - enunciado: El dueño y el grupo están mal. Haz que pertenezca a `marta` y al grupo `rrhh` en un solo comando.
+        patrones: ['sudo chown marta:rrhh nominas\.ods', 'sudo chown marta\.rrhh nominas\.ods']
+        pista: chown usuario:grupo fichero (necesitas sudo).
+        solucion: sudo chown marta:rrhh nominas.ods
+      - enunciado: "Aplica los permisos en **octal**: marta lee y escribe, rrhh solo lee, otros nada."
+        patrones: ['(sudo )?chmod 640 nominas\.ods']
+        pista: "rw- = 6, r-- = 4, --- = 0"
+        solucion: sudo chmod 640 nominas.ods
+      - enunciado: Comprueba el resultado mostrando los permisos en octal con `stat`.
+        patrones: ['stat -c ?"?%a.*"? nominas\.ods', "stat -c ?'?%a.*'? nominas\\.ods", 'stat --format=?"?%a.*"? nominas\.ods', 'ls -l nominas\.ods']
+        salida: |
+          640 marta rrhh nominas.ods
+        pista: stat -c "%a %U %G %n" fichero
+        solucion: stat -c "%a %U %G %n" nominas.ods
+    cierre: |
+      Con `666` (`rw-rw-rw-`) **cualquiera** podía leer y modificar las nóminas.
+      Ahora: `chown marta:rrhh` + `chmod 640` → marta `rw-`, rrhh `r--`, otros `---`.
+      Revisa también el directorio: si `/srv/rrhh` tiene permisos para otros,
+      podrían borrar o renombrar ficheros (permiso **w** del directorio).

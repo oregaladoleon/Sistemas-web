@@ -1,0 +1,50 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es" data-tema="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}SI Estudio{% endblock %} · Sistemas Informáticos</title>
+  <meta name="description" content="Apuntes, comandos, flashcards y tests para estudiar Sistemas Informáticos (1º DAW/DAM/ASIR).">
+  <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+  <script src="{% static 'js/tema-oscuro.js' %}"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <a class="logo" href="{% url 'temario:inicio' %}">💾 SI&nbsp;Estudio</a>
+    <nav class="menu">
+      <a href="{% url 'temario:glosario' %}">Glosario</a>
+      <a href="{% url 'temario:comandos' %}">Comandos</a>
+      <a href="{% url 'temario:flashcards' %}">Flashcards</a>
+      <a href="{% url 'retos:lista' %}">Retos</a>
+      <a href="{% url 'quiz:elegir' %}">Tests</a>
+    </nav>
+    <form class="buscador" action="{% url 'temario:buscar' %}" role="search">
+      <input type="search" name="q" placeholder="Buscar…" value="{{ q|default:'' }}" aria-label="Buscar">
+    </form>
+    <button class="boton-tema" type="button" id="boton-tema" aria-label="Cambiar tema claro/oscuro">🌓</button>
+  </header>
+
+  <div class="contenedor">
+    <aside class="lateral">
+      <h2>Temas</h2>
+      <ul>
+        {% for t in temas_menu %}
+          <li><a href="{{ t.get_absolute_url }}"{% if tema.slug == t.slug %} aria-current="page"{% endif %}><span class="num">{{ t.numero }}.</span> {{ t.titulo }}</a></li>
+        {% empty %}
+          <li>Aún no hay temas cargados.</li>
+        {% endfor %}
+      </ul>
+    </aside>
+    <main class="principal">
+      {% block contenido %}{% endblock %}
+    </main>
+  </div>
+
+  <footer class="pie">
+    Proyecto de estudio de código abierto · Contenido basado en los apuntes del módulo ·
+    <a href="https://github.com/">Contribuye en GitHub</a>
+  </footer>
+  <script type="module" src="{% static 'js/diagramas.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

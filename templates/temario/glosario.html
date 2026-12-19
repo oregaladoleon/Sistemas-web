@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load markdown_extras %}
+{% block titulo %}Glosario{% endblock %}
+{% block contenido %}
+<h1>Glosario</h1>
+<form class="filtros">
+  <label>Tema
+    <select name="tema" onchange="this.form.submit()">
+      <option value="">Todos</option>
+      {% for t in temas_menu %}<option value="{{ t.slug }}"{% if t.slug == tema_slug %} selected{% endif %}>{{ t.numero }}. {{ t.titulo }}</option>{% endfor %}
+    </select>
+  </label>
+  <noscript><button>Filtrar</button></noscript>
+</form>
+<dl class="glosario">
+  {% for c in conceptos %}
+    <dt>{{ c.termino }} <small class="meta">· Tema {{ c.tema.numero }}</small></dt>
+    <dd>{{ c.definicion|markdown }}</dd>
+  {% empty %}
+    <p>No hay conceptos.</p>
+  {% endfor %}
+</dl>
+{% endblock %}

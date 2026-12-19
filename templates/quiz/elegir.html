@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Tests{% endblock %}
+{% block contenido %}
+<h1>Tests de autoevaluación</h1>
+<p>Cada test elige preguntas al azar del tema y las corrige al momento. Tu mejor nota se guarda en este navegador.</p>
+<div class="rejilla">
+  {% for t, mejor in filas %}
+    <article class="tarjeta">
+      <h2>Tema {{ t.numero }} · {{ t.titulo }}</h2>
+      <p class="meta">{% if mejor is not None %}Tu mejor nota: <strong>{{ mejor }}</strong>/10{% else %}Aún no lo has hecho{% endif %}</p>
+      <a class="boton" href="{% url 'quiz:test' t.slug %}">Empezar</a>
+    </article>
+  {% empty %}
+    <p>Todavía no hay preguntas.</p>
+  {% endfor %}
+</div>
+{% endblock %}

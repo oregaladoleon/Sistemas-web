@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Test tema {{ tema.numero }}{% endblock %}
+{% block contenido %}
+<h1>Test · Tema {{ tema.numero }}</h1>
+<form method="post" class="test">
+  {% csrf_token %}
+  {% for item in items %}
+    <fieldset class="pregunta">
+      <legend>{{ forloop.counter }}. {{ item.pregunta.enunciado }}{% if item.multiple %} <small>(varias correctas)</small>{% endif %}</legend>
+      <input type="hidden" name="pregunta_id" value="{{ item.pregunta.id }}">
+      {% for o in item.opciones %}
+        <label class="opcion">
+          <input type="{% if item.multiple %}checkbox{% else %}radio{% endif %}" name="p{{ item.pregunta.id }}" value="{{ o.id }}">
+          {{ o.texto }}
+        </label>
+      {% endfor %}
+    </fieldset>
+  {% endfor %}
+  <button class="boton">Corregir</button>
+</form>
+{% endblock %}

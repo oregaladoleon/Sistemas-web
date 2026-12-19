@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Comandos{% endblock %}
+{% block contenido %}
+<h1>Chuleta de comandos</h1>
+<form class="filtros">
+  <label>Sistema
+    <select name="sistema">
+      <option value="">Todos</option>
+      {% for valor, nombre in sistemas %}<option value="{{ valor }}"{% if valor == sistema %} selected{% endif %}>{{ nombre }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Texto <input type="search" name="q" value="{{ q }}" placeholder="p. ej. formatear"></label>
+  <button class="boton">Filtrar</button>
+</form>
+{% for cmd in comandos %}{% include "temario/_comando.html" %}{% empty %}<p>No hay comandos que coincidan.</p>{% endfor %}
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/copiar.js' %}"></script>{% endblock %}

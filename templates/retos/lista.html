@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Retos{% endblock %}
+{% block contenido %}
+<h1>Retos: incidencias simuladas</h1>
+<p>Te llega un ticket de soporte. Diagnostica y resuélvelo escribiendo los comandos en la terminal simulada. Si te atascas, tras unos intentos verás pistas y la solución.</p>
+<div class="rejilla">
+  {% for f in filas %}
+    <article class="tarjeta">
+      <p class="meta">Tema {{ f.reto.tema.numero }} · <span class="etiqueta etiqueta-{{ f.reto.sistema }}">{{ f.reto.get_sistema_display }}</span> · {{ f.reto.get_dificultad_display }}</p>
+      <h2><a href="{{ f.reto.get_absolute_url }}">{{ f.reto.titulo }}</a></h2>
+      <progress max="{{ f.total }}" value="{{ f.hechos }}" aria-label="Progreso"></progress>
+      <p class="meta">{% if f.hechos == f.total %}✅ Resuelto{% else %}{{ f.hechos }}/{{ f.total }} pasos{% endif %}</p>
+    </article>
+  {% empty %}
+    <p>Todavía no hay retos.</p>
+  {% endfor %}
+</div>
+{% endblock %}

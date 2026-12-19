@@ -1,0 +1,12 @@
+{% load markdown_extras %}
+<article class="comando">
+  <header>
+    <code class="nombre">{{ cmd.nombre }}</code>
+    <span class="etiqueta etiqueta-{{ cmd.sistema }}">{{ cmd.get_sistema_display }}</span>
+  </header>
+  <div class="prosa">{{ cmd.descripcion|markdown }}</div>
+  {% if cmd.sintaxis %}<p><strong>Sintaxis:</strong> <code>{{ cmd.sintaxis }}</code></p>{% endif %}
+  {% if cmd.ejemplo %}
+    <div class="codigo"><button type="button" class="copiar" aria-label="Copiar ejemplo">Copiar</button><pre><code>{{ cmd.ejemplo }}</code></pre></div>
+  {% endif %}
+</article>

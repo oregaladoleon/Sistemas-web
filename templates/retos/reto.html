@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load markdown_extras static %}
+{% block titulo %}{{ reto.titulo }}{% endblock %}
+{% block contenido %}
+<p class="meta"><a href="{% url 'retos:lista' %}">← Retos</a> · Tema {{ reto.tema.numero }} · {{ reto.get_dificultad_display }}</p>
+<h1>🎫 {{ reto.titulo }}</h1>
+<div class="ticket prosa">{{ reto.contexto|markdown }}</div>
+
+<div class="reto" id="reto"
+     data-url="{% url 'retos:comprobar' reto.slug 0 %}"
+     data-orden="{% if hechos < total %}{{ hechos|add:1 }}{% else %}0{% endif %}"
+     data-sistema="{{ reto.sistema }}">
+  <p class="meta" id="reto-progreso">Paso <span id="reto-actual">{{ hechos|add:1 }}</span> de {{ total }}</p>
+
+  <div class="terminal" id="terminal" aria-live="polite">
+    {% for p in pasos %}{% if forloop.counter <= hechos %}
+      <div class="linea-enunciado">{{ p.enunciado|markdown }}</div>
+      <div class="linea-entrada"><span class="prompt">{{ reto.prompt }}</span> {{ p.solucion }}</div>
+      {% if p.salida %}<pre class="linea-salida">{{ p.salida }}</pre>{% endif %}
+    {% endif %}{% endfor %}
+    {% for p in pasos %}{% if forloop.counter == hechos|add:1 %}
+      <div class="linea-enunciado">{{ p.enunciado|markdown }}</div>
+    {% endif %}{% endfor %}
+  </div>
+
+  <form class="terminal-entrada" id="terminal-form" {% if hechos >= total %}hidden{% endif %}>
+    {% csrf_token %}
+    <label class="prompt" for="terminal-input">{{ reto.prompt }}</label>
+    <input id="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+  </form>
+
+  <div class="cierre prosa" id="cierre" {% if hechos < total %}hidden{% endif %}>
+    <h2>✅ ¡Incidencia resuelta!</h2>
+    {{ reto.cierre|markdown }}
+  </div>
+  <p class="acciones"><a class="boton secundario" href="?reiniciar=1">↺ Reiniciar reto</a></p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/terminal.js' %}"></script>{% endblock %}
