@@ -14,18 +14,19 @@ Proyecto para ir haciendo a ratos. Cada fase deja la web funcionando.
 
 ## Fase 1 · Contenido (a medida que estudias)
 - [x] Tema 2 · Software (completo como plantilla)
-- [ ] Tema 3 · Administración local 1: rutas, ficheros, redirecciones y pipes, find/grep, cut/wc, compresión, scripting bash, cmd
-- [ ] Tema 4 · Administración local 2: software, procesos, servicios, cron, usuarios y grupos, copias de seguridad
-- [ ] Tema 1 · Introducción (hardware, sistemas de numeración, unidades)
-- [ ] Tema 5 · Redes
-- [ ] Tema 6 · SO en red
+- [x] Tema 3 · Administración local 1: rutas, ficheros, redirecciones y pipes, find/grep, cut/wc, compresión, regex, permisos, scripting bash, cmd
+- [x] Tema 4 · Administración local 2: software, procesos, servicios, cron, usuarios y grupos, copias de seguridad
+- [x] Tema 1 · Introducción (hardware, sistemas de numeración, unidades)
+- [x] Tema 5 · Redes
+- [x] Tema 6 · SO en red
 - [ ] Esquemas propios (Mermaid o SVG) en cada tema
 
 ## Fase 2 · Retos más realistas (backend)
-- [ ] Sistema de ficheros virtual: que `ls`, `cd`, `cat` respondan según el estado del reto
-- [ ] Varios comandos válidos que llevan a estados distintos (no solo regex)
+- [x] Sistema de ficheros virtual: mini-bash con ~40 comandos, tuberías, redirecciones, comodines, permisos y sudo
+- [x] Retos en modo libre: se corrige el estado final con objetivos (no solo regex), pistas progresivas y Tab
+- [ ] Intérprete de cmd (Windows) sobre el mismo sistema de ficheros virtual
 - [ ] Retos de tipo «diagnóstico» con opciones y retos encadenados
-- [ ] Generador de ejercicios aleatorios (permisos octales, cálculo de RAID, subredes)
+- [x] Generador de ejercicios aleatorios (bases, Ca2, unidades, permisos, RAID, subredes, cron)
 
 ## Fase 3 · Usuarios y progreso
 - [ ] Registro e inicio de sesión (auth de Django)
@@ -39,7 +40,7 @@ Proyecto para ir haciendo a ratos. Cada fase deja la web funcionando.
 - [ ] Página «Cómo contribuir» para otros alumnos
 
 ## Ideas para practicar frontend
-- [ ] Atajos de teclado y autocompletado con Tab en la terminal
+- [x] Atajos de teclado y autocompletado con Tab en la terminal
 - [ ] Animaciones de las flashcards (giro 3D)
 - [ ] Modo examen con temporizador
 - [ ] PWA para estudiar sin conexión

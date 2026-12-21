@@ -1,0 +1,542 @@
+# =====================================================================
+# Tema 5 · Redes
+# Fuente: apuntes del módulo (introducción a redes, normalización de
+# redes locales, capas OSI, IP/máscara/CIDR, protocolos, puertos,
+# firewall, NAT, DMZ). Redactado con palabras propias.
+# =====================================================================
+tema:
+  numero: 5
+  slug: redes
+  titulo: Redes
+  resumen: |
+    Tipos de redes, medios y cableado, los modelos OSI y TCP/IP, direcciones
+    MAC e IP, máscaras y subredes, TCP/UDP y puertos, servicios de red (DNS,
+    DHCP…), NAT, cortafuegos y los comandos para diagnosticar problemas de
+    conexión.
+
+    > 🎲 En **Practicar** tienes ejercicios aleatorios de subredes (red,
+    > broadcast, hosts útiles).
+
+secciones:
+  - slug: conceptos-red
+    titulo: Conceptos y tipos de redes
+    contenido: |
+      Una **red** conecta dispositivos (**hosts**) para compartir recursos e
+      información.
+
+      | Por tamaño | Alcance | Ejemplo |
+      |---|---|---|
+      | **PAN** | Personal, unos metros | Bluetooth del móvil |
+      | **LAN** | Un edificio | La red del instituto |
+      | **MAN** | Una ciudad | Red municipal |
+      | **WAN** | Países, el mundo | Internet |
+
+      Otras clasificaciones: **cliente-servidor** frente a **P2P** (todos son
+      iguales); **pública** frente a **privada**; **cableada** frente a
+      **inalámbrica** (WLAN, Wi-Fi).
+
+      ### Topologías
+      | Topología | Cómo es | Pros y contras |
+      |---|---|---|
+      | **Bus** | Un cable común | Barata; si se corta el cable, cae todo |
+      | **Anillo** | Cada nodo conecta con dos vecinos | Un fallo puede romper el anillo |
+      | **Estrella** | Todos a un switch central | La más usada en LAN; si cae el centro, cae la red |
+      | **Malla** | Muchos enlaces entre nodos | Muy tolerante a fallos; cara |
+      | **Árbol** | Estrellas jerárquicas | Típica de edificios con varias plantas |
+
+      ### Dispositivos de red
+      | Dispositivo | Capa OSI | Qué hace |
+      |---|---|---|
+      | **Hub** (obsoleto) | 1 | Repite la señal a todos los puertos |
+      | **Switch** | 2 | Envía cada trama solo al puerto del destino (usa las MAC) |
+      | **Router** | 3 | Conecta redes distintas y elige la ruta (usa las IP) |
+      | **Punto de acceso** | 2 | Conecta clientes Wi-Fi a la red cableada |
+      | **Firewall** | 3–7 | Filtra el tráfico según reglas |
+
+  - slug: medios-cableado
+    titulo: Medios de transmisión y cableado estructurado
+    contenido: |
+      | Medio | Velocidad / distancia típica | Uso |
+      |---|---|---|
+      | **Par trenzado UTP/FTP** | Cat 5e: 1 Gbps; Cat 6: 1 Gbps (10 Gbps hasta 55 m); Cat 6A: 10 Gbps. Máx. **100 m** | LAN |
+      | **Fibra multimodo** | 10–100 Gbps, cientos de metros | Dentro de edificios, CPD |
+      | **Fibra monomodo** | Kilómetros | Enlaces entre edificios, operadoras |
+      | **Inalámbrico** | Wi-Fi 6 (802.11ax), Wi-Fi 7 (802.11be) | Movilidad |
+
+      **Conector RJ45** con dos normas de colores: **T568A** y **T568B**.
+      - **Cable directo**: misma norma en los dos extremos (PC ↔ switch).
+      - **Cable cruzado**: T568A en un extremo y T568B en el otro (antiguo
+        PC ↔ PC; hoy los equipos lo detectan solos con Auto-MDIX).
+
+      | Pin | T568A | T568B |
+      |---|---|---|
+      | 1 | Blanco-verde | Blanco-naranja |
+      | 2 | Verde | Naranja |
+      | 3 | Blanco-naranja | Blanco-verde |
+      | 4 | Azul | Azul |
+      | 5 | Blanco-azul | Blanco-azul |
+      | 6 | Naranja | Verde |
+      | 7 | Blanco-marrón | Blanco-marrón |
+      | 8 | Marrón | Marrón |
+
+      El **cableado estructurado** (norma ISO/IEC 11801, TIA-568) organiza un
+      edificio en: acometida, **armario/rack** principal, cableado
+      **vertical** (troncal entre plantas), cableado **horizontal** (del
+      armario de planta a la roseta, máx. 90 m + 10 m de latiguillos) y
+      **área de trabajo**.
+
+  - slug: modelos-osi-tcpip
+    titulo: Modelos OSI y TCP/IP
+    contenido: |
+      | # | Capa OSI | TCP/IP | Unidad | Direcciones / ejemplos |
+      |---|---|---|---|---|
+      | 7 | Aplicación | Aplicación | Datos | HTTP, DNS, SSH, FTP, SMTP |
+      | 6 | Presentación | Aplicación | Datos | Cifrado TLS, codificación |
+      | 5 | Sesión | Aplicación | Datos | Mantener la conversación |
+      | 4 | Transporte | Transporte | Segmento | **Puertos**, TCP, UDP |
+      | 3 | Red | Internet | Paquete | **IP**, ICMP, routers |
+      | 2 | Enlace de datos | Acceso a red | Trama | **MAC**, Ethernet, switches |
+      | 1 | Física | Acceso a red | Bits | Cables, señales, hubs |
+
+      Regla para recordarlas de abajo arriba: **F**ísica, **E**nlace,
+      **R**ed, **T**ransporte, **S**esión, **P**resentación, **A**plicación.
+
+      **Encapsulación**: al enviar, cada capa añade su cabecera a lo que le
+      pasa la de arriba; al recibir, cada capa quita la suya.
+
+      ```mermaid
+      flowchart TB
+        A["Datos (HTTP)"] --> T["Cabecera TCP + datos = segmento"]
+        T --> R["Cabecera IP + segmento = paquete"]
+        R --> E["Cabecera Ethernet + paquete + FCS = trama"]
+        E --> F["Bits por el cable"]
+      ```
+
+  - slug: mac-ip
+    titulo: Direcciones MAC e IP
+    contenido: |
+      ### MAC (capa 2)
+      48 bits en hexadecimal (`3C:52:82:1A:2B:3F`). Los 3 primeros bytes
+      identifican al fabricante (**OUI**). Va grabada en la tarjeta de red,
+      aunque se puede cambiar por software. Solo tiene sentido dentro de la
+      red local. **ARP** traduce IP → MAC.
+
+      ### IPv4 (capa 3)
+      32 bits en 4 bytes decimales (`192.168.1.10`). Tiene una parte de
+      **red** y otra de **host**, separadas por la **máscara**
+      (`255.255.255.0` = `/24`: 24 bits a 1).
+
+      | Clase | Primer byte | Máscara por defecto | Rango privado (RFC 1918) |
+      |---|---|---|---|
+      | A | 1–126 | /8 | `10.0.0.0/8` |
+      | B | 128–191 | /16 | `172.16.0.0/12` |
+      | C | 192–223 | /24 | `192.168.0.0/16` |
+      | D | 224–239 | — | Multicast |
+      | E | 240–255 | — | Experimental |
+
+      Direcciones especiales: `127.0.0.1` (**localhost**), `0.0.0.0` (todas /
+      ninguna), `169.254.x.x` (**APIPA**: el equipo no consiguió IP por DHCP),
+      `255.255.255.255` (broadcast local).
+
+      **Públicas** (únicas en Internet) frente a **privadas** (repetibles en
+      cada LAN, salen a Internet con NAT). **Estáticas** (fijas, para
+      servidores) frente a **dinámicas** (las da un servidor DHCP).
+
+      ### IPv6
+      128 bits en hexadecimal, en 8 grupos (`2001:0db8:0000:0000:0000:0000:0000:0001`
+      se abrevia `2001:db8::1`). `::1` es localhost; `fe80::/10` son de enlace
+      local. No necesita NAT.
+
+  - slug: subredes
+    titulo: Máscaras, CIDR y subredes
+    contenido: |
+      Con una IP y su máscara se calcula todo haciendo operaciones bit a bit:
+
+      | Dato | Cómo se obtiene | Ejemplo `192.168.10.77/26` |
+      |---|---|---|
+      | Máscara | /26 = 26 unos | `255.255.255.192` |
+      | **Dirección de red** | IP **AND** máscara (bits de host a 0) | `192.168.10.64` |
+      | **Broadcast** | Bits de host a 1 | `192.168.10.127` |
+      | Primer host | Red + 1 | `192.168.10.65` |
+      | Último host | Broadcast − 1 | `192.168.10.126` |
+      | **Hosts útiles** | 2^(bits de host) − 2 | 2⁶ − 2 = **62** |
+
+      | CIDR | Máscara | Bloque (IPs) | Hosts útiles |
+      |---|---|---|---|
+      | /24 | 255.255.255.0 | 256 | 254 |
+      | /25 | 255.255.255.128 | 128 | 126 |
+      | /26 | 255.255.255.192 | 64 | 62 |
+      | /27 | 255.255.255.224 | 32 | 30 |
+      | /28 | 255.255.255.240 | 16 | 14 |
+      | /29 | 255.255.255.248 | 8 | 6 |
+      | /30 | 255.255.255.252 | 4 | 2 |
+      | /16 | 255.255.0.0 | 65.536 | 65.534 |
+
+      **Truco del bloque**: 256 − último byte de la máscara = tamaño de cada
+      subred. Con /26 (192): 256 − 192 = 64 → las subredes empiezan en .0,
+      .64, .128, .192. La IP .77 cae en la que empieza en .64.
+
+      **Subnetting**: tomar bits de host para crear subredes. Cada bit que se
+      toma **duplica** el número de subredes y **divide entre dos** los hosts.
+      Para 50 hosts necesitas 6 bits de host (62 ≥ 50) → /26.
+
+      **¿Están en la misma red?** Dos equipos se comunican directamente solo si
+      su dirección de red coincide. Si no, necesitan pasar por el **router**
+      (puerta de enlace / *gateway*).
+
+  - slug: transporte
+    titulo: TCP, UDP y puertos
+    contenido: |
+      | | **TCP** | **UDP** |
+      |---|---|---|
+      | Conexión | Sí (*three-way handshake*: SYN, SYN-ACK, ACK) | No |
+      | Fiabilidad | Garantiza entrega y orden; reenvía lo perdido | No garantiza nada |
+      | Velocidad | Más lento (más cabecera y control) | Más rápido |
+      | Usos | Web, correo, SSH, transferencia de ficheros | Streaming, VoIP, juegos, DNS, DHCP |
+
+      Un **puerto** (0–65535) identifica la aplicación dentro del equipo. Un
+      **socket** es IP + puerto (`192.168.1.10:443`).
+
+      | Puerto | Servicio | | Puerto | Servicio |
+      |---|---|---|---|---|
+      | 20/21 | FTP | | 110 | POP3 |
+      | 22 | **SSH**, SFTP | | 143 | IMAP |
+      | 23 | Telnet (inseguro) | | **443** | **HTTPS** |
+      | 25 | SMTP | | 445 | SMB (compartir en Windows) |
+      | **53** | **DNS** | | 3306 | MySQL / MariaDB |
+      | 67/68 | DHCP | | 3389 | Escritorio remoto (RDP) |
+      | **80** | **HTTP** | | 5432 | PostgreSQL |
+
+      Rangos: **0–1023** puertos bien conocidos, **1024–49151** registrados,
+      **49152–65535** dinámicos (los que usa el cliente al conectarse).
+
+  - slug: servicios-red
+    titulo: Servicios de red, NAT y cortafuegos
+    contenido: |
+      - **DHCP**: reparte automáticamente IP, máscara, puerta de enlace y DNS
+        (proceso **DORA**: Discover, Offer, Request, Acknowledge).
+      - **DNS**: traduce nombres a IP (`www.ejemplo.es` → `93.184.216.34`).
+        Registros: **A** (IPv4), **AAAA** (IPv6), **CNAME** (alias), **MX**
+        (correo), **NS** (servidor de nombres).
+      - **NAT**: el router cambia las IP privadas por su IP pública al salir a
+        Internet. **PAT** usa además los puertos para que muchos equipos
+        compartan una IP. **Redirección de puertos** (*port forwarding*):
+        abrir un servicio interno al exterior. **CG-NAT**: la operadora hace
+        NAT también, y no tienes IP pública propia.
+      - **Cortafuegos (firewall)**: filtra el tráfico por IP, puerto,
+        protocolo o estado. Política recomendada: **denegar todo y permitir
+        solo lo necesario**.
+      - **DMZ**: zona intermedia donde se ponen los servidores accesibles
+        desde Internet, separada de la LAN interna.
+      - **Proxy**: intermediario que hace las peticiones en nombre de los
+        clientes (caché, filtrado). **VPN**: túnel cifrado hasta otra red.
+
+      ```mermaid
+      flowchart LR
+        I((Internet)) --- FW[Firewall / Router]
+        FW --- DMZ[DMZ: servidor web, correo]
+        FW --- LAN[LAN interna: PCs, servidor de ficheros]
+      ```
+
+      ### Diagnóstico de red paso a paso
+      1. ¿Tengo IP? (`ip a` / `ipconfig`). Si es `169.254.x.x`, falla el DHCP.
+      2. ¿Llego a mi puerta de enlace? (`ping 192.168.1.1`)
+      3. ¿Llego a Internet por IP? (`ping 8.8.8.8`)
+      4. ¿Funciona el DNS? (`nslookup google.com`, `ping google.com`)
+      5. ¿Dónde se corta? (`traceroute` / `tracert`)
+
+conceptos:
+  - {termino: LAN, seccion: conceptos-red, definicion: "Red de área local: un edificio o una oficina."}
+  - {termino: WAN, seccion: conceptos-red, definicion: "Red de área extensa: conecta redes a grandes distancias. Internet es la mayor."}
+  - {termino: Topología en estrella, seccion: conceptos-red, definicion: "Todos los equipos conectados a un dispositivo central (switch). La más común en LAN."}
+  - {termino: Switch, seccion: conceptos-red, definicion: "Dispositivo de capa 2 que envía cada trama solo al puerto donde está la MAC destino."}
+  - {termino: Router, seccion: conceptos-red, definicion: "Dispositivo de capa 3 que conecta redes distintas y encamina paquetes según la IP."}
+  - {termino: UTP, seccion: medios-cableado, definicion: "Par trenzado sin apantallar. Máximo 100 m por segmento."}
+  - {termino: T568B, seccion: medios-cableado, definicion: "Norma de colores del RJ45 que empieza por blanco-naranja, naranja."}
+  - {termino: Cable cruzado, seccion: medios-cableado, definicion: "T568A en un extremo y T568B en el otro. Hoy casi innecesario por Auto-MDIX."}
+  - {termino: Fibra monomodo, seccion: medios-cableado, definicion: "Fibra óptica para largas distancias (kilómetros); la multimodo, para distancias cortas."}
+  - {termino: Cableado horizontal, seccion: medios-cableado, definicion: "Tramo entre el armario de planta y la roseta del puesto: máximo 90 m."}
+  - {termino: Modelo OSI, seccion: modelos-osi-tcpip, definicion: "Modelo teórico de 7 capas: física, enlace, red, transporte, sesión, presentación y aplicación."}
+  - {termino: Modelo TCP/IP, seccion: modelos-osi-tcpip, definicion: "Modelo práctico de 4 capas: acceso a red, internet, transporte y aplicación."}
+  - {termino: Encapsulación, seccion: modelos-osi-tcpip, definicion: "Cada capa añade su cabecera a los datos de la capa superior antes de enviarlos."}
+  - {termino: Dirección MAC, seccion: mac-ip, definicion: "Identificador físico de 48 bits de la tarjeta de red, en hexadecimal. Los 3 primeros bytes son del fabricante."}
+  - {termino: ARP, seccion: mac-ip, definicion: "Protocolo que averigua la MAC que corresponde a una IP de la red local."}
+  - {termino: IP privada, seccion: mac-ip, definicion: "Rangos 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. No se enrutan en Internet."}
+  - {termino: APIPA (169.254.x.x), seccion: mac-ip, definicion: "IP que se asigna el propio equipo cuando no recibe respuesta del servidor DHCP."}
+  - {termino: localhost, seccion: mac-ip, definicion: "127.0.0.1 (o ::1 en IPv6): el propio equipo."}
+  - {termino: IPv6, seccion: mac-ip, definicion: "Direcciones de 128 bits en hexadecimal (2001:db8::1). Resuelve la escasez de IPv4."}
+  - {termino: Máscara de red, seccion: subredes, definicion: "Indica con 1 la parte de red y con 0 la de host. 255.255.255.0 = /24."}
+  - {termino: CIDR, seccion: subredes, definicion: "Notación /n que indica cuántos bits a 1 tiene la máscara."}
+  - {termino: Dirección de red, seccion: subredes, definicion: "IP AND máscara: todos los bits de host a 0. No se asigna a ningún equipo."}
+  - {termino: Broadcast, seccion: subredes, definicion: "Todos los bits de host a 1: un mensaje a esa dirección llega a toda la subred."}
+  - {termino: Hosts útiles, seccion: subredes, definicion: "2^(bits de host) − 2 (se restan la de red y la de broadcast)."}
+  - {termino: Puerta de enlace (gateway), seccion: subredes, definicion: "Router por el que salen los paquetes destinados a otras redes."}
+  - {termino: TCP, seccion: transporte, definicion: "Protocolo de transporte orientado a conexión y fiable (handshake, confirmaciones, reenvíos)."}
+  - {termino: UDP, seccion: transporte, definicion: "Protocolo de transporte sin conexión, rápido pero sin garantías. DNS, streaming, VoIP."}
+  - {termino: Puerto, seccion: transporte, definicion: "Número de 0 a 65535 que identifica una aplicación en un equipo. HTTP 80, HTTPS 443, SSH 22."}
+  - {termino: Socket, seccion: transporte, definicion: "Combinación de IP y puerto que identifica un extremo de una conexión."}
+  - {termino: DHCP, seccion: servicios-red, definicion: "Asigna automáticamente IP, máscara, puerta de enlace y DNS (Discover, Offer, Request, Ack)."}
+  - {termino: DNS, seccion: servicios-red, definicion: "Sistema que traduce nombres de dominio a direcciones IP. Puerto 53."}
+  - {termino: Registro MX, seccion: servicios-red, definicion: "Registro DNS que indica el servidor de correo de un dominio."}
+  - {termino: NAT, seccion: servicios-red, definicion: "Traducción de las IP privadas a la IP pública del router al salir a Internet."}
+  - {termino: Port forwarding, seccion: servicios-red, definicion: "Regla de NAT que redirige un puerto de la IP pública a un equipo interno."}
+  - {termino: DMZ, seccion: servicios-red, definicion: "Zona de red aislada donde se colocan los servidores accesibles desde Internet."}
+  - {termino: Firewall, seccion: servicios-red, definicion: "Filtra el tráfico según reglas. Buena práctica: denegar por defecto y permitir lo necesario."}
+
+comandos:
+  - {sistema: linux, seccion: mac-ip, nombre: ip, descripcion: "Muestra y configura interfaces, IP y rutas. Sustituye a ifconfig y route.", sintaxis: "ip a | ip link | ip route | ip neigh", ejemplo: "ip a                       # IP de cada interfaz\nip route                   # puerta de enlace (default via ...)\nip neigh                   # tabla ARP\nsudo ip link set enp0s3 down"}
+  - {sistema: linux, seccion: mac-ip, nombre: ifconfig, descripcion: "Comando clásico (paquete net-tools) para ver y configurar interfaces.", sintaxis: "ifconfig [interfaz] [up|down]", ejemplo: "ifconfig enp0s3\nsudo ifconfig enp0s3 hw ether 02:11:22:33:44:55"}
+  - {sistema: linux, seccion: servicios-red, nombre: ping, descripcion: "Comprueba si un equipo responde (ICMP). `-c` número de paquetes.", sintaxis: "ping [-c N] destino", ejemplo: "ping -c 4 192.168.1.1\nping -c 4 8.8.8.8\nping -c 4 google.com"}
+  - {sistema: linux, seccion: servicios-red, nombre: traceroute / tracepath, descripcion: "Muestra los routers por los que pasan los paquetes hasta el destino.", sintaxis: "traceroute destino", ejemplo: "tracepath www.gobiernodecanarias.org"}
+  - {sistema: linux, seccion: servicios-red, nombre: nslookup / dig, descripcion: "Consultan el DNS.", sintaxis: "nslookup nombre [servidor] | dig nombre [tipo]", ejemplo: "nslookup google.com\ndig MX gmail.com\ndig +short ejemplo.es"}
+  - {sistema: linux, seccion: transporte, nombre: ss, descripcion: "Muestra conexiones y puertos en escucha (sustituye a netstat). `-t` TCP, `-u` UDP, `-l` escuchando, `-n` numérico, `-p` proceso.", sintaxis: "ss -tulpn", ejemplo: "sudo ss -tulpn | grep :80"}
+  - {sistema: linux, seccion: servicios-red, nombre: curl, descripcion: "Hace peticiones HTTP desde la terminal. `-I` solo cabeceras.", sintaxis: "curl [-I] URL", ejemplo: "curl -I https://www.ejemplo.es\ncurl ifconfig.me   # tu IP pública"}
+  - {sistema: cmd, seccion: mac-ip, nombre: ipconfig, descripcion: "Muestra la configuración IP. `/all` detalles (MAC, DHCP, DNS), `/release` y `/renew` piden IP de nuevo, `/flushdns` vacía la caché DNS.", sintaxis: "ipconfig [/all] [/release] [/renew] [/flushdns]", ejemplo: "ipconfig /all\nipconfig /release && ipconfig /renew\nipconfig /flushdns"}
+  - {sistema: cmd, seccion: mac-ip, nombre: getmac / arp, descripcion: "`getmac /v` muestra las MAC; `arp -a` la tabla ARP.", sintaxis: "getmac /v | arp -a", ejemplo: "getmac /v\narp -a"}
+  - {sistema: cmd, seccion: servicios-red, nombre: tracert / nslookup, descripcion: "Traza la ruta y consulta el DNS en Windows. `ping -t` hace ping continuo.", sintaxis: "tracert destino | nslookup nombre", ejemplo: "ping -t 192.168.1.1\ntracert 8.8.8.8\nnslookup ejemplo.es 1.1.1.1"}
+  - {sistema: cmd, seccion: transporte, nombre: netstat, descripcion: "Conexiones y puertos. `-a` todas, `-n` numérico, `-o` PID, `-b` programa (como administrador).", sintaxis: "netstat -ano", ejemplo: "netstat -ano | findstr :3389"}
+  - {sistema: powershell, seccion: mac-ip, nombre: Get-NetIPAddress / Test-NetConnection, descripcion: "Cmdlets de red de PowerShell.", sintaxis: "Get-NetIPAddress | Get-NetAdapter | Test-NetConnection host -Port N", ejemplo: "Get-NetAdapter | Select Name, MacAddress\nTest-NetConnection servidor -Port 22"}
+
+preguntas:
+  - enunciado: ¿En qué capa OSI trabaja un switch?
+    opciones: [2 (enlace), 1 (física), 3 (red), 4 (transporte)]
+    correcta: 0
+  - enunciado: ¿Qué dispositivo conecta dos redes distintas basándose en las IP?
+    opciones: [Router, Switch, Hub, Punto de acceso]
+    correcta: 0
+  - enunciado: ¿Cuál es la longitud máxima de un segmento de cable UTP?
+    opciones: [100 m, 500 m, 10 m, 1 km]
+    correcta: 0
+  - enunciado: ¿Qué colores van en los pines 1 y 2 de la norma T568B?
+    opciones: [Blanco-naranja y naranja, Blanco-verde y verde, Azul y blanco-azul, Blanco-marrón y marrón]
+    correcta: 0
+  - enunciado: Ordena de abajo arriba las 4 primeras capas OSI
+    opciones: [Física enlace red transporte, Enlace física red transporte, Física red enlace transporte, Red enlace física transporte]
+    correcta: 0
+  - enunciado: ¿Cuántos bits tiene una dirección MAC?
+    opciones: ["48", "32", "64", "128"]
+    correcta: 0
+  - enunciado: ¿Qué protocolo obtiene la MAC a partir de una IP?
+    opciones: [ARP, DNS, DHCP, ICMP]
+    correcta: 0
+  - enunciado: ¿Cuál de estas IP es privada?
+    opciones: [172.20.5.1, 172.32.5.1, 8.8.8.8, 193.145.1.1]
+    correcta: 0
+    explicacion: "El rango privado de clase B es 172.16.0.0 – 172.31.255.255 (172.16.0.0/12)."
+  - enunciado: Un PC tiene la IP 169.254.33.10. ¿Qué indica?
+    opciones: [No ha recibido IP del servidor DHCP, Tiene una IP pública, Está bien configurado, Es la IP del router]
+    correcta: 0
+  - enunciado: ¿Cuál es la dirección de red de 192.168.10.77/26?
+    opciones: [192.168.10.64, 192.168.10.0, 192.168.10.77, 192.168.10.127]
+    correcta: 0
+  - enunciado: ¿Cuál es el broadcast de 10.0.0.130/25?
+    opciones: [10.0.0.255, 10.0.0.127, 10.0.0.128, 10.255.255.255]
+    correcta: 0
+  - enunciado: ¿Cuántos hosts útiles tiene una red /27?
+    opciones: ["30", "32", "62", "14"]
+    correcta: 0
+  - enunciado: Necesitas una subred para 100 equipos. ¿Qué máscara es la más ajustada?
+    opciones: [/25, /24, /26, /23]
+    correcta: 0
+    explicacion: "/25 deja 7 bits de host: 2⁷ − 2 = 126 ≥ 100. /26 solo da 62."
+  - enunciado: ¿Qué máscara decimal corresponde a /28?
+    opciones: [255.255.255.240, 255.255.255.248, 255.255.255.224, 255.255.240.0]
+    correcta: 0
+  - enunciado: ¿Qué protocolo de transporte usan el streaming y la VoIP por ser más rápido?
+    opciones: [UDP, TCP, ICMP, ARP]
+    correcta: 0
+  - enunciado: ¿Qué puerto usa SSH?
+    opciones: ["22", "21", "23", "443"]
+    correcta: 0
+  - enunciado: ¿Y HTTPS?
+    opciones: ["443", "80", "8080", "22"]
+    correcta: 0
+  - enunciado: ¿Qué servicio traduce nombres de dominio en direcciones IP?
+    opciones: [DNS, DHCP, NAT, ARP]
+    correcta: 0
+  - enunciado: Haces ping a 8.8.8.8 y responde, pero ping a google.com no. ¿Qué falla probablemente?
+    opciones: [El DNS, La tarjeta de red, El cable, La puerta de enlace]
+    correcta: 0
+  - enunciado: ¿Dónde colocarías un servidor web accesible desde Internet para proteger la LAN interna?
+    opciones: [En una DMZ, En la LAN junto a los PCs, Detrás del switch de dirección, En el mismo equipo que el firewall]
+    correcta: 0
+  - enunciado: ¿Qué comando de Windows vacía la caché DNS?
+    opciones: [ipconfig /flushdns, ipconfig /release, nslookup /clear, netstat -c]
+    correcta: 0
+
+retos:
+  - slug: sin-internet-diagnostico
+    titulo: «No tengo Internet» (diagnóstico en Linux)
+    dificultad: 2
+    sistema: linux
+    prompt: "soporte@pc-aula:~$"
+    contexto: |
+      **Ticket #1401 · Prioridad alta**
+
+      > En el PC 12 del aula «no va Internet». Los demás sí funcionan. —
+      > Profesora
+
+      Sigue el método de diagnóstico de abajo arriba.
+    pasos:
+      - enunciado: Comprueba la configuración IP de las interfaces.
+        patrones: ['ip a(ddr)?( show)?', 'ip address( show)?', 'ifconfig( -a)?', 'ip -4 a']
+        salida: |
+          1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 ...
+              inet 127.0.0.1/8 scope host lo
+          2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 ...
+              link/ether 08:00:27:5a:11:2c brd ff:ff:ff:ff:ff:ff
+              inet 192.168.10.112/24 brd 192.168.10.255 scope global enp0s3
+        pista: El comando moderno es ip seguido de la letra a.
+        solucion: ip a
+      - enunciado: Tiene IP. Mira cuál es la **puerta de enlace** configurada.
+        patrones: ['ip r(oute)?( show)?', 'route -n', 'ip route list']
+        salida: |
+          default via 192.168.10.254 dev enp0s3 proto dhcp metric 100
+          192.168.10.0/24 dev enp0s3 proto kernel scope link src 192.168.10.112
+        pista: La tabla de rutas se muestra con ip route.
+        solucion: ip route
+      - enunciado: Haz **4** pings a la puerta de enlace.
+        patrones: ['ping -c ?4 192\.168\.10\.254']
+        salida: |
+          PING 192.168.10.254 (192.168.10.254) 56(84) bytes of data.
+          64 bytes from 192.168.10.254: icmp_seq=1 ttl=64 time=0.41 ms
+          ...
+          4 packets transmitted, 4 received, 0% packet loss
+        pista: "ping -c 4 IP (sin -c no para nunca en Linux)."
+        solucion: ping -c 4 192.168.10.254
+      - enunciado: Llega al router. Ahora haz 4 pings a un servidor de Internet **por IP**, el DNS de Google `8.8.8.8`.
+        patrones: ['ping -c ?4 8\.8\.8\.8']
+        salida: |
+          64 bytes from 8.8.8.8: icmp_seq=1 ttl=115 time=12.3 ms
+          4 packets transmitted, 4 received, 0% packet loss
+        solucion: ping -c 4 8.8.8.8
+      - enunciado: Hay conexión a Internet. Prueba a resolver el nombre `www.google.com`.
+        patrones: ['nslookup www\.google\.com', 'dig www\.google\.com', 'host www\.google\.com', 'ping -c ?\d+ www\.google\.com', 'resolvectl query www\.google\.com']
+        salida: |
+          ;; communications error to 10.99.99.99#53: timed out
+          ;; no servers could be reached
+        pista: nslookup nombre
+        solucion: nslookup www.google.com
+      - enunciado: "El servidor DNS configurado (`10.99.99.99`) no responde. ¿Qué capa/servicio falla? Escribe el nombre del servicio."
+        patrones: ['(?i)(el )?dns|resoluci[oó]n de nombres']
+        solucion: DNS
+      - enunciado: Comprueba que con **otro servidor DNS** (`1.1.1.1`) sí resuelve.
+        patrones: ['nslookup www\.google\.com 1\.1\.1\.1', 'dig @1\.1\.1\.1 www\.google\.com', 'dig www\.google\.com @1\.1\.1\.1']
+        salida: |
+          Server:   1.1.1.1
+          Address:  1.1.1.1#53
+          Name:     www.google.com
+          Address:  142.250.184.4
+        pista: nslookup admite el servidor DNS como segundo argumento.
+        solucion: nslookup www.google.com 1.1.1.1
+    cierre: |
+      **Diagnóstico de abajo arriba**: ¿IP? (`ip a`) → ¿gateway? (`ip route`
+      + `ping`) → ¿Internet por IP? (`ping 8.8.8.8`) → ¿DNS? (`nslookup`).
+
+      Aquí la red funcionaba, pero el PC tenía un DNS mal configurado (alguien
+      lo puso a mano). Solución: volver a obtener el DNS por DHCP o poner uno
+      correcto en la configuración de red (Netplan o NetworkManager).
+
+  - slug: windows-apipa
+    titulo: El portátil tiene una IP rara (Windows)
+    dificultad: 1
+    sistema: cmd
+    prompt: "C:\\Users\\Soporte>"
+    contexto: |
+      **Ticket #1415 · Prioridad media**
+
+      > Mi portátil se conecta al cable pero dice «Sin acceso a Internet». —
+      > Profesor de inglés
+    pasos:
+      - enunciado: Muestra la configuración IP **completa** (MAC, DHCP, DNS…).
+        patrones: ['ipconfig /all']
+        salida: |
+          Adaptador de Ethernet Ethernet:
+             Descripción . . . . . . . : Intel(R) Ethernet Connection I219-V
+             Dirección física. . . . . : 3C-52-82-1A-2B-3F
+             DHCP habilitado . . . . . : sí
+             Dirección IPv4 de configuración automática: 169.254.88.17(Preferido)
+             Máscara de subred . . . . : 255.255.0.0
+             Puerta de enlace predeterminada . . . . . :
+        solucion: ipconfig /all
+      - enunciado: "¿Qué indica una IP `169.254.x.x`? Responde con el nombre del servicio que no ha respondido."
+        patrones: ['dhcp', 'el dhcp', 'servidor dhcp', 'el servidor dhcp']
+        pista: Es APIPA, la IP que se pone el equipo cuando nadie le da una.
+        solucion: DHCP
+      - enunciado: Libera la configuración IP actual.
+        patrones: ['ipconfig /release']
+        salida: "La configuración IP de Windows se ha liberado."
+        solucion: ipconfig /release
+      - enunciado: Pide una IP nueva al servidor DHCP.
+        patrones: ['ipconfig /renew']
+        salida: |
+          Adaptador de Ethernet Ethernet:
+             Dirección IPv4. . . . . . . . . . . . . . : 192.168.10.57
+             Máscara de subred . . . . . . . . . . . . : 255.255.255.0
+             Puerta de enlace predeterminada . . . . . : 192.168.10.254
+        pista: Lo contrario de release.
+        solucion: ipconfig /renew
+      - enunciado: Comprueba la conexión con la puerta de enlace con un ping.
+        patrones: ['ping 192\.168\.10\.254', 'ping -n \d+ 192\.168\.10\.254']
+        salida: |
+          Respuesta desde 192.168.10.254: bytes=32 tiempo<1m TTL=64
+          Paquetes: enviados = 4, recibidos = 4, perdidos = 0 (0% perdidos)
+        solucion: ping 192.168.10.254
+    cierre: |
+      `169.254.x.x` (APIPA) = **el DHCP no respondió**. Causas típicas: cable
+      o roseta mal, puerto del switch apagado, servidor DHCP caído o sin IP
+      libres. `ipconfig /release` + `ipconfig /renew` repite la petición
+      (en Linux: `sudo dhclient -r && sudo dhclient`, o reiniciar la conexión).
+
+  - slug: disena-subredes-instituto
+    titulo: Diseña las subredes del instituto
+    dificultad: 3
+    sistema: teoria
+    prompt: "respuesta>"
+    contexto: |
+      **Proyecto · Red del IES**
+
+      > Nos han asignado la red `192.168.50.0/24` y queremos separarla en
+      > **4 subredes iguales**: profesorado, alumnado, administración y
+      > servidores. — Coordinador TIC
+
+      Responde a cada pregunta (las IP en formato `a.b.c.d`).
+    pasos:
+      - enunciado: ¿Cuántos bits de host hay que tomar prestados para hacer 4 subredes?
+        patrones: ['2']
+        pista: 2^n ≥ 4
+        solucion: "2"
+      - enunciado: ¿Cuál es la nueva máscara en notación CIDR?
+        patrones: ['/?26']
+        solucion: /26
+      - enunciado: ¿Y en decimal?
+        patrones: ['255\.255\.255\.192']
+        solucion: 255.255.255.192
+      - enunciado: ¿Cuántos hosts útiles tiene cada subred?
+        patrones: ['62']
+        pista: 2^6 − 2
+        solucion: "62"
+      - enunciado: "¿Cuál es la dirección de red de la **tercera** subred (administración)?"
+        patrones: ['192\.168\.50\.128']
+        pista: Los bloques son de 64 → .0, .64, .128, .192
+        solucion: 192.168.50.128
+      - enunciado: ¿Y su broadcast?
+        patrones: ['192\.168\.50\.191']
+        solucion: 192.168.50.191
+      - enunciado: "Si el router es la **primera IP útil** de esa subred, ¿qué IP tiene?"
+        patrones: ['192\.168\.50\.129']
+        solucion: 192.168.50.129
+      - enunciado: "Un PC de administración tiene `192.168.50.200/26`. ¿Está bien configurado? (sí/no)"
+        patrones: ['no.*']
+        pista: ¿En qué bloque cae el .200?
+        solucion: "no"
+    cierre: |
+      | Subred | Red | Primer host | Último host | Broadcast |
+      |---|---|---|---|---|
+      | Profesorado | 192.168.50.0 | .1 | .62 | .63 |
+      | Alumnado | 192.168.50.64 | .65 | .126 | .127 |
+      | Administración | 192.168.50.128 | .129 | .190 | .191 |
+      | Servidores | 192.168.50.192 | .193 | .254 | .255 |
+
+      La `.200` pertenece a la subred de **servidores**, así que ese PC no
+      podría hablar con su router (.129) sin pasar por otro router.

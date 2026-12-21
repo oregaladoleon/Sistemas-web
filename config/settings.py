@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "temario",
     "quiz",
     "retos",
+    "practicar",
 ]
 
 MIDDLEWARE = [

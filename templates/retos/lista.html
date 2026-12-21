@@ -6,7 +6,7 @@
 <div class="rejilla">
   {% for f in filas %}
     <article class="tarjeta">
-      <p class="meta">Tema {{ f.reto.tema.numero }} · <span class="etiqueta etiqueta-{{ f.reto.sistema }}">{{ f.reto.get_sistema_display }}</span> · {{ f.reto.get_dificultad_display }}</p>
+      <p class="meta">Tema {{ f.reto.tema.numero }} · {% if f.reto.es_libre %}🖥️ Libre · {% endif %} <span class="etiqueta etiqueta-{{ f.reto.sistema }}">{{ f.reto.get_sistema_display }}</span> · {{ f.reto.get_dificultad_display }}</p>
       <h2><a href="{{ f.reto.get_absolute_url }}">{{ f.reto.titulo }}</a></h2>
       <progress max="{{ f.total }}" value="{{ f.hechos }}" aria-label="Progreso"></progress>
       <p class="meta">{% if f.hechos == f.total %}✅ Resuelto{% else %}{{ f.hechos }}/{{ f.total }} pasos{% endif %}</p>

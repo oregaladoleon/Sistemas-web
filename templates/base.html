@@ -17,6 +17,7 @@
       <a href="{% url 'temario:flashcards' %}">Flashcards</a>
       <a href="{% url 'retos:lista' %}">Retos</a>
       <a href="{% url 'quiz:elegir' %}">Tests</a>
+      <a href="{% url 'practicar:lista' %}">Practicar</a>
     </nav>
     <form class="buscador" action="{% url 'temario:buscar' %}" role="search">
       <input type="search" name="q" placeholder="Buscar…" value="{{ q|default:'' }}" aria-label="Buscar">

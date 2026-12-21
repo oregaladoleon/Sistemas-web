@@ -170,3 +170,21 @@ section.pregunta h2 { font-size: 1.05rem; }
 }
 .cierre { margin-top: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--ok); border-radius: var(--radio); background: var(--superficie); }
 .mermaid { background: var(--superficie); border-radius: var(--radio); padding: 1rem; text-align: center; }
+
+/* ===== Retos en modo libre ===== */
+.reto-libre { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 1rem; align-items: start; margin-top: 1rem; }
+.reto-libre .terminal { margin-top: 0; min-height: 320px; }
+.objetivos { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem; position: sticky; top: 5rem; }
+.objetivos h2 { font-size: 1rem; margin-top: 0; }
+.objetivos ul { padding-left: 0; list-style: none; }
+.objetivos li { padding: .3rem 0 .3rem 1.6rem; position: relative; font-size: .92rem; }
+#lista-objetivos li::before { content: "○"; position: absolute; left: .2rem; color: var(--suave); }
+#lista-objetivos li.ok { color: var(--ok); }
+#lista-objetivos li.ok::before { content: "✔"; color: var(--ok); }
+.pistas li { color: var(--suave); font-size: .88rem; }
+.pistas li::before { content: "💡"; position: absolute; left: 0; }
+#solucion pre { background: var(--term-fondo); color: var(--term-texto); padding: .5rem .75rem; border-radius: 6px; font-size: .85rem; }
+@media (max-width: 900px) { .reto-libre { grid-template-columns: 1fr; } .objetivos { position: static; } }
+
+/* ===== Practicar ===== */
+.respuesta-practica { font: inherit; font-family: var(--mono); font-size: 1.2rem; padding: .5rem .75rem; width: min(100%, 420px); border: 1px solid var(--borde); border-radius: 6px; background: var(--fondo); color: var(--texto); }

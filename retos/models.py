@@ -21,7 +21,12 @@ class Reto(models.Model):
         DISKPART = "diskpart", "Windows (diskpart)"
         TEORIA = "teoria", "Diagnóstico (sin terminal)"
 
+    class Modo(models.TextChoices):
+        PASOS = "pasos", "Guiado paso a paso"
+        LIBRE = "libre", "Libre (terminal con sistema de ficheros virtual)"
+
     tema = models.ForeignKey(Tema, on_delete=models.CASCADE, related_name="retos")
+    modo = models.CharField(max_length=10, choices=Modo.choices, default=Modo.PASOS)
     slug = models.SlugField(unique=True)
     titulo = models.CharField(max_length=200)
     dificultad = models.PositiveSmallIntegerField(choices=Dificultad.choices, default=1)
@@ -31,6 +36,15 @@ class Reto(models.Model):
     )
     contexto = models.TextField(help_text="La incidencia, contada como un ticket. Markdown.")
     cierre = models.TextField(blank=True, help_text="Explicación final al resolverlo. Markdown.")
+    # Solo para modo libre
+    usuario = models.CharField(max_length=30, default="alumno")
+    cwd_inicial = models.CharField(max_length=200, blank=True, help_text="Por defecto, el home")
+    fs_inicial = models.JSONField(default=dict, blank=True)
+    objetivos = models.JSONField(default=list, blank=True)
+    pistas = models.JSONField(default=list, blank=True, help_text="Se muestran una a una")
+    solucion_libre = models.JSONField(
+        default=list, blank=True, help_text="Comandos de referencia (también se usan en los tests)"
+    )
 
     class Meta:
         ordering = ["tema", "dificultad", "titulo"]
@@ -40,6 +54,20 @@ class Reto(models.Model):
 
     def get_absolute_url(self):
         return reverse("retos:reto", args=[self.slug])
+
+    @property
+    def es_libre(self):
+        return self.modo == self.Modo.LIBRE
+
+    def total_objetivos(self):
+        return len(self.objetivos) if self.es_libre else self.pasos.count()
+
+    def nuevo_shell(self):
+        from .shell import Shell
+        from .vfs import SistemaFicheros
+
+        fs = SistemaFicheros.desde_definicion(self.fs_inicial, self.usuario)
+        return Shell(fs, self.cwd_inicial or fs.home)
 
 
 class Paso(models.Model):

@@ -1,0 +1,404 @@
+# =====================================================================
+# Tema 1 · Introducción a los sistemas informáticos
+# Fuente: apuntes del módulo (sistema informático, sistemas de numeración,
+# conversiones, unidades, álgebra de Boole, aritmética binaria, enteros
+# y reales en binario). Redactado con palabras propias.
+# =====================================================================
+tema:
+  numero: 1
+  slug: introduccion
+  titulo: Introducción al sistema informático
+  resumen: |
+    Qué es un sistema informático y cómo está construido un ordenador, y cómo
+    representa la información: sistemas de numeración, unidades, lógica
+    booleana, aritmética binaria y representación de enteros y reales.
+
+    > 🎲 En **Practicar** tienes ejercicios aleatorios e infinitos de
+    > conversiones, unidades y complemento a 2.
+
+secciones:
+  - slug: sistema-informatico
+    titulo: El sistema informático
+    contenido: |
+      Un **sistema informático** es el conjunto de elementos que permiten
+      procesar información: **hardware** (parte física), **software**
+      (programas y datos) y el **componente humano** (usuarios, técnicos,
+      administradores).
+
+      ### Arquitectura de Von Neumann
+      Casi todos los ordenadores siguen este modelo: los **programas y los
+      datos se guardan en la misma memoria**, y la CPU los va leyendo de uno
+      en uno.
+
+      ```mermaid
+      flowchart LR
+        subgraph CPU
+          UC[Unidad de control] --- ALU[Unidad aritmético-lógica] --- REG[Registros]
+        end
+        CPU <--> |Bus de datos, direcciones y control| MEM[(Memoria principal RAM)]
+        CPU <--> ES[Entrada / Salida]
+        ES --- P1[Teclado, ratón]
+        ES --- P2[Pantalla, impresora]
+        ES --- P3[Discos, red]
+      ```
+
+      | Componente | Función |
+      |---|---|
+      | **CPU** | Ejecuta instrucciones. **UC**: decodifica y coordina. **ALU**: cálculos y comparaciones. **Registros**: memoria interna ultrarrápida (PC, IR, acumulador). |
+      | **Memoria principal (RAM)** | Guarda programas y datos en uso. Volátil. |
+      | **ROM / firmware** | No volátil: BIOS/UEFI. |
+      | **Caché (L1, L2, L3)** | Memoria muy rápida entre CPU y RAM. |
+      | **Buses** | Datos (la información), direcciones (dónde) y control (qué operación). |
+      | **Periféricos** | Entrada, salida, entrada/salida y almacenamiento. |
+
+      ### Ciclo de instrucción
+      **Búsqueda** (la UC lee la instrucción a la que apunta el contador de
+      programa) → **decodificación** → **ejecución** (la ALU opera) → se
+      incrementa el contador y vuelta a empezar.
+
+      ### Jerarquía de memoria
+      Registros → caché → RAM → SSD → HDD → cinta/nube. Cuanto más arriba,
+      **más rápida, más cara y más pequeña**.
+
+  - slug: numeracion
+    titulo: Sistemas de numeración
+    contenido: |
+      Un sistema **posicional** da a cada cifra un valor según su posición:
+      `cifra × base^posición`.
+
+      | Sistema | Base | Cifras | Ejemplo |
+      |---|---|---|---|
+      | Binario | 2 | 0 1 | `1011₂` |
+      | Octal | 8 | 0–7 | `13₈` |
+      | Decimal | 10 | 0–9 | `11₁₀` |
+      | Hexadecimal | 16 | 0–9 A–F | `B₁₆` |
+
+      ### De cualquier base a decimal
+      Suma de cifra × base^posición (empezando en 0 por la derecha):
+      `1011₂ = 1·2³ + 0·2² + 1·2¹ + 1·2⁰ = 8 + 0 + 2 + 1 = 11₁₀`
+
+      ### De decimal a cualquier base
+      Divisiones sucesivas entre la base; el resultado son los **restos
+      leídos de abajo arriba**.
+
+      ```
+      11 │2
+       1  5 │2
+          1  2 │2
+             0  1        → 1011₂
+      ```
+
+      ### Binario ↔ octal y hexadecimal (atajo)
+      Cada cifra octal son **3 bits** y cada cifra hexadecimal son **4 bits**.
+      `1011 0110₂ = B6₁₆` y `10 110 110₂ = 266₈`.
+
+      | Dec | Bin | Hex | | Dec | Bin | Hex |
+      |---|---|---|---|---|---|---|
+      | 0 | 0000 | 0 | | 8 | 1000 | 8 |
+      | 1 | 0001 | 1 | | 9 | 1001 | 9 |
+      | 2 | 0010 | 2 | | 10 | 1010 | A |
+      | 3 | 0011 | 3 | | 11 | 1011 | B |
+      | 4 | 0100 | 4 | | 12 | 1100 | C |
+      | 5 | 0101 | 5 | | 13 | 1101 | D |
+      | 6 | 0110 | 6 | | 14 | 1110 | E |
+      | 7 | 0111 | 7 | | 15 | 1111 | F |
+
+      Con **n bits** se representan **2ⁿ** valores (de 0 a 2ⁿ − 1). Un byte
+      (8 bits) va de 0 a 255.
+
+  - slug: unidades
+    titulo: Unidades de información
+    contenido: |
+      - **Bit**: 0 o 1, la unidad mínima. **Byte** = 8 bits.
+      - **Prefijos decimales (SI)**, potencias de 10: kB = 1000 B,
+        MB = 1000 kB… Los usan los fabricantes de discos y las velocidades.
+      - **Prefijos binarios (IEC)**, potencias de 2: KiB = 1024 B,
+        MiB = 1024 KiB… Los usa (casi siempre) el sistema operativo.
+
+      | Decimal | Valor | Binario | Valor |
+      |---|---|---|---|
+      | kB (kilo) | 10³ | KiB (kibi) | 2¹⁰ = 1024 |
+      | MB (mega) | 10⁶ | MiB (mebi) | 2²⁰ |
+      | GB (giga) | 10⁹ | GiB (gibi) | 2³⁰ |
+      | TB (tera) | 10¹² | TiB (tebi) | 2⁴⁰ |
+      | PB (peta) | 10¹⁵ | PiB (pebi) | 2⁵⁰ |
+
+      **Por qué un disco de 1 TB muestra unos 931 GiB**: 10¹² B ÷ 2³⁰ ≈ 931.
+
+      **Velocidades en bits**: una conexión de 600 Mbps (megabits por
+      segundo) descarga como máximo 600 ÷ 8 = **75 MB/s**.
+
+      ### Codificación de caracteres
+      **ASCII** usa 7 bits (128 caracteres: `A` = 65, `a` = 97, `0` = 48).
+      **ASCII extendido / ISO-8859-1** usa 8 bits. **Unicode** recoge todos
+      los alfabetos; **UTF-8** lo codifica con 1 a 4 bytes y es compatible
+      con ASCII.
+
+  - slug: boole
+    titulo: Álgebra de Boole y puertas lógicas
+    contenido: |
+      Variables con dos valores (0 = falso, 1 = verdadero) y tres operaciones
+      básicas.
+
+      | A | B | NOT A | A AND B | A OR B | A XOR B | A NAND B | A NOR B |
+      |---|---|---|---|---|---|---|---|
+      | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 1 |
+      | 0 | 1 | 1 | 0 | 1 | 1 | 1 | 0 |
+      | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
+      | 1 | 1 | 0 | 1 | 1 | 0 | 0 | 0 |
+
+      - **AND** (·): 1 solo si **todas** son 1.
+      - **OR** (+): 1 si **alguna** es 1.
+      - **XOR** (⊕): 1 si son **distintas**.
+      - **NAND** y **NOR** son AND y OR negadas (con cualquiera de ellas se
+        puede construir todo lo demás).
+
+      **Leyes de De Morgan**: `NOT(A AND B) = NOT A OR NOT B` y
+      `NOT(A OR B) = NOT A AND NOT B`.
+
+      Operaciones bit a bit: `1100 AND 1010 = 1000`,
+      `1100 OR 1010 = 1110`, `1100 XOR 1010 = 0110`. El AND es justo lo que
+      se hace con la máscara de red para obtener la dirección de red.
+
+  - slug: aritmetica-binaria
+    titulo: Aritmética binaria
+    contenido: |
+      | Suma | Resultado | | Resta | Resultado |
+      |---|---|---|---|---|
+      | 0 + 0 | 0 | | 0 − 0 | 0 |
+      | 0 + 1 | 1 | | 1 − 0 | 1 |
+      | 1 + 0 | 1 | | 1 − 1 | 0 |
+      | 1 + 1 | 0 y me llevo 1 | | 0 − 1 | 1 y debo 1 |
+      | 1 + 1 + 1 | 1 y me llevo 1 | | | |
+
+      ```
+        1 1 1        ← acarreos
+        0 1 1 1   (7)
+      + 0 1 0 1   (5)
+      ---------
+        1 1 0 0   (12)
+      ```
+
+      **Multiplicar por 2ⁿ** = desplazar n posiciones a la izquierda
+      (`101 × 100 = 10100`). **Dividir por 2ⁿ** = desplazar a la derecha.
+
+      **Desbordamiento (overflow)**: el resultado no cabe en los bits
+      disponibles. Con 4 bits sin signo, `1111 + 0001 = 1 0000` → el 1 se
+      pierde.
+
+  - slug: enteros
+    titulo: Números enteros en binario
+    contenido: |
+      | Método | Positivos | Negativos | Rango con n bits | Ceros |
+      |---|---|---|---|---|
+      | **Signo-magnitud** | Bit de signo 0 + valor | Bit de signo 1 + valor | −(2ⁿ⁻¹−1) … 2ⁿ⁻¹−1 | Dos (+0 y −0) |
+      | **Complemento a 1 (Ca1)** | Igual | Se invierten todos los bits | −(2ⁿ⁻¹−1) … 2ⁿ⁻¹−1 | Dos |
+      | **Complemento a 2 (Ca2)** | Igual | Ca1 + 1 | **−2ⁿ⁻¹ … 2ⁿ⁻¹−1** | Uno |
+
+      **Ejemplo con 8 bits: −5**
+      - +5 = `00000101`
+      - Signo-magnitud: `10000101`
+      - Ca1: `11111010`
+      - Ca2: `11111010 + 1 = 11111011`
+
+      **Truco para Ca2**: copia los bits de derecha a izquierda hasta el
+      primer 1 (incluido) e invierte el resto. `00000101` → `11111011`.
+
+      Los ordenadores usan **Ca2** porque solo tiene un cero y la resta se
+      convierte en suma: `A − B = A + Ca2(B)`, descartando el acarreo final.
+      Con 8 bits el rango es de **−128 a 127**.
+
+  - slug: reales
+    titulo: Números reales (coma flotante)
+    contenido: |
+      Se usa notación científica en binario: `±1,mantisa × 2^exponente`. El
+      estándar **IEEE 754** define:
+
+      | Formato | Bits | Signo | Exponente | Mantisa | Sesgo |
+      |---|---|---|---|---|---|
+      | Simple precisión (`float`) | 32 | 1 | 8 | 23 | 127 |
+      | Doble precisión (`double`) | 64 | 1 | 11 | 52 | 1023 |
+
+      **Ejemplo: 5,75 en simple precisión**
+      1. 5,75 = `101,11₂` (0,75 = 0,5 + 0,25 = `0,11₂`)
+      2. Normalizar: `1,0111 × 2²`
+      3. Signo `0`; exponente `2 + 127 = 129 = 10000001`; mantisa `0111` y
+         ceros hasta 23 bits.
+      4. `0 10000001 01110000000000000000000` = `40B80000₁₆`
+
+      Muchos decimales (como 0,1) no tienen representación exacta en binario:
+      por eso en programación `0.1 + 0.2` no da exactamente `0.3`.
+
+conceptos:
+  - {termino: Sistema informático, seccion: sistema-informatico, definicion: "Conjunto de hardware, software y componente humano que procesa información."}
+  - {termino: Arquitectura de Von Neumann, seccion: sistema-informatico, definicion: "Modelo en el que programas y datos comparten la misma memoria y la CPU los lee secuencialmente por los buses."}
+  - {termino: Unidad de control (UC), seccion: sistema-informatico, definicion: "Parte de la CPU que busca, decodifica las instrucciones y coordina al resto de componentes."}
+  - {termino: ALU, seccion: sistema-informatico, definicion: "Unidad aritmético-lógica: hace las operaciones matemáticas y lógicas."}
+  - {termino: Registro, seccion: sistema-informatico, definicion: "Memoria interna de la CPU, la más rápida. Ej.: contador de programa (PC), registro de instrucción (IR)."}
+  - {termino: Memoria caché, seccion: sistema-informatico, definicion: "Memoria muy rápida y pequeña entre la CPU y la RAM (niveles L1, L2, L3)."}
+  - {termino: Memoria volátil, seccion: sistema-informatico, definicion: "Pierde su contenido al quitar la corriente (RAM). La ROM y los discos no son volátiles."}
+  - {termino: Bus de direcciones, seccion: sistema-informatico, definicion: "Indica la posición de memoria a la que se accede. Su anchura limita la memoria direccionable."}
+  - {termino: Sistema posicional, seccion: numeracion, definicion: "El valor de cada cifra depende de su posición: cifra × base^posición."}
+  - {termino: Hexadecimal, seccion: numeracion, definicion: "Base 16 (0-9, A-F). Cada cifra equivale a 4 bits. Se usa en MAC, colores, memoria."}
+  - {termino: Octal, seccion: numeracion, definicion: "Base 8. Cada cifra equivale a 3 bits. Se usa en los permisos de Linux (755)."}
+  - {termino: 2 elevado a n, seccion: numeracion, definicion: "Número de valores distintos que se pueden representar con n bits."}
+  - {termino: Byte, seccion: unidades, definicion: "8 bits. Puede representar 256 valores (0 a 255)."}
+  - {termino: KiB vs kB, seccion: unidades, definicion: "KiB (kibibyte) = 1024 bytes (binario, IEC); kB (kilobyte) = 1000 bytes (decimal, SI)."}
+  - {termino: Mbps vs MB/s, seccion: unidades, definicion: "Megabits por segundo frente a megabytes por segundo: se divide entre 8 (600 Mbps = 75 MB/s)."}
+  - {termino: ASCII, seccion: unidades, definicion: "Código de 7 bits con 128 caracteres. A = 65, a = 97, 0 = 48."}
+  - {termino: UTF-8, seccion: unidades, definicion: "Codificación de Unicode de longitud variable (1 a 4 bytes), compatible con ASCII."}
+  - {termino: XOR, seccion: boole, definicion: "OR exclusivo: vale 1 cuando las entradas son distintas."}
+  - {termino: NAND, seccion: boole, definicion: "AND negada. Es una puerta universal: con ella se puede construir cualquier otra."}
+  - {termino: Leyes de De Morgan, seccion: boole, definicion: "NOT(A·B) = NOT A + NOT B; NOT(A+B) = NOT A · NOT B."}
+  - {termino: Acarreo, seccion: aritmetica-binaria, definicion: "El «me llevo 1» de la suma: 1 + 1 = 0 y acarreo 1."}
+  - {termino: Desbordamiento (overflow), seccion: aritmetica-binaria, definicion: "El resultado de una operación no cabe en el número de bits disponible."}
+  - {termino: Signo-magnitud, seccion: enteros, definicion: "El bit de más a la izquierda es el signo (1 = negativo) y el resto el valor. Tiene dos ceros."}
+  - {termino: Complemento a 1, seccion: enteros, definicion: "Un negativo se obtiene invirtiendo todos los bits del positivo. Tiene dos ceros."}
+  - {termino: Complemento a 2, seccion: enteros, definicion: "Ca1 + 1. Un único cero y rango −2ⁿ⁻¹ … 2ⁿ⁻¹−1 (8 bits: −128 a 127). Es el que usan los ordenadores."}
+  - {termino: IEEE 754, seccion: reales, definicion: "Estándar de coma flotante: signo, exponente con sesgo y mantisa. Simple (32 bits) y doble (64 bits)."}
+  - {termino: Sesgo (exceso), seccion: reales, definicion: "Valor que se suma al exponente para guardarlo sin signo: 127 en simple precisión, 1023 en doble."}
+
+comandos:
+  - {sistema: linux, seccion: numeracion, nombre: printf / bc, descripcion: "Convertir entre bases desde la terminal.", sintaxis: "printf '%x\\n' 255 | echo 'obase=2; 11' | bc", ejemplo: "printf '%d\\n' 0xFF       # 255\nprintf '%o\\n' 493        # 755\necho 'obase=2; 11' | bc   # 1011\necho $((2#1011))          # 11"}
+  - {sistema: linux, seccion: unidades, nombre: ascii / od, descripcion: "Ver la tabla ASCII o el código de cada carácter de un texto.", sintaxis: "od -An -tu1 <<< 'texto'", ejemplo: "echo -n 'Hola' | od -An -tu1   # 72 111 108 97"}
+
+preguntas:
+  - enunciado: ¿Qué tres elementos forman un sistema informático?
+    opciones: [Hardware software y componente humano, CPU memoria y discos, Sistema operativo aplicaciones y datos, Teclado pantalla y ratón]
+    correcta: 0
+  - enunciado: En la arquitectura de Von Neumann…
+    opciones: [Programas y datos están en la misma memoria, Programas y datos van en memorias distintas, La CPU no tiene registros, No existen los buses]
+    correcta: 0
+  - enunciado: ¿Qué parte de la CPU realiza las sumas y las comparaciones?
+    opciones: [La ALU, La unidad de control, La caché, El bus de datos]
+    correcta: 0
+  - enunciado: ¿Cuánto es 1011₂ en decimal?
+    opciones: ["11", "13", "9", "1011"]
+    correcta: 0
+  - enunciado: ¿Cuánto es 255₁₀ en hexadecimal?
+    opciones: [FF, F0, 100, EE]
+    correcta: 0
+  - enunciado: ¿Cuánto es 3F₁₆ en binario?
+    opciones: ["00111111", "00110111", "11111100", "00111110"]
+    correcta: 0
+  - enunciado: ¿Cuántos valores distintos se pueden representar con 10 bits?
+    opciones: ["1024", "1000", "100", "512"]
+    correcta: 0
+  - enunciado: ¿Cuántos bytes son 2 KiB?
+    opciones: ["2048", "2000", "1024", "16384"]
+    correcta: 0
+  - enunciado: Tu fibra es de 300 Mbps. ¿Cuál es la velocidad máxima de descarga en MB/s?
+    opciones: ["37,5 MB/s", "300 MB/s", "2400 MB/s", "30 MB/s"]
+    correcta: 0
+  - enunciado: Compras un disco de 500 GB y Windows muestra menos espacio. ¿Por qué?
+    opciones: [El fabricante usa GB (10⁹) y Windows muestra GiB (2³⁰), Windows reserva la mitad, El disco viene defectuoso, Por el sistema de archivos FAT32]
+    correcta: 0
+  - enunciado: ¿Qué resultado da 1100 XOR 1010?
+    opciones: ["0110", "1110", "1000", "0001"]
+    correcta: 0
+  - enunciado: ¿Qué puerta da 1 solo cuando todas sus entradas son 1?
+    opciones: [AND, OR, XOR, NOR]
+    correcta: 0
+  - enunciado: ¿Cuánto es 0111₂ + 0101₂?
+    opciones: ["1100", "1010", "1011", "0010"]
+    correcta: 0
+  - enunciado: ¿Cómo se representa −5 en complemento a 2 con 8 bits?
+    opciones: ["11111011", "11111010", "10000101", "00000101"]
+    correcta: 0
+  - enunciado: ¿Cuál es el rango de un entero en complemento a 2 con 8 bits?
+    opciones: [−128 a 127, −127 a 127, 0 a 255, −255 a 255]
+    correcta: 0
+  - enunciado: ¿Qué representación de enteros tiene un único cero?
+    opciones: [Complemento a 2, Complemento a 1, Signo-magnitud, Todas tienen dos ceros]
+    correcta: 0
+  - enunciado: ¿Cuántos bits tiene el exponente en IEEE 754 de simple precisión?
+    opciones: ["8", "11", "23", "32"]
+    correcta: 0
+  - enunciado: ¿Qué código ASCII tiene la letra A mayúscula?
+    opciones: ["65", "97", "48", "1"]
+    correcta: 0
+
+retos:
+  - slug: permisos-en-octal-y-binario
+    titulo: Traduce los permisos que te dicta un compañero
+    dificultad: 1
+    sistema: teoria
+    prompt: "respuesta>"
+    contexto: |
+      **Soporte · Llamada de un compañero**
+
+      > Oye, que no me aclaro con estos números. En el servidor pone `rwxr-x---`
+      > y el profesor me dice que lo pase a octal. Y luego quiero entender la
+      > MAC de la impresora, que va en hexadecimal… ¿me echas una mano?
+
+      Las bases de numeración están por todas partes en sistemas. Responde a
+      cada pregunta con el número exacto.
+    pasos:
+      - enunciado: "`rwx` son tres bits a 1. ¿Qué número es `111₂` en decimal (y en octal)?"
+        patrones: ['7']
+        solucion: "7"
+      - enunciado: "¿Y `r-x` = `101₂`?"
+        patrones: ['5']
+        solucion: "5"
+      - enunciado: "Entonces, ¿cuál es el permiso octal de `rwxr-x---`?"
+        patrones: ['0?750']
+        pista: Cada grupo de 3 bits es una cifra octal; --- es 0.
+        solucion: "750"
+      - enunciado: "La MAC de la impresora termina en `3F`. ¿Cuánto es `3F₁₆` en decimal?"
+        patrones: ['63']
+        pista: 3·16 + 15
+        solucion: "63"
+      - enunciado: "Y en binario (8 bits)."
+        patrones: ['0011 ?1111']
+        pista: "Cada cifra hexadecimal son 4 bits: 3 = 0011, F = 1111."
+        solucion: "00111111"
+      - enunciado: "Una IP tiene un byte `11000000₂`. ¿Qué número decimal es?"
+        patrones: ['192']
+        pista: 128 + 64
+        solucion: "192"
+    cierre: |
+      Lo verás constantemente: **octal** en los permisos de Linux,
+      **hexadecimal** en las MAC, los colores web o las direcciones de memoria,
+      y **binario** en las IP y máscaras de red.
+
+      Truco: memoriza las potencias de 2 (1, 2, 4, 8, 16, 32, 64, 128) y la
+      tabla de 0 a F en binario de 4 bits. Con eso conviertes casi todo de
+      cabeza.
+
+  - slug: velocidad-y-capacidad
+    titulo: El cliente dice que le han timado con el disco y la fibra
+    dificultad: 2
+    sistema: teoria
+    prompt: "respuesta>"
+    contexto: |
+      **Ticket #1005 · Reclamación**
+
+      > Compré un disco de **2 TB** y Windows dice que tiene 1,81 TB. Además
+      > contraté fibra de **600 Mb** y las descargas van a 70 y pico «megas».
+      > ¡Me han engañado dos veces! — Cliente
+
+      Ayúdale a entenderlo. Redondea a enteros salvo que se indique otra cosa.
+    pasos:
+      - enunciado: "¿Cuántos bytes son 2 TB tal como los cuenta el fabricante (potencias de 10)? Escribe la potencia de 10, por ejemplo `10^9`, multiplicada: `2·10^12`."
+        patrones: ['2 ?[·x*] ?10\^12', '2000000000000', '2e12']
+        solucion: "2·10^12"
+      - enunciado: "Windows divide entre 2⁴⁰ (TiB). ¿Cuántos TiB son, con dos decimales?"
+        patrones: ['1[,.]8[12]']
+        pista: 2·10¹² / 1.099.511.627.776
+        solucion: "1,82"
+      - enunciado: "¿Entonces le han timado con el disco? (sí/no)"
+        patrones: ['no.*']
+        solucion: "no"
+      - enunciado: "La fibra es de 600 Mbps (mega**bits**). ¿Cuántos MB/s (mega**bytes**) son como máximo?"
+        patrones: ['75( ?mb/s)?']
+        pista: 1 byte = 8 bits.
+        solucion: "75"
+    cierre: |
+      Dos confusiones clásicas:
+
+      1. **TB (10¹²) frente a TiB (2⁴⁰)**: el fabricante usa prefijos
+         decimales y el sistema operativo binarios. 2 TB ≈ 1,82 TiB, y
+         Windows lo muestra como «TB» aunque en realidad sean TiB.
+      2. **Bits frente a bytes**: las velocidades de red se dan en bits por
+         segundo. 600 Mbps / 8 = 75 MB/s, y con las pérdidas del protocolo
+         es normal ver 70 y pico.

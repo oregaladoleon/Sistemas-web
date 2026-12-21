@@ -1,17 +1,265 @@
 # =====================================================================
 # Tema 3 · Administración local de sistemas operativos (1)
-# Primera versión: permisos en GNU/Linux. Pendiente: rutas, comandos de
-# ficheros, redirecciones, find/grep, scripting bash, cmd de Windows.
+# Fuente: apuntes del módulo (SO, Windows vs Linux, comandos bash y cmd,
+# rutas, redirecciones, find/grep/ln, cut/wc, variables, compresión,
+# expresiones regulares, scripting bash y permisos). Redactado con
+# palabras propias.
 # =====================================================================
 tema:
   numero: 3
   slug: administracion-local-1
   titulo: Administración local (1)
   resumen: |
-    Comandos básicos de Linux (bash) y Windows (cmd), rutas, permisos,
-    redirecciones, búsqueda de ficheros y scripting en bash.
+    El sistema operativo y la terminal: moverse por el árbol de directorios,
+    gestionar ficheros, redirecciones y tuberías, filtros de texto, búsquedas,
+    enlaces, variables, compresión, expresiones regulares, permisos y scripts de
+    bash, siempre comparando GNU/Linux (bash) con Windows (cmd).
+
+    > 💡 Los **retos en modo libre** de este tema tienen una terminal con un
+    > sistema de ficheros simulado: puedes usar cualquier comando válido, lo que
+    > cuenta es el resultado final.
 
 secciones:
+  - slug: sistema-operativo
+    titulo: El sistema operativo
+    contenido: |
+      El **sistema operativo (SO)** gestiona el hardware y ofrece servicios a los
+      programas y al usuario. Sus partes principales:
+
+      - **Núcleo (kernel)**: gestiona CPU, memoria, dispositivos y ficheros.
+        Linux es un kernel; GNU/Linux es el sistema completo.
+      - **Intérprete de comandos (shell)**: traduce lo que escribimos en órdenes
+        para el kernel. En Linux, **bash**; en Windows, **cmd** y **PowerShell**.
+      - **Utilidades y entorno gráfico**.
+
+      ```mermaid
+      flowchart TB
+        U[Usuario] --> A[Aplicaciones]
+        U --> S[Shell: bash / cmd]
+        A --> K[Kernel]
+        S --> K
+        K --> H[Hardware]
+      ```
+
+      ### Clasificación de los SO
+      | Criterio | Tipos |
+      |---|---|
+      | Usuarios | Monousuario / multiusuario |
+      | Tareas | Monotarea / multitarea |
+      | Procesadores | Monoprocesador / multiprocesador |
+      | Uso | Escritorio, servidor, móvil, embebido, tiempo real |
+      | Licencia | Propietario (Windows, macOS) / libre (GNU/Linux, FreeBSD) |
+
+  - slug: windows-vs-linux
+    titulo: Windows vs GNU/Linux en la terminal
+    contenido: |
+      | | GNU/Linux (bash) | Windows (cmd) |
+      |---|---|---|
+      | Mayúsculas | **Distingue** (`Fichero` ≠ `fichero`) | No distingue |
+      | Separador de rutas | `/` | `\` |
+      | Raíz | Un único árbol que empieza en `/` | Una raíz por unidad (`C:\`, `D:\`) |
+      | Opciones | `-l`, `--help` | `/?`, `/s` |
+      | Ayuda | `man ls`, `ls --help` | `help dir`, `dir /?` |
+      | Separar comandos | `;` | `&` |
+      | Comodines | `*` y `?` | `*` y `?` |
+
+      **Estructura de directorios de Linux (FHS)**: `/home` (usuarios), `/root`
+      (home de root), `/etc` (configuración), `/bin` y `/usr/bin` (programas),
+      `/var` (datos variables y logs en `/var/log`), `/tmp` (temporales),
+      `/dev` (dispositivos), `/mnt` y `/media` (montajes).
+
+  - slug: rutas
+    titulo: Rutas absolutas y relativas
+    contenido: |
+      - **Absoluta**: empieza en la raíz. `/home/ana/docs/notas.txt` o
+        `C:\Users\Ana\docs\notas.txt`. Funciona desde cualquier sitio.
+      - **Relativa**: parte del directorio actual. `docs/notas.txt`,
+        `../otro`, `./script.sh`.
+
+      | Símbolo | Significado |
+      |---|---|
+      | `.` | Directorio actual |
+      | `..` | Directorio padre |
+      | `~` | Home del usuario (solo bash) |
+      | `/` | Raíz (en bash) |
+
+      ```mermaid
+      flowchart TB
+        R["/"] --> H[home] --> A[ana] --> D[docs] --> N[notas.txt]
+        A --> F[fotos]
+        R --> E[etc]
+      ```
+
+      Estando en `/home/ana/fotos`, la ruta relativa a `notas.txt` es
+      `../docs/notas.txt`.
+
+  - slug: directorios-ficheros
+    titulo: Gestión de directorios y ficheros
+    contenido: |
+      | Acción | bash | cmd |
+      |---|---|---|
+      | Dónde estoy | `pwd` | `cd` |
+      | Listar | `ls -la` | `dir` |
+      | Árbol | `tree` | `tree /f` |
+      | Cambiar de directorio | `cd ruta` | `cd ruta` |
+      | Crear directorio | `mkdir -p a/b` | `md a\b` |
+      | Borrar directorio vacío | `rmdir d` | `rd d` |
+      | Borrar con contenido | `rm -r d` | `rd /s d` |
+      | Crear fichero vacío | `touch f` | `type nul > f` |
+      | Ver fichero | `cat`, `less`, `head`, `tail` | `type`, `more` |
+      | Copiar fichero | `cp a b` | `copy a b` |
+      | Copiar directorio | `cp -r a b` | `xcopy /e /i a b` |
+      | Mover / renombrar | `mv a b` | `move a b` / `ren a b` |
+      | Borrar fichero | `rm f` | `del f` |
+      | Fichero oculto | Nombre que empieza por `.` | `attrib +h f` |
+
+      **Nombres con espacios**: entre comillas (`mkdir "Zorin OS"`) o
+      escapando el espacio (`mkdir Zorin\ OS`).
+
+      **Comodines**: `*` = cualquier cadena, `?` = un carácter,
+      `[abc]` = uno de esos caracteres. `rm *.tmp` borra todos los `.tmp`.
+
+  - slug: redirecciones
+    titulo: Redirecciones y tuberías
+    contenido: |
+      Todo proceso tiene tres canales: **0 stdin** (teclado), **1 stdout**
+      (pantalla) y **2 stderr** (errores, también a pantalla).
+
+      | Operador | Qué hace |
+      |---|---|
+      | `cmd > f` | Guarda la salida en `f` (**sobrescribe**) |
+      | `cmd >> f` | Añade la salida al final de `f` |
+      | `cmd 2> f` | Guarda solo los errores |
+      | `cmd > f 2>&1` | Salida y errores al mismo fichero |
+      | `cmd &> f` | Igual que lo anterior (solo bash) |
+      | `cmd 2> /dev/null` | Tira los errores a la basura (`2>nul` en cmd) |
+      | `cmd < f` | Usa `f` como entrada |
+      | `cmd1 \| cmd2` | **Tubería**: la salida de cmd1 es la entrada de cmd2 |
+      | `cmd \| tee f` | Muestra en pantalla **y** guarda en `f` |
+      | `a ; b` | Ejecuta a y luego b (`&` en cmd) |
+      | `a && b` | b solo si a ha ido bien |
+      | `a \|\| b` | b solo si a ha fallado |
+
+      ⚠️ **El orden importa**: `ls -R / > todo 2>&1` guarda todo en el
+      fichero, pero `ls -R / 2>&1 > todo` manda los errores a la pantalla,
+      porque cuando se procesa `2>&1` la salida aún apunta a la pantalla.
+
+      ```mermaid
+      flowchart LR
+        A["cat ventas.csv"] -- stdout --> B["cut -d';' -f2"] -- stdout --> C["sort"] -- stdout --> D["uniq -c"] --> P[(pantalla)]
+      ```
+
+  - slug: filtros
+    titulo: Filtros de texto
+    contenido: |
+      | Comando | Para qué | Ejemplo |
+      |---|---|---|
+      | `grep` | Líneas que contienen un patrón | `grep -i error log.txt` |
+      | `cut` | Columnas por delimitador | `cut -d ';' -f 1,3 datos.csv` |
+      | `sort` | Ordenar (`-n` numérico, `-r` inverso, `-u` únicos) | `sort -t ';' -k 2 f` |
+      | `uniq` | Quitar repetidas **consecutivas** (`-c` cuenta) | `sort f \| uniq -c` |
+      | `wc` | Contar líneas (`-l`), palabras (`-w`), bytes (`-c`) | `wc -l f` |
+      | `head` / `tail` | Primeras / últimas N líneas | `tail -n 20 /var/log/syslog` |
+      | `tr` | Cambiar o borrar caracteres | `tr 'a-z' 'A-Z'` |
+      | `split` | Partir un fichero en trozos | `split -l 100 grande.txt parte_` |
+
+      Opciones útiles de **grep**: `-i` ignora mayúsculas, `-v` invierte,
+      `-n` número de línea, `-c` cuenta, `-r` recursivo, `-l` solo nombres de
+      fichero, `-E` expresiones regulares extendidas.
+
+      En cmd el equivalente de grep es `findstr` (o `find "texto"`), y
+      `find /v "" /c` cuenta líneas.
+
+  - slug: find-enlaces
+    titulo: Buscar ficheros y enlaces
+    contenido: |
+      ### find
+      `find [ruta] [criterios] [acción]`
+
+      | Criterio | Ejemplo |
+      |---|---|
+      | Por nombre | `find /home -name "*.pdf"` (`-iname` sin distinguir mayúsculas) |
+      | Por tipo | `-type f` (fichero), `-type d` (directorio), `-type l` (enlace) |
+      | Por dueño | `-user ana`, `-group rrhh` |
+      | Por tamaño | `-size +100M` (más de 100 MB), `-size -1k` |
+      | Por tiempo | `-mtime -7` (modificado hace menos de 7 días), `-mmin -30` |
+      | Por permisos | `-perm 777` |
+      | Combinar | `-and`, `-or`, `-not` |
+      | Acción | `-exec rm {} \;`, `-delete` |
+
+      ### Enlaces
+      - **Simbólico (blando)**: `ln -s destino nombre`. Es un «acceso directo»
+        con su propio inodo. Si borras el destino, queda **roto**. Puede
+        apuntar a directorios y a otros sistemas de archivos.
+      - **Duro**: `ln destino nombre`. Otro nombre para **el mismo inodo**. El
+        fichero existe mientras quede algún enlace. No vale para directorios ni
+        entre particiones.
+      - En Windows: `mklink enlace destino` (fichero) y `mklink /d` (directorio).
+
+  - slug: variables
+    titulo: Variables de entorno y de la shell
+    contenido: |
+      - **De shell** (locales): `nombre=Ana` (¡sin espacios alrededor del `=`!).
+        Se leen con `$nombre`.
+      - **De entorno** (se heredan a los procesos hijos): `export VAR=valor`.
+      - Ver: `echo $HOME`, `env`, `printenv` (entorno), `set` (todas).
+        Borrar: `unset VAR`.
+
+      | Variable | Contenido |
+      |---|---|
+      | `HOME` | Directorio personal |
+      | `USER` | Usuario actual |
+      | `PATH` | Directorios donde se buscan los comandos, separados por `:` |
+      | `PWD` | Directorio actual |
+      | `SHELL` | Shell del usuario |
+
+      Para que un cambio sea permanente se añade al `~/.bashrc`
+      (`export PATH=$PATH:/opt/miapp/bin`) y se recarga con `source ~/.bashrc`.
+      En cmd: `set VAR=valor`, `echo %VAR%`, y `setx` para hacerlo permanente.
+
+  - slug: comprimir
+    titulo: Empaquetar y comprimir
+    contenido: |
+      **Empaquetar** = juntar varios ficheros en uno (`tar`). **Comprimir** =
+      reducir su tamaño (`gzip`, `bzip2`, `zip`). Normalmente se hacen las dos
+      cosas a la vez.
+
+      | Formato | Crear | Extraer |
+      |---|---|---|
+      | `.tar` | `tar cvf a.tar dir` | `tar xvf a.tar` |
+      | `.tar.gz` / `.tgz` | `tar czvf a.tar.gz dir` | `tar xzvf a.tar.gz` |
+      | `.tar.bz2` | `tar cjvf a.tar.bz2 dir` | `tar xjvf a.tar.bz2` |
+      | `.gz` | `gzip f` | `gunzip f.gz` |
+      | `.zip` | `zip -r a.zip dir` | `unzip a.zip` |
+
+      Letras de `tar`: **c** crear, **x** extraer, **t** listar, **v** ver lo
+      que hace, **f** nombre del archivo (siempre la última), **z** gzip,
+      **j** bzip2. Con `-C dir` se extrae en otro directorio.
+
+  - slug: expresiones-regulares
+    titulo: Expresiones regulares
+    contenido: |
+      Patrones para buscar texto con `grep`, `sed`, `find -regex`, etc.
+
+      | Símbolo | Significado | Ejemplo |
+      |---|---|---|
+      | `.` | Cualquier carácter | `c.sa` → casa, cosa |
+      | `^` | Inicio de línea | `^root` |
+      | `$` | Fin de línea | `bash$` |
+      | `[abc]` | Uno de esos | `[Cc]asa` |
+      | `[^abc]` | Cualquiera menos esos | `[^0-9]` |
+      | `[a-z]` | Rango | `[0-9]` |
+      | `*` | 0 o más del anterior | `ab*c` |
+      | `+` | 1 o más (`-E`) | `[0-9]+` |
+      | `?` | 0 o 1 (`-E`) | `colou?r` |
+      | `{n,m}` | Entre n y m (`-E`) | `[0-9]{3}` |
+      | `\|` | Alternativa (`-E`) | `error\|fallo` |
+
+      Ejemplo: líneas con un DNI → `grep -E '[0-9]{8}[A-Z]' fichero`.
+
+      ⚠️ No confundir con los **comodines** de la shell (`*.txt`): en una
+      expresión regular, `*` repite el carácter anterior.
+
   - slug: permisos-linux
     titulo: Permisos en GNU/Linux
     contenido: |
@@ -43,14 +291,143 @@ secciones:
       Se cambian con `chmod` (octal `chmod 640 f` o simbólico `chmod g+r,o-rwx f`),
       el dueño con `chown usuario:grupo f`, y los permisos por defecto con `umask`.
 
+  - slug: scripting
+    titulo: Scripts de bash
+    contenido: |
+      Un script es un fichero de texto con comandos. Para ejecutarlo:
+
+      ```bash
+      #!/bin/bash          # shebang: con qué intérprete se ejecuta
+      echo "Hola $USER"
+      ```
+      `chmod +x script.sh` y `./script.sh` (o `bash script.sh`).
+
+      ### Comillas
+      | Comillas | Efecto | Ejemplo |
+      |---|---|---|
+      | `'simples'` | Todo literal | `echo '$HOME'` → `$HOME` |
+      | `"dobles"` | Expanden `$variables` | `echo "$HOME"` → `/home/ana` |
+      | `` `cmd` `` o `$(cmd)` | Sustituyen por la salida | `hoy=$(date +%F)` |
+
+      ### Parámetros especiales
+      | | |
+      |---|---|
+      | `$0` | Nombre del script |
+      | `$1` … `$9`, `${10}` | Argumentos |
+      | `$#` | Número de argumentos |
+      | `$@` / `$*` | Todos los argumentos |
+      | `$?` | Código de salida del último comando (0 = bien) |
+      | `$$` | PID del script |
+
+      ### Aritmética
+      `a=$((a + 1))`, `((a++))`, `let a=a+1`, `expr 3 + 2`.
+
+      ### Condiciones
+      ```bash
+      if [ "$#" -ne 1 ]; then
+        echo "Uso: $0 fichero"
+        exit 1
+      elif [ -f "$1" ]; then
+        echo "$1 es un fichero"
+      else
+        echo "No existe"
+      fi
+      ```
+      | Tipo | Operadores |
+      |---|---|
+      | Números | `-eq -ne -gt -ge -lt -le` |
+      | Texto | `= != -z (vacío) -n (no vacío)` |
+      | Ficheros | `-e existe, -f fichero, -d directorio, -r -w -x permisos, -s no vacío` |
+      | Lógicos | `!`, `&&`, `\|\|` (o `-a`, `-o` dentro de `[ ]`) |
+
+      ### Bucles
+      ```bash
+      for f in *.log; do gzip "$f"; done
+      for i in {1..5}; do echo "$i"; done
+      while read -r linea; do echo "$linea"; done < lista.txt
+      case "$opcion" in
+        1) echo "uno" ;;
+        *) echo "otra" ;;
+      esac
+      ```
+      `read -p "Nombre: " nombre` pide datos al usuario.
+
 conceptos:
+  - {termino: Kernel, seccion: sistema-operativo, definicion: "Núcleo del SO: gestiona CPU, memoria, dispositivos y sistema de ficheros."}
+  - {termino: Shell, seccion: sistema-operativo, definicion: "Intérprete de comandos que traduce lo que escribe el usuario en órdenes para el kernel (bash, cmd, PowerShell)."}
+  - {termino: Sistema multiusuario, seccion: sistema-operativo, definicion: "SO que permite que varios usuarios trabajen a la vez, cada uno con sus permisos."}
+  - {termino: FHS, seccion: windows-vs-linux, definicion: "*Filesystem Hierarchy Standard*: organización estándar de directorios en Linux (`/etc`, `/home`, `/var`...)."}
+  - {termino: /etc, seccion: windows-vs-linux, definicion: "Directorio con los ficheros de configuración del sistema."}
+  - {termino: /var/log, seccion: windows-vs-linux, definicion: "Directorio donde se guardan los registros (logs) del sistema."}
+  - {termino: Case sensitive, seccion: windows-vs-linux, definicion: "Que distingue mayúsculas y minúsculas. bash sí lo es; cmd no."}
+  - {termino: Ruta absoluta, seccion: rutas, definicion: "Ruta que empieza en la raíz (`/` o `C:\\`). Es válida desde cualquier directorio."}
+  - {termino: Ruta relativa, seccion: rutas, definicion: "Ruta que parte del directorio actual (`docs/a.txt`, `../b`)."}
+  - {termino: "..", seccion: rutas, definicion: "El directorio padre del actual."}
+  - {termino: "~", seccion: rutas, definicion: "Atajo de bash para el directorio personal del usuario (`$HOME`)."}
+  - {termino: Comodín *, seccion: directorios-ficheros, definicion: "En la shell, sustituye a cualquier cadena de caracteres (incluida la vacía)."}
+  - {termino: Fichero oculto (Linux), seccion: directorios-ficheros, definicion: "Fichero cuyo nombre empieza por punto. Se ve con `ls -a`."}
+  - {termino: stdout, seccion: redirecciones, definicion: "Salida estándar (descriptor 1). Por defecto, la pantalla."}
+  - {termino: stderr, seccion: redirecciones, definicion: "Salida de errores (descriptor 2). Se redirige con `2>`."}
+  - {termino: Tubería (pipe), seccion: redirecciones, definicion: "Operador `|` que conecta la salida de un comando con la entrada del siguiente."}
+  - {termino: /dev/null, seccion: redirecciones, definicion: "«Agujero negro»: lo que se escribe ahí se descarta. En cmd es `nul`."}
+  - {termino: tee, seccion: redirecciones, definicion: "Muestra la entrada en pantalla y a la vez la guarda en un fichero (`-a` para añadir)."}
+  - {termino: grep, seccion: filtros, definicion: "Muestra las líneas que encajan con un patrón. `-i`, `-v`, `-n`, `-c`, `-r`."}
+  - {termino: cut, seccion: filtros, definicion: "Extrae columnas: `-d` delimitador y `-f` campos."}
+  - {termino: uniq, seccion: filtros, definicion: "Elimina líneas repetidas **consecutivas**; por eso se usa tras `sort`."}
+  - {termino: Enlace simbólico, seccion: find-enlaces, definicion: "Acceso directo a otra ruta (`ln -s`). Se rompe si se borra el destino."}
+  - {termino: Enlace duro, seccion: find-enlaces, definicion: "Otro nombre para el mismo inodo (`ln`). No sirve para directorios."}
+  - {termino: find -exec, seccion: find-enlaces, definicion: "Ejecuta un comando por cada resultado: `find . -name '*.tmp' -exec rm {} \\;`."}
+  - {termino: PATH, seccion: variables, definicion: "Variable con los directorios donde la shell busca los ejecutables, separados por `:` (`;` en Windows)."}
+  - {termino: export, seccion: variables, definicion: "Convierte una variable de shell en variable de entorno, heredada por los procesos hijos."}
+  - {termino: .bashrc, seccion: variables, definicion: "Script que se ejecuta al abrir una terminal; sitio para variables y alias permanentes."}
+  - {termino: tar, seccion: comprimir, definicion: "Empaqueta ficheros: `c` crear, `x` extraer, `t` listar, `z` gzip, `j` bzip2, `f` archivo."}
+  - {termino: Empaquetar vs comprimir, seccion: comprimir, definicion: "Empaquetar junta varios ficheros en uno (tar); comprimir reduce el tamaño (gzip)."}
+  - {termino: Expresión regular, seccion: expresiones-regulares, definicion: "Patrón para buscar texto: `^` inicio, `$` fin, `.` cualquier carácter, `[ ]` conjunto, `*` repetición."}
   - {termino: chmod, seccion: permisos-linux, definicion: "Cambia los permisos. Octal (`chmod 640 f`) o simbólico (`chmod u+x f`). `-R` recursivo."}
   - {termino: chown, seccion: permisos-linux, definicion: "Cambia el propietario y/o grupo: `chown ana:contabilidad fichero`."}
   - {termino: umask, seccion: permisos-linux, definicion: "Máscara que se resta a los permisos por defecto al crear ficheros (666) y directorios (777). Con umask 022 → 644 y 755."}
   - {termino: Permiso x en directorio, seccion: permisos-linux, definicion: "Permite **entrar** en el directorio (cd) y acceder a su contenido."}
   - {termino: Permiso X mayúscula, seccion: permisos-linux, definicion: "`chmod a+X` añade x solo a directorios (y a ficheros que ya eran ejecutables). Útil con `-R`."}
+  - {termino: Shebang, seccion: scripting, definicion: "Primera línea de un script (`#!/bin/bash`) que indica el intérprete."}
+  - {termino: "$?", seccion: scripting, definicion: "Código de salida del último comando: 0 si fue bien, otro valor si falló."}
+  - {termino: "$#", seccion: scripting, definicion: "Número de argumentos que ha recibido el script."}
+  - {termino: "$1", seccion: scripting, definicion: "Primer argumento del script (`$2` el segundo...)."}
+  - {termino: Comillas simples vs dobles, seccion: scripting, definicion: "Simples: todo literal. Dobles: expanden `$variables` y `$(comandos)`."}
 
 comandos:
+  # ---- directorios y ficheros
+  - {sistema: linux, seccion: directorios-ficheros, nombre: ls, descripcion: "Lista el contenido de un directorio. `-l` formato largo, `-a` incluye ocultos, `-h` tamaños legibles, `-R` recursivo.", sintaxis: "ls [-lahR] [ruta]", ejemplo: "ls -la /etc"}
+  - {sistema: linux, seccion: directorios-ficheros, nombre: cd, descripcion: "Cambia de directorio. Sin argumentos va al home; `cd -` vuelve al anterior.", sintaxis: "cd [ruta]", ejemplo: "cd ../docs"}
+  - {sistema: linux, seccion: directorios-ficheros, nombre: mkdir, descripcion: "Crea directorios. `-p` crea también los intermedios.", sintaxis: "mkdir [-p] dir...", ejemplo: "mkdir -p proyectos/2026/{web,docs}"}
+  - {sistema: linux, seccion: directorios-ficheros, nombre: cp, descripcion: "Copia ficheros. `-r` para directorios, `-i` pregunta antes de sobrescribir.", sintaxis: "cp [-ri] origen destino", ejemplo: "cp -r fotos /mnt/backup/"}
+  - {sistema: linux, seccion: directorios-ficheros, nombre: mv, descripcion: "Mueve o renombra ficheros y directorios.", sintaxis: "mv origen destino", ejemplo: "mv informe.txt informe_final.txt"}
+  - {sistema: linux, seccion: directorios-ficheros, nombre: rm, descripcion: "Borra ficheros. `-r` directorios con contenido, `-f` sin preguntar. ⚠️ No hay papelera.", sintaxis: "rm [-rf] ruta...", ejemplo: "rm -r temporal/"}
+  - {sistema: linux, seccion: directorios-ficheros, nombre: touch, descripcion: "Crea un fichero vacío o actualiza su fecha.", sintaxis: "touch fichero", ejemplo: "touch notas.txt"}
+  - {sistema: linux, seccion: directorios-ficheros, nombre: tree, descripcion: "Muestra el árbol de directorios. `-a` incluye ocultos.", sintaxis: "tree [ruta]", ejemplo: "tree GNU-Linux > arbol.txt"}
+  - {sistema: cmd, seccion: directorios-ficheros, nombre: dir, descripcion: "Lista el contenido de un directorio. `/a` incluye ocultos, `/s` recursivo, `/b` solo nombres.", sintaxis: "dir [ruta] [/a] [/s]", ejemplo: "dir C:\\Users /a"}
+  - {sistema: cmd, seccion: directorios-ficheros, nombre: md / rd, descripcion: "Crea (`md`, o `mkdir`) y borra (`rd`, o `rmdir`) directorios. `rd /s /q` borra con contenido sin preguntar.", sintaxis: "md dir | rd [/s] [/q] dir", ejemplo: "md \"Zorin OS\"\nrd /s /q temporal"}
+  - {sistema: cmd, seccion: directorios-ficheros, nombre: copy / xcopy, descripcion: "`copy` copia ficheros; `xcopy /e /i` copia directorios con su contenido (incluidos vacíos).", sintaxis: "xcopy origen destino /e /i", ejemplo: "copy Admin.txt ..\\Musix\\\"otro Admin.txt\"\nxcopy Sn0wL1nux \"..\\Oracle Linux\\Sn0wL1nux\" /e /i"}
+  - {sistema: cmd, seccion: directorios-ficheros, nombre: move / ren, descripcion: "`move` mueve ficheros o directorios; `ren` (o `rename`) cambia el nombre.", sintaxis: "move origen destino | ren antiguo nuevo", ejemplo: "ren \"Zorin OS\" \"Odin OS\""}
+  - {sistema: cmd, seccion: directorios-ficheros, nombre: del, descripcion: "Borra ficheros. `/s` en subdirectorios, `/q` sin preguntar.", sintaxis: "del [/s] [/q] fichero", ejemplo: "del *.tmp"}
+  - {sistema: cmd, seccion: directorios-ficheros, nombre: type, descripcion: "Muestra el contenido de un fichero de texto (como `cat`).", sintaxis: "type fichero", ejemplo: "type notas.txt"}
+  - {sistema: cmd, seccion: directorios-ficheros, nombre: attrib, descripcion: "Muestra o cambia atributos: `+h` oculto, `+r` solo lectura, `+s` sistema.", sintaxis: "attrib [+h|-h] [+r|-r] fichero", ejemplo: "attrib +h \"retorno carro.txt\""}
+  # ---- redirecciones y filtros
+  - {sistema: linux, seccion: filtros, nombre: grep, descripcion: "Busca líneas que contengan un patrón.", sintaxis: "grep [-ivncrlE] patrón [ficheros]", ejemplo: "grep -rn \"password\" /etc 2>/dev/null\nps aux | grep apache"}
+  - {sistema: linux, seccion: filtros, nombre: cut, descripcion: "Extrae columnas de un texto con delimitador.", sintaxis: "cut -d 'delim' -f campos [fichero]", ejemplo: "cut -d ':' -f 1,7 /etc/passwd"}
+  - {sistema: linux, seccion: filtros, nombre: sort / uniq, descripcion: "Ordenan y eliminan repetidas. `sort -n` numérico, `-r` inverso, `-u` únicos; `uniq -c` cuenta repeticiones.", sintaxis: "sort [-nru] | uniq [-c]", ejemplo: "cut -d ';' -f 3 alumnos.csv | sort | uniq -c"}
+  - {sistema: linux, seccion: filtros, nombre: wc, descripcion: "Cuenta líneas (`-l`), palabras (`-w`) y bytes (`-c`).", sintaxis: "wc [-lwc] [fichero]", ejemplo: "ls /etc | wc -l"}
+  - {sistema: linux, seccion: filtros, nombre: head / tail, descripcion: "Muestran las primeras / últimas líneas. `tail -f` sigue el fichero en tiempo real (útil con logs).", sintaxis: "head -n N fichero", ejemplo: "tail -f /var/log/syslog"}
+  - {sistema: linux, seccion: redirecciones, nombre: tee, descripcion: "Bifurca la salida: la muestra y la guarda en un fichero.", sintaxis: "comando | tee [-a] fichero", ejemplo: "ls -la | tee listado.txt"}
+  - {sistema: cmd, seccion: filtros, nombre: findstr, descripcion: "Equivalente de grep en cmd. `/i` sin mayúsculas, `/s` recursivo, `/n` número de línea.", sintaxis: "findstr [/i] [/s] \"texto\" ficheros", ejemplo: "findstr /i /s \"error\" *.log"}
+  # ---- find y enlaces
+  - {sistema: linux, seccion: find-enlaces, nombre: find, descripcion: "Busca ficheros por nombre, tipo, dueño, tamaño, fecha o permisos.", sintaxis: "find [ruta] [criterios] [-exec cmd {} \\;]", ejemplo: "find /home -name \"*.mp3\" -size +10M\nfind . -type f -name \"*.tmp\" -delete"}
+  - {sistema: linux, seccion: find-enlaces, nombre: ln, descripcion: "Crea enlaces. `-s` simbólico; sin `-s`, duro.", sintaxis: "ln [-s] destino nombre_enlace", ejemplo: "ln -s /var/www/html web"}
+  - {sistema: cmd, seccion: find-enlaces, nombre: mklink, descripcion: "Crea enlaces simbólicos en Windows (`/d` para directorios, `/h` duro). Requiere administrador.", sintaxis: "mklink [/d] enlace destino", ejemplo: "mklink /d dan ..\\Danix"}
+  # ---- variables y compresión
+  - {sistema: linux, seccion: variables, nombre: export / env, descripcion: "`export` crea variables de entorno; `env` y `printenv` las muestran.", sintaxis: "export VAR=valor", ejemplo: "export PATH=$PATH:$HOME/bin\necho $PATH"}
+  - {sistema: linux, seccion: comprimir, nombre: tar, descripcion: "Empaqueta y comprime.", sintaxis: "tar [c|x|t][v][z|j]f archivo [rutas]", ejemplo: "tar czvf copia_$(date +%F).tar.gz documentos/\ntar xzvf copia.tar.gz -C /tmp"}
+  - {sistema: linux, seccion: comprimir, nombre: gzip / gunzip, descripcion: "Comprime un fichero (lo sustituye por `.gz`) y lo descomprime.", sintaxis: "gzip fichero | gunzip fichero.gz", ejemplo: "gzip -9 acceso.log"}
+  # ---- permisos
   - sistema: linux
     seccion: permisos-linux
     nombre: chmod
@@ -61,20 +438,50 @@ comandos:
       chmod u+x script.sh
       chmod -R g+rX,o-rwx /srv/proyecto
       find . -type f -exec chmod 640 {} \;
-  - sistema: linux
-    seccion: permisos-linux
-    nombre: chown
-    descripcion: Cambia el propietario y el grupo.
-    sintaxis: sudo chown [-R] usuario[:grupo] <fichero>
-    ejemplo: sudo chown -R ana:diseno /srv/diseno
-  - sistema: linux
-    seccion: permisos-linux
-    nombre: stat
-    descripcion: Muestra todos los metadatos de un fichero; con `-c` eliges el formato (p. ej. `%a` = permisos en octal).
-    sintaxis: stat [-c formato] <fichero>
-    ejemplo: stat -c "%a %U %G %n" *
+  - {sistema: linux, seccion: permisos-linux, nombre: chown, descripcion: "Cambia el propietario y el grupo.", sintaxis: "sudo chown [-R] usuario[:grupo] <fichero>", ejemplo: "sudo chown -R ana:diseno /srv/diseno"}
+  - {sistema: linux, seccion: permisos-linux, nombre: stat, descripcion: "Muestra todos los metadatos de un fichero; con `-c` eliges el formato (`%a` = permisos en octal).", sintaxis: "stat [-c formato] <fichero>", ejemplo: "stat -c \"%a %U %G %n\" *"}
 
 preguntas:
+  - enunciado: ¿Qué diferencia hay entre bash y cmd respecto a las mayúsculas?
+    opciones: [bash distingue mayúsculas y minúsculas; cmd no, Ninguno las distingue, cmd las distingue; bash no, Los dos las distinguen]
+    correcta: 0
+  - enunciado: Estás en /home/ana/fotos. ¿Cuál es la ruta relativa a /home/ana/docs/notas.txt?
+    opciones: [../docs/notas.txt, docs/notas.txt, /docs/notas.txt, ./docs/notas.txt]
+    correcta: 0
+  - enunciado: ¿Qué comando crea a/b/c aunque no existan a ni b?
+    opciones: [mkdir -p a/b/c, mkdir a/b/c, md -r a/b/c, touch a/b/c]
+    correcta: 0
+  - enunciado: ¿Cuál es el equivalente en cmd de `cp -r origen destino`?
+    opciones: [xcopy origen destino /e /i, copy origen destino, move origen destino, md origen destino]
+    correcta: 0
+  - enunciado: ¿Qué hace `ls -l > lista.txt` si lista.txt ya existe?
+    opciones: [Lo sobrescribe, Añade al final, Da error, Lo muestra en pantalla]
+    correcta: 0
+  - enunciado: Quieres guardar la salida y los errores de un comando en el mismo fichero. ¿Qué opciones son correctas? (varias)
+    opciones: ["cmd > todo.txt 2>&1", "cmd &> todo.txt", "cmd 2>&1 > todo.txt", "cmd | todo.txt"]
+    correcta: [0, 1]
+    explicacion: "En `cmd 2>&1 > todo.txt` los errores van a la pantalla, porque cuando se procesa `2>&1` la salida estándar todavía apunta a la pantalla."
+  - enunciado: ¿Para qué sirve `2> /dev/null`?
+    opciones: [Descartar los mensajes de error, Guardar los errores en un log, Mostrar solo los errores, Enviar la salida a la impresora]
+    correcta: 0
+  - enunciado: ¿Por qué se suele poner `sort` antes de `uniq`?
+    opciones: [Porque uniq solo elimina repetidas consecutivas, Porque uniq necesita ficheros ordenados alfabéticamente para funcionar sin error, Para que vaya más rápido, No hace falta]
+    correcta: 0
+  - enunciado: "¿Qué muestra `cut -d ':' -f 1 /etc/passwd`?"
+    opciones: [Los nombres de usuario, Las contraseñas, Los directorios home, La primera línea del fichero]
+    correcta: 0
+  - enunciado: ¿Qué comando busca todos los ficheros .log de más de 100 MB bajo /var?
+    opciones: ["find /var -name \"*.log\" -size +100M", "grep -r \"*.log\" /var", "ls -R /var | grep log", "find /var -size 100M"]
+    correcta: 0
+  - enunciado: Borras el fichero al que apunta un enlace simbólico. ¿Qué pasa con el enlace?
+    opciones: [Queda roto, Se borra solo, Sigue funcionando con una copia, Se convierte en enlace duro]
+    correcta: 0
+  - enunciado: ¿Qué letra de tar indica comprimir con gzip?
+    opciones: [z, j, g, c]
+    correcta: 0
+  - enunciado: En una expresión regular, ¿qué significa `^#`?
+    opciones: ["Líneas que empiezan por #", "Líneas que no contienen #", "Líneas que terminan en #", "Cualquier carácter seguido de #"]
+    correcta: 0
   - enunciado: ¿Qué permisos octales corresponden a rwxr-xr-x?
     opciones: ["755", "644", "775", "711"]
     correcta: 0
@@ -82,85 +489,400 @@ preguntas:
     opciones: ["600", "644", "660", "700"]
     correcta: 0
   - enunciado: ¿Qué permite el permiso w en un directorio?
-    opciones: [Crear, borrar y renombrar elementos dentro, Leer los ficheros, Entrar en el directorio, Ejecutar los scripts]
+    opciones: ["Crear, borrar y renombrar elementos dentro", Leer los ficheros, Entrar en el directorio, Ejecutar los scripts]
     correcta: 0
   - enunciado: ¿Por qué es peligroso `chmod -R 777` sobre un directorio?
     opciones: [Da todos los permisos a todo el mundo y vuelve ejecutables los documentos, Borra los ficheros, Cambia el propietario, No es peligroso]
     correcta: 0
+  - enunciado: En un script, ¿qué contiene `$#`?
+    opciones: [El número de argumentos, El primer argumento, El PID, El código de salida]
+    correcta: 0
+  - enunciado: "¿Qué imprime `nombre=Ana; echo '$nombre'`?"
+    opciones: ["$nombre", "Ana", Nada, Un error]
+    correcta: 0
+    explicacion: Las comillas simples no expanden variables.
+  - enunciado: ¿Qué comprueba `[ -d "$1" ]`?
+    opciones: [Que el primer argumento es un directorio existente, Que el primer argumento está vacío, Que es un fichero, Que tiene permiso de escritura]
+    correcta: 0
+  - enunciado: "¿Qué valor tiene `$?` si el último comando ha funcionado bien?"
+    opciones: ["0", "1", "-1", "true"]
+    correcta: 0
+  - enunciado: ¿Qué línea añade un directorio al PATH sin borrar lo que ya tenía?
+    opciones: ["export PATH=$PATH:/opt/app/bin", "export PATH=/opt/app/bin", "PATH = $PATH:/opt/app/bin", "set PATH /opt/app/bin"]
+    correcta: 0
 
 retos:
-  - slug: script-backup-no-ejecuta
-    titulo: El script de copias no se ejecuta
-    dificultad: 1
-    sistema: linux
-    prompt: "ana@oficina:~/scripts$"
-    contexto: |
-      **Ticket #1150 · Prioridad alta**
-
-      > He descargado el script `backup.sh` que me pasó sistemas, pero al
-      > lanzarlo con `./backup.sh` me sale **Permiso denegado**. Esta noche
-      > tiene que hacerse la copia. — Ana, contabilidad
-    pasos:
-      - enunciado: Mira los permisos del script en formato largo.
-        patrones: ['ls -l( backup\.sh)?', 'ls -la?( backup\.sh)?', 'ls -al( backup\.sh)?', 'stat backup\.sh']
-        salida: |
-          -rw-r--r-- 1 ana ana 1203 dic 18 10:02 backup.sh
-        pista: El listado largo de ls.
-        solucion: ls -l backup.sh
-      - enunciado: "¿Qué permiso le falta al propietario para poder lanzarlo? Escribe la letra."
-        patrones: ['x', 'ejecuci[oó]n', 'execute']
-        pista: "Las tres letras posibles son r, w y x."
-        solucion: x
-      - enunciado: Dale permiso de ejecución **solo a su propietario**, sin tocar el resto.
-        patrones: ['chmod u\+x backup\.sh', 'chmod 744 backup\.sh']
-        pista: "Notación simbólica: quién (u/g/o) + o - y el permiso."
-        solucion: chmod u+x backup.sh
-      - enunciado: Ejecuta el script.
-        patrones: ['\./backup\.sh', 'bash backup\.sh', 'sh backup\.sh']
-        salida: |
-          [backup] Comprimiendo /home/ana/documentos...
-          [backup] Copia guardada en /mnt/backup/ana-2026-12-18.tar.gz
-          [backup] OK
-        solucion: ./backup.sh
-    cierre: |
-      Un fichero descargado normalmente llega con permisos **644** (`rw-r--r--`):
-      se puede leer pero no ejecutar. Con `chmod u+x` solo el propietario gana la
-      **x**. Evita «arreglarlo» con `chmod 777`: daría permiso de escritura a
-      cualquiera, que podría meter código malicioso en tu script.
-
-  - slug: nominas-visibles
-    titulo: Cualquiera puede leer las nóminas
+  # ------------------------------------------------------------------ libres
+  - slug: arbol-distribuciones
+    titulo: "Simulacro de examen: el árbol de distribuciones"
+    modo: libre
     dificultad: 2
     sistema: linux
-    prompt: "admin@srv:/srv/rrhh$"
+    usuario: alumno
     contexto: |
-      **Ticket #1162 · Prioridad crítica 🔥**
+      **Simulacro de examen · Gestionar el árbol de directorios**
 
-      > Un becario ha podido abrir `nominas.ods` desde su usuario. Solo debería
-      > poder modificarlo la responsable (**marta**) y leerlo el grupo **rrhh**.
-      > Nadie más. — Dirección
-    pasos:
-      - enunciado: Revisa permisos, propietario y grupo del fichero.
-        patrones: ['ls -la?( nominas\.ods)?', 'ls -al( nominas\.ods)?', 'stat nominas\.ods']
-        salida: |
-          -rw-rw-rw- 1 root root 48211 dic 17 09:12 nominas.ods
-        solucion: ls -l nominas.ods
-      - enunciado: El dueño y el grupo están mal. Haz que pertenezca a `marta` y al grupo `rrhh` en un solo comando.
-        patrones: ['sudo chown marta:rrhh nominas\.ods', 'sudo chown marta\.rrhh nominas\.ods']
-        pista: chown usuario:grupo fichero (necesitas sudo).
-        solucion: sudo chown marta:rrhh nominas.ods
-      - enunciado: "Aplica los permisos en **octal**: marta lee y escribe, rrhh solo lee, otros nada."
-        patrones: ['(sudo )?chmod 640 nominas\.ods']
-        pista: "rw- = 6, r-- = 4, --- = 0"
-        solucion: sudo chmod 640 nominas.ods
-      - enunciado: Comprueba el resultado mostrando los permisos en octal con `stat`.
-        patrones: ['stat -c ?"?%a.*"? nominas\.ods', "stat -c ?'?%a.*'? nominas\\.ods", 'stat --format=?"?%a.*"? nominas\.ods', 'ls -l nominas\.ods']
-        salida: |
-          640 marta rrhh nominas.ods
-        pista: stat -c "%a %U %G %n" fichero
-        solucion: stat -c "%a %U %G %n" nominas.ods
+      En tu home está el directorio `GNU-Linux` con distribuciones organizadas
+      por carpetas. Usa `tree GNU-Linux` para verlo y completa los objetivos de
+      la derecha. **Respeta mayúsculas y espacios** en los nombres.
+
+      Se corrige el resultado final: puedes usar rutas absolutas o relativas,
+      moverte con `cd` o no, como prefieras.
+    fs:
+      ~/GNU-Linux/Ubuntu/Zorin OS/: {}
+      ~/GNU-Linux/Ubuntu/Pinguy OS/: {}
+      ~/GNU-Linux/Ubuntu/Luninux/Sn0wL1nux/leeme.txt: "Distribución basada en Ubuntu"
+      ~/GNU-Linux/Debian/Danix/: {}
+      ~/GNU-Linux/Debian/Musix/: {}
+      ~/GNU-Linux/Debian/Element/notas.txt: "Element OS"
+      ~/GNU-Linux/Debian/CAINE/: {}
+      ~/GNU-Linux/RedHat/Oracle Linux/: {}
+      ~/GNU-Linux/RedHat/Shift Linux/viejo.txt: "obsoleto"
+      ~/GNU-Linux/Otros/Dream Studio/: {}
+    objetivos:
+      - {descripcion: "Crear driver.txt dentro de Pinguy OS", existe_fichero: "~/GNU-Linux/Ubuntu/Pinguy OS/driver.txt"}
+      - {descripcion: "Crear Admin.txt dentro de Danix", existe_fichero: "~/GNU-Linux/Debian/Danix/Admin.txt"}
+      - {descripcion: "Crear «retorno carro.txt» dentro de Dream Studio y que quede oculto (.retorno carro.txt)", existe_fichero: "~/GNU-Linux/Otros/Dream Studio/.retorno carro.txt"}
+      - {descripcion: "Copiar Admin.txt a Musix con el nombre «otro Admin.txt»", existe_fichero: "~/GNU-Linux/Debian/Musix/otro Admin.txt"}
+      - {descripcion: "Copiar Sn0wL1nux (con su contenido) dentro de Oracle Linux", existe_fichero: "~/GNU-Linux/RedHat/Oracle Linux/Sn0wL1nux/leeme.txt"}
+      - {descripcion: "Mover Element dentro de CAINE", existe_fichero: "~/GNU-Linux/Debian/CAINE/Element/notas.txt"}
+      - {descripcion: "…y que ya no esté en su sitio original", no_existe: "~/GNU-Linux/Debian/Element"}
+      - {descripcion: "Renombrar Zorin OS a Odin OS", existe_dir: "~/GNU-Linux/Ubuntu/Odin OS"}
+      - {descripcion: "Borrar Shift Linux con todo su contenido", no_existe: "~/GNU-Linux/RedHat/Shift Linux"}
+      - {descripcion: "Crear el enlace simbólico «dan» en Dream Studio que apunte a Danix", enlace: ["~/GNU-Linux/Otros/Dream Studio/dan", "~/GNU-Linux/Debian/Danix"]}
+      - {descripcion: "Guardar el árbol final completo (con ocultos) en ~/final.txt", contiene: ["~/final.txt", "dan ->"]}
+    pistas:
+      - Los nombres con espacios van entre comillas, por ejemplo cd "Pinguy OS".
+      - Para copiar un directorio con su contenido necesitas cp -r.
+      - Renombrar y mover se hacen con el mismo comando: mv.
+      - Un fichero se oculta en Linux poniendo un punto delante del nombre (mv "a b.txt" ".a b.txt").
+      - "ln -s DESTINO NOMBRE: el destino puede ser una ruta absoluta (más fácil) o relativa a donde esté el enlace."
+      - Para guardar el árbol con ocultos, redirige la salida de tree -a.
+    solucion:
+      - cd GNU-Linux
+      - touch "Ubuntu/Pinguy OS/driver.txt"
+      - touch Debian/Danix/Admin.txt
+      - touch "Otros/Dream Studio/retorno carro.txt"
+      - mv "Otros/Dream Studio/retorno carro.txt" "Otros/Dream Studio/.retorno carro.txt"
+      - cp Debian/Danix/Admin.txt "Debian/Musix/otro Admin.txt"
+      - cp -r Ubuntu/Luninux/Sn0wL1nux "RedHat/Oracle Linux/"
+      - mv Debian/Element Debian/CAINE/
+      - mv "Ubuntu/Zorin OS" "Ubuntu/Odin OS"
+      - rm -r "RedHat/Shift Linux"
+      - ln -s ~/GNU-Linux/Debian/Danix "Otros/Dream Studio/dan"
+      - tree -a ~/GNU-Linux > ~/final.txt
     cierre: |
-      Con `666` (`rw-rw-rw-`) **cualquiera** podía leer y modificar las nóminas.
-      Ahora: `chown marta:rrhh` + `chmod 640` → marta `rw-`, rrhh `r--`, otros `---`.
-      Revisa también el directorio: si `/srv/rrhh` tiene permisos para otros,
-      podrían borrar o renombrar ficheros (permiso **w** del directorio).
+      Has practicado lo que más cae en el examen de comandos básicos: crear,
+      copiar (`cp -r`), mover y renombrar (`mv`), borrar (`rm -r`), ocultar
+      (punto delante), enlaces simbólicos (`ln -s`) y redirigir la salida
+      (`tree -a > final.txt`).
+
+      **En Windows (cmd)** lo mismo sería: `type nul > fichero`, `copy`,
+      `xcopy /e /i`, `move`, `ren`, `rd /s /q`, `attrib +h` y `mklink /d`.
+
+  - slug: informe-csv-alumnos
+    titulo: Informe rápido a partir de un CSV
+    modo: libre
+    dificultad: 2
+    sistema: linux
+    usuario: secretaria
+    contexto: |
+      **Ticket #1201 · Prioridad media**
+
+      > Necesito para mañana un par de datos del fichero `alumnos.csv` (está
+      > en mi carpeta). No sé usar hojas de cálculo grandes... ¿me lo sacas
+      > desde la terminal? — Secretaría
+
+      El fichero tiene el formato `nombre;apellido;isla;ciclo;email`, con una
+      línea de cabecera.
+    fs:
+      ~/alumnos.csv: |
+        nombre;apellido;isla;ciclo;email
+        Laura;Pérez;Tenerife;DAW;laura.perez@correo.es
+        Iván;Rodríguez;Gran Canaria;ASIR;ivan.rodriguez@correo.es
+        Marta;Hernández;Tenerife;DAM;marta.hernandez@correo.es
+        Aday;González;La Palma;DAW;aday.gonzalez@correo.es
+        Nayra;Suárez;Gran Canaria;DAW;nayra.suarez@correo.es
+        Jonay;Díaz;Tenerife;ASIR;jonay.diaz@correo.es
+        Carla;Martín;Lanzarote;DAM;carla.martin@correo.es
+        Yeray;Santana;Gran Canaria;DAW;yeray.santana@correo.es
+        Elena;Cabrera;Fuerteventura;DAW;elena.cabrera@correo.es
+        Airam;Morales;Tenerife;DAW;airam.morales@correo.es
+    objetivos:
+      - {descripcion: "Guardar en daw.txt solo las líneas de alumnos de DAW", contiene: ["~/daw.txt", "Airam;Morales"]}
+      - {descripcion: "…sin incluir alumnos de otros ciclos", no_contiene: ["~/daw.txt", "ASIR"]}
+      - {descripcion: "Guardar en emails.txt solo los emails de DAW (una columna)", contiene: ["~/emails.txt", "laura.perez@correo.es\naday"]}
+      - {descripcion: "…sin el resto de columnas", no_contiene: ["~/emails.txt", ";"]}
+      - {descripcion: "Guardar en islas.txt la lista de islas sin repetir, ordenada y sin la cabecera", contiene: ["~/islas.txt", "Fuerteventura\nGran Canaria\nLa Palma\nLanzarote\nTenerife\n"]}
+      - {descripcion: "…que tenga exactamente 5 líneas", lineas: ["~/islas.txt", 5]}
+    pistas:
+      - "grep busca líneas que contengan un texto: grep DAW alumnos.csv"
+      - "cut -d ';' -f 5 se queda con la quinta columna."
+      - "Encadena comandos con tuberías: grep ... | cut ... > fichero"
+      - "Para quitar la cabecera puedes usar tail -n +2 o grep -v isla. Después: sort -u (o sort | uniq)."
+    solucion:
+      - grep ";DAW;" alumnos.csv > daw.txt
+      - cut -d ";" -f 5 daw.txt > emails.txt
+      - grep -v isla alumnos.csv | cut -d ";" -f 3 | sort -u > islas.txt
+    cierre: |
+      Los filtros encadenados con `|` son la navaja suiza del administrador:
+      `grep` selecciona filas, `cut` selecciona columnas, `sort` ordena y
+      `uniq` (o `sort -u`) quita repetidos. Con `> fichero` guardas el
+      resultado.
+
+      Ojo: `grep DAW` también encajaría con un email que contuviera «daw»
+      si usaras `-i`. Hacer el patrón más preciso (`;DAW;`) evita sorpresas.
+
+  - slug: logs-errores-disco
+    titulo: El disco se llena de logs
+    modo: libre
+    dificultad: 2
+    sistema: linux
+    usuario: admin
+    contexto: |
+      **Ticket #1215 · Prioridad alta**
+
+      > El servidor de la web avisa de que queda poco espacio. Creemos que es
+      > por los logs de `~/web/logs`. Queremos: guardar en una copia
+      > comprimida los logs **antiguos** (`*.log.1`, `*.log.2`…), borrarlos
+      > después y sacar un informe con las líneas de `ERROR` del log actual.
+      > — Jefe de sistemas
+    fs:
+      ~/web/logs/acceso.log: |
+        2026-12-19 10:00:01 GET /index.html 200
+        2026-12-19 10:00:05 GET /contacto 200
+        2026-12-19 10:01:12 POST /login 302
+      ~/web/logs/acceso.log.1: "2026-12-18 ... (antiguo)"
+      ~/web/logs/acceso.log.2: "2026-12-17 ... (antiguo)"
+      ~/web/logs/app.log: |
+        10:00:01 INFO Arranque de la aplicación
+        10:00:02 ERROR No se puede conectar a la base de datos
+        10:00:03 INFO Reintentando
+        10:00:09 ERROR Tiempo de espera agotado
+        10:00:15 INFO Conectado
+        10:02:40 WARNING Consulta lenta (3,2 s)
+        10:05:11 ERROR Fichero /var/www/img/logo.png no encontrado
+      ~/web/logs/app.log.1: "(antiguo)"
+      ~/backups/: {}
+    objetivos:
+      - {descripcion: "Crear ~/backups/logs-antiguos.tar.gz con los logs antiguos", existe_fichero: "~/backups/logs-antiguos.tar.gz"}
+      - {descripcion: "Borrar los logs antiguos acceso.log.1, acceso.log.2 y app.log.1", no_existe: "~/web/logs/acceso.log.1"}
+      - {descripcion: "…(también app.log.1)", no_existe: "~/web/logs/app.log.1"}
+      - {descripcion: "No borrar los logs actuales", existe_fichero: "~/web/logs/app.log"}
+      - {descripcion: "Guardar en ~/errores.txt solo las líneas con ERROR de app.log", contiene: ["~/errores.txt", "Tiempo de espera agotado"]}
+      - {descripcion: "…que sean exactamente las 3 líneas de ERROR", lineas: ["~/errores.txt", 3]}
+    pistas:
+      - "Los logs antiguos encajan con el comodín *.log.*"
+      - "tar czf destino.tar.gz ficheros... empaqueta y comprime con gzip."
+      - "Comprueba lo que vas a borrar con ls antes de usar rm con comodines."
+      - "grep ERROR fichero > salida"
+    solucion:
+      - cd ~/web/logs
+      - tar czf ~/backups/logs-antiguos.tar.gz *.log.*
+      - rm *.log.*
+      - grep ERROR app.log > ~/errores.txt
+    cierre: |
+      La rotación de logs es una tarea típica: comprimir lo antiguo (`tar czf`),
+      liberar espacio (`rm`) y analizar lo actual (`grep`). En un servidor real
+      esto lo automatiza **logrotate**, y para ver qué ocupa más usarías
+      `du -sh *` y `df -h`.
+
+      Antes de un `rm` con comodines, haz primero `ls` con el mismo patrón para
+      ver qué se va a borrar.
+
+  - slug: script-backup-libre
+    titulo: "Modo libre: el script de copias y las nóminas"
+    modo: libre
+    dificultad: 2
+    sistema: linux
+    usuario: ana
+    contexto: |
+      **Ticket #1230 · Prioridad crítica 🔥**
+
+      > Dos problemas en el servidor de RR. HH.:
+      > 1. El script `~/scripts/backup.sh` da **Permiso denegado** al lanzarlo.
+      >    Solo lo debe poder ejecutar y modificar su dueña (ana); el grupo
+      >    puede leerlo; el resto, nada.
+      > 2. `~/rrhh/nominas.ods` lo puede leer **cualquiera**. Debe pertenecer
+      >    a `marta` y al grupo `rrhh`: marta lee y escribe, rrhh solo lee,
+      >    el resto nada.
+      >
+      > Cuando esté arreglado, lanza la copia. — Dirección
+
+      Tienes permisos de `sudo`.
+    fs:
+      ~/scripts/backup.sh:
+        contenido: |
+          #!/bin/bash
+          tar czf /mnt/backup/rrhh-$(date +%F).tar.gz ~/rrhh
+        modo: "644"
+        salida: |
+          [backup] Comprimiendo /home/ana/rrhh...
+          [backup] Copia guardada en /mnt/backup/rrhh-2026-12-19.tar.gz
+          [backup] OK
+      ~/rrhh/nominas.ods: {contenido: "(hoja de cálculo)", modo: "666", dueno: root}
+    objetivos:
+      - {descripcion: "backup.sh con permisos 740 (u=rwx, g=r, o=---)", permisos: ["~/scripts/backup.sh", "740"]}
+      - {descripcion: "nominas.ods pertenece a marta y al grupo rrhh", propietario: ["~/rrhh/nominas.ods", "marta:rrhh"]}
+      - {descripcion: "nominas.ods con permisos 640", permisos: ["~/rrhh/nominas.ods", "640"]}
+      - {descripcion: "Ejecutar la copia de seguridad", comando: '(sudo )?(\./|bash |sh |~/scripts/|/home/ana/scripts/)(scripts/)?backup\.sh'}
+    pistas:
+      - "Mira primero los permisos con ls -l."
+      - "Octal: r=4, w=2, x=1. rwx r-- --- = 7 4 0."
+      - "chown necesita sudo: sudo chown usuario:grupo fichero"
+      - "Un script del directorio actual se lanza con ./nombre.sh"
+    solucion:
+      - chmod 740 scripts/backup.sh
+      - sudo chown marta:rrhh rrhh/nominas.ods
+      - sudo chmod 640 rrhh/nominas.ods
+      - ./scripts/backup.sh
+    cierre: |
+      `chmod 740` deja el script ejecutable solo para su dueña y legible para
+      el grupo. `chown marta:rrhh` + `chmod 640` protege las nóminas.
+
+      Fíjate en que, tras el `chown`, **ana ya no es la dueña** de
+      `nominas.ods`, así que el `chmod` también necesita `sudo`.
+
+  - slug: variables-path
+    titulo: "«orden no encontrada» después de instalar"
+    dificultad: 2
+    sistema: linux
+    prompt: "ana@pc:~$"
+    contexto: |
+      **Ticket #1244 · Prioridad media**
+
+      > He instalado la herramienta `deploy` en `/opt/deploy/bin`, pero al
+      > escribir `deploy` me sale *orden no encontrada*. Si pongo la ruta
+      > completa sí funciona. — Ana, desarrollo
+    pasos:
+      - enunciado: Muestra el contenido de la variable que indica dónde se buscan los comandos.
+        patrones: ['echo "?\$\{?PATH\}?"?', 'printenv PATH', 'env \| grep PATH']
+        salida: /usr/local/bin:/usr/bin:/bin:/usr/games
+        pista: Las variables se leen con $ delante. La variable se llama PATH.
+        solucion: echo $PATH
+      - enunciado: Añade `/opt/deploy/bin` al final del PATH **sin perder** lo que ya tiene, para la sesión actual.
+        patrones: ['export PATH="?\$\{?PATH\}?:/opt/deploy/bin/?"?', 'PATH="?\$\{?PATH\}?:/opt/deploy/bin/?"?']
+        pista: "export PATH=$PATH:/nueva/ruta"
+        solucion: export PATH=$PATH:/opt/deploy/bin
+      - enunciado: Comprueba que ahora funciona ejecutando `deploy --version`.
+        patrones: ['deploy --version', 'deploy -v']
+        salida: deploy 2.4.1
+        solucion: deploy --version
+      - enunciado: Para que no se pierda al cerrar la terminal, añade esa misma línea al final de `~/.bashrc` con una redirección (cuidado con las comillas simples para que no se expanda `$PATH`).
+        patrones:
+          - "echo 'export PATH=\\$PATH:/opt/deploy/bin' >> ~/\\.bashrc"
+          - "echo 'export PATH=\\$PATH:/opt/deploy/bin' >> /home/ana/\\.bashrc"
+          - 'echo "export PATH=\\\$PATH:/opt/deploy/bin" >> ~/\.bashrc'
+        pista: "echo '...' >> fichero añade al final. Con > lo sobrescribirías entero (¡y perderías tu .bashrc!)."
+        solucion: "echo 'export PATH=$PATH:/opt/deploy/bin' >> ~/.bashrc"
+      - enunciado: Recarga la configuración en la terminal actual.
+        patrones: ['source ~/\.bashrc', '\. ~/\.bashrc', 'source /home/ana/\.bashrc']
+        solucion: source ~/.bashrc
+    cierre: |
+      La shell busca los comandos en los directorios del **PATH**, por orden.
+      `export PATH=$PATH:/ruta` lo amplía para la sesión; añadiéndolo a
+      `~/.bashrc` (con `>>`, nunca `>`) se queda para siempre.
+
+      En Windows es igual: variable `Path`, que se cambia con `setx` o desde
+      «Variables de entorno» del sistema.
+
+  - slug: carpeta-practicas-cmd
+    titulo: Organizar las prácticas en Windows (cmd)
+    dificultad: 1
+    sistema: cmd
+    prompt: "C:\\Users\\Alumno>"
+    contexto: |
+      **Ticket #1250 · Prioridad baja**
+
+      > En el PC del aula (Windows) quiero una carpeta `Practicas` en mi
+      > usuario con una subcarpeta `Tema 3`, copiar ahí el fichero
+      > `C:\Users\Alumno\Descargas\enunciado.pdf` y ocultar una carpeta
+      > `soluciones` que tengo dentro. — Profesor
+    pasos:
+      - enunciado: Crea la carpeta `Practicas` y dentro `Tema 3` con un solo comando.
+        patrones: ['(md|mkdir) "?Practicas\\Tema 3"?', '(md|mkdir) "Practicas\\Tema 3"', '(md|mkdir) "?Practicas/Tema 3"?']
+        pista: En cmd, md crea los intermedios automáticamente. Recuerda las comillas por el espacio.
+        solucion: md "Practicas\Tema 3"
+      - enunciado: Copia `enunciado.pdf` de Descargas a la carpeta `Tema 3`.
+        patrones: ['copy (Descargas|C:\\Users\\Alumno\\Descargas)\\enunciado\.pdf "Practicas\\Tema 3"(\\)?', 'copy "(Descargas|C:\\Users\\Alumno\\Descargas)\\enunciado\.pdf" "Practicas\\Tema 3"(\\)?']
+        salida: "        1 archivo(s) copiado(s)."
+        pista: copy origen destino (con comillas en la ruta que tiene espacio).
+        solucion: copy Descargas\enunciado.pdf "Practicas\Tema 3"
+      - enunciado: Oculta la carpeta `Practicas\Tema 3\soluciones`.
+        patrones: ['attrib \+h "Practicas\\Tema 3\\soluciones"', 'attrib \+h "Practicas\\Tema 3\\soluciones" /d']
+        pista: El comando que cambia atributos es attrib, y el de oculto es h.
+        solucion: attrib +h "Practicas\Tema 3\soluciones"
+      - enunciado: Lista el contenido de `Tema 3` **incluyendo los ocultos**.
+        patrones: ['dir /a "Practicas\\Tema 3"', 'dir "Practicas\\Tema 3" /a', 'dir /ah "Practicas\\Tema 3"', 'dir "Practicas\\Tema 3" /ah']
+        salida: |
+          19/12/2026  10:00    <DIR>          .
+          19/12/2026  10:00    <DIR>          ..
+          19/12/2026  09:58           245.112 enunciado.pdf
+          19/12/2026  09:59    <DIR>          soluciones
+        solucion: dir /a "Practicas\Tema 3"
+    cierre: |
+      Equivalencias con bash: `md` = `mkdir -p`, `copy` = `cp`,
+      `attrib +h` = renombrar con un punto delante, `dir /a` = `ls -a`.
+      En cmd las rutas usan `\` y no se distinguen mayúsculas.
+
+  - slug: script-comprobar-argumentos
+    titulo: Arreglar un script que no comprueba sus argumentos
+    dificultad: 3
+    sistema: teoria
+    prompt: "respuesta>"
+    contexto: |
+      **Revisión de código · scripts del departamento**
+
+      Un compañero ha escrito este script para hacer copias de un directorio:
+
+      ```bash
+      #!/bin/bash
+      # Uso: ./copia.sh DIRECTORIO
+      destino=/mnt/backup
+      tar czf $destino/copia.tar.gz $1
+      echo "Copia de $1 terminada"
+      ```
+
+      Si se ejecuta sin argumentos, ¡copia el directorio actual sin avisar!
+      Ayúdale a mejorarlo respondiendo a cada pregunta con el código o valor
+      exacto.
+    pasos:
+      - enunciado: ¿Qué variable especial contiene el **número de argumentos** recibidos?
+        patrones: ['\$#']
+        solucion: "$#"
+      - enunciado: "Escribe la condición (con corchetes) que es verdadera si el número de argumentos es **distinto de 1**."
+        patrones: ['\[ "?\$#"? -ne 1 \]', '\[\[ "?\$#"? -ne 1 \]\]', '\(\( ?\$# ?!= ?1 ?\)\)', '\[ "?\$#"? != 1 \]']
+        pista: Los números se comparan con -eq, -ne, -gt...
+        solucion: '[ "$#" -ne 1 ]'
+      - enunciado: "Escribe la condición que es verdadera si `$1` **no** es un directorio."
+        patrones: ['\[ ! -d "?\$1"? \]', '\[\[ ! -d "?\$1"? \]\]', '! \[ -d "?\$1"? \]']
+        pista: "-d comprueba directorios y ! niega."
+        solucion: '[ ! -d "$1" ]'
+      - enunciado: ¿Con qué comando y código termina el script indicando que ha habido un error? (por ejemplo, el código 1)
+        patrones: ['exit [1-9][0-9]*']
+        solucion: exit 1
+      - enunciado: "Para que el nombre de la copia lleve la fecha (`copia-2026-12-19.tar.gz`), ¿qué escribes en lugar de `copia.tar.gz`? Usa `date +%F`."
+        patrones: ['copia-\$\(date \+%F\)\.tar\.gz', 'copia-`date \+%F`\.tar\.gz', '"?copia-\$\(date \+%F\)\.tar\.gz"?']
+        pista: La sustitución de comandos es $(comando).
+        solucion: copia-$(date +%F).tar.gz
+    cierre: |
+      Así quedaría el script mejorado:
+
+      ```bash
+      #!/bin/bash
+      # Uso: ./copia.sh DIRECTORIO
+      if [ "$#" -ne 1 ]; then
+        echo "Uso: $0 DIRECTORIO" >&2
+        exit 1
+      fi
+      if [ ! -d "$1" ]; then
+        echo "Error: $1 no es un directorio" >&2
+        exit 2
+      fi
+      destino=/mnt/backup
+      tar czf "$destino/copia-$(date +%F).tar.gz" "$1" && echo "Copia de $1 terminada"
+      ```
+
+      Buenas prácticas: comprobar los argumentos, **entrecomillar las
+      variables** (`"$1"`) por si hay espacios, mandar los errores a stderr
+      (`>&2`) y devolver un código de salida distinto de 0 cuando algo falla.

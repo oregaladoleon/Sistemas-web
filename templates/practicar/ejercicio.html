@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}{{ gen.titulo }}{% endblock %}
+{% block contenido %}
+<p class="meta"><a href="{% url 'practicar:lista' %}">← Practicar</a> · Tema {{ gen.tema }}</p>
+<h1>{{ gen.titulo }}</h1>
+<p class="meta">{{ stats.aciertos }}/{{ stats.intentos }} aciertos · racha actual: <strong>{{ stats.racha }}</strong>{% if stats.racha >= 5 %} 🔥{% endif %}</p>
+
+{% if resultado %}
+  <section class="pregunta {% if resultado.ok %}ok{% else %}fallo{% endif %}">
+    <div class="prosa">{{ resultado.enunciado }}</div>
+    <p>{% if resultado.ok %}✅ ¡Correcto!{% else %}❌ Has respondido <code>{{ resultado.entrada|default:"(vacío)" }}</code>. La respuesta es <code>{{ resultado.respuesta }}</code>.{% endif %}</p>
+    <div class="prosa explicacion">{{ resultado.explicacion }}</div>
+  </section>
+  <p class="acciones"><a class="boton" href="{% url 'practicar:ejercicio' slug %}" autofocus>Siguiente ejercicio →</a></p>
+{% else %}
+  <form method="post" class="tarjeta">
+    {% csrf_token %}
+    <div class="prosa">{{ enunciado }}</div>
+    <p><input class="respuesta-practica" name="respuesta" autocomplete="off" autofocus aria-label="Respuesta" required></p>
+    <button class="boton">Comprobar</button>
+  </form>
+{% endif %}
+{% endblock %}

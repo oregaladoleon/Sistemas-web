@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Practicar{% endblock %}
+{% block contenido %}
+<h1>🎲 Practicar</h1>
+<p>Ejercicios generados al azar: nunca se acaban. Cada respuesta se corrige al momento y con la explicación paso a paso.</p>
+<div class="rejilla">
+  {% for t in tipos %}
+    <article class="tarjeta">
+      <p class="meta">Tema {{ t.tema }}</p>
+      <h2><a href="{% url 'practicar:ejercicio' t.slug %}">{{ t.titulo }}</a></h2>
+      <p>{{ t.descripcion }}</p>
+      {% if t.stats.intentos %}<p class="meta">{{ t.stats.aciertos }}/{{ t.stats.intentos }} aciertos · racha {{ t.stats.racha }}</p>{% endif %}
+      <a class="boton" href="{% url 'practicar:ejercicio' t.slug %}">Empezar</a>
+    </article>
+  {% endfor %}
+</div>
+{% endblock %}

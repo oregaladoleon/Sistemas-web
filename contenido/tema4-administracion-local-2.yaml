@@ -1,0 +1,789 @@
+# =====================================================================
+# Tema 4 · Administración local de sistemas operativos (2)
+# Fuente: apuntes del módulo (gestión de software, procesos, servicios y
+# demonios, programación de tareas, usuarios y grupos, copias de
+# seguridad). Redactado con palabras propias.
+# =====================================================================
+tema:
+  numero: 4
+  slug: administracion-local-2
+  titulo: Administración local (2)
+  resumen: |
+    Instalar y mantener software, controlar procesos y servicios, programar
+    tareas, gestionar usuarios y grupos, y planificar copias de seguridad, en
+    GNU/Linux y en Windows.
+
+secciones:
+  - slug: software
+    titulo: Gestión de software
+    contenido: |
+      Un **paquete** contiene un programa (o parte de él) más metadatos: versión,
+      arquitectura y **dependencias** (otros paquetes que necesita). El **gestor
+      de paquetes** instala, actualiza y desinstala resolviendo esas dependencias
+      a partir de **repositorios**.
+
+      | Familia | Formato | Bajo nivel | Alto nivel |
+      |---|---|---|---|
+      | Debian, Ubuntu, Mint | `.deb` | `dpkg` | `apt`, `apt-get` |
+      | Red Hat, Fedora, CentOS | `.rpm` | `rpm` | `dnf`, `yum` |
+      | openSUSE | `.rpm` | `rpm` | `zypper` |
+      | Windows | `.msi`, `.exe`, `.msix` | — | `winget`, Microsoft Store |
+
+      ### Leer el nombre de un paquete
+      `nano_8.1-1_amd64.deb` → programa `nano`, versión `8.1`, revisión `1`,
+      arquitectura `amd64` (x86 de 64 bits), formato Debian.
+
+      | Etiqueta | Significado |
+      |---|---|
+      | `amd64` / `x86_64` | PC de 64 bits (Intel/AMD) |
+      | `i386` / `i586` | 32 bits |
+      | `arm64` / `aarch64` | ARM de 64 bits (Raspberry Pi, Mac M) |
+      | `noarch` / `all` | Independiente de la arquitectura |
+      | `el9`, `fc40` | Distribución destino (RHEL 9, Fedora 40) |
+
+      ### Ciclo de vida de una versión
+      `nightly` → `alpha` → `beta` → `RC` (*release candidate*) → **estable**
+      (*stable*, *release*) → **LTS** (soporte largo). En producción, solo
+      versiones estables o LTS.
+
+      ### Repositorios de Ubuntu
+      **main** (libre, soportado por Canonical), **restricted** (drivers
+      propietarios), **universe** (libre, de la comunidad), **multiverse**
+      (no libre). Se configuran en `/etc/apt/sources.list` y
+      `/etc/apt/sources.list.d/`.
+
+      ```mermaid
+      flowchart LR
+        R[(Repositorio)] -- apt update --> I[Índice local de paquetes]
+        I -- apt install nginx --> D{¿Dependencias?}
+        D -- sí --> DD[Descarga dependencias] --> P[Instala nginx]
+        D -- no --> P
+      ```
+
+  - slug: procesos
+    titulo: Procesos
+    contenido: |
+      Un **programa** es un fichero; un **proceso** es un programa en
+      ejecución, con su memoria, su **PID** (identificador) y su **PPID**
+      (PID del padre). Un proceso puede tener varios **hilos (threads)** que
+      comparten memoria.
+
+      ```mermaid
+      stateDiagram-v2
+        [*] --> Nuevo
+        Nuevo --> Listo
+        Listo --> Ejecución: el planificador le da CPU
+        Ejecución --> Listo: se acaba su turno
+        Ejecución --> Bloqueado: espera E/S
+        Bloqueado --> Listo: llega el dato
+        Ejecución --> Terminado
+        Terminado --> [*]
+      ```
+
+      ### Señales
+      | Señal | Nº | Efecto |
+      |---|---|---|
+      | `SIGTERM` | 15 | Pide terminar de forma ordenada (por defecto de `kill`) |
+      | `SIGKILL` | 9 | Mata sin dar opción (último recurso) |
+      | `SIGINT` | 2 | Interrumpir (Ctrl+C) |
+      | `SIGSTOP` / `SIGTSTP` | 19 / 20 | Pausar (Ctrl+Z envía SIGTSTP) |
+      | `SIGCONT` | 18 | Reanudar |
+      | `SIGHUP` | 1 | Se cerró la terminal; muchos demonios recargan su configuración |
+
+      ### Prioridad
+      El valor **nice** va de **-20** (más prioridad) a **19** (menos). Por
+      defecto 0. Solo root puede bajar de 0. `nice -n 10 cmd` al lanzar,
+      `renice -n 5 -p PID` después.
+
+      ### Primer y segundo plano
+      `cmd &` lo lanza en segundo plano; **Ctrl+Z** lo pausa; `jobs` los
+      lista; `bg %1` lo continúa en segundo plano; `fg %1` lo trae al primero.
+      `nohup cmd &` sigue aunque cierres la terminal.
+
+      | Acción | Linux | Windows (cmd) |
+      |---|---|---|
+      | Listar procesos | `ps aux`, `ps -ef`, `top`, `htop` | `tasklist` |
+      | Buscar por nombre | `pgrep -l firefox`, `pidof firefox` | `tasklist /fi "IMAGENAME eq firefox.exe"` |
+      | Árbol de procesos | `pstree` | — |
+      | Terminar | `kill PID`, `pkill nombre`, `killall nombre` | `taskkill /PID 1234`, `taskkill /IM notepad.exe` |
+      | Forzar | `kill -9 PID` | `taskkill /F /PID 1234` |
+      | Prioridad | `nice`, `renice` | `start "" /high programa.exe` |
+      | Carga del sistema | `uptime`, `top` | Administrador de tareas |
+
+  - slug: servicios
+    titulo: Servicios y demonios
+    contenido: |
+      Un **servicio** (en Linux, **demonio** o *daemon*) es un proceso que se
+      ejecuta en segundo plano sin interacción del usuario: servidor web, SSH,
+      impresión, cron… Sus nombres suelen acabar en **d**: `sshd`, `crond`.
+
+      En las distribuciones actuales los gestiona **systemd** (PID 1) con
+      **`systemctl`**:
+
+      | Acción | Comando |
+      |---|---|
+      | Ver estado | `systemctl status nginx` |
+      | Arrancar / parar / reiniciar | `systemctl start` / `stop` / `restart nginx` |
+      | Recargar configuración sin cortar | `systemctl reload nginx` |
+      | Arrancar con el sistema | `systemctl enable nginx` (`--now` también lo arranca) |
+      | No arrancar con el sistema | `systemctl disable nginx` |
+      | Impedir que arranque de ninguna forma | `systemctl mask nginx` |
+      | ¿Está activo? ¿habilitado? | `systemctl is-active` / `is-enabled nginx` |
+      | Listar servicios | `systemctl list-units --type=service` |
+      | Ver su log | `journalctl -u nginx` |
+
+      ⚠️ `start` ≠ `enable`: **start** lo arranca ahora; **enable** hace que
+      arranque en el próximo inicio. Normalmente quieres los dos.
+
+      ### Niveles de ejecución (runlevels) y targets
+      | Runlevel (SysV) | Target (systemd) | Significado |
+      |---|---|---|
+      | 0 | `poweroff.target` | Apagar |
+      | 1 | `rescue.target` | Monousuario (mantenimiento) |
+      | 3 | `multi-user.target` | Multiusuario con red, sin gráficos |
+      | 5 | `graphical.target` | Multiusuario con entorno gráfico |
+      | 6 | `reboot.target` | Reiniciar |
+
+      El sistema antiguo (SysV init) usaba scripts en `/etc/init.d/` y el
+      comando `service nginx start`, que hoy sigue funcionando como atajo.
+
+      ### En Windows
+      Tipos de inicio: **Automático**, **Automático (retrasado)**, **Manual**
+      y **Deshabilitado**. Se gestionan con `services.msc`, con `sc` en cmd
+      (`sc query`, `sc start`, `sc stop`, `sc config X start= auto`) o con
+      PowerShell (`Get-Service`, `Start-Service`, `Stop-Service`,
+      `Restart-Service`).
+
+  - slug: tareas-programadas
+    titulo: Programación de tareas
+    contenido: |
+      | Herramienta | Para qué |
+      |---|---|
+      | `at` | Ejecutar **una vez** en un momento dado (`atq` lista, `atrm` borra) |
+      | `batch` | Una vez, cuando la carga del sistema sea baja |
+      | `cron` | Ejecutar **periódicamente** |
+      | `anacron` | Periódico para equipos que no están siempre encendidos |
+      | `schtasks` / Programador de tareas | Windows |
+
+      ### Formato de crontab
+      ```
+      ┌───────── minuto (0-59)
+      │ ┌─────── hora (0-23)
+      │ │ ┌───── día del mes (1-31)
+      │ │ │ ┌─── mes (1-12)
+      │ │ │ │ ┌─ día de la semana (0-7, 0 y 7 = domingo)
+      │ │ │ │ │
+      * * * * * comando
+      ```
+      | Símbolo | Significado | Ejemplo |
+      |---|---|---|
+      | `*` | Todos | `* * * * *` cada minuto |
+      | `,` | Lista | `0 8,14 * * *` a las 8:00 y a las 14:00 |
+      | `-` | Rango | `0 9 * * 1-5` de lunes a viernes a las 9:00 |
+      | `/` | Cada N | `*/15 * * * *` cada 15 minutos |
+      | `@reboot` | Al arrancar | `@reboot ~/inicio.sh` |
+      | `@daily` | Una vez al día | `@daily ~/copia.sh` |
+
+      Comandos: `crontab -e` (editar), `crontab -l` (listar), `crontab -r`
+      (borrar todo), `crontab fichero` (cargar desde un fichero). La
+      configuración del sistema está en `/etc/crontab` y `/etc/cron.d/`.
+
+      **Ejemplos con at**: `echo "uptime >> ~/carga.txt" | at 02:00 next monday`,
+      `at now + 12 hours < tarea.sh`, `at now + 1 week`.
+
+      **Windows**: `schtasks /create /tn Copia /tr C:\scripts\copia.bat /sc daily /st 16:30`
+      (`/sc` puede ser `once`, `daily`, `weekly /d LUN,MIE,VIE`, `monthly`,
+      `onidle`, `onstart`).
+
+  - slug: usuarios-grupos
+    titulo: Usuarios y grupos
+    contenido: |
+      Cada usuario tiene un **UID** y un **grupo primario** (GID), y puede
+      pertenecer a varios **grupos secundarios**. `root` tiene UID 0; los
+      usuarios normales empiezan en 1000 y los de sistema están por debajo.
+
+      | Fichero | Contenido |
+      |---|---|
+      | `/etc/passwd` | `usuario:x:UID:GID:comentario:home:shell` (lo lee todo el mundo) |
+      | `/etc/shadow` | Contraseñas cifradas y caducidad (solo root) |
+      | `/etc/group` | `grupo:x:GID:miembros,separados,por,comas` |
+      | `/etc/sudoers` | Quién puede usar `sudo` (editar con `visudo`) |
+      | `/etc/skel/` | Plantilla que se copia al home de los usuarios nuevos |
+
+      | Acción | Linux | Windows (cmd) |
+      |---|---|---|
+      | Crear usuario | `useradd -m -s /bin/bash ana` (o `adduser ana`) | `net user ana Clave123 /add` |
+      | Contraseña | `passwd ana` | `net user ana *` |
+      | Añadir a un grupo | `usermod -aG rrhh ana` (o `gpasswd -a ana rrhh`) | `net localgroup rrhh ana /add` |
+      | Cambiar shell | `usermod -s /bin/bash ana` | — |
+      | Bloquear / desbloquear | `usermod -L ana` / `-U` (o `passwd -l`/`-u`) | `net user ana /active:no` |
+      | Borrar usuario (y su home) | `userdel -r ana` | `net user ana /delete` |
+      | Crear / borrar grupo | `groupadd rrhh` / `groupdel rrhh` | `net localgroup rrhh /add` |
+      | Ver grupos | `id ana`, `groups ana` | `net user ana` |
+      | Caducidad | `chage -E 2026-06-30 ana` | `net user ana /expires:30/06/2026` |
+      | ¿Quién está conectado? | `who`, `w`, `last` | `query user` |
+
+      ⚠️ **`usermod -G rrhh ana` sin `-a`** sustituye todos sus grupos
+      secundarios por `rrhh`. Para añadir sin quitar, siempre **`-aG`**.
+
+      Para ser otro usuario: `su - ana` (pide la contraseña de ana) o
+      `sudo comando` (pide la tuya y ejecuta como root si estás en sudoers).
+
+      ### ACL
+      Cuando los permisos u/g/o se quedan cortos: `setfacl -m u:luis:rw fichero`
+      da permisos a un usuario concreto; `getfacl fichero` los muestra.
+
+  - slug: copias-seguridad
+    titulo: Copias de seguridad
+    contenido: |
+      | Tipo | Qué copia | Ventaja | Inconveniente |
+      |---|---|---|---|
+      | **Completa** | Todo | Restaurar es lo más sencillo | Lenta y ocupa mucho |
+      | **Incremental** | Lo cambiado desde la **última copia** (de cualquier tipo) | La más rápida y pequeña | Para restaurar necesitas la completa + **todas** las incrementales |
+      | **Diferencial** | Lo cambiado desde la **última completa** | Restaurar: completa + la última diferencial | Crece cada día hasta la siguiente completa |
+      | **Espejo** | Copia exacta sin comprimir | Acceso directo a los ficheros | Si borras algo, se borra en el espejo |
+
+      ```mermaid
+      gantt
+        dateFormat  YYYY-MM-DD
+        axisFormat  %a
+        section Incremental
+        Completa (domingo) :done, 2026-12-13, 1d
+        Lun (cambios del lunes) :2026-12-14, 1d
+        Mar (cambios del martes) :2026-12-15, 1d
+        section Diferencial
+        Completa (domingo) :done, 2026-12-13, 1d
+        Lun (desde el domingo) :2026-12-14, 1d
+        Mar (desde el domingo) :2026-12-14, 2d
+      ```
+
+      ### Regla 3-2-1
+      **3** copias de los datos, en **2** soportes distintos, **1** fuera de la
+      oficina (o en la nube). Y **probar a restaurar** de vez en cuando: una
+      copia que no se ha probado no es una copia.
+
+      Conceptos: **RPO** (cuántos datos puedes permitirte perder: marca la
+      frecuencia de las copias) y **RTO** (cuánto tiempo puedes estar parado:
+      marca la velocidad de restauración).
+
+      Herramientas: `tar`, `rsync -av --delete origen destino` (sincroniza),
+      `dd` (copia de disco entero), Déjà Dup/Timeshift; en Windows, Historial
+      de archivos, Copia de seguridad de Windows y `robocopy /MIR`.
+
+conceptos:
+  - {termino: Paquete de software, seccion: software, definicion: "Fichero con un programa y sus metadatos (versión, arquitectura, dependencias) listo para que lo instale un gestor de paquetes."}
+  - {termino: Dependencia, seccion: software, definicion: "Otro paquete que necesita un programa para funcionar. El gestor de paquetes las instala automáticamente."}
+  - {termino: Repositorio, seccion: software, definicion: "Servidor con paquetes listos para instalar. En Ubuntu se configuran en /etc/apt/sources.list."}
+  - {termino: apt update vs apt upgrade, seccion: software, definicion: "`update` descarga la lista de paquetes disponibles; `upgrade` instala las versiones nuevas."}
+  - {termino: apt remove vs apt purge, seccion: software, definicion: "`remove` desinstala el programa; `purge` además borra sus ficheros de configuración."}
+  - {termino: dpkg, seccion: software, definicion: "Gestor de paquetes .deb de bajo nivel: instala ficheros sueltos (`dpkg -i`) pero no resuelve dependencias."}
+  - {termino: LTS, seccion: software, definicion: "*Long Term Support*: versión con soporte y actualizaciones de seguridad durante varios años."}
+  - {termino: Release Candidate, seccion: software, definicion: "Versión candidata a final: ya no se esperan cambios salvo corrección de errores graves."}
+  - {termino: amd64 / x86_64, seccion: software, definicion: "Etiqueta de arquitectura para PC de 64 bits con procesador Intel o AMD."}
+  - {termino: Proceso, seccion: procesos, definicion: "Programa en ejecución, con su memoria y un identificador (PID)."}
+  - {termino: PID, seccion: procesos, definicion: "Número que identifica a un proceso. El PPID es el PID de su proceso padre."}
+  - {termino: Hilo (thread), seccion: procesos, definicion: "Unidad de ejecución dentro de un proceso. Los hilos de un proceso comparten memoria."}
+  - {termino: SIGTERM, seccion: procesos, definicion: "Señal 15: pide al proceso que termine ordenadamente. Es la que envía `kill` por defecto."}
+  - {termino: SIGKILL, seccion: procesos, definicion: "Señal 9: el kernel mata el proceso sin darle opción a guardar nada. Último recurso."}
+  - {termino: Proceso zombi, seccion: procesos, definicion: "Proceso que ha terminado pero cuyo padre aún no ha recogido su estado de salida."}
+  - {termino: nice, seccion: procesos, definicion: "Prioridad de un proceso de -20 (máxima) a 19 (mínima). Por defecto 0."}
+  - {termino: Segundo plano (background), seccion: procesos, definicion: "Proceso que se ejecuta sin bloquear la terminal. Se lanza con `&`; `fg` lo trae al primer plano."}
+  - {termino: Demonio (daemon), seccion: servicios, definicion: "Proceso en segundo plano que ofrece un servicio sin interacción del usuario (sshd, cron, nginx)."}
+  - {termino: systemd, seccion: servicios, definicion: "Sistema de inicio y gestor de servicios de la mayoría de distribuciones actuales. Es el proceso con PID 1."}
+  - {termino: systemctl enable, seccion: servicios, definicion: "Hace que un servicio arranque automáticamente con el sistema (no lo arranca ahora, salvo con `--now`)."}
+  - {termino: systemctl mask, seccion: servicios, definicion: "Impide que un servicio se arranque, ni a mano ni como dependencia."}
+  - {termino: Runlevel, seccion: servicios, definicion: "Nivel de ejecución de SysV init: 0 apagar, 1 monousuario, 3 multiusuario texto, 5 gráfico, 6 reiniciar."}
+  - {termino: journalctl, seccion: servicios, definicion: "Muestra los registros de systemd. `journalctl -u servicio` filtra por servicio."}
+  - {termino: cron, seccion: tareas-programadas, definicion: "Demonio que ejecuta tareas periódicas según la tabla crontab."}
+  - {termino: at, seccion: tareas-programadas, definicion: "Programa una tarea para ejecutarse una sola vez en un momento dado."}
+  - {termino: anacron, seccion: tareas-programadas, definicion: "Ejecuta tareas periódicas en equipos que no están siempre encendidos: si se perdió una, la lanza al arrancar."}
+  - {termino: "*/15 en cron", seccion: tareas-programadas, definicion: "En el campo de minutos significa «cada 15 minutos»."}
+  - {termino: UID, seccion: usuarios-grupos, definicion: "Número que identifica a un usuario. root es 0; los usuarios normales empiezan en 1000."}
+  - {termino: /etc/passwd, seccion: usuarios-grupos, definicion: "Fichero con los usuarios: `usuario:x:UID:GID:comentario:home:shell`."}
+  - {termino: /etc/shadow, seccion: usuarios-grupos, definicion: "Contraseñas cifradas y datos de caducidad. Solo lo puede leer root."}
+  - {termino: /etc/group, seccion: usuarios-grupos, definicion: "Fichero con los grupos y sus miembros: `grupo:x:GID:miembro1,miembro2`."}
+  - {termino: Grupo primario, seccion: usuarios-grupos, definicion: "Grupo que se asigna a los ficheros que crea el usuario. Está en /etc/passwd."}
+  - {termino: usermod -aG, seccion: usuarios-grupos, definicion: "Añade al usuario a grupos secundarios **sin quitarle** los que ya tenía. Sin `-a`, los sustituye."}
+  - {termino: sudo, seccion: usuarios-grupos, definicion: "Ejecuta un comando como root (u otro usuario) si estás autorizado en /etc/sudoers."}
+  - {termino: /etc/skel, seccion: usuarios-grupos, definicion: "Plantilla cuyo contenido se copia en el home de cada usuario nuevo."}
+  - {termino: ACL, seccion: usuarios-grupos, definicion: "Lista de control de acceso: permisos para usuarios o grupos concretos (`setfacl`, `getfacl`)."}
+  - {termino: Copia incremental, seccion: copias-seguridad, definicion: "Copia lo modificado desde la última copia de cualquier tipo. Rápida, pero para restaurar hacen falta todas."}
+  - {termino: Copia diferencial, seccion: copias-seguridad, definicion: "Copia lo modificado desde la última completa. Para restaurar: la completa + la última diferencial."}
+  - {termino: Regla 3-2-1, seccion: copias-seguridad, definicion: "3 copias, en 2 soportes distintos, 1 fuera de las instalaciones."}
+  - {termino: RPO, seccion: copias-seguridad, definicion: "*Recovery Point Objective*: cuántos datos (tiempo) se pueden perder como máximo."}
+  - {termino: RTO, seccion: copias-seguridad, definicion: "*Recovery Time Objective*: tiempo máximo para volver a estar operativos."}
+
+comandos:
+  # ---- software
+  - {sistema: linux, seccion: software, nombre: apt, descripcion: "Gestor de paquetes de Debian/Ubuntu.", sintaxis: "sudo apt update | install | remove | purge | upgrade | autoremove | search | show | list --installed", ejemplo: "sudo apt update && sudo apt install -y nginx\napt search editor\napt show nano\nsudo apt purge apache2 && sudo apt autoremove"}
+  - {sistema: linux, seccion: software, nombre: dpkg, descripcion: "Gestor .deb de bajo nivel. `-i` instala un fichero, `-l` lista, `-s` estado, `-r` desinstala.", sintaxis: "sudo dpkg -i paquete.deb", ejemplo: "sudo dpkg -i code_1.95_amd64.deb\nsudo apt -f install   # arregla dependencias que faltan\ndpkg -l | grep nano"}
+  - {sistema: linux, seccion: software, nombre: apt-mark hold, descripcion: "Congela un paquete para que no se actualice.", sintaxis: "sudo apt-mark hold|unhold paquete", ejemplo: "sudo apt-mark hold mysql-server"}
+  - {sistema: cmd, seccion: software, nombre: winget, descripcion: "Gestor de paquetes de Windows.", sintaxis: "winget search | install | upgrade | uninstall | list", ejemplo: "winget search vscode\nwinget install Microsoft.VisualStudioCode\nwinget upgrade --all"}
+  # ---- procesos
+  - {sistema: linux, seccion: procesos, nombre: ps, descripcion: "Lista procesos. `aux` todos con usuario y consumo; `-ef` formato completo con PPID.", sintaxis: "ps aux | ps -ef | ps -p PID", ejemplo: "ps aux | grep firefox\nps -ef --forest"}
+  - {sistema: linux, seccion: procesos, nombre: top / htop, descripcion: "Monitor de procesos en tiempo real (CPU, memoria, carga). En top: `k` mata, `r` renice, `q` sale.", sintaxis: "top", ejemplo: "top -u ana"}
+  - {sistema: linux, seccion: procesos, nombre: pgrep / pidof, descripcion: "Buscan el PID de un proceso por su nombre.", sintaxis: "pgrep [-l] nombre | pidof nombre", ejemplo: "pgrep -l apache"}
+  - {sistema: linux, seccion: procesos, nombre: kill / pkill / killall, descripcion: "Envían una señal (por defecto SIGTERM). `kill` por PID; `pkill` y `killall` por nombre.", sintaxis: "kill [-señal] PID", ejemplo: "kill 4321\nkill -9 4321\npkill -u becario\nkill -l   # lista las señales"}
+  - {sistema: linux, seccion: procesos, nombre: nice / renice, descripcion: "Lanzan un proceso con otra prioridad o la cambian después.", sintaxis: "nice -n N cmd | renice -n N -p PID", ejemplo: "nice -n 19 tar czf copia.tgz /home\nsudo renice -n -5 -p 1234"}
+  - {sistema: linux, seccion: procesos, nombre: jobs / fg / bg, descripcion: "Gestionan los trabajos de la terminal en primer y segundo plano.", sintaxis: "jobs | fg %N | bg %N", ejemplo: "sleep 300 &\njobs\nfg %1"}
+  - {sistema: cmd, seccion: procesos, nombre: tasklist, descripcion: "Lista los procesos. `/fi` filtra, `/v` detalles, `/svc` servicios de cada proceso.", sintaxis: "tasklist [/fi \"filtro\"]", ejemplo: "tasklist /fi \"IMAGENAME eq chrome.exe\"\ntasklist /fi \"MEMUSAGE gt 500000\""}
+  - {sistema: cmd, seccion: procesos, nombre: taskkill, descripcion: "Termina procesos por PID (`/PID`) o nombre (`/IM`). `/F` fuerza, `/T` incluye los hijos.", sintaxis: "taskkill [/F] [/T] /PID n | /IM nombre", ejemplo: "taskkill /IM notepad.exe\ntaskkill /F /T /PID 4321"}
+  # ---- servicios
+  - {sistema: linux, seccion: servicios, nombre: systemctl, descripcion: "Gestiona servicios de systemd.", sintaxis: "sudo systemctl start|stop|restart|reload|status|enable|disable|mask servicio", ejemplo: "systemctl status ssh\nsudo systemctl enable --now nginx\nsystemctl list-units --type=service --state=failed"}
+  - {sistema: linux, seccion: servicios, nombre: journalctl, descripcion: "Consulta los logs de systemd. `-u` un servicio, `-f` en tiempo real, `-b` desde el arranque, `-p err` solo errores.", sintaxis: "journalctl [-u servicio] [-f] [-b]", ejemplo: "journalctl -u nginx --since today\njournalctl -p err -b"}
+  - {sistema: linux, seccion: servicios, nombre: service, descripcion: "Comando clásico (SysV) para gestionar servicios; hoy redirige a systemctl.", sintaxis: "sudo service servicio start|stop|restart|status", ejemplo: "service --status-all"}
+  - {sistema: cmd, seccion: servicios, nombre: sc, descripcion: "Gestiona servicios en cmd. ¡Ojo! En `sc config` va un espacio después del `=`.", sintaxis: "sc query|start|stop|qc servicio | sc config servicio start= auto|demand|disabled", ejemplo: "sc query Spooler\nsc stop Spooler\nsc config Spooler start= disabled"}
+  - {sistema: powershell, seccion: servicios, nombre: Get-Service / Restart-Service, descripcion: "Cmdlets de PowerShell para servicios.", sintaxis: "Get-Service | Start-Service | Stop-Service | Restart-Service -Name X", ejemplo: "Get-Service | Where-Object Status -eq Running\nRestart-Service -Name Spooler"}
+  # ---- tareas
+  - {sistema: linux, seccion: tareas-programadas, nombre: crontab, descripcion: "Edita (`-e`), lista (`-l`) o borra (`-r`) la tabla de tareas periódicas del usuario.", sintaxis: "crontab -e | -l | -r | fichero", ejemplo: "# min hora díaMes mes díaSemana comando\n0 2 * * 1 uptime >> ~/cargaAllMondays.txt\n*/30 * * * * uptime >> ~/carga30min.txt\n0 3 10,20,30 * * find /tmp -mtime +30 -delete"}
+  - {sistema: linux, seccion: tareas-programadas, nombre: at / atq / atrm, descripcion: "Programan, listan y borran tareas de una sola ejecución.", sintaxis: "at HORA | atq | atrm N", ejemplo: "echo \"~/miscript.sh >> ~/datos_fecha.txt\" | at now + 12 hours\nat 02:00 next monday\natq"}
+  - {sistema: cmd, seccion: tareas-programadas, nombre: schtasks, descripcion: "Crea, lista y borra tareas programadas en Windows.", sintaxis: "schtasks /create /tn nombre /tr programa /sc frecuencia [/st HH:MM] [/d días]", ejemplo: "schtasks /create /tn Copia /tr C:\\scripts\\copia.bat /sc daily /st 16:30\nschtasks /create /tn Informe /tr C:\\scripts\\info.bat /sc weekly /d LUN,MIE,VIE /st 20:00\nschtasks /query\nschtasks /delete /tn Copia"}
+  # ---- usuarios
+  - {sistema: linux, seccion: usuarios-grupos, nombre: useradd / adduser, descripcion: "Crean usuarios. `useradd` es de bajo nivel (`-m` home, `-s` shell, `-g` primario, `-G` secundarios); `adduser` es interactivo (Debian/Ubuntu).", sintaxis: "sudo useradd -m -s /bin/bash [-G grupos] usuario", ejemplo: "sudo useradd -m -s /bin/bash -G rrhh marta\nsudo passwd marta"}
+  - {sistema: linux, seccion: usuarios-grupos, nombre: usermod, descripcion: "Modifica un usuario. `-aG` añade a grupos, `-s` shell, `-L`/`-U` bloquea/desbloquea, `-l` renombra.", sintaxis: "sudo usermod [opciones] usuario", ejemplo: "sudo usermod -aG sudo,docker ana\nsudo usermod -L becario"}
+  - {sistema: linux, seccion: usuarios-grupos, nombre: userdel, descripcion: "Borra un usuario. `-r` borra también su home.", sintaxis: "sudo userdel [-r] usuario", ejemplo: "sudo userdel -r becario"}
+  - {sistema: linux, seccion: usuarios-grupos, nombre: groupadd / groupdel, descripcion: "Crean y borran grupos.", sintaxis: "sudo groupadd grupo", ejemplo: "sudo groupadd contabilidad"}
+  - {sistema: linux, seccion: usuarios-grupos, nombre: id / groups / getent, descripcion: "Muestran UID, GID y grupos de un usuario, o sus líneas de passwd/group.", sintaxis: "id [usuario] | groups [usuario] | getent passwd|group nombre", ejemplo: "id marta\ngetent group rrhh"}
+  - {sistema: linux, seccion: usuarios-grupos, nombre: passwd / chage, descripcion: "`passwd` cambia contraseñas (`-l` bloquea, `-S` estado); `chage` gestiona la caducidad.", sintaxis: "sudo passwd [-l|-u|-S] usuario | sudo chage -E fecha usuario", ejemplo: "sudo chage -E 2026-06-30 becario\nsudo chage -l becario"}
+  - {sistema: cmd, seccion: usuarios-grupos, nombre: net user / net localgroup, descripcion: "Gestionan usuarios y grupos locales en Windows.", sintaxis: "net user nombre [clave] /add | /delete ; net localgroup grupo usuario /add", ejemplo: "net user marta Secreta.26 /add\nnet localgroup Administradores marta /add\nnet user marta /active:no"}
+  # ---- copias
+  - {sistema: linux, seccion: copias-seguridad, nombre: rsync, descripcion: "Sincroniza directorios copiando solo lo que cambia. `-a` conserva permisos y fechas, `-v` detalle, `--delete` borra en destino lo que ya no está en origen.", sintaxis: "rsync -av [--delete] origen/ destino/", ejemplo: "rsync -av --delete ~/documentos/ /mnt/backup/documentos/\nrsync -avz ~/web/ usuario@servidor:/srv/web/"}
+  - {sistema: cmd, seccion: copias-seguridad, nombre: robocopy, descripcion: "Copia robusta en Windows. `/MIR` hace un espejo, `/E` incluye subdirectorios.", sintaxis: "robocopy origen destino [/MIR] [/E]", ejemplo: "robocopy C:\\Datos E:\\Backup\\Datos /MIR"}
+
+preguntas:
+  - enunciado: ¿Qué paquete instalarías en un PC Intel de 64 bits con CentOS 9?
+    opciones: [nano-8.2.1-6.el9.x86_64.rpm, nano-8.2.1-6.el9.aarch64.rpm, nano_8.1-1_amd64.deb, nano-8.3-1pclos2025.i586.rpm]
+    correcta: 0
+    explicacion: "CentOS usa .rpm; `el9` es Enterprise Linux 9 y `x86_64` es Intel/AMD de 64 bits. `aarch64` es ARM e `i586` es 32 bits."
+  - enunciado: ¿Qué hace `sudo apt update`?
+    opciones: [Descarga la lista actualizada de paquetes de los repositorios, Actualiza todos los programas instalados, Actualiza el kernel, Instala apt]
+    correcta: 0
+  - enunciado: Quieres desinstalar apache2 y borrar también su configuración
+    opciones: [sudo apt purge apache2, sudo apt remove apache2, sudo dpkg -l apache2, sudo apt autoremove]
+    correcta: 0
+  - enunciado: En un servidor de producción, ¿qué versión de software instalarías?
+    opciones: [Estable o LTS, Beta, Nightly, Release Candidate]
+    correcta: 0
+  - enunciado: ¿Qué señal envía `kill PID` si no se indica ninguna?
+    opciones: [SIGTERM (15), SIGKILL (9), SIGINT (2), SIGHUP (1)]
+    correcta: 0
+  - enunciado: Un proceso no responde a `kill 4321`. ¿Qué haces como último recurso?
+    opciones: [kill -9 4321, kill -15 4321, kill -CONT 4321, renice 4321]
+    correcta: 0
+  - enunciado: ¿Qué valor nice da MÁS prioridad a un proceso?
+    opciones: ["-20", "19", "0", "100"]
+    correcta: 0
+  - enunciado: Has pausado un programa con Ctrl+Z. ¿Cómo lo continúas en segundo plano?
+    opciones: [bg, fg, jobs, kill -STOP]
+    correcta: 0
+  - enunciado: ¿Cuál es el equivalente en cmd de `kill -9 PID`?
+    opciones: [taskkill /F /PID PID, taskkill /PID PID, tasklist /PID PID, sc stop PID]
+    correcta: 0
+  - enunciado: Instalas nginx y quieres que se arranque ahora y en cada reinicio. ¿Qué opciones sirven? (varias)
+    opciones: [sudo systemctl enable --now nginx, sudo systemctl enable nginx && sudo systemctl start nginx, sudo systemctl start nginx, sudo systemctl reload nginx]
+    correcta: [0, 1]
+  - enunciado: ¿Qué runlevel corresponde al modo multiusuario con entorno gráfico?
+    opciones: ["5", "3", "1", "6"]
+    correcta: 0
+  - enunciado: ¿Qué comando muestra el registro (log) de un servicio en systemd?
+    opciones: [journalctl -u servicio, systemctl log servicio, cat /var/log/servicio, service servicio log]
+    correcta: 0
+  - enunciado: "¿Cuándo se ejecuta `30 8 * * 1-5 ~/informe.sh`?"
+    opciones: [De lunes a viernes a las 8:30, Cada 30 minutos a las 8, El día 1 y 5 a las 8:30, Todos los días a las 30:08]
+    correcta: 0
+  - enunciado: "¿Qué línea de crontab ejecuta algo cada 30 minutos?"
+    opciones: ["*/30 * * * * cmd", "30 * * * * cmd", "* */30 * * * cmd", "0 30 * * * cmd"]
+    correcta: 0
+    explicacion: "`30 * * * *` es en el minuto 30 de cada hora, es decir, una vez por hora."
+  - enunciado: Quieres ejecutar un script una sola vez, mañana a las 9:00. ¿Qué herramienta usas?
+    opciones: [at, cron, anacron, systemctl]
+    correcta: 0
+  - enunciado: ¿Qué hace `sudo usermod -G rrhh ana`?
+    opciones: [Deja a ana solo en el grupo secundario rrhh quitándole los demás, Añade a ana al grupo rrhh sin quitarle otros, Cambia el grupo primario de ana, Crea el grupo rrhh]
+    correcta: 0
+  - enunciado: ¿En qué fichero están las contraseñas cifradas de los usuarios?
+    opciones: [/etc/shadow, /etc/passwd, /etc/group, /etc/sudoers]
+    correcta: 0
+  - enunciado: ¿Qué comando crea un usuario con su directorio home y bash como shell?
+    opciones: [sudo useradd -m -s /bin/bash ana, sudo useradd ana, sudo usermod -m ana, sudo groupadd ana]
+    correcta: 0
+  - enunciado: ¿Cómo añades al usuario marta al grupo Administradores en Windows desde cmd?
+    opciones: [net localgroup Administradores marta /add, net user marta Administradores, net group marta /add, net user Administradores marta /add]
+    correcta: 0
+  - enunciado: Haces copia completa el domingo y diferencial el resto de días. El jueves falla el disco. ¿Qué necesitas para restaurar?
+    opciones: [La completa del domingo y la diferencial del miércoles, La completa y todas las diferenciales, Solo la diferencial del miércoles, Solo la completa]
+    correcta: 0
+  - enunciado: ¿Qué tipo de copia es más rápida de hacer cada día pero exige todas las copias para restaurar?
+    opciones: [Incremental, Diferencial, Completa, Espejo]
+    correcta: 0
+  - enunciado: "La regla 3-2-1 significa…"
+    opciones: [3 copias en 2 soportes con 1 fuera de la oficina, 3 discos en RAID con 2 de paridad y 1 de repuesto, 3 copias diarias 2 semanales y 1 mensual, Restaurar en 3 horas con 2 técnicos y 1 plan]
+    correcta: 0
+
+retos:
+  # ------------------------------------------------------------------ libres
+  - slug: alta-departamento-rrhh
+    titulo: Dar de alta al nuevo departamento de RR. HH.
+    modo: libre
+    dificultad: 2
+    sistema: linux
+    usuario: admin
+    contexto: |
+      **Ticket #1301 · Prioridad alta**
+
+      > Se incorpora el departamento de Recursos Humanos. Necesitamos:
+      > - Un grupo `rrhh`.
+      > - Las usuarias **marta** y **lucia**, con directorio personal y shell
+      >   `/bin/bash`, que pertenezcan a `rrhh`.
+      > - Una carpeta compartida `/srv/rrhh` del grupo `rrhh`, donde el grupo
+      >   pueda leer, escribir y entrar, y el resto no tenga ningún acceso.
+      > - El becario del año pasado (`becario`) se fue: **bloquea** su cuenta
+      >   (no la borres, hay que revisar sus ficheros).
+      > — Dirección
+
+      Tienes permisos de `sudo`. Puedes comprobar lo que haces con
+      `id`, `groups`, `getent group rrhh` o `cat /etc/passwd`.
+    fs:
+      /etc/passwd: |
+        root:x:0:0:root:/root:/bin/bash
+        admin:x:1000:1000:admin,,,:/home/admin:/bin/bash
+        becario:x:1001:1001:becario,,,:/home/becario:/bin/bash
+      /etc/group: |
+        root:x:0:
+        sudo:x:27:admin
+        admin:x:1000:
+        becario:x:1001:
+      /home/becario/practicas.txt: {contenido: "notas del becario", dueno: becario}
+      /srv/: {dueno: root}
+    objetivos:
+      - {descripcion: "Existe el grupo rrhh", grupo: rrhh}
+      - {descripcion: "Existe la usuaria marta", usuario: marta}
+      - {descripcion: "marta tiene /bin/bash", shell: [marta, /bin/bash]}
+      - {descripcion: "marta pertenece a rrhh", en_grupo: [marta, rrhh]}
+      - {descripcion: "marta tiene su directorio /home/marta", existe_dir: /home/marta}
+      - {descripcion: "lucia existe, con /bin/bash", shell: [lucia, /bin/bash]}
+      - {descripcion: "lucia pertenece a rrhh", en_grupo: [lucia, rrhh]}
+      - {descripcion: "Existe /srv/rrhh", existe_dir: /srv/rrhh}
+      - {descripcion: "/srv/rrhh pertenece al grupo rrhh", propietario: ["/srv/rrhh", "root:rrhh"]}
+      - {descripcion: "/srv/rrhh con permisos 770", permisos: ["/srv/rrhh", "770"]}
+      - {descripcion: "La cuenta de becario está bloqueada", bloqueado: becario}
+      - {descripcion: "…pero becario sigue existiendo", usuario: becario}
+    pistas:
+      - "Primero el grupo: sudo groupadd rrhh"
+      - "useradd -m crea el home, -s indica la shell y -G los grupos secundarios."
+      - "Si ya creaste el usuario sin el grupo: sudo usermod -aG rrhh usuario"
+      - "La carpeta la crea root: sudo mkdir /srv/rrhh. Luego sudo chgrp (o chown :rrhh) y sudo chmod."
+      - "Bloquear una cuenta: sudo usermod -L becario (o sudo passwd -l becario)."
+    solucion:
+      - sudo groupadd rrhh
+      - sudo useradd -m -s /bin/bash -G rrhh marta
+      - sudo useradd -m -s /bin/bash -G rrhh lucia
+      - sudo mkdir /srv/rrhh
+      - sudo chown root:rrhh /srv/rrhh
+      - sudo chmod 770 /srv/rrhh
+      - sudo usermod -L becario
+    cierre: |
+      Has hecho el alta típica de un departamento: grupo, usuarios con home y
+      shell (`useradd -m -s /bin/bash -G rrhh`), carpeta compartida con
+      `chown root:rrhh` + `chmod 770`, y bloqueo de una cuenta antigua sin
+      perder sus datos (`usermod -L`).
+
+      Mejora habitual: `chmod 2770 /srv/rrhh` activa el bit **setgid**, para
+      que los ficheros nuevos hereden el grupo `rrhh` en vez del grupo
+      personal de quien los crea.
+
+      **En Windows**: `net localgroup rrhh /add`, `net user marta * /add`,
+      `net localgroup rrhh marta /add` y `net user becario /active:no`.
+
+  - slug: tareas-cron-carga
+    titulo: Vigilar la carga del servidor con cron
+    modo: libre
+    dificultad: 2
+    sistema: linux
+    usuario: admin
+    contexto: |
+      **Ticket #1322 · Prioridad media**
+
+      > El servidor va lento algunas noches y no sabemos por qué. Queremos
+      > registrar la carga (`uptime`) automáticamente:
+      > 1. **Todos los lunes a las 2:00** → añadir a `~/cargaAllMondays.txt`
+      > 2. **Cada 30 minutos**, siempre → añadir a `~/carga30min.txt`
+      > 3. Además, **los días 10, 20 y 30 de cada mes a las 3:00**, borrar
+      >    los ficheros de `/tmp` con más de 30 días (`find /tmp -mtime +30 -delete`).
+      > — Jefe de sistemas
+
+      En el simulador no hay editor, así que escribe las líneas en un fichero
+      (por ejemplo `tareas`) con `echo "..." >> tareas` y cárgalo con
+      `crontab tareas`. Compruébalo con `crontab -l`.
+    fs:
+      ~/scripts/: {}
+    objetivos:
+      - {descripcion: "Lunes a las 2:00 → uptime >> ~/cargaAllMondays.txt", cron: [admin, '0 2 \* \* (1|mon|MON|Mon) uptime >> (~|/home/admin|\$HOME)/cargaAllMondays\.txt']}
+      - {descripcion: "Cada 30 minutos → uptime >> ~/carga30min.txt", cron: [admin, '(\*/30|0,30) \* \* \* \* uptime >> (~|/home/admin|\$HOME)/carga30min\.txt']}
+      - {descripcion: "Días 10, 20 y 30 a las 3:00 → borrar en /tmp lo de más de 30 días", cron: [admin, '0 3 10,20,30 \* \* find /tmp .*-mtime \+30 .*']}
+    pistas:
+      - "Orden de los campos: minuto hora día-del-mes mes día-de-la-semana comando"
+      - "El lunes es el día 1 de la semana (0 y 7 son domingo)."
+      - "Cada 30 minutos: */30 en el campo de minutos."
+      - "Varios días del mes se separan con comas: 10,20,30"
+      - 'Ejemplo: echo "0 2 * * 1 uptime >> ~/cargaAllMondays.txt" >> tareas'
+    solucion:
+      - echo "0 2 * * 1 uptime >> ~/cargaAllMondays.txt" >> tareas
+      - echo "*/30 * * * * uptime >> ~/carga30min.txt" >> tareas
+      - echo "0 3 10,20,30 * * find /tmp -type f -mtime +30 -delete" >> tareas
+      - crontab tareas
+      - crontab -l
+    cierre: |
+      Formato de cron: **minuto hora día mes día-semana comando**.
+      `*/30` = cada 30 minutos, `1` = lunes, `10,20,30` = lista de días.
+
+      Usa **`>>`** para que cada ejecución **añada** una línea al fichero (con
+      `>` solo verías la última). Si una tarea no debe repetirse, usa `at`:
+      `echo "uptime >> ~/cargaNextMonday.txt" | at 02:00 next monday`.
+
+  # ------------------------------------------------------------------ guiados
+  - slug: proceso-colgado
+    titulo: Un proceso se come la CPU
+    dificultad: 1
+    sistema: linux
+    prompt: "admin@srv:~$"
+    contexto: |
+      **Ticket #1310 · Prioridad alta**
+
+      > El servidor va lentísimo desde esta mañana. El ventilador no para. —
+      > Recepción
+    pasos:
+      - enunciado: Muestra **todos** los procesos del sistema con su usuario y consumo de CPU y memoria.
+        patrones: ['ps aux', 'ps -aux', 'ps -ef', 'top', 'htop', 'ps aux --sort=-%cpu', 'ps aux \| sort .*']
+        salida: |
+          USER       PID %CPU %MEM    VSZ   RSS TTY  STAT START   TIME COMMAND
+          root         1  0.0  0.1 167744 11800 ?    Ss   08:00   0:01 /sbin/init
+          www-data   812  0.3  1.2 215000 49000 ?    S    08:01   0:04 nginx: worker process
+          becario   4321 98.7  0.4  25000 16000 ?    R    09:12 152:33 python3 /home/becario/bucle.py
+          admin     5012  0.0  0.1  10500  5300 pts/0 Ss  11:40   0:00 -bash
+        pista: ps con las opciones aux (o top, que se actualiza en tiempo real).
+        solucion: ps aux
+      - enunciado: "¿Cuál es el **PID** del proceso culpable?"
+        patrones: ['4321']
+        pista: Mira la columna %CPU.
+        solucion: "4321"
+      - enunciado: Pide al proceso que termine **de forma ordenada** (la señal por defecto).
+        patrones: ['(sudo )?kill 4321', '(sudo )?kill -15 4321', '(sudo )?kill -(SIG)?TERM 4321']
+        salida: ""
+        pista: kill sin indicar señal envía SIGTERM (15).
+        solucion: sudo kill 4321
+      - enunciado: Compruebas que **sigue vivo** (lo ignora). Mátalo sin contemplaciones.
+        patrones: ['(sudo )?kill -9 4321', '(sudo )?kill -(SIG)?KILL 4321', '(sudo )?pkill -9 -f bucle\.py']
+        pista: La señal que no se puede ignorar es la 9.
+        solucion: sudo kill -9 4321
+      - enunciado: Verifica que ya no existe el proceso buscándolo **por nombre** (`bucle.py`).
+        patrones: ['pgrep -(f|af|fl|lf) bucle(\.py)?', 'ps aux \| grep bucle(\.py)?', 'pgrep -f "bucle\.py"']
+        salida: ""
+        pista: pgrep -f busca en la línea de comandos completa.
+        solucion: pgrep -f bucle.py
+    cierre: |
+      Orden correcto: **diagnosticar** (`ps aux`, `top`), **SIGTERM** primero
+      (`kill PID`) para que el proceso cierre bien, y solo si no responde
+      **SIGKILL** (`kill -9 PID`).
+
+      En Windows: `tasklist`, `taskkill /PID 4321` y `taskkill /F /PID 4321`.
+      Luego habla con el becario 😉: un bucle infinito en un servidor compartido…
+
+  - slug: web-caida-nginx
+    titulo: La web de la empresa no carga
+    dificultad: 2
+    sistema: linux
+    prompt: "admin@web01:~$"
+    contexto: |
+      **Ticket #1335 · Prioridad crítica 🔥**
+
+      > La web de la empresa da *«No se puede conectar»* desde que reiniciaron
+      > el servidor anoche. — Marketing
+    pasos:
+      - enunciado: Comprueba el estado del servicio `nginx`.
+        patrones: ['(sudo )?systemctl status nginx(\.service)?', '(sudo )?service nginx status']
+        salida: |
+          ○ nginx.service - A high performance web server and a reverse proxy server
+               Loaded: loaded (/lib/systemd/system/nginx.service; disabled; preset: enabled)
+               Active: inactive (dead)
+        pista: systemctl status <servicio>
+        solucion: systemctl status nginx
+      - enunciado: "Está parado (`inactive`) y además `disabled`. Arráncalo **ahora**."
+        patrones: ['sudo systemctl start nginx(\.service)?', 'sudo service nginx start']
+        salida: ""
+        pista: Hace falta sudo. La acción para arrancar es start.
+        solucion: sudo systemctl start nginx
+      - enunciado: Haz que arranque **automáticamente en cada reinicio**, para que no vuelva a pasar.
+        patrones: ['sudo systemctl enable nginx(\.service)?', 'sudo systemctl enable --now nginx(\.service)?']
+        salida: |
+          Synchronizing state of nginx.service with SysV service script with /lib/systemd/systemd-sysv-install.
+          Created symlink /etc/systemd/system/multi-user.target.wants/nginx.service → /lib/systemd/system/nginx.service.
+        pista: Lo contrario de disabled.
+        solucion: sudo systemctl enable nginx
+      - enunciado: Comprueba que está habilitado con la opción que responde solo `enabled` o `disabled`.
+        patrones: ['(sudo )?systemctl is-enabled nginx(\.service)?']
+        salida: enabled
+        solucion: systemctl is-enabled nginx
+      - enunciado: Revisa el **registro** del servicio para ver si hubo errores durante el último arranque.
+        patrones: ['(sudo )?journalctl -u nginx(\.service)?( -b| --since .*| -n \d+| -e| -xe)?', '(sudo )?journalctl -b -u nginx(\.service)?']
+        salida: |
+          dic 19 21:40:12 web01 systemd[1]: Starting nginx.service - A high performance web server...
+          dic 19 21:40:12 web01 systemd[1]: Started nginx.service - A high performance web server.
+        pista: journalctl con la opción de unidad (-u).
+        solucion: journalctl -u nginx
+    cierre: |
+      El clásico: el servicio funcionaba porque alguien lo arrancó a mano
+      (`start`), pero no estaba habilitado (`enable`), así que tras el reinicio
+      no volvió. `sudo systemctl enable --now nginx` hace las dos cosas.
+
+      En Windows el equivalente es poner el servicio en inicio **Automático**:
+      `sc config W3SVC start= auto` y `sc start W3SVC`.
+
+  - slug: instalar-paquete-deb
+    titulo: Instalar un programa que no está en los repositorios
+    dificultad: 2
+    sistema: linux
+    prompt: "ana@pc:~/Descargas$"
+    contexto: |
+      **Ticket #1340 · Prioridad baja**
+
+      > Me he descargado `editorx_3.2.0_amd64.deb` de la web del fabricante
+      > pero no sé instalarlo. ¡Ah! Y quita el `gedit`, que ya no lo uso, con
+      > su configuración. — Ana
+    pasos:
+      - enunciado: Antes de nada, actualiza el índice de paquetes de los repositorios.
+        patrones: ['sudo apt(-get)? update']
+        salida: |
+          Obj:1 http://archive.ubuntu.com/ubuntu noble InRelease
+          Des:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+          Leyendo lista de paquetes... Hecho
+        solucion: sudo apt update
+      - enunciado: Instala el fichero `.deb` descargado con la herramienta de **bajo nivel**.
+        patrones: ['sudo dpkg -i (\./)?editorx_3\.2\.0_amd64\.deb']
+        salida: |
+          Seleccionando el paquete editorx previamente no seleccionado.
+          Desempaquetando editorx (3.2.0) ...
+          dpkg: problemas de dependencias impiden la configuración de editorx:
+           editorx depende de libgtk-4-1; sin embargo:
+            El paquete `libgtk-4-1' no está instalado.
+        pista: dpkg -i fichero.deb
+        solucion: sudo dpkg -i editorx_3.2.0_amd64.deb
+      - enunciado: "Faltan dependencias: dpkg no las resuelve. Pide a apt que **arregle** las dependencias rotas."
+        patrones: ['sudo apt(-get)? (-f install|install -f|--fix-broken install|install --fix-broken)( -y)?']
+        salida: |
+          Corrigiendo dependencias... Listo
+          Se instalarán los siguientes paquetes NUEVOS:
+            libgtk-4-1
+          Configurando editorx (3.2.0) ...
+        pista: apt -f install (fix broken)
+        solucion: sudo apt -f install
+      - enunciado: Desinstala `gedit` **borrando también su configuración**.
+        patrones: ['sudo apt(-get)? purge( -y)? gedit', 'sudo apt(-get)? remove --purge( -y)? gedit']
+        salida: |
+          Los siguientes paquetes se ELIMINARÁN:
+            gedit*
+          Purgando ficheros de configuración de gedit ...
+        pista: remove deja la configuración; hay otra acción que la borra.
+        solucion: sudo apt purge gedit
+      - enunciado: Elimina las dependencias que se instalaron con gedit y ya nadie usa.
+        patrones: ['sudo apt(-get)? autoremove( -y)?', 'sudo apt(-get)? autoremove --purge( -y)?']
+        salida: |
+          Los siguientes paquetes se ELIMINARÁN:
+            gedit-common libgspell-1-2
+        solucion: sudo apt autoremove
+    cierre: |
+      `dpkg -i` instala un `.deb` suelto pero **no resuelve dependencias**;
+      `apt -f install` las arregla. (Hoy también vale `sudo apt install
+      ./editorx_3.2.0_amd64.deb`, que lo hace todo a la vez.)
+
+      `remove` vs `purge`: purge borra también la configuración. `autoremove`
+      limpia las dependencias huérfanas.
+
+  - slug: impresora-windows-servicio
+    titulo: Nadie puede imprimir (Windows)
+    dificultad: 2
+    sistema: cmd
+    prompt: "C:\\Windows\\system32>"
+    contexto: |
+      **Ticket #1352 · Prioridad alta**
+
+      > Desde ayer ningún PC de administración imprime. La cola de impresión
+      > se queda bloqueada. — Administración
+
+      El servicio de cola de impresión de Windows se llama **Spooler**. Abres
+      un `cmd` como administrador.
+    pasos:
+      - enunciado: Consulta el estado del servicio Spooler.
+        patrones: ['sc query spooler', 'sc queryex spooler', 'net start \| findstr /i spooler']
+        salida: |
+          NOMBRE_SERVICIO: Spooler
+                  TIPO               : 110  WIN32_OWN_PROCESS (interactive)
+                  ESTADO             : 1  STOPPED
+        pista: sc query <servicio>
+        solucion: sc query Spooler
+      - enunciado: Arranca el servicio.
+        patrones: ['sc start spooler', 'net start spooler']
+        salida: |
+          NOMBRE_SERVICIO: Spooler
+                  ESTADO             : 2  START_PENDING
+        solucion: sc start Spooler
+      - enunciado: Haz que se inicie **automáticamente** con Windows (cuidado con el espacio tras el `=`).
+        patrones: ['sc config spooler start= auto', 'sc config spooler start= delayed-auto']
+        salida: "[SC] ChangeServiceConfig CORRECTO"
+        pista: "sc config <servicio> start= auto"
+        solucion: sc config Spooler start= auto
+      - enunciado: "Un usuario mandó un documento enorme que se quedó atascado y su proceso `printjob.exe` no responde. Termínalo **a la fuerza** por su nombre."
+        patrones: ['taskkill /f /im printjob\.exe', 'taskkill /im printjob\.exe /f']
+        salida: 'Correcto: se terminó el proceso "printjob.exe" con PID 6620.'
+        pista: taskkill, /IM para el nombre y /F para forzar.
+        solucion: taskkill /F /IM printjob.exe
+    cierre: |
+      En cmd: `sc query`, `sc start`/`stop` y `sc config X start= auto`
+      (¡con espacio tras el `=`!). Procesos: `tasklist` y `taskkill /F /IM`.
+
+      En PowerShell: `Get-Service Spooler`, `Start-Service Spooler`,
+      `Set-Service Spooler -StartupType Automatic` y `Stop-Process -Name printjob -Force`.
+
+  - slug: plan-copias-pyme
+    titulo: Diseña el plan de copias de una pyme
+    dificultad: 2
+    sistema: teoria
+    prompt: "respuesta>"
+    contexto: |
+      **Consultoría · Gestoría López**
+
+      > Tenemos 200 GB de documentos. Trabajamos de lunes a sábado y cada día
+      > cambian unos 2 GB. El domingo la oficina está cerrada. Queremos copias
+      > diarias pero que restaurar sea **rápido y sencillo**. — Gestoría López
+
+      Responde a cada pregunta con una palabra o número.
+    pasos:
+      - enunciado: ¿Qué día harías la copia **completa** semanal?
+        patrones: ['domingo']
+        pista: Cuando nadie trabaja y hay tiempo de sobra.
+        solucion: domingo
+      - enunciado: "De lunes a sábado quieren que restaurar necesite **solo dos copias**. ¿Qué tipo de copia diaria usarías: incremental o diferencial?"
+        patrones: ['diferencial(es)?']
+        pista: Una de las dos acumula todo lo cambiado desde la última completa.
+        solucion: diferencial
+      - enunciado: "Con ese plan, ¿cuántos GB ocupará aproximadamente la copia diferencial del **sábado**?"
+        patrones: ['12 ?(gb)?']
+        pista: Lunes a sábado son 6 días de 2 GB.
+        solucion: "12"
+      - enunciado: "Para cumplir la regla 3-2-1, ¿cuántas copias deben estar **fuera** de la oficina como mínimo?"
+        patrones: ['1', 'una']
+        solucion: "1"
+      - enunciado: "¿Qué comando de Linux usarías para sincronizar la carpeta de documentos con un disco externo copiando solo lo que cambia? (solo el nombre)"
+        patrones: ['rsync']
+        solucion: rsync
+    cierre: |
+      **Completa el domingo + diferenciales de lunes a sábado**: para restaurar
+      el jueves solo necesitas la completa y la diferencial del miércoles. La
+      diferencial crece cada día (2, 4, 6… 12 GB), pero sigue siendo mucho
+      menor que la completa.
+
+      Con incrementales cada copia ocuparía solo 2 GB, pero para restaurar el
+      sábado harían falta **seis** copias además de la completa.
+
+      Y siempre **3-2-1**: una copia fuera (nube o disco que se lleva a casa)
+      y pruebas de restauración periódicas.

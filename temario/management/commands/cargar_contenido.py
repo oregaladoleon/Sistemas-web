@@ -123,8 +123,18 @@ class Command(BaseCommand):
             )
 
         for r in datos.get("retos", []):
+            modo = r.get("modo", "pasos")
+            if modo == "libre":
+                self.validar_libre(r, origen)
             reto = Reto.objects.create(
                 tema=tema,
+                modo=modo,
+                usuario=r.get("usuario", "alumno"),
+                cwd_inicial=r.get("cwd", ""),
+                fs_inicial=r.get("fs", {}),
+                objetivos=r.get("objetivos", []),
+                pistas=r.get("pistas", []),
+                solucion_libre=r.get("solucion", []) if modo == "libre" else [],
                 slug=r["slug"],
                 titulo=r["titulo"],
                 dificultad=r.get("dificultad", 1),
@@ -133,7 +143,7 @@ class Command(BaseCommand):
                 contexto=r["contexto"],
                 cierre=r.get("cierre", ""),
             )
-            for orden, p in enumerate(r["pasos"], start=1):
+            for orden, p in enumerate(r.get("pasos", []), start=1):
                 patrones = p["patrones"]
                 if isinstance(patrones, str):
                     patrones = [patrones]
@@ -153,3 +163,16 @@ class Command(BaseCommand):
                 )
 
         return tema
+
+    def validar_libre(self, r, origen):
+        from retos.objetivos import tipo_de
+
+        if not r.get("objetivos"):
+            raise CommandError(f"{origen}: el reto libre {r['slug']} no tiene objetivos")
+        for o in r["objetivos"]:
+            try:
+                tipo_de(o)
+            except ValueError as e:
+                raise CommandError(f"{origen}: reto {r['slug']}: {e}")
+            if "descripcion" not in o:
+                raise CommandError(f"{origen}: reto {r['slug']}: objetivo sin descripcion")

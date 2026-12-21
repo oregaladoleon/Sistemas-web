@@ -1,0 +1,470 @@
+# =====================================================================
+# Tema 6 · Sistemas operativos en red
+# Fuente: apuntes del módulo (SO en red, grupos de trabajo y dominios,
+# redes en VirtualBox, seguridad y malware, prácticas de configuración de
+# red, SSH y seguridad del servidor). Redactado con palabras propias.
+# =====================================================================
+tema:
+  numero: 6
+  slug: so-en-red
+  titulo: Sistemas operativos en red
+  resumen: |
+    Sistemas operativos de servidor, grupos de trabajo frente a dominios,
+    recursos compartidos, modos de red de las máquinas virtuales, IP
+    estática, acceso remoto con SSH y seguridad básica de un servidor.
+
+secciones:
+  - slug: so-red
+    titulo: Sistemas operativos en red
+    contenido: |
+      Un **sistema operativo en red** permite compartir recursos (ficheros,
+      impresoras, aplicaciones) y gestionar de forma centralizada usuarios y
+      equipos. Ejemplos: **Windows Server**, distribuciones **GNU/Linux de
+      servidor** (Ubuntu Server, Debian, RHEL), FreeBSD.
+
+      | Escritorio | Servidor |
+      |---|---|
+      | Pensado para un usuario delante | Pensado para dar servicio a muchos clientes |
+      | Entorno gráfico | Normalmente **sin entorno gráfico** (menos consumo, menos superficie de ataque) |
+      | IP dinámica | **IP estática** |
+      | Se apaga a diario | Funciona 24/7 en un **CPD**, administrado en remoto |
+
+      ### Servidores típicos
+      Ficheros (Samba/SMB, NFS), impresión, web (Apache, Nginx), bases de
+      datos, correo, DNS, DHCP, FTP/SFTP, directorio (Active Directory, LDAP).
+
+  - slug: grupo-dominio
+    titulo: Grupo de trabajo frente a dominio
+    contenido: |
+      | | **Grupo de trabajo** | **Dominio** |
+      |---|---|---|
+      | Modelo | P2P: todos los equipos son iguales | Cliente-servidor |
+      | Cuentas | **Locales** en cada equipo | **Centralizadas** en el controlador de dominio |
+      | Administración | Equipo por equipo | Desde un único punto (políticas de grupo, GPO) |
+      | Tamaño | Pocos equipos (hasta ~20) | De decenas a miles |
+      | Ejemplo | `WORKGROUP` en una casa | Instituto, empresa |
+
+      **Active Directory (AD)** es el servicio de directorio de Windows Server:
+      guarda usuarios, grupos, equipos y políticas en una base de datos
+      jerárquica (dominios, **unidades organizativas** —OU—, objetos). El
+      servidor que lo aloja es el **controlador de dominio (DC)**. Usa
+      **LDAP** para las consultas, **Kerberos** para la autenticación y
+      **DNS** para localizar los servicios.
+
+      En Linux, **Samba** permite compartir carpetas con Windows (protocolo
+      **SMB/CIFS**) e incluso actuar como controlador de dominio compatible
+      con AD; **OpenLDAP** ofrece un directorio LDAP.
+
+      ### Permisos de recursos compartidos (Windows)
+      Un recurso compartido tiene **dos capas** de permisos: los del
+      **recurso compartido** (red) y los **NTFS** (disco). Se aplica el
+      **más restrictivo** de los dos.
+
+  - slug: redes-virtuales
+    titulo: Modos de red en VirtualBox
+    contenido: |
+      | Modo | La VM ve… | Desde el anfitrión llego a la VM | Entre VMs | Uso típico |
+      |---|---|---|---|---|
+      | **NAT** | Internet a través del anfitrión | No (salvo redirección de puertos) | No | Navegar, actualizar |
+      | **Red NAT** | Internet + otras VMs de esa red | No (salvo redirección) | Sí | Laboratorio con salida a Internet |
+      | **Adaptador puente** | La red física real, con IP propia | Sí | Sí | La VM como un equipo más de la LAN |
+      | **Red interna** | Solo otras VMs de la misma red interna | No | Sí | Laboratorios aislados |
+      | **Solo anfitrión** | El anfitrión y otras VMs de esa red | Sí | Sí | Pruebas de servidor sin exponerlo |
+
+      ```mermaid
+      flowchart LR
+        subgraph Anfitrion[Equipo anfitrión]
+          VM1[VM en NAT] -->|10.0.2.15| NAT((NAT de VirtualBox))
+          VM2[VM en puente]
+        end
+        NAT --> R[Router de casa]
+        VM2 -->|192.168.1.50| R
+        R --> I((Internet))
+      ```
+
+      Para que otros equipos de la clase lleguen a tu servidor virtual,
+      necesitas **adaptador puente** (o NAT con redirección de puertos).
+
+  - slug: ip-estatica
+    titulo: Configurar una IP estática
+    contenido: |
+      Un servidor necesita una **IP fija** para que los clientes sepan
+      dónde encontrarlo. En Ubuntu se configura con **Netplan**, en ficheros
+      YAML de `/etc/netplan/`:
+
+      ```yaml
+      network:
+        version: 2
+        ethernets:
+          enp0s3:
+            dhcp4: false
+            addresses: [192.168.1.50/24]
+            routes:
+              - to: default
+                via: 192.168.1.1
+            nameservers:
+              addresses: [1.1.1.1, 8.8.8.8]
+      ```
+
+      `sudo netplan try` (prueba y deshace si pierdes la conexión) y
+      `sudo netplan apply`. ⚠️ En YAML la **indentación** es obligatoria y con
+      espacios, nunca tabuladores.
+
+      Otros ficheros útiles: `/etc/hostname` (nombre del equipo, o
+      `hostnamectl set-hostname`), `/etc/hosts` (resolución local de nombres).
+
+      En Windows: Panel de control → Centro de redes → Propiedades del
+      adaptador → IPv4, o
+      `netsh interface ip set address "Ethernet" static 192.168.1.50 255.255.255.0 192.168.1.1`.
+
+  - slug: acceso-remoto
+    titulo: Acceso remoto con SSH
+    contenido: |
+      **SSH** (puerto 22) abre una terminal **cifrada** en un equipo remoto.
+      Sustituye a Telnet, que enviaba todo (incluidas las contraseñas) en
+      texto plano. En el servidor se instala `openssh-server`; en Windows 10/11
+      el cliente `ssh` ya viene incluido.
+
+      | Acción | Comando |
+      |---|---|
+      | Conectar | `ssh usuario@192.168.1.50` (`-p 2222` si cambia el puerto) |
+      | Ejecutar un comando y salir | `ssh usuario@host 'df -h'` |
+      | Copiar ficheros | `scp fichero usuario@host:/ruta/`, `scp -r` directorios |
+      | Transferencia interactiva | `sftp usuario@host` |
+      | Generar claves | `ssh-keygen -t ed25519` |
+      | Instalar la clave pública en el servidor | `ssh-copy-id usuario@host` |
+
+      ### Autenticación con clave pública
+      ```mermaid
+      sequenceDiagram
+        participant C as Cliente (clave privada)
+        participant S as Servidor (~/.ssh/authorized_keys)
+        C->>S: Quiero entrar como ana
+        S->>C: Reto cifrado con tu clave pública
+        C->>S: Respuesta firmada con la clave privada
+        S-->>C: Acceso concedido (sin contraseña)
+      ```
+      La **clave privada** (`~/.ssh/id_ed25519`) **nunca sale de tu equipo**;
+      la **pública** (`.pub`) se copia a `~/.ssh/authorized_keys` del servidor.
+
+      Configuración del servidor en `/etc/ssh/sshd_config`. Medidas típicas:
+      `PermitRootLogin no`, `PasswordAuthentication no` (solo claves),
+      cambiar el puerto, `AllowUsers ana luis`. Tras cambiarla:
+      `sudo systemctl restart ssh`.
+
+      Otros: **RDP** (escritorio remoto de Windows, puerto 3389), **VNC**,
+      herramientas como AnyDesk o RustDesk.
+
+  - slug: seguridad
+    titulo: Seguridad básica y malware
+    contenido: |
+      ### Principios
+      - **Menos es más**: quitar paquetes, servicios, usuarios y puertos que
+        no se usan (menos superficie de ataque).
+      - **Mínimo privilegio**: cada usuario o servicio, solo los permisos
+        que necesita. Nada de trabajar como root.
+      - **Actualizar** siempre (`sudo apt update && sudo apt upgrade`,
+        actualizaciones desatendidas con `unattended-upgrades`).
+      - **Contraseñas** largas y únicas; mejor aún, **claves SSH** y **2FA**.
+      - **Copias de seguridad** (regla 3-2-1) y **registros** revisados.
+
+      ### Cortafuegos en Ubuntu: UFW
+      ```bash
+      sudo ufw default deny incoming
+      sudo ufw default allow outgoing
+      sudo ufw allow 22/tcp          # o: sudo ufw allow OpenSSH
+      sudo ufw allow 80,443/tcp
+      sudo ufw enable
+      sudo ufw status numbered
+      ```
+      ⚠️ Permite SSH **antes** de activar el cortafuegos si estás conectado en
+      remoto, o te quedarás fuera.
+
+      **fail2ban** bloquea las IP que fallan muchas veces al iniciar sesión.
+      **nmap** audita qué puertos tiene abiertos un equipo (`nmap 192.168.1.50`,
+      `nmap -sV` detecta versiones). Usa nmap **solo en equipos propios o con
+      permiso**.
+
+      ### Tipos de malware
+      | Tipo | Qué hace |
+      |---|---|
+      | **Virus** | Se adjunta a ficheros y se propaga al ejecutarlos |
+      | **Gusano** | Se propaga solo por la red, sin intervención |
+      | **Troyano** | Parece legítimo pero abre una puerta trasera |
+      | **Ransomware** | Cifra los datos y pide un rescate |
+      | **Spyware / keylogger** | Espía la actividad o captura lo que tecleas |
+      | **Adware** | Muestra publicidad no deseada |
+      | **Rootkit** | Se oculta en el sistema con privilegios máximos |
+      | **Botnet** | Red de equipos infectados controlados a distancia (para DDoS, spam) |
+
+      Ataques de ingeniería social: **phishing** (correo falso), *smishing*
+      (SMS), *vishing* (llamada). La mejor defensa: desconfiar, comprobar el
+      remitente y no introducir credenciales desde enlaces.
+
+conceptos:
+  - {termino: SO en red, seccion: so-red, definicion: "Sistema operativo que permite compartir recursos y gestionar usuarios y equipos de forma centralizada."}
+  - {termino: CPD, seccion: so-red, definicion: "Centro de Procesamiento de Datos: sala acondicionada (refrigeración, SAI, seguridad) donde están los servidores."}
+  - {termino: Samba, seccion: so-red, definicion: "Software libre que implementa SMB/CIFS para compartir ficheros e impresoras con Windows desde Linux."}
+  - {termino: NFS, seccion: so-red, definicion: "Protocolo para compartir directorios por red entre sistemas Unix/Linux."}
+  - {termino: Grupo de trabajo, seccion: grupo-dominio, definicion: "Red P2P en la que cada equipo gestiona sus propias cuentas locales. Para pocas máquinas."}
+  - {termino: Dominio, seccion: grupo-dominio, definicion: "Red cliente-servidor con cuentas y políticas centralizadas en un controlador de dominio."}
+  - {termino: Active Directory, seccion: grupo-dominio, definicion: "Servicio de directorio de Windows Server: usuarios, grupos, equipos y políticas en una estructura jerárquica."}
+  - {termino: Controlador de dominio, seccion: grupo-dominio, definicion: "Servidor que aloja Active Directory y autentica a los usuarios del dominio."}
+  - {termino: LDAP, seccion: grupo-dominio, definicion: "Protocolo para consultar y modificar servicios de directorio (AD, OpenLDAP). Puerto 389."}
+  - {termino: GPO, seccion: grupo-dominio, definicion: "Directiva de grupo: configuración que se aplica automáticamente a usuarios y equipos del dominio."}
+  - {termino: Unidad organizativa (OU), seccion: grupo-dominio, definicion: "Contenedor de AD para organizar objetos (por departamentos) y aplicarles directivas."}
+  - {termino: Red NAT (VirtualBox), seccion: redes-virtuales, definicion: "La VM sale a Internet a través del anfitrión, pero desde fuera no se llega a ella sin redirigir puertos."}
+  - {termino: Adaptador puente, seccion: redes-virtuales, definicion: "La VM se conecta a la red física como un equipo más, con su propia IP del router."}
+  - {termino: Red interna (VirtualBox), seccion: redes-virtuales, definicion: "Red aislada solo entre las VMs que comparten el mismo nombre de red interna."}
+  - {termino: Solo anfitrión, seccion: redes-virtuales, definicion: "Red privada entre el anfitrión y las VMs, sin salida a Internet."}
+  - {termino: Netplan, seccion: ip-estatica, definicion: "Herramienta de Ubuntu para configurar la red con ficheros YAML en /etc/netplan/."}
+  - {termino: /etc/hosts, seccion: ip-estatica, definicion: "Fichero de resolución local de nombres: se consulta antes que el DNS."}
+  - {termino: SSH, seccion: acceso-remoto, definicion: "Protocolo de acceso remoto cifrado (puerto 22). Sustituye a Telnet."}
+  - {termino: Clave pública / privada, seccion: acceso-remoto, definicion: "Par de claves: la pública se instala en el servidor (authorized_keys); la privada no sale nunca de tu equipo."}
+  - {termino: authorized_keys, seccion: acceso-remoto, definicion: "Fichero ~/.ssh/authorized_keys del servidor con las claves públicas autorizadas para entrar."}
+  - {termino: sshd_config, seccion: acceso-remoto, definicion: "Fichero de configuración del servidor SSH (/etc/ssh/sshd_config)."}
+  - {termino: scp, seccion: acceso-remoto, definicion: "Copia ficheros por SSH: scp origen usuario@host:destino."}
+  - {termino: RDP, seccion: acceso-remoto, definicion: "Protocolo de escritorio remoto de Windows, puerto 3389."}
+  - {termino: Mínimo privilegio, seccion: seguridad, definicion: "Cada usuario o proceso debe tener solo los permisos imprescindibles."}
+  - {termino: UFW, seccion: seguridad, definicion: "Uncomplicated Firewall: interfaz sencilla del cortafuegos de Ubuntu."}
+  - {termino: fail2ban, seccion: seguridad, definicion: "Bloquea temporalmente las IP con demasiados intentos de acceso fallidos."}
+  - {termino: nmap, seccion: seguridad, definicion: "Escáner de red para descubrir equipos, puertos abiertos y servicios. Solo en redes propias o con permiso."}
+  - {termino: Ransomware, seccion: seguridad, definicion: "Malware que cifra los datos y pide un rescate. Defensa: copias de seguridad desconectadas."}
+  - {termino: Troyano, seccion: seguridad, definicion: "Programa aparentemente legítimo que instala una puerta trasera."}
+  - {termino: Gusano, seccion: seguridad, definicion: "Malware que se propaga solo por la red aprovechando vulnerabilidades."}
+  - {termino: Phishing, seccion: seguridad, definicion: "Engaño (normalmente por correo) para robar credenciales haciéndose pasar por una entidad de confianza."}
+
+comandos:
+  - {sistema: linux, seccion: ip-estatica, nombre: netplan, descripcion: "Aplica la configuración de red de /etc/netplan/*.yaml. `try` la prueba con vuelta atrás automática.", sintaxis: "sudo netplan try | apply", ejemplo: "sudo nano /etc/netplan/50-cloud-init.yaml\nsudo netplan try\nsudo netplan apply"}
+  - {sistema: linux, seccion: ip-estatica, nombre: hostnamectl, descripcion: "Muestra o cambia el nombre del equipo.", sintaxis: "sudo hostnamectl set-hostname nombre", ejemplo: "sudo hostnamectl set-hostname srv-web01"}
+  - {sistema: linux, seccion: acceso-remoto, nombre: ssh, descripcion: "Conexión remota cifrada.", sintaxis: "ssh [-p puerto] usuario@host [comando]", ejemplo: "ssh ana@192.168.1.50\nssh -p 2222 ana@srv.ejemplo.es 'uptime'"}
+  - {sistema: linux, seccion: acceso-remoto, nombre: ssh-keygen / ssh-copy-id, descripcion: "Generan un par de claves y copian la pública al servidor.", sintaxis: "ssh-keygen -t ed25519 | ssh-copy-id usuario@host", ejemplo: "ssh-keygen -t ed25519 -C \"ana@portatil\"\nssh-copy-id ana@192.168.1.50"}
+  - {sistema: linux, seccion: acceso-remoto, nombre: scp / sftp, descripcion: "Copian ficheros por SSH.", sintaxis: "scp [-r] origen usuario@host:destino", ejemplo: "scp informe.pdf ana@srv:/home/ana/\nscp -r ana@srv:/var/www/html ./copia_web"}
+  - {sistema: linux, seccion: seguridad, nombre: ufw, descripcion: "Cortafuegos sencillo de Ubuntu.", sintaxis: "sudo ufw allow|deny|delete|enable|disable|status", ejemplo: "sudo ufw allow OpenSSH\nsudo ufw allow 80,443/tcp\nsudo ufw enable\nsudo ufw status numbered\nsudo ufw delete 3"}
+  - {sistema: linux, seccion: seguridad, nombre: nmap, descripcion: "Escanea puertos y servicios. `-F` rápido, `-p` puertos, `-sV` versiones. Solo en equipos propios o autorizados.", sintaxis: "nmap [-F] [-p puertos] [-sV] destino", ejemplo: "nmap 192.168.1.50\nnmap -p 22,80,443 -sV 192.168.1.50"}
+  - {sistema: linux, seccion: so-red, nombre: smbclient / mount -t cifs, descripcion: "Acceden a carpetas compartidas de Windows o Samba.", sintaxis: "smbclient //servidor/recurso -U usuario", ejemplo: "smbclient -L //192.168.1.20 -U ana\nsudo mount -t cifs //192.168.1.20/datos /mnt/datos -o username=ana"}
+  - {sistema: cmd, seccion: so-red, nombre: net share / net use, descripcion: "Comparten carpetas y conectan unidades de red en Windows.", sintaxis: "net share nombre=ruta | net use Z: \\\\servidor\\recurso", ejemplo: "net share Datos=C:\\Datos /grant:Todos,READ\nnet use Z: \\\\SRV01\\Datos /persistent:yes"}
+  - {sistema: cmd, seccion: ip-estatica, nombre: netsh, descripcion: "Configura la red desde cmd (IP estática, DNS, cortafuegos).", sintaxis: "netsh interface ip set address \"Ethernet\" static IP MÁSCARA GATEWAY", ejemplo: "netsh interface ip set address \"Ethernet\" static 192.168.1.50 255.255.255.0 192.168.1.1\nnetsh interface ip set dns \"Ethernet\" static 1.1.1.1\nnetsh interface ip set address \"Ethernet\" dhcp"}
+
+preguntas:
+  - enunciado: ¿Por qué un servidor suele instalarse sin entorno gráfico?
+    opciones: [Consume menos recursos y reduce la superficie de ataque, Porque no se puede instalar, Porque es obligatorio por ley, Para que vaya más lento]
+    correcta: 0
+  - enunciado: ¿Qué diferencia principal hay entre un grupo de trabajo y un dominio?
+    opciones: [En el dominio las cuentas están centralizadas, En el grupo de trabajo hay un servidor central, El dominio no necesita red, No hay diferencia]
+    correcta: 0
+  - enunciado: ¿Cómo se llama el servidor que aloja Active Directory?
+    opciones: [Controlador de dominio, Servidor DHCP, Servidor proxy, Workgroup master]
+    correcta: 0
+  - enunciado: ¿Qué protocolo usa Windows para compartir carpetas e impresoras?
+    opciones: [SMB, NFS, FTP, SSH]
+    correcta: 0
+  - enunciado: Una carpeta compartida tiene «Control total» en permisos de recurso y «Lectura» en NTFS. ¿Qué permiso tiene el usuario por red?
+    opciones: [Lectura, Control total, Ninguno, Modificar]
+    correcta: 0
+  - enunciado: Quieres que los compañeros de clase accedan a tu servidor web en una VM. ¿Qué modo de red usas?
+    opciones: [Adaptador puente, Red interna, NAT sin redirección, Sin red]
+    correcta: 0
+  - enunciado: ¿Qué modo de VirtualBox crea una red aislada solo entre máquinas virtuales?
+    opciones: [Red interna, Adaptador puente, NAT, Solo anfitrión]
+    correcta: 0
+  - enunciado: ¿En qué directorio están los ficheros de Netplan?
+    opciones: [/etc/netplan/, /etc/network/, /var/netplan/, /etc/sysconfig/]
+    correcta: 0
+  - enunciado: ¿Qué comando de Netplan prueba la configuración y la deshace si pierdes la conexión?
+    opciones: [sudo netplan try, sudo netplan apply, sudo netplan test, sudo netplan check]
+    correcta: 0
+  - enunciado: ¿Por qué SSH sustituyó a Telnet?
+    opciones: [Porque cifra la comunicación, Porque es más rápido, Porque usa el puerto 23, Porque no necesita usuario]
+    correcta: 0
+  - enunciado: Con autenticación por claves, ¿qué se copia al servidor?
+    opciones: [La clave pública, La clave privada, Las dos, La contraseña cifrada]
+    correcta: 0
+  - enunciado: ¿Qué directiva de sshd_config impide entrar directamente como root?
+    opciones: [PermitRootLogin no, PasswordAuthentication no, AllowUsers root, RootLogin disable]
+    correcta: 0
+  - enunciado: Estás conectado por SSH y vas a activar UFW. ¿Qué haces primero?
+    opciones: [sudo ufw allow OpenSSH, sudo ufw enable, sudo ufw default deny outgoing, sudo ufw reset]
+    correcta: 0
+  - enunciado: ¿Qué malware cifra tus ficheros y pide un rescate?
+    opciones: [Ransomware, Adware, Gusano, Spyware]
+    correcta: 0
+  - enunciado: ¿Qué malware se propaga solo por la red sin intervención del usuario?
+    opciones: [Gusano, Troyano, Virus, Adware]
+    correcta: 0
+  - enunciado: ¿Qué herramienta bloquea las IP que fallan muchas veces al iniciar sesión por SSH?
+    opciones: [fail2ban, nmap, ufw status, scp]
+    correcta: 0
+
+retos:
+  - slug: servidor-ip-estatica
+    titulo: El servidor cambia de IP cada vez que se reinicia
+    dificultad: 2
+    sistema: linux
+    prompt: "admin@srv-web:~$"
+    contexto: |
+      **Ticket #1501 · Prioridad alta**
+
+      > Los alumnos no encuentran el servidor web de prácticas: cada vez que se
+      > reinicia tiene una IP distinta. Ponedle la **192.168.1.50/24**, puerta
+      > de enlace **192.168.1.1** y DNS **1.1.1.1**. — Profesor
+    pasos:
+      - enunciado: Lista los ficheros de configuración de Netplan.
+        patrones: ['ls( -l| -la)? /etc/netplan/?']
+        salida: 50-cloud-init.yaml
+        solucion: ls /etc/netplan
+      - enunciado: Haz una **copia de seguridad** del fichero en tu home antes de tocarlo (no en el mismo directorio, Netplan leería todos los .yaml).
+        patrones: ['(sudo )?cp /etc/netplan/50-cloud-init\.yaml (~|/home/admin)/?(50-cloud-init\.yaml(\.bak|\.orig|\.copia)?)?']
+        pista: cp origen ~/
+        solucion: sudo cp /etc/netplan/50-cloud-init.yaml ~/
+      - enunciado: "En el fichero, ¿qué valor le pones a `dhcp4`?"
+        patrones: ['false', 'no']
+        solucion: "false"
+      - enunciado: "¿Cómo escribes la línea de la dirección con su máscara en formato CIDR? (`addresses: [...]`)"
+        patrones: ['addresses: ?\[ ?"?192\.168\.1\.50/24"? ?\]']
+        solucion: "addresses: [192.168.1.50/24]"
+      - enunciado: Prueba la configuración de forma segura (con vuelta atrás automática).
+        patrones: ['sudo netplan try']
+        salida: |
+          Do you want to keep these settings?
+          Press ENTER before the timeout to accept the new configuration
+          Changes will revert in 120 seconds
+          Configuration accepted.
+        solucion: sudo netplan try
+      - enunciado: Comprueba que la interfaz tiene la nueva IP.
+        patrones: ['ip a(ddr)?( show)?( enp0s3)?', 'ip -4 a', 'ifconfig( enp0s3)?', 'hostname -I']
+        salida: |
+          2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500
+              inet 192.168.1.50/24 brd 192.168.1.255 scope global enp0s3
+        solucion: ip a
+    cierre: |
+      Fichero final de Netplan:
+
+      ```yaml
+      network:
+        version: 2
+        ethernets:
+          enp0s3:
+            dhcp4: false
+            addresses: [192.168.1.50/24]
+            routes:
+              - to: default
+                via: 192.168.1.1
+            nameservers:
+              addresses: [1.1.1.1]
+      ```
+
+      Buenas prácticas: **copia de seguridad** antes de tocar configuración,
+      `netplan try` en vez de `apply` cuando estás en remoto, y elegir una IP
+      **fuera del rango del DHCP** del router para evitar conflictos.
+
+  - slug: ssh-con-claves
+    titulo: Entrar al servidor sin contraseña (y más seguro)
+    dificultad: 2
+    sistema: linux
+    prompt: "ana@portatil:~$"
+    contexto: |
+      **Tarea · Seguridad del servidor de prácticas**
+
+      > Queremos que el acceso al servidor `192.168.1.50` sea **solo con
+      > claves SSH**, sin contraseñas, y que nadie pueda entrar como root. Tu
+      > usuario en el servidor es `ana`. — Profesor
+    pasos:
+      - enunciado: Genera en tu portátil un par de claves de tipo **ed25519**.
+        patrones: ['ssh-keygen -t ed25519( -C "?[^"]*"?)?( -f \S+)?']
+        salida: |
+          Generating public/private ed25519 key pair.
+          Your identification has been saved in /home/ana/.ssh/id_ed25519
+          Your public key has been saved in /home/ana/.ssh/id_ed25519.pub
+        pista: ssh-keygen -t tipo
+        solucion: ssh-keygen -t ed25519
+      - enunciado: "¿Qué fichero **nunca** debes compartir ni copiar al servidor? (ruta con ~)"
+        patrones: ['~/\.ssh/id_ed25519', '/home/ana/\.ssh/id_ed25519', 'id_ed25519']
+        solucion: ~/.ssh/id_ed25519
+      - enunciado: Copia tu clave pública al servidor con la herramienta pensada para ello.
+        patrones: ['ssh-copy-id( -i ~/\.ssh/id_ed25519\.pub)? ana@192\.168\.1\.50']
+        salida: |
+          Number of key(s) added: 1
+          Now try logging into the machine, with: "ssh 'ana@192.168.1.50'"
+        solucion: ssh-copy-id ana@192.168.1.50
+      - enunciado: Conéctate al servidor (ya no debería pedir contraseña).
+        patrones: ['ssh ana@192\.168\.1\.50']
+        salida: |
+          Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-49-generic x86_64)
+          ana@srv-web:~$
+        solucion: ssh ana@192.168.1.50
+      - enunciado: "En `/etc/ssh/sshd_config`, ¿qué línea **desactiva el acceso con contraseña**?"
+        patrones: ['PasswordAuthentication no']
+        solucion: PasswordAuthentication no
+      - enunciado: ¿Y qué línea impide entrar como root?
+        patrones: ['PermitRootLogin no']
+        solucion: PermitRootLogin no
+      - enunciado: Reinicia el servicio SSH para aplicar los cambios.
+        patrones: ['sudo systemctl restart ssh(d)?(\.service)?', 'sudo service ssh(d)? restart', 'sudo systemctl reload ssh(d)?']
+        salida: ""
+        solucion: sudo systemctl restart ssh
+    cierre: |
+      Ahora solo entra quien tenga una **clave privada autorizada**: adiós a
+      los ataques de fuerza bruta contra contraseñas.
+
+      ⚠️ **Antes de cerrar la sesión**, abre otra terminal y comprueba que
+      puedes entrar con la clave. Si te equivocas en `sshd_config` y cierras,
+      te quedas fuera del servidor (en una VM, tocaría entrar por la consola).
+
+  - slug: cortafuegos-ufw
+    titulo: Cerrar todo menos la web y SSH
+    dificultad: 2
+    sistema: linux
+    prompt: "ana@srv-web:~$"
+    contexto: |
+      **Ticket #1520 · Auditoría de seguridad**
+
+      > Un `nmap` desde la red del instituto muestra abiertos los puertos
+      > 21, 22, 80, 443 y 3306 del servidor web. Solo deberían verse **SSH y
+      > la web (HTTP y HTTPS)**. — Responsable de seguridad
+
+      Estás conectado al servidor **por SSH**.
+    pasos:
+      - enunciado: Comprueba el estado del cortafuegos.
+        patrones: ['sudo ufw status( verbose| numbered)?']
+        salida: "Estado: inactivo"
+        solucion: sudo ufw status
+      - enunciado: Establece la política por defecto de **denegar** las conexiones entrantes.
+        patrones: ['sudo ufw default deny( incoming)?']
+        salida: "La política predeterminada entrante cambió a «deny»"
+        solucion: sudo ufw default deny incoming
+      - enunciado: Antes de activarlo, permite **SSH** (si no, te quedas fuera).
+        patrones: ['sudo ufw allow (22(/tcp)?|ssh|OpenSSH)']
+        salida: "Regla añadida"
+        solucion: sudo ufw allow OpenSSH
+      - enunciado: Permite **HTTP y HTTPS** (en uno o dos comandos; aquí, en uno).
+        patrones: ['sudo ufw allow (80,443/tcp|"Nginx Full"|"Apache Full"|proto tcp to any port 80,443)']
+        salida: "Regla añadida"
+        pista: "Varios puertos se separan con comas: 80,443/tcp"
+        solucion: sudo ufw allow 80,443/tcp
+      - enunciado: Activa el cortafuegos.
+        patrones: ['sudo ufw enable']
+        salida: |
+          El cortafuegos está activo y habilitado en el arranque del sistema
+        solucion: sudo ufw enable
+      - enunciado: Muestra las reglas **numeradas**.
+        patrones: ['sudo ufw status numbered']
+        salida: |
+          Estado: activo
+               Hasta                      Acción      Desde
+               -----                      ------      -----
+          [ 1] OpenSSH                    ALLOW IN    Anywhere
+          [ 2] 80,443/tcp                 ALLOW IN    Anywhere
+        solucion: sudo ufw status numbered
+      - enunciado: "Además, el puerto 21 era de un servidor FTP (`vsftpd`) que nadie usa. ¿Qué es mejor: solo bloquearlo con el firewall o **desinstalarlo**? (bloquear/desinstalar)"
+        patrones: ['desinstalar(lo)?.*']
+        solucion: desinstalar
+    cierre: |
+      Política **denegar por defecto** + permitir solo lo necesario. Y
+      recuerda el principio de **«menos es más»**: lo mejor es que un servicio
+      que no se usa ni siquiera esté instalado (`sudo apt purge vsftpd`), y que
+      MySQL escuche solo en `127.0.0.1` si la base de datos está en el mismo
+      servidor.
+
+      Compruébalo desde otro equipo con `nmap -p 21,22,80,443,3306 IP`: ahora
+      solo deberían aparecer 22, 80 y 443.

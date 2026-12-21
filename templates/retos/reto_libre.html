@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load markdown_extras static %}
+{% block titulo %}{{ reto.titulo }}{% endblock %}
+{% block contenido %}
+<p class="meta"><a href="{% url 'retos:lista' %}">← Retos</a> · Tema {{ reto.tema.numero }} · {{ reto.get_dificultad_display }} · Modo libre</p>
+<h1>🎫 {{ reto.titulo }}</h1>
+<div class="ticket prosa">{{ reto.contexto|markdown }}</div>
+
+<div class="reto-libre" id="reto-libre"
+     data-url-terminal="{% url 'retos:terminal' reto.slug %}"
+     data-url-pista="{% url 'retos:pista' reto.slug %}"
+     data-url-completar="{% url 'retos:completar' reto.slug %}">
+  {% csrf_token %}
+  <div class="reto-libre-terminal">
+    <div class="terminal" id="terminal" aria-live="polite">
+      <div class="linea-salida">Terminal simulada. Escribe <code>help</code> para ver los comandos disponibles. Tab autocompleta, ↑/↓ recorre el historial.</div>
+      {% for c in shell.historial|slice:"-20:" %}<div class="linea-entrada"><span class="prompt">›</span> {{ c }}</div>{% endfor %}
+    </div>
+    <form class="terminal-entrada" id="terminal-form">
+      <label class="prompt" for="terminal-input" id="terminal-prompt">{{ shell.prompt }}</label>
+      <input id="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+    </form>
+  </div>
+
+  <aside class="objetivos">
+    <h2>Objetivos</h2>
+    <ul id="lista-objetivos">
+      {% for o in estado %}<li class="{% if o.ok %}ok{% endif %}">{{ o.descripcion }}</li>{% endfor %}
+    </ul>
+    {% if n_pistas %}
+      <button type="button" class="boton secundario" id="boton-pista">💡 Pedir pista</button>
+      <ul class="pistas" id="pistas">{% for p in pistas_vistas %}<li>{{ p }}</li>{% endfor %}</ul>
+      <div id="solucion" hidden><h3>Solución de referencia</h3><pre></pre></div>
+    {% endif %}
+  </aside>
+</div>
+
+<div class="cierre prosa" id="cierre" {% if not completado %}hidden{% endif %}>
+  <h2>✅ ¡Incidencia resuelta!</h2>
+  <div id="cierre-texto">{% if completado %}{{ reto.cierre|markdown }}{% endif %}</div>
+</div>
+<p class="acciones"><a class="boton secundario" href="?reiniciar=1">↺ Reiniciar reto (vuelve al estado inicial)</a></p>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/terminal-libre.js' %}"></script>{% endblock %}
