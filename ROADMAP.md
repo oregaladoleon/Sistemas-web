@@ -29,9 +29,11 @@ Proyecto para ir haciendo a ratos. Cada fase deja la web funcionando.
 - [x] Generador de ejercicios aleatorios (bases, Ca2, unidades, permisos, RAID, subredes, cron)
 
 ## Fase 3 · Usuarios y progreso
-- [ ] Registro e inicio de sesión (auth de Django)
-- [ ] Progreso guardado en base de datos, rachas y estadísticas
-- [ ] Repaso espaciado de flashcards (algoritmo tipo SM-2)
+- [x] Registro e inicio de sesión (auth de Django), cambio de contraseña y borrado de cuenta
+- [x] Progreso guardado en base de datos (se fusiona con lo hecho sin cuenta), racha y calendario de actividad
+- [x] Repaso espaciado de flashcards (SM-2) con límite de tarjetas nuevas al día
+- [ ] Recuperar contraseña por correo (necesita SMTP en el despliegue)
+- [ ] Limitar intentos de login (p. ej. django-axes) antes de abrir el registro al público
 
 ## Fase 4 · Producción
 - [ ] Despliegue con dominio propio y HTTPS

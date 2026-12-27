@@ -188,3 +188,42 @@ section.pregunta h2 { font-size: 1.05rem; }
 
 /* ===== Practicar ===== */
 .respuesta-practica { font: inherit; font-family: var(--mono); font-size: 1.2rem; padding: .5rem .75rem; width: min(100%, 420px); border: 1px solid var(--borde); border-radius: 6px; background: var(--fondo); color: var(--texto); }
+
+/* ===== Cuentas y progreso ===== */
+.usuario { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+.usuario form { margin: 0; }
+.enlace { background: none; border: 0; padding: 0; font: inherit; color: var(--primario); cursor: pointer; text-decoration: underline; }
+.mensajes { margin-bottom: 1rem; }
+.aviso { padding: .6rem 1rem; border-radius: 8px; border-left: 4px solid var(--primario); background: var(--superficie); }
+.aviso.ok, .aviso.success { border-left-color: var(--ok); }
+.aviso.fallo, .aviso.error { border-left-color: var(--fallo); }
+.formulario-cuenta { max-width: 460px; }
+.campo { display: flex; flex-direction: column; gap: .25rem; margin: 0 0 1rem; }
+.campo input { font: inherit; padding: .5rem .6rem; border: 1px solid var(--borde); border-radius: 6px; background: var(--superficie); color: var(--texto); }
+.campo .error { color: var(--fallo); }
+.campo ul { margin: .25rem 0; padding-left: 1.2rem; font-size: .85rem; color: var(--suave); }
+.boton.peligro { background: var(--fallo); border-color: var(--fallo); color: #fff; }
+.boton.secundario.peligro { background: transparent; color: var(--fallo); }
+
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.cifra { display: flex; flex-direction: column; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: .8rem 1rem; }
+.cifra .valor { font-size: 1.6rem; font-weight: 700; }
+.calendario { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 14px); gap: 3px; width: max-content; max-width: 100%; overflow-x: auto; }
+.calendario .dia { width: 14px; height: 14px; border-radius: 3px; background: var(--borde); }
+.calendario .dia.activo { background: var(--ok); }
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th, .tabla td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--borde); }
+
+.tarjeta-repaso { max-width: 680px; background: var(--superficie); border: 2px solid var(--borde); border-radius: 16px; padding: 1.25rem 1.5rem; }
+.tarjeta-repaso h2 { font-size: 1.5rem; margin: .25rem 0 1rem; }
+.respuesta summary { list-style: none; display: inline-block; }
+.respuesta summary::-webkit-details-marker { display: none; }
+.respuesta[open] summary { display: none; }
+.respuesta .definicion { border-top: 1px solid var(--borde); padding-top: .75rem; }
+.botones-repaso { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.botones-repaso .boton { display: flex; flex-direction: column; align-items: center; }
+.botones-repaso small { font-weight: 400; font-size: .75rem; opacity: .85; }
+.botones-repaso .calidad-1 { background: var(--fallo); border-color: var(--fallo); color: #fff; }
+.botones-repaso .calidad-3 { background: #b45309; border-color: #b45309; color: #fff; }
+.botones-repaso .calidad-5 { background: var(--ok); border-color: var(--ok); color: #fff; }
+@media (max-width: 520px) { .botones-repaso { grid-template-columns: repeat(2, 1fr); } }

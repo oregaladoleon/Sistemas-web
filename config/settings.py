@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "quiz",
     "retos",
     "practicar",
+    "cuentas",
 ]
 
 MIDDLEWARE = [
@@ -57,6 +58,8 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    # Guarda en la BD el progreso de la sesión de los usuarios registrados
+    "cuentas.middleware.ProgresoMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
@@ -95,6 +98,12 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
+
+# --- Cuentas ---------------------------------------------------------------
+LOGIN_URL = "cuentas:entrar"
+LOGIN_REDIRECT_URL = "cuentas:perfil"
+# Las sesiones duran 4 semanas (por defecto son 2)
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 28
 
 # --- Idioma y zona horaria --------------------------------------------------
 LANGUAGE_CODE = "es-es"

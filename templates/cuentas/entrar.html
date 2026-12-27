@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar{% endblock %}
+{% block contenido %}
+<div class="formulario-cuenta">
+  <h1>Entrar</h1>
+  <form method="post">{% csrf_token %}
+    {% include "cuentas/_formulario.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="boton" type="submit">Entrar</button>
+  </form>
+  <p class="meta">¿No tienes cuenta? <a href="{% url 'cuentas:registro' %}">Regístrate</a>: es gratis y solo pide usuario y contraseña.</p>
+</div>
+{% endblock %}

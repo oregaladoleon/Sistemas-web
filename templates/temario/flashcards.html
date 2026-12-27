@@ -2,6 +2,7 @@
 {% block titulo %}Flashcards{% endblock %}
 {% block contenido %}
 <h1>Flashcards</h1>
+<p class="aviso">{% if user.is_authenticated %}¿Quieres que te las pregunte justo antes de que se te olviden? Prueba el <a href="{% url 'cuentas:repaso' %}{% if tema_slug %}?tema={{ tema_slug }}{% endif %}">repaso espaciado</a>.{% else %}<a href="{% url 'cuentas:registro' %}">Crea una cuenta</a> para usar el repaso espaciado: la web recuerda qué tarjetas te sabes y te pregunta cada una justo antes de que se te olvide.{% endif %}</p>
 <form class="filtros">
   <label>Tema
     <select name="tema" onchange="this.form.submit()">

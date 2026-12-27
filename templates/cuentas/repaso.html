@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}Repaso espaciado{% endblock %}
+{% block contenido %}
+<h1>🧠 Repaso espaciado</h1>
+<form class="filtros">
+  <label>Tema
+    <select name="tema" onchange="this.form.submit()">
+      <option value="">Todos</option>
+      {% for t in temas_menu %}<option value="{{ t.slug }}"{% if t.slug == tema_slug %} selected{% endif %}>{{ t.numero }}. {{ t.titulo }}</option>{% endfor %}
+    </select>
+  </label>
+  <p class="meta">Pendientes: <strong>{{ pendientes }}</strong> · Nuevas hoy: <strong>{{ nuevas }}</strong> · Vistas: {{ aprendidas }}/{{ total }}</p>
+</form>
+
+{% if tarjeta %}
+<article class="tarjeta-repaso">
+  <p class="meta">Tema {{ tarjeta.tema.numero }}{% if es_nueva %} · <span class="etiqueta">nueva</span>{% endif %}</p>
+  <h2>{{ tarjeta.termino }}</h2>
+  <details class="respuesta">
+    <summary class="boton secundario">Mostrar la definición</summary>
+    <div class="definicion">{{ definicion }}</div>
+    <p class="meta">¿Qué tal te la sabías?</p>
+    <form method="post" class="botones-repaso">{% csrf_token %}
+      <input type="hidden" name="clave" value="{{ clave }}">
+      {% for b in botones %}
+        <button class="boton calidad-{{ b.calidad }}" name="calidad" value="{{ b.calidad }}" title="{{ b.ayuda }}">
+          {{ b.texto }}<small>{% if b.dias == 1 %}mañana{% else %}en {{ b.dias }} días{% endif %}</small>
+        </button>
+      {% endfor %}
+    </form>
+  </details>
+</article>
+<details class="bloque">
+  <summary>¿Cómo funciona?</summary>
+  <p>Usa el algoritmo SM-2: cada tarjeta vuelve justo antes de que se te olvide. Si la fallas, vuelve mañana; si la aciertas, el intervalo crece (1 día, 6 días, unas dos semanas…). Cada día entran como mucho unas pocas tarjetas nuevas para no saturarte.</p>
+</details>
+{% else %}
+<div class="aviso ok">
+  <p><strong>¡Has terminado por hoy!</strong> {% if proxima %}Tu próximo repaso es el {{ proxima|date:"l j \d\e F" }}.{% endif %}</p>
+  <p>Mientras tanto puedes <a href="{% url 'temario:flashcards' %}{% if tema_slug %}?tema={{ tema_slug }}{% endif %}">hojear las flashcards</a> o <a href="{% url 'practicar:lista' %}">practicar</a>.</p>
+</div>
+{% endif %}
+{% endblock %}

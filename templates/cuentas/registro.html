@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block contenido %}
+<div class="formulario-cuenta">
+  <h1>Crear cuenta</h1>
+  <p>Con una cuenta tu progreso (retos, notas de los tests, ejercicios y flashcards) se guarda y lo tienes en cualquier dispositivo. Lo que ya hayas hecho sin cuenta se conserva.</p>
+  <p class="aviso">No pedimos correo electrónico. A cambio, si olvidas la contraseña no se puede recuperar: apúntala bien.</p>
+  <form method="post">{% csrf_token %}
+    {% include "cuentas/_formulario.html" %}
+    <button class="boton" type="submit">Crear cuenta</button>
+  </form>
+  <p class="meta">¿Ya tienes cuenta? <a href="{% url 'cuentas:entrar' %}">Entra</a></p>
+</div>
+{% endblock %}

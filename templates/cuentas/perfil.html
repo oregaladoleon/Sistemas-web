@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block titulo %}Mi progreso{% endblock %}
+{% block contenido %}
+<h1>Mi progreso</h1>
+<p class="meta">Hola, {{ user.username }}.</p>
+
+<div class="cifras">
+  <div class="cifra"><span class="valor">🔥 {{ racha }}</span><span class="meta">día{{ racha|pluralize }} seguido{{ racha|pluralize }}</span></div>
+  <div class="cifra"><span class="valor">{{ dias_totales }}</span><span class="meta">días estudiando</span></div>
+  <div class="cifra"><span class="valor">{{ completados|length }}/{{ total_retos }}</span><span class="meta">retos resueltos</span></div>
+  <div class="cifra"><span class="valor">{{ tarjetas_hoy }}</span><span class="meta">tarjetas para hoy</span></div>
+</div>
+
+<section class="seccion">
+  <h2>Actividad (12 semanas)</h2>
+  <div class="calendario" role="img" aria-label="Días con actividad en las últimas 12 semanas">
+    {% for d in calendario %}<span class="dia{% if d.activo %} activo{% endif %}" title="{{ d.fecha|date:'D j M' }}{% if d.activo %} · estudiaste{% endif %}"></span>{% endfor %}
+  </div>
+</section>
+
+<section class="seccion">
+  <h2>Repaso espaciado</h2>
+  <p>Has visto {{ tarjetas_vistas }} tarjeta{{ tarjetas_vistas|pluralize }}. {% if tarjetas_hoy %}Te toca repasar {{ tarjetas_hoy }} hoy.{% else %}Hoy no tienes repasos pendientes.{% endif %}</p>
+  <a class="boton" href="{% url 'cuentas:repaso' %}">Repasar ahora</a>
+</section>
+
+<section class="seccion">
+  <h2>Retos</h2>
+  {% if empezados %}<p><strong>A medias:</strong> {% for r in empezados %}<a href="{% url 'retos:reto' r.slug %}">{{ r.titulo }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  {% if completados %}<p><strong>Resueltos:</strong> {% for r in completados %}<a href="{% url 'retos:reto' r.slug %}">{{ r.titulo }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+  {% elif not empezados %}<p>Aún no has hecho ningún reto. <a href="{% url 'retos:lista' %}">Empieza por uno</a>.</p>{% endif %}
+</section>
+
+<section class="seccion">
+  <h2>Mejores notas en los tests</h2>
+  <table class="tabla">
+    <thead><tr><th>Tema</th><th>Nota</th><th></th></tr></thead>
+    <tbody>
+    {% for t, nota in notas %}
+      <tr><td>{{ t.numero }}. {{ t.titulo }}</td><td>{% if nota is not None %}<strong>{{ nota }}</strong>{% else %}—{% endif %}</td><td><a href="{% url 'quiz:test' t.slug %}">Hacer test</a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="seccion">
+  <h2>Practicar</h2>
+  {% if practicar %}
+  <table class="tabla">
+    <thead><tr><th>Ejercicio</th><th>Aciertos</th><th>%</th><th>Racha</th></tr></thead>
+    <tbody>
+    {% for p in practicar %}
+      <tr><td><a href="{% url 'practicar:ejercicio' p.slug %}">{{ p.titulo }}</a></td><td>{{ p.aciertos }}/{{ p.intentos }}</td><td>{{ p.pct }} %</td><td>{{ p.racha }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>Todavía no has hecho ejercicios. <a href="{% url 'practicar:lista' %}">Ir a Practicar</a>.</p>{% endif %}
+</section>
+
+<section class="seccion">
+  <h2>Cuenta</h2>
+  <p class="acciones">
+    <a class="boton secundario" href="{% url 'cuentas:contrasena' %}">Cambiar contraseña</a>
+    <a class="boton secundario peligro" href="{% url 'cuentas:borrar' %}">Borrar mi cuenta</a>
+  </p>
+</section>
+{% endblock %}

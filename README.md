@@ -28,7 +28,9 @@ Abre http://127.0.0.1:8000. Tests: `python manage.py test tests`.
 | `config/` | Ajustes y URLs del proyecto |
 | `temario/` | Temas, secciones, conceptos (glosario y flashcards) y comandos |
 | `quiz/` | Tests tipo test con corrección y mejor nota en la sesión |
-| `retos/` | Incidencias simuladas: la validación de comandos se hace en el servidor (`/retos/<slug>/paso/<n>/`, JSON) |
+| `retos/` | Incidencias simuladas: modo «pasos» (regex en el servidor) y modo «libre» con una mini-bash sobre un sistema de ficheros virtual (`shell.py`, `vfs.py`) |
+| `practicar/` | Ejercicios aleatorios infinitos (bases, Ca2, permisos, RAID, subredes, cron) |
+| `cuentas/` | Registro, progreso en la base de datos (se sincroniza con la sesión mediante un middleware) y repaso espaciado SM-2 |
 | `contenido/` | **Todo el contenido de estudio**, un YAML por tema |
 | `templates/`, `static/` | Frontend: HTML, CSS (tema claro/oscuro) y JS |
 | `tests/` | Tests, incluido uno que comprueba que cada solución de reto pasa su propia validación |

@@ -22,6 +22,14 @@
     <form class="buscador" action="{% url 'temario:buscar' %}" role="search">
       <input type="search" name="q" placeholder="Buscar…" value="{{ q|default:'' }}" aria-label="Buscar">
     </form>
+    <div class="usuario">
+      {% if user.is_authenticated %}
+        <a href="{% url 'cuentas:perfil' %}" title="Mi progreso">👤 {{ user.username }}</a>
+        <form method="post" action="{% url 'cuentas:salir' %}">{% csrf_token %}<button type="submit" class="enlace">Salir</button></form>
+      {% else %}
+        <a href="{% url 'cuentas:entrar' %}">Entrar</a>
+      {% endif %}
+    </div>
     <button class="boton-tema" type="button" id="boton-tema" aria-label="Cambiar tema claro/oscuro">🌓</button>
   </header>
 
@@ -37,6 +45,7 @@
       </ul>
     </aside>
     <main class="principal">
+      {% if messages %}<div class="mensajes">{% for m in messages %}<p class="aviso {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}</div>{% endif %}
       {% block contenido %}{% endblock %}
     </main>
   </div>
