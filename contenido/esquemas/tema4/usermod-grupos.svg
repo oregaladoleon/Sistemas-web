@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <rect class="marco" x="10" y="14" width="190" height="270" rx="12"/>
+  <text class="b" x="105" y="38">Antes</text>
+  <rect class="ve" x="28" y="52" width="154" height="44" rx="8"/>
+  <text class="b" x="105" y="70">ana</text>
+  <text class="s" x="105" y="88">primario</text>
+  <rect class="az" x="28" y="112" width="154" height="38" rx="8"/>
+  <text class="b" x="105" y="136">sudo</text>
+  <rect class="az" x="28" y="158" width="154" height="38" rx="8"/>
+  <text class="b" x="105" y="182">audio</text>
+  <text class="s" x="105" y="230">Dos grupos</text>
+  <text class="s" x="105" y="248">secundarios</text>
+  <rect class="marco" x="232" y="14" width="152" height="270" rx="12"/>
+  <text class="m b" x="308" y="38">-aG lp</text>
+  <rect class="ve" x="242" y="52" width="132" height="44" rx="8"/>
+  <text class="b" x="308" y="70">ana</text>
+  <text class="s" x="308" y="88">primario</text>
+  <rect class="az" x="242" y="112" width="132" height="38" rx="8"/>
+  <text class="b" x="308" y="136">sudo</text>
+  <rect class="az" x="242" y="158" width="132" height="38" rx="8"/>
+  <text class="b" x="308" y="182">audio</text>
+  <rect class="am" x="242" y="204" width="132" height="38" rx="8"/>
+  <text class="b" x="308" y="228">lp</text>
+  <text class="s" x="308" y="270">Añade</text>
+  <rect class="marco" x="396" y="14" width="152" height="270" rx="12"/>
+  <text class="m b" x="472" y="38">-G lp</text>
+  <rect class="ve" x="406" y="52" width="132" height="44" rx="8"/>
+  <text class="b" x="472" y="70">ana</text>
+  <text class="s" x="472" y="88">primario</text>
+  <rect class="am" x="406" y="112" width="132" height="38" rx="8"/>
+  <text class="b" x="472" y="136">lp</text>
+  <text class="b" x="472" y="270">¡Pierde los otros!</text>
+  <rect class="marco" x="560" y="14" width="152" height="270" rx="12"/>
+  <text class="m b" x="636" y="38">-g lp</text>
+  <rect class="am" x="570" y="52" width="132" height="44" rx="8"/>
+  <text class="b" x="636" y="70">lp</text>
+  <text class="s" x="636" y="88">primario</text>
+  <rect class="az" x="570" y="112" width="132" height="38" rx="8"/>
+  <text class="b" x="636" y="136">sudo</text>
+  <rect class="az" x="570" y="158" width="132" height="38" rx="8"/>
+  <text class="b" x="636" y="182">audio</text>
+  <text class="s" x="636" y="270">Cambia el primario</text>
+</svg>

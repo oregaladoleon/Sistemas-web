@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-chipset" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="170" y="20">Antes: dos puentes</text>
+  <text class="b" x="545" y="20">Ahora: un solo chip</text>
+  <line class="lin tenue" x1="357" y1="10" x2="357" y2="320"/>
+  <rect class="az" x="115" y="34" width="110" height="44" rx="8"/>
+  <text class="b" x="170" y="61">CPU</text>
+  <line class="lin" x1="170" y1="80" x2="170" y2="108" marker-start="url(#p-chipset)" marker-end="url(#p-chipset)"/>
+  <rect class="ro" x="95" y="112" width="150" height="46" rx="8"/>
+  <text class="b" x="170" y="140">Puente norte</text>
+  <line class="lin" x1="170" y1="160" x2="170" y2="198" marker-start="url(#p-chipset)" marker-end="url(#p-chipset)"/>
+  <rect class="am" x="95" y="202" width="150" height="46" rx="8"/>
+  <text class="b" x="170" y="230">Puente sur</text>
+  <rect class="ve" x="5" y="112" width="62" height="46" rx="8"/>
+  <text class="b" x="36" y="140">RAM</text>
+  <line class="lin" x1="70" y1="135" x2="92" y2="135" marker-start="url(#p-chipset)" marker-end="url(#p-chipset)"/>
+  <rect class="mo" x="273" y="112" width="76" height="46" rx="8"/>
+  <text class="b" x="311" y="140">Gráfica</text>
+  <line class="lin" x1="248" y1="135" x2="270" y2="135" marker-start="url(#p-chipset)" marker-end="url(#p-chipset)"/>
+  <line class="lin" x1="170" y1="250" x2="170" y2="278" marker-start="url(#p-chipset)" marker-end="url(#p-chipset)"/>
+  <rect class="gr" x="35" y="282" width="270" height="40" rx="8"/>
+  <text class="b" x="170" y="307">Discos, USB, sonido, red</text>
+  <rect class="az" x="460" y="34" width="170" height="112" rx="8"/>
+  <text class="b" x="545" y="58">CPU</text>
+  <rect class="ro" x="474" y="70" width="142" height="62" rx="8"/>
+  <text class="s2" x="545" y="96">controlador de RAM</text>
+  <text class="s2" x="545" y="115">y líneas PCIe</text>
+  <rect class="ve" x="372" y="78" width="62" height="46" rx="8"/>
+  <text class="b" x="403" y="106">RAM</text>
+  <line class="lin" x1="437" y1="101" x2="471" y2="101" marker-start="url(#p-chipset)" marker-end="url(#p-chipset)"/>
+  <rect class="mo" x="650" y="78" width="66" height="46" rx="8"/>
+  <text class="b" x="683" y="106">Gráfica</text>
+  <line class="lin" x1="619" y1="101" x2="647" y2="101" marker-start="url(#p-chipset)" marker-end="url(#p-chipset)"/>
+  <line class="lin" x1="545" y1="150" x2="545" y2="198" marker-start="url(#p-chipset)" marker-end="url(#p-chipset)"/>
+  <rect class="am" x="470" y="202" width="150" height="46" rx="8"/>
+  <text class="b" x="545" y="230">Chipset</text>
+  <line class="lin" x1="545" y1="250" x2="545" y2="278" marker-start="url(#p-chipset)" marker-end="url(#p-chipset)"/>
+  <rect class="gr" x="410" y="282" width="270" height="40" rx="8"/>
+  <text class="b" x="545" y="307">Discos, USB, sonido, red</text>
+</svg>

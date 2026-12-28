@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" text-anchor="middle">
+  <rect class="agujero" x="20" y="45" width="130" height="50" rx="3"/>
+  <rect class="pin" x="30" y="53" width="110" height="16" rx="1"/>
+  <text class="b" x="85" y="130">Tipo A</text>
+  <text class="s" x="85" y="150">el de siempre</text>
+  <path class="agujero" d="M190 40L200 28H250L260 40V108H190Z"/>
+  <rect class="pin" x="208" y="52" width="34" height="38" rx="2"/>
+  <text class="b" x="225" y="130">Tipo B</text>
+  <text class="s" x="225" y="150">impresoras</text>
+  <path class="agujero" d="M310 56H390V72L380 84H320L310 72Z"/>
+  <rect class="pin" x="324" y="64" width="52" height="7" rx="1"/>
+  <text class="b" x="350" y="130">Micro-B</text>
+  <text class="s" x="350" y="150">móviles antiguos</text>
+  <path class="agujero" d="M448 48H522V66L514 72V88H456V72L448 66Z"/>
+  <rect class="pin" x="460" y="60" width="50" height="10" rx="1"/>
+  <text class="b" x="485" y="130">Mini-B</text>
+  <text class="s" x="485" y="150">cámaras antiguas</text>
+  <rect class="agujero" x="585" y="54" width="110" height="32" rx="16"/>
+  <rect class="pin" x="604" y="65" width="72" height="10" rx="5"/>
+  <text class="b" x="640" y="130">Tipo C</text>
+  <text class="s" x="640" y="150">reversible</text>
+</svg>

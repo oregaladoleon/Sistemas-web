@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" text-anchor="middle">
+  <rect class="az" x="10" y="34" width="210" height="160" rx="16"/>
+  <text class="b" x="115" y="22">Pública</text>
+  <rect class="gr" x="22" y="52" width="90" height="54" rx="4"/>
+  <text class="s2" x="67" y="84">Empresa A</text>
+  <rect class="gr" x="118" y="52" width="90" height="54" rx="4"/>
+  <text class="s2" x="163" y="84">Empresa B</text>
+  <rect class="ve" x="22" y="114" width="90" height="54" rx="4"/>
+  <text class="s2" x="67" y="146">Tú</text>
+  <rect class="gr" x="118" y="114" width="90" height="54" rx="4"/>
+  <text class="s2" x="163" y="146">Empresa C</text>
+  <rect class="mo" x="255" y="34" width="210" height="160" rx="16"/>
+  <text class="b" x="360" y="22">Privada</text>
+  <rect class="ve" x="285" y="60" width="150" height="108" rx="4"/>
+  <text class="s2" x="360" y="119">Solo tu empresa</text>
+  <rect class="gr" x="500" y="34" width="210" height="160" rx="16"/>
+  <text class="b" x="605" y="22">Híbrida</text>
+  <rect class="mo" x="512" y="60" width="88" height="108" rx="8"/>
+  <text class="b" x="556" y="110">Privada</text>
+  <text class="s" x="556" y="128">lo sensible</text>
+  <rect class="az" x="612" y="60" width="88" height="108" rx="8"/>
+  <text class="b" x="656" y="110">Pública</text>
+  <text class="s" x="656" y="128">el resto</text>
+  <text class="s" x="115" y="216">Barata y elástica</text>
+  <text class="s" x="360" y="216">Más control, más cara</text>
+  <text class="s" x="605" y="216">Lo mejor de cada una</text>
+</svg>

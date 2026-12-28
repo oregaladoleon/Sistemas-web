@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" text-anchor="middle">
+  <defs><marker id="p-comillas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="m b" x="360" y="22">nombre=Ana</text>
+  <rect class="az" x="10" y="44" width="220" height="42" rx="6"/>
+  <text class="m" x="120" y="70">echo &#x27;$nombre&#x27;</text>
+  <line class="lin" x1="120" y1="90" x2="120" y2="116" marker-end="url(#p-comillas)"/>
+  <rect class="gr" x="50" y="120" width="140" height="38" rx="6"/>
+  <text class="m b" x="120" y="144">$nombre</text>
+  <text class="s" x="120" y="184">Simples: tal cual</text>
+  <rect class="ve" x="250" y="44" width="220" height="42" rx="6"/>
+  <text class="m" x="360" y="70">echo &quot;$nombre&quot;</text>
+  <line class="lin" x1="360" y1="90" x2="360" y2="116" marker-end="url(#p-comillas)"/>
+  <rect class="gr" x="290" y="120" width="140" height="38" rx="6"/>
+  <text class="m b" x="360" y="144">Ana</text>
+  <text class="s" x="360" y="184">Dobles: pone el valor</text>
+  <rect class="am" x="490" y="44" width="220" height="42" rx="6"/>
+  <text class="m" x="600" y="70">echo $(whoami)</text>
+  <line class="lin" x1="600" y1="90" x2="600" y2="116" marker-end="url(#p-comillas)"/>
+  <rect class="gr" x="530" y="120" width="140" height="38" rx="6"/>
+  <text class="m b" x="600" y="144">ana</text>
+  <text class="s" x="600" y="184">$( ): ejecuta y pega</text>
+</svg>

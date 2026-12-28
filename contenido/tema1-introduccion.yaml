@@ -3,14 +3,18 @@
 # Fuente: apuntes del módulo (sistema informático, sistemas de numeración,
 # conversiones, unidades, álgebra de Boole, aritmética binaria, enteros
 # y reales en binario). Redactado con palabras propias.
+# Los ejercicios resueltos salen de las hojas escritas a mano por Óscar.
+#
+# Imágenes: ![texto alternativo](esquema:tema1/nombre "Pie de figura")
+# inserta contenido/esquemas/tema1/nombre.svg
 # =====================================================================
 tema:
   numero: 1
   slug: introduccion
   titulo: Introducción al sistema informático
   resumen: |
-    Qué es un sistema informático y cómo está construido un ordenador, y cómo
-    representa la información: sistemas de numeración, unidades, lógica
+    Qué es un sistema informático, qué piezas tiene un ordenador, qué hace el
+    sistema operativo y cómo se representa la información: sistemas de numeración, unidades, lógica
     booleana, aritmética binaria y representación de enteros y reales.
 
     > 🎲 En **Practicar** tienes ejercicios aleatorios e infinitos de
@@ -20,224 +24,2982 @@ secciones:
   - slug: sistema-informatico
     titulo: El sistema informático
     contenido: |
-      Un **sistema informático** es el conjunto de elementos que permiten
-      procesar información: **hardware** (parte física), **software**
-      (programas y datos) y el **componente humano** (usuarios, técnicos,
-      administradores).
+      La palabra **informática** nace de unir *INFORmación* y *autoMÁTICA*: es el conjunto de conocimientos y técnicas que permiten **tratar la información de forma automática** usando ordenadores.
 
-      ### Arquitectura de Von Neumann
-      Casi todos los ordenadores siguen este modelo: los **programas y los
-      datos se guardan en la misma memoria**, y la CPU los va leyendo de uno
-      en uno.
+      Conviene separar dos palabras que solemos mezclar:
 
-      ```mermaid
-      flowchart LR
-        subgraph CPU
-          UC[Unidad de control] --- ALU[Unidad aritmético-lógica] --- REG[Registros]
-        end
-        CPU <--> |Bus de datos, direcciones y control| MEM[(Memoria principal RAM)]
-        CPU <--> ES[Entrada / Salida]
-        ES --- P1[Teclado, ratón]
-        ES --- P2[Pantalla, impresora]
-        ES --- P3[Discos, red]
-      ```
+      - Un **dato** es un símbolo suelto, sin contexto: `38,5`.
+      - La **información** es ese dato cuando ya significa algo: «el paciente tiene 38,5 °C de fiebre».
 
-      | Componente | Función |
+      Un ordenador recibe datos, los procesa siguiendo un programa y devuelve información. Todo lo que veremos en el módulo es, en el fondo, alguna pieza de esa cadena **entrada → proceso → salida**.
+
+      ### Las tres partes de un sistema informático
+
+      Un **sistema** es un conjunto de elementos relacionados entre sí que persiguen un fin común. En un sistema informático esos elementos son de tres tipos, y hacen falta los tres:
+
+      ![Datos que entran, un sistema formado por hardware, software y personas, e información que sale](esquema:tema1/sistema-informatico "Las tres partes trabajan a la vez: si falta una, el sistema deja de cumplir su función.")
+
+      - **Hardware (parte física).** Todo lo que puedes tocar: placas, chips, cables, conectores, periféricos y equipos de red. Aporta la *capacidad* de cálculo y almacenamiento, pero por sí solo no sabe hacer nada.
+      - **Software (parte lógica).** Los programas, los datos con los que trabajan y su documentación. Es lo que le dice al hardware qué hacer en cada momento.
+      - **Componente humano.** Todas las personas que intervienen en la vida del sistema: quien lo diseña, quien lo programa, quien lo instala y administra, y quien lo usa. Suele olvidarse, pero muchas averías reales son en realidad errores de uso, de configuración o de formación.
+
+      > **Para recordarlo:** piensa en un coche. El hardware es la mecánica, el software son las normas y la ruta que sigues, y el componente humano es quien conduce. Con dos de los tres no llegas a ninguna parte.
+
+      ### Tipos de software
+
+      Dentro del software se distinguen tres familias según para qué sirven:
+
+      | Tipo | Para qué sirve | Ejemplos |
+      |---|---|---|
+      | **Software de base (o de sistema)** | Hace que el hardware se pueda usar y da servicio al resto de programas. Su pieza principal es el **sistema operativo**. | Windows, GNU/Linux, macOS, controladores (*drivers*) |
+      | **Software de programación** | Herramientas para crear otros programas. | Editores, compiladores, intérpretes, depuradores (VS Code, `gcc`, Python) |
+      | **Software de aplicación** | Resuelve una tarea concreta del usuario. | Navegador, hoja de cálculo, videojuegos, programa de facturación |
+
+      Fíjate en que se apoyan unos en otros: tu aplicación web está hecha con software de programación, se ejecuta gracias al sistema operativo y este, a su vez, gobierna el hardware.
+
+      ### Cómo se comporta un sistema
+
+      Que sea un «sistema» y no un montón de piezas tiene consecuencias prácticas:
+
+      - **Cada elemento influye en el conjunto.** Un disco lento hace que todo el ordenador parezca lento, aunque la CPU sea excelente.
+      - **La influencia es mutua.** De poco sirve una tarjeta gráfica potente si la fuente de alimentación no puede darle energía.
+      - **Un sistema está hecho de subsistemas.** La red de un instituto es un sistema formado por aulas, que contienen ordenadores, que son a su vez sistemas completos. Por eso, al hablar de «el sistema», hay que aclarar a qué nivel nos referimos.
+      - **El rendimiento depende más del equilibrio que de tener la mejor pieza.** El componente que frena a los demás se llama **cuello de botella**. Mejorar cualquier otra cosa casi no se nota.
+
+      > **Ejemplo de cuello de botella:** un equipo con un buen procesador, 4 GB de RAM y disco mecánico va a tirones al abrir varias pestañas. Cambiar el procesador no lo arregla. Ampliar la RAM y poner un SSD, sí.
+
+      ### Clasificación de los sistemas informáticos
+
+      **Según su uso:**
+
+      - **De uso general.** Sirven para muchas tareas distintas según el programa que ejecutes. Es el caso de tu portátil.
+      - **De uso específico.** Están pensados para una tarea o unas pocas: un robot industrial, un cajero automático, una consola, el ordenador de a bordo de un coche o un router.
+
+      **Según sus prestaciones,** de más a menos potencia:
+
+      ![Escala de supercomputador, mainframe, servidor y microordenador](esquema:tema1/tipos-ordenadores "Al subir en la escala crecen la potencia, el tamaño y el precio, y baja mucho el número de equipos que existen.")
+
+      - **Supercomputador.** Miles de procesadores trabajando en paralelo sobre *un mismo problema* enorme: predicción del tiempo, simulación de moléculas, astrofísica. Lo que se busca es velocidad de cálculo.
+      - **Mainframe o macrocomputadora.** Procesa *muchísimas operaciones pequeñas a la vez* para miles de usuarios, sin pararse nunca. Lo usan bancos, aseguradoras y aerolíneas. Lo que se busca es fiabilidad y volumen de transacciones, no velocidad en un único cálculo.
+      - **Minicomputadora o servidor.** La misma idea a escala de empresa o departamento. Hoy el término *minicomputadora* casi no se usa y hablamos directamente de **servidores**: el de archivos de una oficina o el que aloja una web.
+      - **Microcomputadora.** Los equipos personales: sobremesa, portátiles y, por extensión, tabletas y móviles. Dentro de este grupo, una **estación de trabajo** (*workstation*) es un equipo personal mucho más potente, para edición de vídeo, diseño 3D o ingeniería.
+
+      > **No confundas supercomputador y mainframe.** El primero hace *un* cálculo gigantesco lo antes posible. El segundo atiende *millones* de operaciones sencillas sin fallar.
+
+      ### Un poco de historia
+
+      ![Línea de tiempo desde el ábaco hasta el ordenador personal](esquema:tema1/linea-tiempo "De contar con cuentas a ejecutar programas guardados en memoria.")
+
+      El **ábaco** ya ayudaba a calcular en la Antigüedad, pero todo el trabajo lo hacía la persona. En el siglo XVII aparecen las **calculadoras mecánicas** de engranajes, como la de Schickard (1623) o la de Pascal (1642). Sumaban solas, aunque alguien tenía que introducir cada operación.
+
+      El salto a la automatización llega con **Herman Hollerith**. Su máquina leía **tarjetas perforadas** con electricidad y contaba con un mecanismo, y se usó para el censo de Estados Unidos de 1890. La empresa que surgió de aquel invento pasó a llamarse **IBM** en 1924.
+
+      A mediados de los años cuarenta se construye **ENIAC**, un ordenador electrónico de propósito general, y se publica el diseño de **EDVAC**, que propone guardar el programa en la propia memoria. Esa idea es la **arquitectura de Von Neumann**, que es la que veremos en la sección siguiente y la que seguimos usando.
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Sistema informático = hardware + software + personas, con un fin común.
+      - El software puede ser de base, de programación o de aplicación.
+      - El rendimiento lo marca el equilibrio: manda el cuello de botella.
+      - Por potencia: supercomputador, mainframe, servidor y microordenador.
+      </div>
+
+  - slug: arquitectura
+    titulo: "Arquitectura del ordenador: Von Neumann"
+    contenido: |
+      La **arquitectura** de un ordenador describe qué partes tiene, qué hace cada una y cómo se comunican. No habla de marcas ni de modelos, sino del diseño. Si la entiendes, entiendes cualquier ordenador, desde un móvil a un servidor.
+
+      ### La idea clave: el programa también se guarda en memoria
+
+      En los primeros ordenadores, cambiar de programa significaba recablear la máquina a mano. En 1945 se difundió un documento firmado por **John von Neumann**, basado en el trabajo con Eckert y Mauchly para el EDVAC, con una propuesta que lo cambió todo: **guardar las instrucciones en la misma memoria que los datos**. Así, cambiar de programa es tan sencillo como cargar otra cosa en la memoria.
+
+      De ahí salen los dos rasgos de esta arquitectura:
+
+      1. **Programa almacenado:** instrucciones y datos comparten memoria, y ambos son simples ceros y unos.
+      2. **Ejecución secuencial:** la CPU lee las instrucciones de una en una y en orden, salvo que una instrucción le mande saltar a otro punto.
+
+      ![CPU con unidad de control, ALU y registros, conectada por tres buses a la memoria principal y a la entrada y salida](esquema:tema1/von-neumann "Esquema de Von Neumann. Todo pasa por los buses, que son el camino compartido entre las partes.")
+
+      Un ordenador solo hace tres cosas: **procesar** datos (CPU), **almacenarlos** (memoria) y **transferirlos** (buses y entrada/salida).
+
+      > **El precio de esta idea:** como instrucciones y datos viajan por el mismo camino, la CPU pasa mucho tiempo esperando a la memoria. Se llama *cuello de botella de Von Neumann* y es el motivo de que existan las memorias caché.
+
+      ### La CPU por dentro
+
+      La **CPU** (*Central Processing Unit*) es quien ejecuta los programas. Tiene tres partes:
+
+      - **Unidad de control (UC).** Es la directora de orquesta: no calcula nada. Lee la instrucción de la memoria, la **decodifica** (averigua qué pide) y envía las señales para que los demás actúen en el orden correcto.
+      - **Unidad aritmético-lógica (ALU).** Es la calculadora: hace sumas y restas, comparaciones y operaciones lógicas (AND, OR, NOT…). Solo opera cuando la UC se lo ordena.
+      - **Registros.** Son huecos de memoria diminutos *dentro* de la CPU. Son lo más rápido del ordenador, y existen porque ir a la RAM a por cada dato sería lentísimo.
+
+      Los registros que tienes que conocer:
+
+      | Registro | Qué guarda | Para recordarlo |
+      |---|---|---|
+      | **Contador de programa (PC)** | La *dirección* de la **próxima** instrucción | El dedo que marca por qué línea de la receta vas |
+      | **Registro de instrucción (IR)** | La instrucción que se está ejecutando **ahora** | La línea que estás leyendo |
+      | **Registro de estado** | Bits que describen el último resultado: si fue cero, negativo, si hubo acarreo o desbordamiento | Las notas al margen |
+      | **Acumulador (ACC)** | El resultado de la última operación de la ALU | La pantalla de la calculadora |
+
+      ### El reloj
+
+      Todo lo que ocurre en la CPU va al compás de un **reloj**, un oscilador que emite pulsos regulares. Su **frecuencia** se mide en hercios: 3 GHz son 3.000 millones de pulsos por segundo, de modo que cada ciclo dura un tercio de nanosegundo. Ojo, una instrucción puede necesitar varios ciclos, y una CPU moderna también puede terminar varias instrucciones en un mismo ciclo.
+
+      ### El ciclo de instrucción
+
+      Desde que se enciende hasta que se apaga, la CPU repite el mismo bucle:
+
+      ![Ciclo de cuatro pasos: búsqueda, decodificación, ejecución y guardar resultado](esquema:tema1/ciclo-instruccion "Este bucle se repite miles de millones de veces por segundo.")
+
+      1. **Búsqueda (*fetch*).** La UC mira la dirección que marca el PC, pide a la memoria lo que hay ahí y lo copia en el IR. El PC avanza para apuntar a la siguiente.
+      2. **Decodificación (*decode*).** La UC interpreta los bits: qué operación es y con qué datos.
+      3. **Ejecución (*execute*).** Se traen los datos necesarios y la ALU hace la operación.
+      4. **Almacenamiento (*write back*).** El resultado se guarda en un registro o en la memoria.
+
+      En muchos apuntes estos pasos se agrupan en dos: **ciclo de búsqueda** (el 1) y **ciclo de ejecución** (los demás).
+
+      **Ejemplo paso a paso.** Queremos sumar lo que hay en las direcciones 20 y 21 y guardarlo en la 22. En la memoria tenemos el programa a partir de la dirección 10, y los datos 7 y 5:
+
+      | Dirección | Contenido | Qué hace la CPU | ACC | PC después |
+      |---|---|---|---|---|
+      | 10 | `CARGA 20` | Copia el 7 de la dirección 20 al acumulador | 7 | 11 |
+      | 11 | `SUMA 21` | La ALU suma el 5 de la dirección 21 | 12 | 12 |
+      | 12 | `GUARDA 22` | Escribe el 12 en la dirección 22 | 12 | 13 |
+      | 20, 21 | 7 y 5 | Son los datos | | |
+
+      Programa y datos están en la misma memoria. Lo único que los distingue es que el PC pase por ellos o no.
+
+      ### La memoria principal
+
+      Imagina la memoria como una calle larguísima de buzones numerados. El número del buzón es la **dirección** y lo que hay dentro es el **contenido**. La CPU nunca pide «el dato de la fecha», pide «lo que hay en la dirección 2050».
+
+      ![Celdas de memoria con su dirección y su contenido, y los buses de direcciones, datos y control](esquema:tema1/memoria-celdas "Leer un dato: la dirección va por un bus, la orden por otro y el contenido vuelve por el tercero.")
+
+      Se llama **RAM** (*Random Access Memory*, acceso aleatorio) porque se tarda lo mismo en llegar a cualquier dirección, sin pasar por las anteriores. Es **volátil**: al cortar la corriente, se borra. La **ROM** y las memorias flash, en cambio, conservan su contenido sin corriente, y por eso guardan el firmware.
+
+      ### La jerarquía de memoria
+
+      Lo ideal sería una memoria enorme, rapidísima y barata, pero no existe. La solución es combinar varias en capas:
+
+      ![Pirámide de memorias: registros, caché, RAM, SSD, disco duro y cinta o nube](esquema:tema1/jerarquia-memoria "Los tamaños y tiempos son órdenes de magnitud, para hacerse una idea.")
+
+      Cuanto más arriba, **más rápida, más cara por byte y más pequeña**. Funciona porque los programas tienden a reutilizar los mismos datos y los que están cerca (**principio de localidad**): si guardas lo usado hace poco en la memoria rápida, casi siempre lo encontrarás ahí.
+
+      > **Para hacerte una idea de la escala:** si leer un registro costara 1 segundo, ir a la RAM serían unos 5 minutos, a un SSD unos 4 días, y a un disco duro mecánico cerca de un año.
+
+      ### Los buses
+
+      Un **bus** es un conjunto de líneas compartidas por las que viajan los bits entre los componentes. Se dividen por lo que transportan:
+
+      - **Bus de datos:** la información en sí. Cuantas más líneas, más bits por viaje.
+      - **Bus de direcciones:** *dónde* se quiere leer o escribir. Con *n* líneas se pueden señalar 2ⁿ posiciones: con 32 líneas, 2³² = 4 GiB. Por eso los sistemas de 32 bits se quedaban en 4 GB de RAM.
+      - **Bus de control:** *qué* se quiere hacer (leer, escribir) y *cuándo*. Pone orden para que nadie hable a la vez.
+      - **Líneas de alimentación:** llevan la electricidad con los voltajes que necesita cada componente. Algunos apuntes las llaman bus de alimentación.
+
+      Como el bus es compartido, si dos dispositivos emiten a la vez las señales chocan (**contención**). Para eso está el control: decide quién tiene el turno.
+
+      ### Entrada/salida y periféricos
+
+      La CPU trabaja en nanosegundos y un teclado, a la velocidad de tus dedos. Para que se entiendan, cada dispositivo tiene un **controlador**, un circuito que traduce entre ambos mundos. Cada controlador tiene su propia dirección, de modo que la CPU se dirige a él casi como si fuera memoria.
+
+      Un **periférico** es cualquier dispositivo que no forma parte del núcleo CPU-memoria y que permite comunicarse con el exterior o guardar información:
+
+      ![Periféricos de entrada, de salida, mixtos y de almacenamiento alrededor de la CPU y la memoria](esquema:tema1/perifericos "La flecha indica hacia dónde viaja la información, vista desde el ordenador.")
+
+      > **Truco:** clasifica siempre *desde el punto de vista del ordenador*. Un micrófono mete información en el equipo (entrada) y un altavoz la saca (salida). Una pantalla táctil hace las dos cosas (mixta).
+
+      ### Los niveles de un ordenador
+
+      Cuando haces clic en un botón, no piensas en transistores. Eso es posible porque un ordenador se organiza por **niveles de abstracción**: cada uno usa los servicios del inferior y le oculta los detalles al superior.
+
+      ![Seis niveles, de la lógica digital a las aplicaciones](esquema:tema1/niveles "Cada nivel solo necesita entenderse con el que tiene justo debajo.")
+
+      Una misma acción vista desde arriba hacia abajo: pulsas «Guardar» (nivel 5), el programa ejecuta una línea como `f.write(texto)` (nivel 4), el sistema operativo busca sitio en el disco (nivel 3), todo eso son instrucciones máquina (nivel 2), que se descomponen en microinstrucciones (nivel 1), que abren y cierran puertas lógicas (nivel 0).
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Von Neumann: programas y datos comparten memoria y se ejecutan en secuencia.
+      - La UC dirige, la ALU calcula, los registros guardan lo inmediato.
+      - Ciclo: búsqueda, decodificación, ejecución y almacenamiento.
+      - Buses: datos (qué), direcciones (dónde) y control (qué operación y cuándo).
+      - Jerarquía de memoria: cuanto más cerca de la CPU, más rápida, cara y pequeña.
+      </div>
+
+  - slug: componentes
+    titulo: Componentes de un ordenador
+    contenido: |
+      Hasta ahora hemos visto el diseño sobre el papel. Ahora abrimos la caja y ponemos nombre a las piezas reales.
+
+      ### La placa base
+
+      La **placa base** es el circuito impreso donde se conecta todo lo demás. Lleva los buses grabados en forma de pistas, los zócalos donde encajan las piezas y los conectores al exterior.
+
+      ![Placa base con zócalo de CPU, ranuras de RAM, PCI Express, M.2, chipset, SATA, pila y panel trasero](esquema:tema1/placa-base "Distribución típica de una placa ATX. La posición exacta cambia de un modelo a otro.")
+
+      | N.º | Pieza | Para qué sirve |
+      |---|---|---|
+      | 1 | **Zócalo (*socket*)** | Donde se coloca el procesador. Solo admite los modelos compatibles. |
+      | 2 | **Ranuras DIMM** | Para los módulos de RAM. |
+      | 3 | **PCI Express x16** | Ranura larga, para la tarjeta gráfica. |
+      | 4 | **PCI Express x1** | Ranura corta, para tarjetas de red, sonido, etc. |
+      | 5 | **M.2** | SSD modernos, atornillados sobre la propia placa. |
+      | 6 | **Chipset** | Comunica la CPU con el resto de dispositivos. |
+      | 7 | **SATA** | Discos duros y SSD de 2,5 pulgadas. |
+      | 8 | **Alimentación ATX** | Corriente que llega desde la fuente. |
+      | 9 | **Pila** | Mantiene el reloj y, en muchos equipos, los ajustes de la BIOS con el equipo apagado. |
+      | 10 | **Panel trasero** | USB, red, audio, vídeo… |
+
+      El **factor de forma** es el estándar que fija el tamaño de la placa, dónde van los tornillos y la posición de los conectores. Gracias a él puedes comprar una caja y una placa de marcas distintas y saber que encajarán. Los más comunes son **ATX** (30,5 × 24,4 cm), **microATX** (24,4 × 24,4 cm) y **Mini-ITX** (17 × 17 cm).
+
+      ![Placas ATX, microATX y Mini-ITX dibujadas a escala, una junto a otra](esquema:tema1/factores-forma "A escala. Al reducir la placa se pierden, sobre todo, ranuras de expansión y de memoria.")
+
+      Una caja grande admite placas más pequeñas (en una ATX cabe una microATX), pero no al revés.
+
+      Hay otra pieza que no se ve a simple vista y que hace un trabajo esencial: el **VRM** (*Voltage Regulator Module*), un grupo de componentes alrededor del zócalo. La fuente entrega 12 V y el procesador funciona con poco más de 1 V, así que el VRM baja esa tensión y la mantiene estable. En placas pensadas para procesadores potentes lleva sus propios disipadores.
+
+      ### El chipset: de dos puentes a uno
+
+      El **chipset** es el conjunto de chips que hace de centro de comunicaciones de la placa. En los apuntes clásicos aparece dividido en dos, y es importante saber qué ha cambiado:
+
+      ![Comparación entre el chipset clásico con puente norte y puente sur y el actual, con el puente norte dentro de la CPU](esquema:tema1/chipset "El puente norte no ha desaparecido: sus funciones están ahora dentro del procesador.")
+
+      - **Puente norte (*northbridge*):** conectaba lo rápido, es decir, CPU, RAM y gráfica.
+      - **Puente sur (*southbridge*):** conectaba lo lento, como discos, USB, sonido y red.
+
+      En los equipos actuales el controlador de memoria y las líneas de la gráfica están **dentro de la propia CPU**, porque así las señales recorren menos distancia. En la placa queda un solo chip, heredero del puente sur, que es al que hoy se llama «chipset». Intel lo llama **PCH** (*Platform Controller Hub*), y es el nombre que verás en sus manuales.
+
+      ### El procesador
+
+      Es un chip con miles de millones de transistores protegido por una cápsula. Los principales fabricantes para PC son **Intel** y **AMD**. Al comparar procesadores te encontrarás estas características:
+
+      - **Frecuencia de reloj (GHz).** Ciclos por segundo. Sirve para comparar dentro de la *misma familia*. Entre familias distintas engaña, porque una CPU que haga más trabajo en cada ciclo puede ganar a otra con más GHz.
+      - **Proceso de fabricación (nm).** Nació como medida del tamaño de los transistores. Cuanto más pequeños, más caben, menos consumen y menos calientan. Hoy cifras como «5 nm» son más un nombre comercial de la generación que una medida exacta.
+      - **IPC (*instrucciones por ciclo*).** Cuánto trabajo hace en cada ciclo. El rendimiento depende de los GHz *multiplicados* por el IPC, y por eso los GHz solos no bastan.
+      - **Núcleos.** Cada núcleo es una CPU completa capaz de ejecutar su propio programa. Algunos procesadores mezclan dos tipos: **P-cores**, de rendimiento, para lo exigente, y **E-cores**, de eficiencia, que gastan menos y se ocupan de las tareas de fondo.
+      - **Hilos (*threads*).** Muchos núcleos pueden atender dos tareas a la vez aprovechando las partes que una deja libres. Por eso se anuncian como «8 núcleos / 16 hilos». La técnica se llama **SMT**, e Intel la vende como *Hyper-Threading*. No equivale a tener el doble de núcleos: la mejora suele rondar el 30 % y depende del programa.
+      - **32 o 64 bits.** El tamaño de los registros, es decir, de los números que maneja de una vez, y también de las direcciones de memoria que puede manejar. Un procesador de 64 bits puede ejecutar sistemas de 32, pero no al revés.
+      - **TDP (vatios).** Orienta sobre el calor que hay que evacuar. Sirve para elegir el disipador.
+      - **Memoria caché.** La vemos ahora mismo.
+
+      Como influyen tantas cosas, para comparar dos modelos concretos lo fiable es mirar **pruebas de rendimiento** (*benchmarks*) con programas parecidos a los que vas a usar.
+
+      **¿Por qué hay varios núcleos?** Durante años se mejoraron las CPU subiendo la frecuencia, hasta que el calor lo hizo inviable. Desde entonces la estrategia es poner más núcleos. Eso acelera los programas que saben repartir el trabajo; uno que hace todo en secuencia seguirá usando un solo núcleo.
+
+      ### Leer el nombre de un procesador
+
+      El nombre comercial ya da mucha información. Un ejemplo de cada marca:
+
+      ![Desglose de los nombres Intel Core i5-14400F y AMD Ryzen 7 5700G en gama, generación, modelo y sufijo](esquema:tema1/nombre-cpu "Gama, generación, modelo y sufijo: cuatro datos en un solo nombre.")
+
+      - **Gama:** i3, i5, i7, i9 en Intel y Ryzen 3, 5, 7, 9 en AMD. Solo es comparable dentro de la misma generación: un i5 reciente puede superar a un i7 de hace años.
+      - **Generación:** las primeras cifras. Cuanto más alta, más nueva. Los Intel más recientes han cambiado de nombre (*Core Ultra*) y empiezan a contar de nuevo.
+      - **Sufijo:** en Intel, **F** significa sin gráfica integrada, **K** que se puede subir de frecuencia y **T** bajo consumo. En AMD, **G** indica una gráfica integrada potente y **X** mayor rendimiento.
+
+      > **El error más caro:** comprar un procesador «F» sin tarjeta gráfica dedicada. El equipo se monta, se enciende y no hay imagen.
+
+      ### El zócalo: cómo se une el procesador a la placa
+
+      ![Procesador LGA con contactos planos sobre un zócalo con pines y procesador PGA con pines sobre un zócalo con agujeros](esquema:tema1/zocalos "La diferencia es dónde están los pines, es decir, qué pieza se estropea si se doblan.")
+
+      - **LGA** (*Land Grid Array*): el procesador tiene contactos planos y los **pines están en la placa**. Lo usan Intel (LGA1700, LGA1851) y AMD desde AM5.
+      - **PGA** (*Pin Grid Array*): los **pines están en el procesador** y encajan en agujeros del zócalo. Es el caso de AMD AM4.
+      - **BGA** (*Ball Grid Array*): el chip va **soldado** con bolitas de estaño. Es lo habitual en portátiles, y por eso su procesador no se puede cambiar.
+
+      En los tipos con zócalo la colocación es **ZIF** (*Zero Insertion Force*, fuerza de inserción cero): se levanta una palanca, el procesador se deja caer en su sitio y la palanca lo sujeta. Si hay que apretar, está mal puesto. Un triángulo en una esquina indica la orientación.
+
+      > **Que coincida el zócalo no siempre basta.** Una placa puede necesitar una actualización de la BIOS para reconocer un procesador más nuevo que ella. La lista de procesadores compatibles está en la web del fabricante de la placa.
+
+      ### Subir y bajar la frecuencia
+
+      El fabricante da una frecuencia **base** y otra **turbo**, que el procesador alcanza durante un rato si la temperatura lo permite. Además se puede cambiar a mano:
+
+      - ***Overclocking*:** subirla por encima de lo previsto. Se gana rendimiento a cambio de más consumo, más calor, posible inestabilidad y, muchas veces, perder la garantía.
+      - ***Underclocking*:** bajarla. Se pierde rendimiento y se ahorra energía y calor. Los propios equipos lo hacen solos cuando no hay trabajo.
+
+      ### La memoria caché
+
+      La caché guarda copias de lo que la CPU usa a menudo para no tener que ir a la RAM. Está organizada en niveles:
+
+      ![Procesador de cuatro núcleos con caché L1 y L2 propias, L3 compartida y la RAM fuera del chip](esquema:tema1/nucleos-cache "La CPU busca primero en L1, luego en L2, luego en L3 y solo al final en la RAM.")
+
+      - **L1:** dentro de cada núcleo, la más rápida y la más pequeña (decenas de KB). Suele estar separada en dos mitades, una para instrucciones y otra para datos.
+      - **L2:** algo mayor (de cientos de KB a unos pocos MB) y algo más lenta. Hoy suele ser también propia de cada núcleo.
+      - **L3:** la mayor (decenas de MB) y compartida entre los núcleos.
+
+      Cuando el dato está en la caché se llama **acierto** (*hit*), y cuando hay que ir a buscarlo más lejos, **fallo** (*miss*).
+
+      > **Analogía:** estás cocinando. L1 es lo que tienes en la mano, L2 la encimera, L3 la nevera y la RAM el supermercado. Se cocina rápido porque casi nunca tienes que salir a comprar.
+
+      ### La refrigeración
+
+      Un procesador concentra mucha energía en muy poca superficie. Si se calienta demasiado baja su velocidad para protegerse (***thermal throttling***) y, en el peor de los casos, el equipo se apaga.
+
+      ![Corte lateral: placa, zócalo, procesador, pasta térmica, disipador y ventilador, con el calor subiendo](esquema:tema1/refrigeracion "El calor sube del chip al metal y el ventilador lo expulsa al aire.")
+
+      - **Disipación pasiva:** un bloque de metal (aluminio o cobre) con muchas aletas. Cuanta más superficie en contacto con el aire, más calor suelta.
+      - **Disipación activa:** se añade un ventilador, o un circuito de líquido, que renueva el aire.
+      - **Pasta térmica:** rellena los huecos microscópicos entre el chip y el metal, porque el aire atrapado conduce muy mal el calor.
+
+      ### La memoria RAM
+
+      La RAM se vende en **módulos**: pequeñas tarjetas con chips soldados y una fila de contactos dorados. Los de sobremesa se llaman **DIMM** y los de portátil, más cortos, **SO-DIMM**.
+
+      Los actuales son de tipo **DDR** (*Double Data Rate*), que significa que transfieren datos **dos veces por ciclo** de reloj, al subir y al bajar la señal. Cada generación es más rápida y consume menos, y **no son compatibles entre sí**:
+
+      | Generación | Contactos (DIMM) | Voltaje |
+      |---|---|---|
+      | DDR | 184 | 2,5 V |
+      | DDR2 | 240 | 1,8 V |
+      | DDR3 | 240 | 1,5 V |
+      | DDR4 | 288 | 1,2 V |
+      | DDR5 | 288 | 1,1 V |
+
+      ![Tres módulos de memoria con la muesca en posiciones distintas](esquema:tema1/modulos-ram "La muesca impide insertar un módulo en una ranura de otra generación.")
+
+      **Cómo se lee una etiqueta: «DDR4-3200 CL16, 2 × 8 GB».**
+
+      - **DDR4:** la generación. Tiene que ser la que admite la placa.
+      - **3200:** millones de transferencias por segundo (**MT/s**). A menudo se anuncia como «3200 MHz», pero el reloj real va a la mitad, 1600 MHz, porque hay dos transferencias por ciclo.
+      - **CL16:** la **latencia CAS**, los ciclos que pasan entre pedir un dato y empezar a recibirlo. A igual velocidad, cuanto menor, mejor.
+      - **2 × 8 GB:** un *kit* de dos módulos.
+
+      > **Consejo práctico:** dos módulos iguales colocados en las ranuras que indica el manual activan el **doble canal** (*dual channel*), que duplica el ancho de banda con la memoria. Dos módulos de 8 GB suelen rendir mejor que uno de 16 GB.
+
+      ![Cuatro ranuras A1, A2, B1 y B2 con los módulos colocados en A2 y B2](esquema:tema1/doble-canal "Reparto habitual con dos módulos: uno por canal. Confírmalo siempre en el manual de la placa.")
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Cuánto ancho de banda da una DDR4-3200 con uno y con dos canales?</summary>
+
+      **Paso 1.** Dato de partida: 3200 MT/s son 3200 millones de transferencias por segundo.
+
+      **Paso 2.** Cada transferencia mueve 64 bits, porque ese es el ancho de un canal. 64 ÷ 8 = **8 bytes**.
+
+      **Paso 3.** Multiplico: 3200 × 8 = 25.600 MB/s, es decir, **25,6 GB/s** con un canal.
+
+      **Paso 4.** Con dos canales hay dos caminos a la vez: 25,6 × 2 = **51,2 GB/s**.
+
+      **¿Y qué es ese «PC4-25600» de la etiqueta?** Justo el resultado del paso 3: los MB/s de un módulo.
+
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué responde antes, una DDR4-3200 CL16 o una DDR5-6000 CL30?</summary>
+
+      El CL se mide en ciclos, y los ciclos de cada memoria no duran lo mismo. Hay que pasarlo a tiempo.
+
+      **Paso 1.** Reloj real, la mitad de las MT/s: 1600 MHz y 3000 MHz.
+
+      **Paso 2.** Lo que dura un ciclo es 1 ÷ frecuencia: 1 ÷ 1600 MHz = 0,625 ns, y 1 ÷ 3000 MHz = 0,333 ns.
+
+      **Paso 3.** Multiplico por el CL: 16 × 0,625 = **10 ns** y 30 × 0,333 = **10 ns**.
+
+      **Conclusión.** Tardan lo mismo en *empezar* a responder, aunque CL30 parezca peor. La DDR5 gana porque después entrega casi el doble de datos por segundo.
+
+      </details>
+
+      Dos siglas más que verás al comprar memoria:
+
+      - **ECC** (*Error Correcting Code*): guarda bits extra para detectar y corregir errores. Se usa en servidores, donde un bit cambiado puede arruinar una base de datos, y necesita una placa y un procesador compatibles. La DDR5 corrige errores *dentro* de cada chip, pero eso no sustituye a la ECC completa, que también protege el viaje hasta la CPU.
+      - **XMP** (Intel) y **EXPO** (AMD): perfiles guardados en el módulo con su velocidad máxima probada. Si no los activas en la BIOS, la memoria funciona a una velocidad estándar más baja.
+
+      ### La tarjeta gráfica
+
+      La **tarjeta gráfica** convierte los datos que genera el equipo en la imagen que ves en la pantalla. Sus partes principales son:
+
+      - **GPU:** su procesador. Mientras una CPU tiene unos pocos núcleos muy capaces, una GPU tiene miles de núcleos sencillos que hacen la misma operación sobre muchos datos a la vez. Es perfecta para calcular millones de píxeles y, por la misma razón, para la inteligencia artificial.
+      - **VRAM:** memoria propia para texturas e imágenes.
+      - **Unidades especializadas:** los *shaders* calculan color, luz y geometría; las unidades de textura (TMU) aplican las texturas; y las de salida (ROP) componen la imagen final.
+
+      Una gráfica puede ser **dedicada**, una tarjeta con su GPU y su VRAM, o **integrada**, incluida dentro del procesador. La integrada toma prestada parte de la RAM del equipo: es más barata y consume menos, y de sobra para ofimática, web y vídeo.
+
+      **¿Cuál elegir?** Para ofimática, programación y administración de sistemas basta la integrada. La dedicada compensa en juegos, diseño 3D, edición de vídeo, cálculo científico e IA. Antes de comprarla comprueba cuatro cosas: que **quepa en la caja**, que la fuente tenga **potencia** suficiente, que tenga los **conectores PCIe** que pide y que las **salidas de vídeo** encajen con tus monitores.
+
+      ### Las ranuras de expansión
+
+      Las placas antiguas casi no traían nada: el sonido, la red y el vídeo se añadían con tarjetas. Hoy todo eso va integrado, y las ranuras quedan para lo especial: una gráfica dedicada, una tarjeta WiFi, una segunda tarjeta de red para un servidor o más puertos USB.
+
+      ![Ranuras PCIe x1, x4, x8 y x16, y PCI antigua, con la longitud de cada una y la posición de la muesca](esquema:tema1/ranuras-pcie "Más larga significa más carriles. La muesca de PCIe está siempre a la misma distancia del extremo.")
+
+      El estándar actual es **PCI Express (PCIe)**. El número tras la «x» indica sus **carriles** (*lanes*). Cada carril es un camino independiente, así que x16 mueve 16 veces más datos que x1.
+
+      > **Analogía:** es una autopista. Los carriles de la ranura son los carriles de la carretera, y la versión de PCIe es el límite de velocidad.
+
+      | Versión | Por carril | x4 (SSD) | x16 (gráfica) |
+      |---|---|---|---|
+      | PCIe 3.0 | 1 GB/s | 4 GB/s | 16 GB/s |
+      | PCIe 4.0 | 2 GB/s | 8 GB/s | 32 GB/s |
+      | PCIe 5.0 | 4 GB/s | 16 GB/s | 64 GB/s |
+
+      Son valores aproximados y en cada sentido. Con cada versión se duplican, y ya existen las especificaciones 6.0 y 7.0, por ahora pensadas para centros de datos.
+
+      **Reglas de compatibilidad:**
+
+      - Una tarjeta corta funciona en una ranura más larga: una x1 va bien en una x16.
+      - Una versión nueva y una antigua se entienden, a la velocidad de la más lenta.
+      - Una ranura puede ser larga por fuera y tener menos carriles por dentro. En el manual aparece como «x16 (modo x4)».
+
+      Antes de PCIe existieron **ISA**, **PCI** (con la muesca en el lado contrario) y **AGP**, exclusiva para gráficas. Solo las encontrarás en equipos antiguos.
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - La placa base conecta todo, y su factor de forma garantiza que las piezas encajen.
+      - El puente norte está hoy dentro de la CPU, y el chipset actual hace de puente sur.
+      - Un procesador se valora por el conjunto: frecuencia, núcleos, caché y generación.
+      - En un nombre como i5-14400F están la gama, la generación, el modelo y el sufijo. La F avisa de que no hay gráfica.
+      - LGA: pines en la placa. PGA: pines en el procesador.
+      - Las generaciones DDR no son compatibles entre sí: la muesca cambia de sitio. Dos módulos iguales activan el doble canal.
+      - PCIe: más carriles y versión más alta significan más velocidad, y las tarjetas cortas entran en ranuras largas.
+      </div>
+
+  - slug: puertos
+    titulo: Conectores y puertos
+    contenido: |
+      Un equipo tiene decenas de conectores y casi todos se distinguen por la forma. Los separamos en dos grupos: los de **dentro**, que solo ves con la caja abierta, y los de **fuera**, donde enchufas tus aparatos.
+
+      ### Conectores internos de datos
+
+      | Conector | Qué se conecta | Cómo reconocerlo |
+      |---|---|---|
+      | **SATA** | Discos duros, SSD de 2,5" y unidades de DVD | Pequeño, con forma de **L**. Suelen ir agrupados. |
+      | **M.2** | SSD modernos y algunas tarjetas WiFi | Ranura corta pegada a la placa, con agujeros para un tornillo a varias distancias. |
+      | **USB internos** | Los puertos USB del frontal de la caja | Bloques de pines. El de USB 2.0 tiene 9 y el de USB 3 tiene 19. |
+      | **Audio frontal** | Auriculares y micrófono del frontal | Bloque de 9 pines, normalmente marcado `HD_AUDIO` o `AAFP`. |
+      | **IDE y FDD** | Discos y disqueteras antiguos | Conectores anchos para cable plano. Ya no se fabrican placas con ellos. |
+
+      El estándar **SATA III** llega a 6 Gb/s. Descontando lo que se gasta en el control de la transmisión quedan unos 550 MB/s reales, un techo que como veremos frena a los SSD.
+
+      ### Conectores internos de alimentación
+
+      ![Conectores ATX de 24 pines, EPS de 8, PCIe de 6 más 2, SATA de alimentación y Molex](esquema:tema1/conectores-alimentacion "Cada conector tiene una forma y un número de pines distintos para que no se puedan confundir.")
+
+      - **ATX 20+4 pines:** el grande. Alimenta la placa base. El «+4» se separa para poder usarlo en placas antiguas de 20.
+      - **EPS 4+4 pines:** el del procesador, a 12 V. Es el gran olvidado al montar un equipo: sin él los ventiladores pueden girar, pero no arranca.
+      - **PCIe 6+2 pines:** para gráficas que necesitan más de lo que da la ranura (75 W). Las más potentes usan uno nuevo de 16 pines (12VHPWR o 12V-2x6).
+      - **SATA de alimentación:** plano, de 15 contactos, también en forma de L pero más largo que el de datos. Un disco SATA necesita **dos cables**: datos a la placa y corriente a la fuente.
+      - **Molex:** cuatro pines redondos gruesos. Antiguo, aún sirve para algunos ventiladores y accesorios.
+
+      > **Truco:** el EPS y el PCIe se parecen mucho. El EPS se divide en dos mitades iguales (4+4) y el PCIe en 6+2. No son intercambiables: la polaridad es distinta.
+
+      ### El panel frontal
+
+      Son los cablecillos que vienen de la caja, con los botones y las luces. Se conectan a un bloque de pines pequeño, y es la parte que más dudas genera:
+
+      ![Bloque de nueve pines del panel frontal con los LED de disco y encendido, y los botones de encendido y reinicio](esquema:tema1/panel-frontal "Distribución habitual. Antes de conectar nada, compárala con el dibujo del manual de tu placa.")
+
+      | Cable | Función | ¿Importa la polaridad? |
+      |---|---|---|
+      | **POWER SW** | Botón de encendido | No |
+      | **RESET SW** | Botón de reinicio | No |
+      | **POWER LED** | Luz de encendido | Sí: + y − |
+      | **HDD LED** | Luz de actividad del disco | Sí: + y − |
+
+      **¿Por qué los botones no tienen polaridad y los LED sí?** Un botón solo une dos cables, y da igual en qué orden. Un LED es un diodo y deja pasar la corriente en un único sentido: si lo pones al revés no se estropea nada, simplemente no se enciende.
+
+      En el mismo sitio suele estar el **altavoz interno** (*speaker*), que pita cuando algo falla en el arranque. Repasaremos esos pitidos al montar un equipo.
+
+      ### El panel trasero
+
+      ![Panel trasero con PS/2, USB 2.0, HDMI, DisplayPort, USB 3, USB-C, red RJ-45 y tomas de audio numerados](esquema:tema1/panel-trasero "Un panel trasero típico. Cada placa trae su propia combinación.")
+
+      | N.º | Conector | Para qué | Pista visual |
+      |---|---|---|---|
+      | 1 | **PS/2** | Teclado y ratón antiguos | Redondo: violeta para el teclado y verde para el ratón |
+      | 2 | **USB 2.0** | Teclado, ratón, impresora | Interior negro |
+      | 3 | **HDMI** | Monitor o televisor | Esquinas inferiores en ángulo |
+      | 4 | **DisplayPort** | Monitor | Una sola esquina cortada |
+      | 5 | **USB 3** | Discos externos, memorias rápidas | Interior azul o las letras **SS** |
+      | 6 | **USB-C** | Datos, vídeo y carga | Ovalado y reversible |
+      | 7 | **RJ-45** | Cable de red Ethernet | Cuadrado, con dos luces |
+      | 8 | **Audio (3,5 mm)** | Altavoces, micrófono | **Verde** salida, **rosa** micrófono, **azul** entrada de línea |
+
+      **Otros que puedes encontrar:** *eSATA* (discos externos), *Thunderbolt* (con forma de USB-C y un rayo, muy rápido), *S/PDIF* (audio digital) y *FireWire* (cámaras antiguas). Y en equipos muy viejos: **COM** o puerto serie, **LPT** o paralelo para impresoras y **RJ-11** para el módem telefónico. El puerto serie sigue vivo en un sitio que te interesa: la configuración de routers y switches.
+
+      > **Si tienes gráfica dedicada, enchufa el monitor en ella** y no en la placa. Es una avería clásica de «no me da imagen» o «el juego va fatal».
+
+      ### USB: la forma y la velocidad son cosas distintas
+
+      Aquí está la confusión más común. **Tipo A, B o C es la forma** del conector. **2.0, 3.2 o 4 es la velocidad**. Un cable USB-C puede ir a la velocidad de USB 2.0, y muchos cables de carga lo hacen.
+
+      ![Formas de los conectores USB tipo A, tipo B, micro B, mini B y tipo C](esquema:tema1/formas-usb "Las formas. La velocidad no se puede deducir solo de ellas.")
+
+      | Nombre | Velocidad máxima | Dónde lo ves |
+      |---|---|---|
+      | USB 2.0 | 480 Mb/s | Teclados, ratones, impresoras |
+      | USB 3.2 Gen 1 (antes 3.0) | 5 Gb/s | Memorias y discos externos |
+      | USB 3.2 Gen 2 | 10 Gb/s | SSD externos |
+      | USB 3.2 Gen 2x2 | 20 Gb/s | SSD externos rápidos, solo tipo C |
+      | USB4 | 20 o 40 Gb/s, y hasta 80 la versión 2 | Bases de conexión, pantallas y discos a la vez |
+
+      Los colores ayudan, pero no son obligatorios: blanco para 1.x, negro para 2.0 y azul para 3.x. El rojo o el amarillo suelen indicar que el puerto da corriente con el equipo apagado.
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Cuánto se tarda en copiar 20 GB por USB 2.0 y por USB 3.2 Gen 1?</summary>
+
+      **Paso 1.** Los tamaños van en bytes y las velocidades en bits. Paso el archivo a bits: 20 GB × 8 = 160 Gb.
+
+      **Paso 2.** USB 2.0: 480 Mb/s = 0,48 Gb/s. 160 ÷ 0,48 = 333 s, unos **5 minutos y medio**.
+
+      **Paso 3.** USB 3.2 Gen 1: 160 ÷ 5 = **32 segundos**.
+
+      **Paso 4.** Es el mejor caso posible. En la práctica USB 2.0 se queda en unos 35 MB/s: 20.000 ÷ 35 = 571 s, casi **10 minutos**.
+
+      **Conclusión.** Un disco externo en el puerto negro tarda muchísimo más que en el azul. Mirar el color antes de enchufar merece la pena.
+
+      </details>
+
+      ### Los conectores de vídeo
+
+      ![Forma de los conectores VGA, DVI, HDMI y DisplayPort](esquema:tema1/conectores-video "Aprende a distinguirlos por la forma: es lo primero que mirarás al conectar un monitor o un proyector.")
+
+      | Conector | Señal | ¿Audio? | Detalles |
+      |---|---|---|---|
+      | **VGA** | Analógica | No | 15 pines en 3 filas. Antiguo, sensible a interferencias. Aún aparece en proyectores. |
+      | **DVI** | Digital y/o analógica | No por norma | **DVI-D** solo digital, **DVI-A** solo analógica, **DVI-I** ambas. |
+      | **HDMI** | Digital | Sí | El habitual en televisores y monitores. |
+      | **DisplayPort** | Digital | Sí | Habitual en monitores de PC. Permite encadenar pantallas. |
+
+      La diferencia de fondo es **analógico frente a digital**. En la señal analógica, cualquier interferencia altera un poco la imagen. En la digital solo hay ceros y unos: o llega bien o se corta.
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Un disco SATA lleva dos cables: datos y corriente. Un M.2 no lleva ninguno.
+      - ATX de 24 pines para la placa, EPS para el procesador y PCIe para la gráfica.
+      - En el panel frontal, los LED tienen polaridad y los botones no.
+      - En USB, la letra es la forma y el número es la velocidad.
+      - VGA es analógico y sin audio. HDMI y DisplayPort son digitales y con audio.
+      </div>
+
+  - slug: almacenamiento
+    titulo: "Almacenamiento: HDD y SSD"
+    contenido: |
+      La RAM se vacía al apagar. Para conservar los datos hace falta **almacenamiento**, también llamado memoria secundaria. No los confundas: cuando alguien dice «mi móvil tiene 256 GB de memoria» habla de almacenamiento, no de RAM.
+
+      ### El disco duro (HDD)
+
+      ![Interior de un disco duro con plato, cabezal, brazo, pista y sector](esquema:tema1/disco-duro "El plato gira y el brazo se mueve hasta la pista. Cada acceso obliga a esperar a las dos cosas.")
+
+      Un **HDD** (*Hard Disk Drive*) guarda los datos magnetizando zonas diminutas de unos **platos** que giran. Un **brazo** mueve los **cabezales** sobre ellos sin llegar a tocarlos. Cada círculo es una **pista** y cada trozo de pista, un **sector**.
+
+      Leer un dato exige dos esperas mecánicas, que juntas forman la **latencia**:
+
+      1. **Tiempo de búsqueda:** el brazo se desplaza hasta la pista.
+      2. **Espera de giro:** el plato gira hasta que el sector pasa por debajo.
+
+      Por eso importan las **revoluciones por minuto (rpm)**: 5400 en discos lentos y silenciosos, 7200 en sobremesa y 10.000 o 15.000 en servidores. También por eso le afecta tanto la **fragmentación**: si un archivo está repartido en cien trozos, el brazo tiene que moverse cien veces.
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Cuánto se espera de media por el giro en un disco de 7200 rpm?</summary>
+
+      **Paso 1.** Paso las vueltas por minuto a vueltas por segundo: 7200 ÷ 60 = **120 vueltas/s**.
+
+      **Paso 2.** Lo que dura una vuelta: 1 ÷ 120 = 0,00833 s = **8,33 ms**.
+
+      **Paso 3.** Unas veces el sector acaba de pasar y espero una vuelta entera; otras está a punto de llegar. De media, **media vuelta**: 8,33 ÷ 2 = **4,17 ms**.
+
+      **Paso 4.** Falta la búsqueda del brazo. Con un valor típico de 9 ms, el acceso medio es 9 + 4,17 ≈ **13 ms**.
+
+      **Paso 5.** Entonces caben 1 ÷ 0,013 ≈ **76 accesos aleatorios por segundo**. Un SSD hace decenas de miles. Aquí está la verdadera diferencia, más que en los MB/s.
+
+      **Repítelo con 5400 rpm:** 90 vueltas/s, 11,11 ms por vuelta y 5,56 ms de espera media.
+
+      </details>
+
+      ### La unidad de estado sólido (SSD)
+
+      Un **SSD** (*Solid State Drive*) guarda los datos en chips de memoria **flash NAND**, atrapando carga eléctrica en celdas. No se mueve nada, y de ahí vienen sus ventajas: latencia muchísimo menor, silencio, menos consumo y resistencia a los golpes.
+
+      Su punto débil es que **cada celda aguanta un número limitado de escrituras**. El fabricante lo indica así:
+
+      - **TBW** (*Terabytes Written*): total de terabytes que garantiza poder escribir.
+      - **DWPD** (*Drive Writes Per Day*): cuántas veces al día puedes escribir el disco *entero* durante la garantía.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Un SSD de 1 TB tiene 600 TBW y 5 años de garantía. ¿Cuánto dura y cuál es su DWPD?</summary>
+
+      **Paso 1.** Supongo un uso normal tirando a alto: 50 GB escritos al día.
+
+      **Paso 2.** Paso a la misma unidad: 600 TB = 600.000 GB.
+
+      **Paso 3.** Días que aguanta: 600.000 ÷ 50 = **12.000 días**.
+
+      **Paso 4.** En años: 12.000 ÷ 365 ≈ **33 años**. Se quedará anticuado mucho antes de gastarse.
+
+      **Paso 5.** DWPD: reparto los 600 TB entre los días de garantía y el tamaño del disco. 600 ÷ (5 × 365 × 1) = **0,33**, es decir, un tercio del disco cada día.
+
+      **¿Cuándo preocupa?** En servidores con bases de datos o grabación de vídeo continua. Ahí se compran modelos de 1 DWPD o más.
+
+      </details>
+
+      ### SATA y NVMe: el camino importa tanto como el disco
+
+      ![Barras de velocidad: disco duro 200 MB por segundo, SSD SATA 550, NVMe PCIe 3.0 3500 y NVMe PCIe 4.0 7000](esquema:tema1/velocidad-discos "Velocidades de lectura seguida, orientativas. El SSD SATA choca contra el techo de su conector.")
+
+      - **SSD SATA:** usa el mismo conector que los discos duros, así que no puede pasar de unos 550 MB/s aunque sus chips sean más rápidos.
+      - **SSD NVMe:** va por **PCI Express**, normalmente con 4 carriles. **NVMe** es el protocolo: el «idioma», diseñado para memoria flash y capaz de atender miles de peticiones en paralelo.
+
+      > **M.2 no significa NVMe.** M.2 es la **forma**, y por ella puede ir SATA o NVMe. Hay SSD M.2 SATA que entran en la ranura y no funcionan, porque esa ranura solo tiene PCIe. Mira siempre el manual de la placa.
+
+      ![Tamaños de un disco de 3,5 pulgadas, uno de 2,5 y un M.2 2280](esquema:tema1/formatos-disco "El número 2280 es la medida: 22 mm de ancho y 80 mm de largo.")
+
+      **¿Se nota NVMe frente a SATA?** Copiando archivos enormes, muchísimo. Al arrancar el sistema o abrir programas, poco: unos segundos. El gran salto es pasar de disco duro a **cualquier** SSD.
+
+      ### Cuál elegir
+
+      | | HDD | SSD SATA | SSD NVMe |
+      |---|---|---|---|
+      | **Latencia** | unos 10 ms | unos 100 µs | decenas de µs |
+      | **Lectura seguida** | 100 a 250 MB/s | hasta 550 MB/s | de 3000 a más de 10.000 MB/s |
+      | **Precio por TB** | el más bajo | medio | medio o alto |
+      | **Golpes y ruido** | sensible y ruidoso | resistente, mudo | resistente, mudo, se calienta |
+      | **Para qué** | copias, vídeo, archivo | revivir equipos antiguos | sistema, programas, máquinas virtuales |
+
+      **La combinación clásica** aprovecha lo mejor de cada uno: un SSD para el sistema y los programas, y un HDD grande para lo que se usa poco.
+
+      En **servidores** verás además **SAS**, una conexión más robusta que SATA, y **NL-SAS**, discos con mecánica parecida a la de los SATA y electrónica de SAS. También **U.2**, SSD NVMe en formato de 2,5" que se cambian **en caliente**, sin apagar.
+
+      Hace años existieron los **SSHD** (disco duro con una pequeña caché flash) e **Intel Optane**. Copiaban en memoria rápida lo más usado, igual que la caché de la CPU. Al bajar los SSD de precio dejaron de tener sentido.
+
+      > **Ningún disco es una copia de seguridad.** Los HDD se rompen avisando a veces, y los SSD suelen fallar de golpe. Si un dato te importa, tiene que estar en más de un sitio.
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - HDD: platos que giran. Barato y con mucha capacidad, pero con esperas mecánicas de milisegundos.
+      - SSD: memoria flash sin partes móviles. Rápido, con un límite de escrituras (TBW) que rara vez se alcanza.
+      - SATA se queda en unos 550 MB/s. NVMe va por PCIe y llega a varios miles.
+      - M.2 es la forma y NVMe es el protocolo. No son sinónimos.
+      - Lo que más acelera un equipo antiguo es cambiar el disco duro por un SSD.
+      </div>
+
+  - slug: fuente-y-caja
+    titulo: Fuente, refrigeración y caja
+    contenido: |
+      Son las piezas a las que menos caso se hace al comprar, y de ellas depende que las demás duren.
+
+      ### La fuente de alimentación
+
+      La **fuente** (*PSU, Power Supply Unit*) convierte la corriente alterna del enchufe, 230 V en España, en corriente continua a **12 V, 5 V y 3,3 V**, que es lo que usan los componentes. Una mala fuente da tensiones inestables, y eso provoca cuelgues difíciles de explicar o averías en piezas caras.
+
+      #### Potencia
+
+      Los vatios de la etiqueta son lo **máximo** que puede entregar. No es lo que consume: una fuente de 750 W en un equipo que pide 200 W entrega 200 W. La recomendación es que, en uso normal, trabaje **entre el 50 % y el 80 %** de su capacidad:
+
+      ![Zona recomendada de trabajo entre el 50 y el 80 por ciento en una fuente de 500 vatios, con el consumo de 300 vatios dentro](esquema:tema1/potencia-fuente "Con 300 W de consumo, una fuente de 500 W trabaja al 60 %.")
+
+      - **Por encima del 80 %** se calienta, hace ruido y no queda margen para picos ni ampliaciones.
+      - **Muy por debajo del 50 %** has pagado potencia que no usas. No es peligroso, solo menos eficiente.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Un equipo consume 240 W. ¿Qué fuente le pongo?</summary>
+
+      **Paso 1.** Potencia mínima. Los 240 W deben ser como mucho el 80 %: 240 ÷ 0,80 = **300 W**.
+
+      **Paso 2.** Potencia máxima. Los 240 W deben ser al menos el 50 %: 240 ÷ 0,50 = **480 W**.
+
+      **Paso 3.** Busco un modelo comercial **entre 300 y 480 W**. Por ejemplo, 350 W.
+
+      **Paso 4. Comprobación.** 240 ÷ 350 = 0,686, un **69 %**. ✔ Dentro de la zona.
+
+      **Paso 5. Pienso en el futuro.** Si más adelante añado una gráfica de 150 W serán 390 W, y 390 ÷ 350 pasa del 100 %. Si hay planes de ampliar, conviene decidirlo ahora: 390 ÷ 0,80 = 487,5, así que haría falta una de 500 W o más.
+
+      </details>
+
+      #### Eficiencia y certificación 80 PLUS
+
+      Al convertir la corriente, una parte se pierde en forma de calor. La **eficiencia** es qué porcentaje llega a los componentes.
+
+      ![De 222 vatios tomados del enchufe, 200 llegan al equipo y 22 se pierden en calor](esquema:tema1/eficiencia-fuente "Una fuente con un 90 % de eficiencia. Pagas lo que entra, no lo que sale.")
+
+      El sello **80 PLUS** garantiza al menos un 80 % de eficiencia con distintas cargas. Estos son los valores del programa a 115 V, con la fuente a media carga:
+
+      | Nivel | Eficiencia al 50 % de carga |
       |---|---|
-      | **CPU** | Ejecuta instrucciones. **UC**: decodifica y coordina. **ALU**: cálculos y comparaciones. **Registros**: memoria interna ultrarrápida (PC, IR, acumulador). |
-      | **Memoria principal (RAM)** | Guarda programas y datos en uso. Volátil. |
-      | **ROM / firmware** | No volátil: BIOS/UEFI. |
-      | **Caché (L1, L2, L3)** | Memoria muy rápida entre CPU y RAM. |
-      | **Buses** | Datos (la información), direcciones (dónde) y control (qué operación). |
-      | **Periféricos** | Entrada, salida, entrada/salida y almacenamiento. |
+      | 80 PLUS (blanco) | 80 % |
+      | Bronze | 85 % |
+      | Silver | 88 % |
+      | Gold | 90 % |
+      | Platinum | 92 % |
+      | Titanium | 94 % |
 
-      ### Ciclo de instrucción
-      **Búsqueda** (la UC lee la instrucción a la que apunta el contador de
-      programa) → **decodificación** → **ejecución** (la ALU opera) → se
-      incrementa el contador y vuelta a empezar.
+      En 2025 se añadió el nivel **Ruby**, pensado para centros de datos. El sello mide eficiencia y no calidad, aunque suelen ir de la mano: es difícil ser eficiente con componentes malos.
 
-      ### Jerarquía de memoria
-      Registros → caché → RAM → SSD → HDD → cinta/nube. Cuanto más arriba,
-      **más rápida, más cara y más pequeña**.
+      <details class="ejercicio" markdown="1">
+      <summary>¿Compensa pagar 20 € más por una fuente Gold en vez de una Bronze?</summary>
+
+      Equipo que consume 200 W, 8 horas al día y 220 días al año. Supongo que el kWh cuesta 0,15 €.
+
+      **Paso 1.** Lo que toma del enchufe es consumo ÷ eficiencia. Bronze: 200 ÷ 0,85 = **235,3 W**. Gold: 200 ÷ 0,90 = **222,2 W**.
+
+      **Paso 2.** Diferencia: 235,3 − 222,2 = **13,1 W**.
+
+      **Paso 3.** Horas al año: 8 × 220 = **1760 h**.
+
+      **Paso 4.** Energía ahorrada: 13,1 × 1760 = 23.056 Wh ≈ **23 kWh**.
+
+      **Paso 5.** Dinero: 23 × 0,15 = **3,46 € al año**. Los 20 € se recuperan en 20 ÷ 3,46 ≈ **6 años**.
+
+      **Conclusión.** En un equipo de oficina, por ahorro, compensa a muy largo plazo. En un servidor encendido todo el año (8760 h) son unos 17 € anuales y se amortiza en poco más de un año.
+
+      </details>
+
+      #### Tamaño, cables y modularidad
+
+      - **Formato:** **ATX** es el normal. **SFX** y **TFX** son más pequeños, para cajas compactas. La caja dice cuál admite.
+      - **Cables:** cuenta los que necesitas (EPS, PCIe, SATA) y mira que lleguen hasta su sitio.
+      - **Modularidad:** en una fuente **no modular** todos los cables son fijos; en una **semimodular** solo los imprescindibles; en una **modular** se quitan todos. Menos cables sobrantes es más orden y mejor paso de aire.
+
+      > **Cuidado:** los cables de una fuente modular **no sirven para otra marca o modelo**, aunque encajen. El orden de los pines puede ser distinto y quemar los discos.
+
+      ### El SAI
+
+      Un **SAI** (*Sistema de Alimentación Ininterrumpida*, en inglés **UPS**) es un aparato externo con batería que mantiene el equipo encendido cuando se va la luz. No sirve para trabajar horas, sino para **guardar y apagar bien**. Conectado por USB, puede ordenar el apagado él solo.
+
+      ![Comparación de SAI offline, interactivo y online según el camino de la corriente](esquema:tema1/tipos-sai "Cuanto más trabaja sobre la corriente, mejor protege y más cuesta.")
+
+      - **Offline:** deja pasar la corriente de la calle y cambia a batería si falla. Hay un corte de milisegundos que un PC soporta.
+      - **Interactivo (*line-interactive*):** además corrige subidas y bajadas de tensión sin gastar batería. Es el habitual en oficinas.
+      - **Online (doble conversión):** convierte la corriente a continua y la vuelve a crear limpia **todo el tiempo**, con la batería conectada en medio. Si se va la luz no hay ni un instante de corte. Para servidores.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Un SAI de 800 VA con factor de potencia 0,6: ¿puede con un PC de 240 W y dos monitores de 25 W?</summary>
+
+      **Paso 1.** Los **VA** no son vatios. Se pasa multiplicando por el factor de potencia: 800 × 0,6 = **480 W** como máximo.
+
+      **Paso 2.** Sumo lo que quiero proteger: 240 + 25 + 25 = **290 W**.
+
+      **Paso 3.** 290 es menor que 480. ✔ Puede, y trabaja al 60 %.
+
+      **Paso 4. ¿Cuánto aguanta?** Depende de la batería. Si es de 12 V y 9 Ah, guarda 12 × 9 = **108 Wh**. A 290 W da 108 ÷ 290 = 0,37 h, unos **22 minutos en teoría**.
+
+      **Paso 5.** En la práctica es bastante menos, porque hay pérdidas y las baterías rinden peor cuando se descargan rápido. Cuenta con unos 10 minutos: suficiente para guardar y apagar.
+
+      </details>
+
+      ### La refrigeración del conjunto
+
+      Ya vimos cómo se enfría el procesador. Falta que ese calor **salga de la caja**:
+
+      ![Caja vista de lado con el aire frío entrando por delante y el caliente saliendo por detrás y por arriba](esquema:tema1/flujo-aire "El aire entra por delante y por abajo, y sale por detrás y por arriba, porque el aire caliente sube.")
+
+      **Qué lleva disipación y de qué tipo:**
+
+      | Componente | Disipación |
+      |---|---|
+      | Procesador y fuente | Activa, siempre |
+      | Gráfica dedicada | Activa en casi todas |
+      | Chipset y VRM | Pasiva |
+      | SSD NVMe y RAM | A veces pasiva, según el modelo |
+
+      **Elegir el disipador del procesador:** su capacidad debe superar el **TDP** de la CPU, tiene que ser compatible con el **zócalo** y su **altura** debe caber en la caja. Algunos procesadores lo traen y otros no: los que se venden como *tray* vienen sin él.
+
+      **Para que no se caliente:** no tapes las rejillas, no encierres el equipo en un armario sin ventilación, ordena los cables, limpia el polvo y deja espacio entre las tarjetas. Los sensores internos te dejan vigilar la temperatura desde la BIOS o con un programa.
+
+      ### La caja
+
+      La caja decide **qué cabe**. Comprueba, por este orden:
+
+      1. **Formato de placa** que admite: ATX, microATX, Mini-ITX.
+      2. **Formato y longitud de la fuente.**
+      3. **Altura máxima del disipador** y **longitud máxima de la gráfica**.
+      4. **Bahías** para discos de 3,5" y 2,5".
+      5. **Ventiladores** incluidos y sitio para añadir más.
+      6. **Conectores frontales**, y que tu placa tenga dónde conectarlos.
+      7. **Medidas exteriores**, si va en un hueco concreto. Mira también **en qué postura** entra y si quedan accesibles el botón, los puertos y las rejillas.
+
+      Los formatos van desde la gran torre hasta el *slim*, que se puede tumbar, y el *mini PC*. En las cajas estrechas solo entran tarjetas de **perfil bajo**.
+
+      ### Los periféricos
+
+      - **Monitor:** tamaño en pulgadas (la diagonal), **resolución**, tipo de panel (IPS para buenos ángulos y color, VA para contraste, TN rápido y barato), **frecuencia de refresco** en Hz y conectores.
+      - **Teclado:** distribución en español, de membrana o mecánico, con cable o inalámbrico.
+      - **Ratón:** ergonomía y precisión, que se mide en **dpi** (puntos por pulgada).
+      - **Impresora y escáner:** resolución en dpi, tecnología (tinta o láser), doble cara y coste por página.
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - La fuente debe trabajar entre el 50 y el 80 % de su potencia. Consumo ÷ 0,8 da el mínimo que necesitas.
+      - 80 PLUS mide la eficiencia: lo que no llega al equipo se pierde en calor.
+      - No mezcles cables de fuentes modulares distintas.
+      - Un SAI da tiempo para apagar bien. Los VA se pasan a vatios con el factor de potencia.
+      - La caja limita la placa, la fuente, el disipador y la gráfica.
+      </div>
+
+  - slug: elegir-equipo
+    titulo: Elegir las piezas de un equipo
+    contenido: |
+      Elegir componentes no es buscar el mejor de cada categoría. Es conseguir que **encajen entre sí**, que **cumplan lo que se pide** y que **no se pasen del presupuesto**. Esta sección da un método y lo aplica a un caso completo.
+
+      ### El método
+
+      1. **¿Para qué es?** El uso decide dónde va el dinero. Escríbelo en una frase.
+      2. **Convierte el uso en requisitos.** «Usa máquinas virtuales» se traduce en «mucha RAM, varios núcleos y SSD».
+      3. **Haz una lista de comprobación** con lo que pides a cada pieza y por qué, *antes* de mirar tiendas.
+      4. **Elige en orden:** procesador, placa, memoria, almacenamiento, fuente y caja. Cada elección limita la siguiente.
+      5. **Comprueba la compatibilidad** con las fichas del fabricante, no de memoria.
+      6. **Suma todo**, con impuestos, envío, periféricos y sistema operativo.
+      7. **Revisa la lista** y explica lo que no se ha cumplido.
+
+      | Uso | Donde poner el dinero | Donde ahorrar |
+      |---|---|---|
+      | Ofimática y web | SSD | Gráfica integrada, procesador básico |
+      | Programación y máquinas virtuales | RAM y SSD grande | Gráfica integrada |
+      | Juegos | Gráfica | Almacenamiento |
+      | Diseño 3D, vídeo, IA | Gráfica, RAM y procesador | Pocas opciones |
+      | Servidor de archivos | Discos, red y SAI | Gráfica y periféricos |
+
+      ### Qué tiene que encajar con qué
+
+      ![Mapa de compatibilidad entre procesador, placa, memoria, disco, fuente, caja, disipador y gráfica](esquema:tema1/compatibilidad "Cada línea es una comprobación. La placa base es el centro de casi todas.")
+
+      | Comprobación | Pregunta que te haces |
+      |---|---|
+      | Procesador y placa | ¿Mismo **zócalo**? ¿La placa lo tiene en su lista de compatibles? |
+      | Memoria y placa | ¿Misma **generación** DDR? ¿Cuántas ranuras y cuántos GB admite? |
+      | SSD y placa | ¿Hay ranura **M.2**? ¿Es NVMe o SATA? |
+      | Placa y caja | ¿Cabe el **formato**? |
+      | Disipador | ¿Sirve para el zócalo, el **TDP** y la altura de la caja? |
+      | Fuente | ¿Llega la **potencia**? ¿Tiene los conectores? ¿Cabe? |
+      | Vídeo | ¿El procesador tiene gráfica, o hay tarjeta? ¿Hay salidas para todos los monitores? |
+
+      ### Caso resuelto: un equipo para máquinas virtuales
+
+      Es el trabajo que hicimos en clase, con precios de tiendas de Canarias de **enero de 2026**. Los precios cambian; lo que interesa es el razonamiento.
+
+      > **Encargo:** un puesto para una persona que prueba aplicaciones web en varios sistemas operativos con máquinas virtuales. Máximo **800 €** con todo incluido. Necesita dos monitores de 24", teclado, ratón y WiFi 6. El ordenador va en un hueco de **140 × 380 × 450 mm** (ancho, alto y fondo).
+
+      <details class="ejercicio" markdown="1">
+      <summary>Paso 1. Del encargo a los requisitos</summary>
+
+      | Lo que dice | Lo que significa |
+      |---|---|
+      | Máquinas virtuales | Cada una reserva su RAM y sus núcleos: **16 GB como mínimo**, procesador con varios hilos |
+      | Guarda instantáneas | Mucho espacio: SSD para trabajar y HDD para archivar |
+      | Dos monitores | **Dos salidas de vídeo**, y dos entradas que coincidan |
+      | WiFi 6 | Placa con WiFi o una tarjeta aparte |
+      | Hueco de 140 mm | Caja **estrecha**: limita placa, disipador y tarjetas |
+      | 800 € con todo | Los periféricos se llevan una parte importante |
+
+      **Lo que no pide también cuenta.** No hay juegos ni 3D, así que la gráfica será la **integrada**. Es el mayor ahorro del presupuesto.
+
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Paso 2. Memoria y procesador</summary>
+
+      **La memoria manda.** En ese momento la RAM había subido mucho de precio, sobre todo la DDR5. Decidir **DDR4** ahorra dinero, pero condiciona el resto: procesador y placa tienen que admitirla.
+
+      - **Elección:** Kingston Fury Beast DDR4-3200, **2 × 8 GB**. Dos módulos en vez de uno, por el doble canal.
+
+      **El procesador**, con tres filtros: que admita DDR4, que tenga gráfica integrada (en Intel, **sin la F**) y que entre en presupuesto.
+
+      - **Elección:** Intel Core **i3-12100**, 4 núcleos y 8 hilos, zócalo **LGA1700**.
+      - **Ojo:** era la versión *tray*, **sin disipador**. Hay que sumar uno, el Intel Laminar RM1.
+
+      **Lo que se sacrifica:** la idea inicial era uno de generación 13 o superior, y no llegaba el dinero. Se apunta en la lista como «no cumplido» y se explica.
+
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Paso 3. Placa, discos y WiFi</summary>
+
+      **Placa.** Requisitos que ya vienen dados: LGA1700, DDR4, ranura M.2, dos salidas de vídeo y tamaño contenido.
+
+      - **Elección:** MSI PRO H610M-E DDR4, **microATX**, con HDMI y VGA. Los monitores también tienen HDMI y VGA, así que se conectan los dos sin adaptadores.
+      - No trae WiFi. Una placa con WiFi costaba más que **placa sencilla + tarjeta**, así que se añade una TP-Link Archer TX20E (WiFi 6) en una ranura PCIe.
+
+      **Discos.** Reparto por uso:
+
+      - **SSD NVMe de 256 GB** para el sistema y las máquinas en uso.
+      - **HDD de 1 TB** para instantáneas antiguas y datos.
+
+      **Punto débil:** 256 GB se llenan pronto con máquinas virtuales. Es lo primero que se ampliaría con más presupuesto.
+
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Paso 4. Fuente</summary>
+
+      **Consumo estimado** con una calculadora en línea: **240 W**.
+
+      - Mínimo: 240 ÷ 0,80 = 300 W.
+      - Máximo: 240 ÷ 0,50 = 480 W.
+      - **Elección:** 350 W, 80 PLUS Bronze. Trabaja al 240 ÷ 350 = **69 %**. ✔
+
+      La idea era Gold, pero no había ninguna entre 300 y 400 W a un precio razonable. Es mejor una Bronze de la potencia adecuada que una Gold enorme trabajando al 30 %.
+
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Paso 5. La caja y el hueco, donde está la trampa</summary>
+
+      **Elección:** SilverStone Milo ML03B. Es una caja horizontal, de tipo *home cinema*: **440 mm de ancho, 105 de alto y 340 de fondo**. Admite placa microATX.
+
+      **Comprobación de dentro:**
+
+      - Disipador: mide 47 mm de alto y cabe.
+      - Fuente: mide 140 mm de fondo y la caja admite hasta 160. ✔
+
+      **Comprobación de fuera.** El hueco mide 140 × 380 × 450. Hay que ponerla de lado, con los 105 mm como ancho. Quedan dos posturas:
+
+      | Postura | Ancho | Alto | Fondo | ¿Cabe? |
+      |---|---|---|---|---|
+      | Frontal mirando hacia ti | 105 ≤ 140 ✔ | **440 > 380** ✘ | 340 ≤ 450 ✔ | **No** |
+      | Frontal mirando hacia arriba | 105 ≤ 140 ✔ | 340 ≤ 380 ✔ | 440 ≤ 450 ✔ | **Sí, pero…** |
+
+      **Pero** en la segunda postura el botón queda arriba y los cables salen por abajo, donde apenas sobran 40 mm entre los dos lados. Por números cabe; en el uso diario es incómodo.
+
+      **Lección:** no basta con que las tres medidas sean menores. Hay que comprobar la **postura**, los cables y la ventilación. Una torre *slim* con el frontal estrecho habría sido una opción más cómoda.
+
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Paso 6. El presupuesto</summary>
+
+      | Componente | Modelo | Precio (€) |
+      |---|---|---|
+      | Placa base | MSI PRO H610M-E DDR4 | 67,31 |
+      | Procesador | Intel Core i3-12100 *tray* | 160,46 |
+      | Disipador | Intel Laminar RM1 | 11,60 |
+      | Memoria | Kingston Fury Beast DDR4-3200, 2 × 8 GB | 130,72 |
+      | SSD | Lexar NM620 256 GB NVMe | 54,76 |
+      | HDD | Seagate Barracuda 1 TB | 52,06 |
+      | Fuente | Unykach 350 W, 80 PLUS Bronze | 31,61 |
+      | WiFi 6 | TP-Link Archer TX20E | 19,63 |
+      | Caja | SilverStone Milo ML03B | 63,06 |
+      | Monitores | 2 × MSI PRO MP251 de 24,5" | 149,95 |
+      | Teclado | Nilox USB, español | 4,30 |
+      | Ratón | Óptico con cable | 3,56 |
+      | Sistema operativo | Linux Mint | 0,00 |
+      | Envío | | 19,25 |
+      | **Total** | | **768,27** |
+
+      Sobran 800 − 768,27 = **31,73 €**.
+
+      **¿En qué se va el dinero?** Los monitores, el teclado y el ratón suman 157,81 €, un **21 %**. Si olvidas los periféricos al empezar, el presupuesto no cuadra al final.
+
+      **El sistema operativo cuenta.** Linux no cuesta nada. Una licencia de Windows habría obligado a recortar en otra parte.
+
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Paso 7. Repasar la lista y ser sincero</summary>
+
+      | Pedido | Resultado |
+      |---|---|
+      | Menos de 800 € | ✔ 768,27 € |
+      | 16 GB en doble canal | ✔ |
+      | Dos monitores de 24" | ✔ de 24,5" |
+      | WiFi 6 | ✔ con tarjeta aparte |
+      | SSD de 1 TB | ✘ Se quedó en 256 GB más un HDD |
+      | Procesador de gen. 13 | ✘ Es de gen. 12 |
+      | Fuente Gold | ✘ Es Bronze |
+      | Cabe en el hueco | Parcial: solo en una postura incómoda |
+
+      **Conclusión del trabajo:** cumple, con lo justo. Con unos 1000 € se resolvería lo que ha quedado a medias, empezando por el SSD y la memoria.
+
+      </details>
+
+      ### Analizar una oferta
+
+      Los equipos ya montados pueden salir bien, pero los anuncios enseñan lo bonito y callan lo barato. Compáralos siempre con las mismas preguntas:
+
+      - **¿Qué no dice?** Si no aparecen el modelo de la placa ni el de la fuente, pregunta. Es donde más se recorta.
+      - **¿El nombre está completo?** «Intel i7» sin generación no dice nada.
+      - **¿Está equilibrado?** Un procesador caro con 8 GB y disco duro está mal repartido.
+      - **¿Incluye sistema operativo?** ¿Y monitor y teclado?
+      - **¿Se puede ampliar?** Ranuras de memoria libres, otra M.2 y margen en la fuente.
+      - **¿Qué garantía tiene** y quién la atiende?
+
+      <details class="ejercicio" markdown="1">
+      <summary>Compara dos ofertas reales de tiendas de la isla</summary>
+
+      | | Oferta A | Oferta B |
+      |---|---|---|
+      | Procesador | Intel Core i5-14400 | AMD Ryzen 7 5700G |
+      | Memoria | 16 GB **DDR5** | 16 GB **DDR4** |
+      | Disco | SSD 512 GB PCIe 4.0 | SSD 500 GB NVMe |
+      | Placa | Chipset H610, sin modelo | No se indica |
+      | Fuente | 300 W, sin modelo | 600 W, sin modelo |
+      | Sistema | Ninguno | No se indica |
+      | **Precio** | **661,08 €** | **980 €** |
+
+      **Paso 1. Leo los nombres.** El i5-**14**400 es de 14.ª generación (2024), sin F, así que tiene gráfica. El Ryzen 7 **5**700**G** es de la serie 5000 (2021), con una buena gráfica integrada.
+
+      **Paso 2. Ampliación.** La A usa DDR5 y una plataforma más reciente. La B usa AM4, que ya no recibe procesadores nuevos importantes. En la fuente gana la B: 600 W permiten añadir una gráfica y 300 W casi no.
+
+      **Paso 3. Lo que falta.** Ninguna detalla la placa ni la marca de la fuente, y en ninguna consta un sistema operativo. No se sabe si hay 80 PLUS.
+
+      **Paso 4. Precio.** La B cuesta 980 − 661,08 = **318,92 € más**, un 48 %. Con piezas de una generación anterior, esa diferencia solo se justifica si incluye algo que el anuncio no cuenta.
+
+      **Paso 5. Decisión según el uso.** Para ofimática y programación, la **A**. Para añadir una gráfica más adelante, ninguna tal cual: a la A le falta fuente y a la B le sobra precio. Con ese dinero, montarlo por piezas da un equipo mejor y del que conoces cada componente.
+
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Primero el uso, después los requisitos y al final los modelos.
+      - La placa es el centro: zócalo, tipo de DDR, M.2 y formato tienen que coincidir.
+      - Sin gráfica dedicada, el procesador tiene que llevarla integrada.
+      - Cuenta periféricos, sistema operativo, disipador, impuestos y envío.
+      - En una oferta, sospecha de lo que no se dice: placa y fuente.
+      </div>
+
+  - slug: montaje
+    titulo: Desmontar y montar un equipo
+    contenido: |
+      Esta sección une todo lo anterior. Seguimos el orden de la práctica que hice en clase con un equipo real:
+
+      | Componente | Lo que llevaba |
+      |---|---|
+      | Procesador | Intel Core i5-7400 a 3,00 GHz |
+      | Memoria | Un módulo DDR4-2133 de 8 GB |
+      | Disco | HDD WD Blue de 1 TB |
+      | Placa base | Asus H110M-D |
+      | Fuente | 300 W |
+
+      ### Seguridad al montar un equipo
+
+      Antes de tocar nada, protege primero a la persona y luego a las piezas:
+
+      1. **Apaga y desenchufa.** No basta con apagar: la placa sigue recibiendo corriente mientras el cable esté conectado. Nunca abras la fuente de alimentación, porque sus condensadores conservan carga.
+      2. **Descarga tu electricidad estática.** Un chispazo que ni notas puede estropear un chip. Usa una **pulsera antiestática** o toca una parte metálica sin pintar de la caja antes de empezar y cada cierto tiempo.
+      3. **Prepara el sitio.** Mesa amplia y con buena luz, sin líquidos y lejos de alfombras y mantas.
+      4. **Quítate lo que cuelgue.** Anillos, pulseras, relojes y mangas anchas se enganchan o provocan cortocircuitos.
+      5. **Coge las placas por los bordes.** Así no tocas los contactos ni te pinchas con las soldaduras.
+      6. **No fuerces nada.** Los conectores tienen una forma que solo encaja de una manera. Si no entra, está al revés o no va ahí.
+      7. **Cuidado con el calor y los bordes.** El disipador puede quemar recién apagado, y algunas chapas de la caja cortan.
+
+      ### Desmontar, paso a paso
+
+      1. **Comprueba que funciona.** Enciéndelo antes de tocar nada y apunta cualquier fallo. Si no lo haces, después no sabrás si la avería ya estaba. En la práctica el equipo se quedó parado en la primera pantalla y hubo que reiniciarlo: se anota y se sigue.
+      2. **Apaga y quita todos los cables externos**, empezando por el de corriente.
+      3. **Quita la tapa lateral.** Los conectores traseros señalan el lado donde está atornillada la placa. Se abre la tapa del lado **opuesto**.
+      4. **Tumba la caja** con la placa al fondo y ponte la pulsera antiestática.
+      5. **Haz fotos de todo** y una lista de cada cable: de dónde sale y dónde se conecta. Es tu seguro para el montaje.
+      6. **Desconecta los cables.** ATX, EPS y muchos SATA tienen una **pestaña**: hay que apretarla y tirar del conector, nunca de los hilos.
+      7. **Saca la memoria** abriendo las pestañas laterales. El módulo sube solo.
+      8. **Saca las tarjetas de expansión.** Primero el tornillo que las une a la caja y luego la pestaña del final de la ranura.
+      9. **Desmonta los discos** si hace falta, y guarda los tornillos separados por tipo.
+
+      El procesador y su disipador se dejan en su sitio salvo que haya un motivo. Al separarlos, la pasta térmica se rompe y hay que limpiarla con alcohol isopropílico y ponerla nueva.
+
+      ### Montar desde cero
+
+      ![Orden de montaje en ocho pasos, desde el procesador fuera de la caja hasta la primera prueba](esquema:tema1/orden-montaje "Los tres primeros pasos se hacen fuera de la caja, donde hay espacio para las manos.")
+
+      1. **Procesador.** Levanta la palanca, haz coincidir el triángulo, déjalo caer sin apretar y baja la palanca.
+      2. **Memoria.** Abre las pestañas, haz coincidir la muesca y aprieta por los dos extremos hasta oír el clic. Si usas dos módulos, en las ranuras que indica el manual.
+      3. **SSD M.2 y disipador.** El SSD entra inclinado y se atornilla tumbado. En el procesador, pon pasta térmica del tamaño de un guisante, aprieta los tornillos en cruz y **conecta el ventilador a `CPU_FAN`**.
+      4. **Prepara la caja.** Coloca la chapa trasera de los conectores y los separadores metálicos donde tenga agujeros tu placa. Un separador de más puede tocar una pista y hacer un cortocircuito.
+      5. **Atornilla la placa**, sin apretar en exceso.
+      6. **Fuente y discos.** La fuente con el ventilador hacia la rejilla.
+      7. **Cables.** ATX, EPS, SATA, ventiladores, USB, audio y panel frontal. Las **tarjetas de expansión**, después, para que no estorben.
+      8. **Prueba antes de cerrar.** Repasa todo, conecta monitor y teclado, enciende y entra en la BIOS para ver si aparecen la memoria, los discos y una temperatura normal.
+
+      ### Qué ocurre al pulsar el botón
+
+      Lo primero que hace la placa es el **POST** (*Power-On Self-Test*): comprueba procesador, memoria y gráfica. Si algo esencial falla no puede enseñarte un mensaje, así que avisa con **pitidos** o con **luces** en la placa. El significado cambia según el fabricante y está en el manual.
+
+      | Síntoma | Qué mirar, por orden |
+      |---|---|
+      | No hace nada | Cable de corriente, interruptor trasero de la fuente, `POWER SW` bien puesto, ATX de 24 pines |
+      | Giran los ventiladores, sin imagen | EPS del procesador, memoria bien encajada, monitor conectado a la gráfica correcta |
+      | Pita y no arranca | Tabla de pitidos del manual. Muy a menudo es la memoria |
+      | Se apaga a los pocos segundos o minutos | Ventilador del procesador sin conectar o disipador mal apoyado |
+      | Arranca, pero no ve el disco | Los dos cables SATA, o el SSD M.2 bien metido |
+      | La hora se pierde al apagar | Pila de la placa agotada |
+
+      <details class="ejercicio" markdown="1">
+      <summary>Equipo recién montado: giran los ventiladores, pero no hay imagen. ¿Cómo lo aíslas?</summary>
+
+      La idea es **quitar cosas hasta que funcione**, cambiando solo una cada vez.
+
+      **Paso 1.** Lo externo: monitor encendido, en la entrada correcta y con el cable en la gráfica dedicada, si la hay.
+
+      **Paso 2.** Apaga y desenchufa. Revisa los dos conectores de alimentación de la placa: ATX y **EPS**.
+
+      **Paso 3.** Saca la memoria y vuelve a ponerla hasta el clic. Si hay dos módulos, prueba con uno solo, y luego con el otro.
+
+      **Paso 4.** Deja lo mínimo: procesador con ventilador, un módulo y la fuente. Sin discos ni tarjetas, con el monitor en la placa si el procesador tiene gráfica.
+
+      **Paso 5.** Si así arranca, añade piezas de una en una. La última que pusiste antes de fallar es la culpable.
+
+      **Paso 6.** Si no arranca ni con lo mínimo, queda placa, procesador, memoria o fuente. Aquí se prueba con otra pieza que sepas que funciona.
+
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué mejorarías en el equipo de la práctica gastando poco?</summary>
+
+      **Paso 1. Busco el cuello de botella.** Tiene un i5 de 4 núcleos, 8 GB de RAM en **un solo módulo** y un disco **mecánico**. Lo más lento con diferencia es el disco.
+
+      **Paso 2. Primera mejora: un SSD** para el sistema y los programas. El HDD de 1 TB se queda para los datos. Es el cambio que más se nota.
+
+      **Paso 3. Segunda mejora: otro módulo de 8 GB** como el que hay. Consigo dos cosas: 16 GB y el **doble canal**, que ahora está desaprovechado.
+
+      **Paso 4. ¿Y el procesador?** La placa usa el zócalo LGA1151 y admite un i7 de sexta o séptima generación. Es caro para lo que aporta en un uso normal.
+
+      **Paso 5. ¿Y la gráfica?** Para ofimática y programación basta la integrada. Además, con una fuente de 300 W una gráfica potente obligaría a cambiar también la fuente.
+
+      **Orden recomendado:** SSD, memoria y parar ahí.
+
+      </details>
+
+      ### Una hoja para documentar el trabajo
+
+      Cuando intervienes en un equipo ajeno, deja constancia. Sirve de memoria y te protege si hay una reclamación:
+
+      - **Identificación** del equipo y fecha.
+      - **Estado inicial:** si arranca, golpes, averías previas.
+      - **Qué se hizo**, en orden, con fotos de antes y después.
+      - **Incidencias** y cómo se resolvieron.
+      - **Estado final:** arranca, reconoce todo y sin tornillos sobrantes.
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Antes de abrir: comprobar que funciona, apagar, desenchufar y descargar la estática.
+      - Al desmontar: fotos, lista de cables y apretar las pestañas sin tirar.
+      - Al montar: procesador, memoria y M.2 fuera de la caja. Luego placa, fuente, cables y tarjetas.
+      - Los olvidos típicos: el EPS, el ventilador del procesador y la chapa trasera.
+      - Si no arranca, deja lo mínimo y añade piezas de una en una.
+      </div>
+
+  - slug: sistema-operativo
+    titulo: Sistema operativo y firmware
+    contenido: |
+      Ya tenemos el hardware montado. Falta algo que lo ponga en marcha y permita usarlo sin saber electrónica. De eso se encargan el firmware y el sistema operativo.
+
+      El **sistema operativo (SO)** es el software que se coloca entre el hardware y los programas. Tiene dos misiones:
+
+      - **Hacer fácil lo difícil:** tú abres un archivo con un nombre, y el SO se ocupa de en qué bloques del disco está.
+      - **Repartir los recursos:** varios programas quieren CPU, memoria y disco a la vez, y el SO decide quién los usa y cuándo.
+
+      ![Capas del sistema: usuario, aplicaciones, shell, núcleo, firmware y hardware](esquema:tema1/capas-so "Una petición baja por las capas y la respuesta vuelve a subir. Una aplicación normal no toca el hardware directamente.")
+
+      ### Partes de un sistema operativo
+
+      - **Núcleo (*kernel*).** Es el corazón del SO. Se carga en memoria al arrancar y permanece ahí hasta que apagas. Gestiona la CPU, la memoria, la comunicación entre procesos, los errores y las **interrupciones**, que son los avisos que manda el hardware, como «se ha pulsado una tecla».
+      - **Gestión de procesos.** Crea, detiene y coordina los programas en ejecución.
+      - **Gestión de memoria.** Asigna a cada proceso su porción de RAM e impide que uno lea o estropee la de otro.
+      - **Gestión de entrada/salida.** Habla con los dispositivos a través de los controladores (*drivers*).
+      - **Gestión de archivos.** Organiza la información en ficheros y carpetas, con sus nombres, permisos y atributos.
+      - **Intérprete de órdenes (*shell*).** Recibe lo que pides, lo interpreta y se lo pasa al sistema. Puede ser de **texto** (`bash` en Linux, `cmd` y PowerShell en Windows) o **gráfico** (el escritorio).
+
+      > **Kernel y shell se entienden juntos:** el *kernel* es el núcleo de una nuez y el *shell* es la cáscara. Tú solo tocas la cáscara, y es ella quien se comunica con el interior.
+
+      **¿Texto o gráfico?** El entorno gráfico es más fácil para empezar. La línea de comandos consume muchos menos recursos y permite **automatizar** con *scripts*, y al instalar menos componentes hay menos cosas que atacar. Por eso la mayoría de los servidores Linux no tienen escritorio.
+
+      ### Funciones de un sistema operativo
+
+      | Función | Qué resuelve | Ejemplo cotidiano |
+      |---|---|---|
+      | **Interfaz de usuario** | Cómo te comunicas con el equipo | Escritorio, menús, terminal |
+      | **Administración de recursos** | Reparto de CPU, memoria y periféricos | Poder imprimir mientras ves un vídeo |
+      | **Administración de archivos** | Crear, borrar, buscar y proteger ficheros | Copiar una carpeta a un USB |
+      | **Administración de tareas** | Orden y prioridad de los procesos | Cerrar un programa colgado sin que caiga todo |
+      | **Seguridad** | Usuarios, contraseñas y permisos | Que otro usuario no pueda abrir tus documentos |
+      | **Soporte y actualización** | Correcciones, mejoras y nuevos controladores | Windows Update, `apt upgrade` |
+
+      **La ilusión de hacerlo todo a la vez.** Un núcleo solo ejecuta un proceso en cada instante, pero puedes tener abiertos cincuenta programas. El SO da a cada uno unos milisegundos por turnos, y cambia tan deprisa que parece simultáneo. Si llega algo más urgente, interrumpe al que está y le cede el turno según su **prioridad**.
+
+      ### Cómo se organiza un SO por dentro
+
+      Hay varias maneras de construir un sistema operativo, y todas buscan un equilibrio entre velocidad y seguridad ante fallos:
+
+      ![Comparación de núcleo monolítico, diseño en capas y micronúcleo](esquema:tema1/modelos-so "Lo que está en el recuadro del núcleo se ejecuta con todos los privilegios.")
+
+      - **Monolítico.** Todo el SO es un gran programa donde cualquier parte puede llamar a cualquier otra. Es **muy rápido**, pero un fallo en un controlador puede tumbar el sistema entero. Linux es monolítico, aunque **modular**: puede cargar y descargar piezas en marcha.
+      - **En capas.** Se organiza en anillos. Cada capa solo usa los servicios de la inferior y ofrece los suyos a la superior. Es más ordenado y fácil de mantener. Ejemplo de los apuntes: OS/2.
+      - **Micronúcleo.** El núcleo hace lo mínimo (procesos, memoria básica y mensajes) y el resto son servicios independientes que funcionan como programas normales. Si uno falla, se reinicia sin afectar al resto. A cambio, tanto mensaje le resta velocidad. Ejemplos: MINIX 3 y QNX.
+      - **Cliente/servidor.** La misma filosofía llevada a módulos: unos ofrecen servicios (servidores) y otros los piden (clientes), y un mismo módulo puede ser ambas cosas.
+      - **Máquinas virtuales.** Un programa llamado **hipervisor** reparte el hardware real entre varios equipos simulados, y cada uno ejecuta su propio SO sin saber que no está solo. Necesita un equipo con recursos de sobra. Ejemplos: VMware, VirtualBox. Lo ampliamos en el Tema 2.
+
+      En la práctica muchos sistemas son **híbridos**: Windows y macOS mezclan ideas de varios modelos.
+
+      ### El firmware
+
+      El **firmware** es software grabado en un chip del propio aparato (ROM o, hoy, memoria flash). Está a medio camino entre el hardware y el software: es un programa, pero viene «pegado» a la máquina y casi nunca se cambia.
+
+      Lo tienen la placa base, las impresoras, los routers, los discos e incluso el mando de la tele. El más conocido es la **BIOS** y su sucesora, la **UEFI**, que es lo primero que se ejecuta al encender:
+
+      1. Comprueba que el hardware básico funciona (**POST**).
+      2. Busca un disco con sistema de arranque.
+      3. Le cede el control al gestor de arranque, que carga el núcleo del SO.
+
+      En el Tema 2 verás con detalle BIOS frente a UEFI y los gestores de arranque.
+
+      > **¿Por qué hace falta?** Al encender, la RAM está vacía y el SO está en el disco. Alguien tiene que saber leer ese disco antes de que haya sistema operativo, y ese alguien tiene que estar en una memoria que no se borre.
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - El SO facilita el uso del hardware y reparte los recursos entre los programas.
+      - El kernel gestiona, el shell te escucha.
+      - Monolítico: rápido pero menos aislado. Micronúcleo: más robusto pero con más mensajes.
+      - El firmware arranca el equipo desde una memoria no volátil.
+      </div>
 
   - slug: numeracion
     titulo: Sistemas de numeración
     contenido: |
-      Un sistema **posicional** da a cada cifra un valor según su posición:
-      `cifra × base^posición`.
+      Un sistema de numeración es un conjunto de símbolos y reglas para escribir cantidades. La cantidad no cambia, solo cambia cómo la escribimos: `12`, `XII`, `1100₂` y `C₁₆` son la misma docena de huevos.
 
-      | Sistema | Base | Cifras | Ejemplo |
+      ### Posicionales y no posicionales
+
+      - **No posicional:** cada símbolo vale siempre lo mismo. En los números romanos, la X vale 10 esté donde esté.
+      - **Posicional:** el valor de cada cifra depende del **lugar** que ocupa. En `333`, el mismo 3 vale trescientos, treinta y tres.
+
+      Todos los sistemas que usaremos son posicionales, y se distinguen por su **base**: el número de cifras distintas que tienen.
+
+      | Sistema | Base | Cifras | Dónde lo encontrarás |
       |---|---|---|---|
-      | Binario | 2 | 0 1 | `1011₂` |
-      | Octal | 8 | 0–7 | `13₈` |
-      | Decimal | 10 | 0–9 | `11₁₀` |
-      | Hexadecimal | 16 | 0–9 A–F | `B₁₆` |
+      | **Binario** | 2 | 0 1 | Dentro del ordenador, direcciones IP y máscaras |
+      | **Octal** | 8 | 0–7 | Permisos de Linux (`chmod 755`) |
+      | **Decimal** | 10 | 0–9 | La vida diaria |
+      | **Hexadecimal** | 16 | 0–9 y A–F | Direcciones MAC, IPv6, colores web (`#FF8800`), memoria |
 
-      ### De cualquier base a decimal
-      Suma de cifra × base^posición (empezando en 0 por la derecha):
-      `1011₂ = 1·2³ + 0·2² + 1·2¹ + 1·2⁰ = 8 + 0 + 2 + 1 = 11₁₀`
+      Para saber en qué base está un número se escribe la base como subíndice: `101₂` es cinco y `101₁₀` es ciento uno. En programación se usan prefijos: `0b101` (binario), `0o17` (octal) y `0xFF` (hexadecimal).
 
-      ### De decimal a cualquier base
-      Divisiones sucesivas entre la base; el resultado son los **restos
-      leídos de abajo arriba**.
+      ### ¿Por qué los ordenadores usan binario?
 
-      ```
-      11 │2
-       1  5 │2
-          1  2 │2
-             0  1        → 1011₂
-      ```
+      Nosotros usamos base 10 porque tenemos diez dedos. Un circuito electrónico lo tiene más fácil con **dos estados**: hay tensión o no la hay.
 
-      ### Binario ↔ octal y hexadecimal (atajo)
-      Cada cifra octal son **3 bits** y cada cifra hexadecimal son **4 bits**.
-      `1011 0110₂ = B6₁₆` y `10 110 110₂ = 266₈`.
+      Imagina un cable donde cada cifra decimal fuera un voltaje: 0 V, 1 V, 2 V… hasta 9 V. Una pequeña interferencia convertiría un 6 en un 7. Con solo dos niveles muy separados, la interferencia tendría que ser enorme para confundir un 0 con un 1. Además, los circuitos que calculan con dos símbolos son mucho más sencillos y rápidos.
 
-      | Dec | Bin | Hex | | Dec | Bin | Hex |
-      |---|---|---|---|---|---|---|
-      | 0 | 0000 | 0 | | 8 | 1000 | 8 |
-      | 1 | 0001 | 1 | | 9 | 1001 | 9 |
-      | 2 | 0010 | 2 | | 10 | 1010 | A |
-      | 3 | 0011 | 3 | | 11 | 1011 | B |
-      | 4 | 0100 | 4 | | 12 | 1100 | C |
-      | 5 | 0101 | 5 | | 13 | 1101 | D |
-      | 6 | 0110 | 6 | | 14 | 1110 | E |
-      | 7 | 0111 | 7 | | 15 | 1111 | F |
+      El inconveniente es que los números salen **muy largos**: 1000 en binario ocupa 10 cifras (`1111101000`). Para no volvernos locos leyéndolos, usamos el hexadecimal como **abreviatura del binario**.
 
-      Con **n bits** se representan **2ⁿ** valores (de 0 a 2ⁿ − 1). Un byte
-      (8 bits) va de 0 a 255.
+      ### El valor de cada posición
+
+      Empezando por la derecha en la posición **0**, cada posición vale la base elevada a esa posición:
+
+      ![Valor de cada posición en decimal, con el número 2026, y en binario, con 11010110](esquema:tema1/pesos-posicion "La regla es la misma en las dos bases. En decimal cada posición vale 10 veces más que la anterior; en binario, 2 veces más.")
+
+      La cifra de la izquierda del todo es la que más vale: **MSB** (*Most Significant Bit*, bit más significativo). La de la derecha es el **LSB** (*Least Significant Bit*).
+
+      > **Merece la pena memorizarlo:** 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024. Con las ocho primeras resuelves casi cualquier ejercicio de IP y máscaras.
+
+      ### De binario a decimal
+
+      Escribe los pesos encima de cada bit y **suma los que tienen un 1**. Con `11010110`:
+
+      | Peso | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+      |---|---|---|---|---|---|---|---|---|
+      | Bit | **1** | **1** | 0 | **1** | 0 | **1** | **1** | 0 |
+
+      128 + 64 + 16 + 4 + 2 = **214**, así que `11010110₂ = 214₁₀`.
+
+      ### De decimal a binario
+
+      **Método 1: divisiones sucesivas.** Divide entre 2 una y otra vez hasta que el cociente sea 0, apuntando los restos. El resultado son los **restos leídos de abajo arriba**.
+
+      ![Divisiones sucesivas de 77 entre 2, con los restos leídos de abajo arriba](esquema:tema1/divisiones-sucesivas "El último resto es la cifra de más valor. Por eso se lee al revés.")
+
+      ¿Por qué al revés? El primer resto te dice si el número es par o impar, es decir, la cifra de las unidades, que es la de la derecha. Cada división siguiente averigua la cifra que va a su izquierda.
+
+      **Método 2: restar pesos.** Suele ser más rápido de cabeza con números de hasta 255. Pregúntate, de mayor a menor, si cada peso cabe. Con 200:
+
+      - ¿Cabe 128? Sí, quedan 72 → **1**
+      - ¿Cabe 64? Sí, quedan 8 → **1**
+      - ¿Cabe 32? No → **0**. ¿Y 16? No → **0**
+      - ¿Cabe 8? Sí, quedan 0 → **1**
+      - El resto → **000**
+
+      Resultado: `11001000₂`.
+
+      Es costumbre completar con **ceros a la izquierda** hasta 8 cifras, porque no cambian el valor: `1001101` se escribe `01001101`.
+
+      ### Binario y hexadecimal
+
+      Este es el atajo más útil del tema. Como 16 = 2⁴, **cada cifra hexadecimal equivale exactamente a 4 bits**, y se puede traducir por trozos sin hacer cuentas.
+
+      ![El binario 1011010111 agrupado de cuatro en cuatro y convertido en 2D7](esquema:tema1/binario-hexadecimal "Agrupa de 4 en 4 empezando siempre por la derecha.")
+
+      - **De binario a hexadecimal:** agrupa de 4 en 4 **desde la derecha**, completa el último grupo con ceros a la izquierda y traduce cada grupo.
+      - **De hexadecimal a binario:** sustituye cada cifra por sus 4 bits. `A4F₁₆` = `1010 0100 1111₂`.
+
+      | Dec | Bin | Hex | Oct | | Dec | Bin | Hex | Oct |
+      |---|---|---|---|---|---|---|---|---|
+      | 0 | 0000 | 0 | 0 | | 8 | 1000 | 8 | 10 |
+      | 1 | 0001 | 1 | 1 | | 9 | 1001 | 9 | 11 |
+      | 2 | 0010 | 2 | 2 | | 10 | 1010 | A | 12 |
+      | 3 | 0011 | 3 | 3 | | 11 | 1011 | B | 13 |
+      | 4 | 0100 | 4 | 4 | | 12 | 1100 | C | 14 |
+      | 5 | 0101 | 5 | 5 | | 13 | 1101 | D | 15 |
+      | 6 | 0110 | 6 | 6 | | 14 | 1110 | E | 16 |
+      | 7 | 0111 | 7 | 7 | | 15 | 1111 | F | 17 |
+
+      > **El fallo típico:** agrupar desde la izquierda. `1011010111` no es `1011 0101 11`, sino `10 1101 0111`.
+
+      ### Binario y octal
+
+      Es la misma idea con grupos de **3 bits**, porque 8 = 2³. `10 110 110₂` = `266₈`. Lo usarás en los permisos de Linux: `rwx r-x r-x` es `111 101 101`, es decir, **755**.
+
+      ### Decimal y hexadecimal
+
+      - **De hexadecimal a decimal:** pesos de 16. `1A3₁₆` = 1·256 + 10·16 + 3·1 = 256 + 160 + 3 = **419**.
+      - **De decimal a hexadecimal:** divisiones sucesivas entre 16, recordando que del 10 al 15 se escriben A–F. 419 ÷ 16 = 26, resto **3**; 26 ÷ 16 = 1, resto 10 (**A**); 1 ÷ 16 = 0, resto **1**. De abajo arriba: `1A3₁₆`.
+
+      Si dividir entre 16 se te hace pesado, pasa por el binario: decimal → binario → agrupar de 4 en 4.
+
+      ### Números con decimales
+
+      A la derecha de la coma, los pesos siguen bajando: en binario valen ½, ¼, ⅛…
+
+      - **De binario a decimal:** `110,011₂` = 4 + 2 + 0 + 0 + ¼ + ⅛ = **6,375**.
+      - **De decimal a binario:** la parte entera se *divide* como siempre. La parte decimal se **multiplica por 2** y se va apuntando la parte entera que sale, ahora **leyendo de arriba abajo**:
+
+      | Operación | Resultado | Cifra |
+      |---|---|---|
+      | 0,375 × 2 | 0,75 | **0** |
+      | 0,75 × 2 | 1,5 | **1** (sigo con 0,5) |
+      | 0,5 × 2 | 1,0 | **1** (queda 0, fin) |
+
+      Por tanto 0,375 = `0,011₂` y 6,375 = `110,011₂`.
+
+      ### ¿Cuántos valores caben en n bits?
+
+      Cada bit que añades **duplica** las posibilidades. Con *n* bits hay **2ⁿ** combinaciones, y si representan números sin signo van de **0 a 2ⁿ − 1**. Con 8 bits hay 256 valores, del 0 al 255. El máximo es 255 y no 256 porque el cero también gasta una combinación.
+
+      ### Ejercicios resueltos paso a paso
+
+      Intenta hacer cada uno en papel antes de desplegar la solución. Para comprobarte, haz siempre la conversión contraria.
+
+      **De binario a decimal y hexadecimal**
+
+      <details class="ejercicio" markdown="1" open>
+      <summary><code>00101001₂</code> a decimal y a hexadecimal</summary>
+
+      **Paso 1.** Escribo encima de cada bit su peso, empezando por el 1 a la derecha y duplicando hacia la izquierda:
+
+      | Peso | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+      |---|---|---|---|---|---|---|---|---|
+      | Bit | 0 | 0 | **1** | 0 | **1** | 0 | 0 | **1** |
+
+      **Paso 2.** Sumo solo los pesos que tienen debajo un 1 (los que tienen un 0 se multiplican por 0, así que no aportan nada):
+
+      32 + 8 + 1 = **41**
+
+      **Paso 3.** Para el hexadecimal vuelvo al binario, que es más corto que partir del decimal. Agrupo de 4 en 4 desde la derecha: `0010 1001`. Traduzco cada grupo: `0010` = 2 → **2**, `1001` = 9 → **9**. Resultado: **`29₁₆`**.
+
+      **Comprobación.** De hexadecimal a decimal: 2·16 + 9 = 41. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>11010111₂</code> a decimal y a hexadecimal</summary>
+
+      **Paso 1.** Escribo encima de cada bit su peso, empezando por el 1 a la derecha y duplicando hacia la izquierda:
+
+      | Peso | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+      |---|---|---|---|---|---|---|---|---|
+      | Bit | **1** | **1** | 0 | **1** | 0 | **1** | **1** | **1** |
+
+      **Paso 2.** Sumo solo los pesos que tienen debajo un 1:
+
+      128 + 64 + 16 + 4 + 2 + 1 = **215**
+
+      **Paso 3.** Para el hexadecimal vuelvo al binario, que es más corto que partir del decimal. Agrupo de 4 en 4 desde la derecha: `1101 0111`. Traduzco cada grupo: `1101` = 13 = **D**, `0111` = 7 → **7**. Resultado: **`D7₁₆`**.
+
+      **Comprobación.** De hexadecimal a decimal: 13·16 + 7 = 215. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>00111111₂</code> a decimal y a hexadecimal</summary>
+
+      **Paso 1.** Escribo encima de cada bit su peso, empezando por el 1 a la derecha y duplicando hacia la izquierda:
+
+      | Peso | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+      |---|---|---|---|---|---|---|---|---|
+      | Bit | 0 | 0 | **1** | **1** | **1** | **1** | **1** | **1** |
+
+      **Paso 2.** Sumo solo los pesos que tienen debajo un 1:
+
+      32 + 16 + 8 + 4 + 2 + 1 = **63**
+
+      **Paso 3.** Para el hexadecimal vuelvo al binario, que es más corto que partir del decimal. Agrupo de 4 en 4 desde la derecha: `0011 1111`. Traduzco cada grupo: `0011` = 3 → **3**, `1111` = 15 = **F**. Resultado: **`3F₁₆`**.
+
+      **Comprobación.** De hexadecimal a decimal: 3·16 + 15 = 63. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>11011101₂</code> a decimal y a hexadecimal</summary>
+
+      **Paso 1.** Escribo encima de cada bit su peso, empezando por el 1 a la derecha y duplicando hacia la izquierda:
+
+      | Peso | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+      |---|---|---|---|---|---|---|---|---|
+      | Bit | **1** | **1** | 0 | **1** | **1** | **1** | 0 | **1** |
+
+      **Paso 2.** Sumo solo los pesos que tienen debajo un 1:
+
+      128 + 64 + 16 + 8 + 4 + 1 = **221**
+
+      **Paso 3.** Para el hexadecimal vuelvo al binario, que es más corto que partir del decimal. Agrupo de 4 en 4 desde la derecha: `1101 1101`. Traduzco cada grupo: `1101` = 13 = **D**, `1101` = 13 = **D**. Resultado: **`DD₁₆`**.
+
+      **Comprobación.** De hexadecimal a decimal: 13·16 + 13 = 221. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>01101100₂</code> a decimal y a hexadecimal</summary>
+
+      **Paso 1.** Escribo encima de cada bit su peso, empezando por el 1 a la derecha y duplicando hacia la izquierda:
+
+      | Peso | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+      |---|---|---|---|---|---|---|---|---|
+      | Bit | 0 | **1** | **1** | 0 | **1** | **1** | 0 | 0 |
+
+      **Paso 2.** Sumo solo los pesos que tienen debajo un 1:
+
+      64 + 32 + 8 + 4 = **108**
+
+      **Paso 3.** Para el hexadecimal vuelvo al binario, que es más corto que partir del decimal. Agrupo de 4 en 4 desde la derecha: `0110 1100`. Traduzco cada grupo: `0110` = 6 → **6**, `1100` = 12 = **C**. Resultado: **`6C₁₆`**.
+
+      **Comprobación.** De hexadecimal a decimal: 6·16 + 12 = 108. ✔
+      </details>
+
+      **De decimal a binario y hexadecimal**
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>236 a binario y a hexadecimal</summary>
+
+      **Paso 1.** Divido entre 2 hasta que el cociente sea 0 y apunto cada resto:
+
+      | División | Cociente | Resto |
+      |---|---|---|
+      | 236 ÷ 2 | 118 | **0** ← última cifra (LSB) |
+      | 118 ÷ 2 | 59 | **0** |
+      | 59 ÷ 2 | 29 | **1** |
+      | 29 ÷ 2 | 14 | **1** |
+      | 14 ÷ 2 | 7 | **0** |
+      | 7 ÷ 2 | 3 | **1** |
+      | 3 ÷ 2 | 1 | **1** |
+      | 1 ÷ 2 | 0 | **1** ← primera cifra (MSB) |
+
+      **Paso 2.** Leyendo los restos **de abajo arriba** sale `11101100`. Ya tiene 8 cifras: no hay que rellenar. Por tanto 236 = **`11101100₂`**.
+
+      **Paso 3.** Agrupo de 4 en 4 desde la derecha: `1110 1100`. Traduzco cada grupo: `1110` = 14 = **E**, `1100` = 12 = **C**. Resultado: **`EC₁₆`**.
+
+      **Comprobación.** Sumo los pesos: 128 + 64 + 32 + 8 + 4 = 236. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>99 a binario y a hexadecimal</summary>
+
+      **Paso 1.** Divido entre 2 hasta que el cociente sea 0 y apunto cada resto:
+
+      | División | Cociente | Resto |
+      |---|---|---|
+      | 99 ÷ 2 | 49 | **1** ← última cifra (LSB) |
+      | 49 ÷ 2 | 24 | **1** |
+      | 24 ÷ 2 | 12 | **0** |
+      | 12 ÷ 2 | 6 | **0** |
+      | 6 ÷ 2 | 3 | **0** |
+      | 3 ÷ 2 | 1 | **1** |
+      | 1 ÷ 2 | 0 | **1** ← primera cifra (MSB) |
+
+      **Paso 2.** Leyendo los restos **de abajo arriba** sale `1100011`. Tiene 7 cifras, así que completo con un cero a la izquierda para llegar a 8: `01100011`. Por tanto 99 = **`01100011₂`**.
+
+      **Paso 3.** Agrupo de 4 en 4 desde la derecha: `0110 0011`. Traduzco cada grupo: `0110` = 6 → **6**, `0011` = 3 → **3**. Resultado: **`63₁₆`**.
+
+      **Comprobación.** Sumo los pesos: 64 + 32 + 2 + 1 = 99. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>249 a binario y a hexadecimal</summary>
+
+      **Paso 1.** Divido entre 2 hasta que el cociente sea 0 y apunto cada resto:
+
+      | División | Cociente | Resto |
+      |---|---|---|
+      | 249 ÷ 2 | 124 | **1** ← última cifra (LSB) |
+      | 124 ÷ 2 | 62 | **0** |
+      | 62 ÷ 2 | 31 | **0** |
+      | 31 ÷ 2 | 15 | **1** |
+      | 15 ÷ 2 | 7 | **1** |
+      | 7 ÷ 2 | 3 | **1** |
+      | 3 ÷ 2 | 1 | **1** |
+      | 1 ÷ 2 | 0 | **1** ← primera cifra (MSB) |
+
+      **Paso 2.** Leyendo los restos **de abajo arriba** sale `11111001`. Ya tiene 8 cifras: no hay que rellenar. Por tanto 249 = **`11111001₂`**.
+
+      **Paso 3.** Agrupo de 4 en 4 desde la derecha: `1111 1001`. Traduzco cada grupo: `1111` = 15 = **F**, `1001` = 9 → **9**. Resultado: **`F9₁₆`**.
+
+      **Comprobación.** Sumo los pesos: 128 + 64 + 32 + 16 + 8 + 1 = 249. ✔
+      </details>
+
+      **De hexadecimal a binario**
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>7C₁₆</code> a binario</summary>
+
+      **Paso 1.** Cada cifra hexadecimal se convierte en 4 bits por separado. Descompongo su valor con los pesos 8, 4, 2 y 1:
+
+      | Cifra | Valor | Suma de pesos | 4 bits |
+      |---|---|---|---|
+      | **7** | 7 | 4 + 2 + 1 | `0111` |
+      | **C** | 12 | 8 + 4 | `1100` |
+
+      **Paso 2.** Junto los grupos en el mismo orden: **`0111 1100₂`**.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>6D₁₆</code> a binario</summary>
+
+      **Paso 1.** Cada cifra hexadecimal se convierte en 4 bits por separado. Descompongo su valor con los pesos 8, 4, 2 y 1:
+
+      | Cifra | Valor | Suma de pesos | 4 bits |
+      |---|---|---|---|
+      | **6** | 6 | 4 + 2 | `0110` |
+      | **D** | 13 | 8 + 4 + 1 | `1101` |
+
+      **Paso 2.** Junto los grupos en el mismo orden: **`0110 1101₂`**.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>AA₁₆</code> a binario</summary>
+
+      **Paso 1.** Cada cifra hexadecimal se convierte en 4 bits por separado. Descompongo su valor con los pesos 8, 4, 2 y 1:
+
+      | Cifra | Valor | Suma de pesos | 4 bits |
+      |---|---|---|---|
+      | **A** | 10 | 8 + 2 | `1010` |
+      | **A** | 10 | 8 + 2 | `1010` |
+
+      **Paso 2.** Junto los grupos en el mismo orden: **`1010 1010₂`**.
+      </details>
+
+      **Con octal y con decimales**
+
+      <details class="ejercicio" markdown="1">
+      <summary>Permisos <code>rwxr-x--x</code> a octal</summary>
+
+      **Paso 1.** Escribo un 1 donde hay permiso y un 0 donde hay guion: `111 101 001`.
+
+      **Paso 2.** Ya está agrupado de 3 en 3. Traduzco con los pesos 4, 2 y 1:
+
+      | Grupo | Bits | Suma | Cifra |
+      |---|---|---|---|
+      | Propietario `rwx` | `111` | 4 + 2 + 1 | **7** |
+      | Grupo `r-x` | `101` | 4 + 1 | **5** |
+      | Otros `--x` | `001` | 1 | **1** |
+
+      **Resultado: `751₈`**, es decir, `chmod 751 fichero`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>109,625 a binario</summary>
+
+      **Paso 1.** Separo la parte entera (109) y la parte decimal (0,625). Cada una se convierte con un método distinto.
+
+      **Paso 2.** Parte entera, dividiendo entre 2:
+
+      | División | Cociente | Resto |
+      |---|---|---|
+      | 109 ÷ 2 | 54 | **1** ← última cifra (LSB) |
+      | 54 ÷ 2 | 27 | **0** |
+      | 27 ÷ 2 | 13 | **1** |
+      | 13 ÷ 2 | 6 | **1** |
+      | 6 ÷ 2 | 3 | **0** |
+      | 3 ÷ 2 | 1 | **1** |
+      | 1 ÷ 2 | 0 | **1** ← primera cifra (MSB) |
+
+      De abajo arriba: `1101101`.
+
+      **Paso 3.** Parte decimal, multiplicando por 2. Apunto la parte entera y sigo solo con los decimales:
+
+      | Multiplico | Resultado | Cifra | Sigo con |
+      |---|---|---|---|
+      | 0,625 × 2 | 1,25 | **1** | 0,25 |
+      | 0,25 × 2 | 0,5 | **0** | 0,5 |
+      | 0,5 × 2 | 1,0 | **1** | 0, he terminado |
+
+      De arriba abajo: `101`.
+
+      **Paso 4.** Uno las dos partes: **`1101101,101₂`**
+
+      **Comprobación.** 64 + 32 + 8 + 4 + 1 = 109, y ½ + ⅛ = 0,625. ✔
+      </details>
+
+      ### Ahora tú
+
+      Practicar sin mirar es lo que más ayuda a recordar. Aquí solo tienes el resultado; si te atascas, busca arriba un ejercicio del mismo tipo.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. Pasa `10011100₂` a decimal. → 128 + 16 + 8 + 4 = **156**
+      2. Pasa 90 a binario. → 64 + 16 + 8 + 2 = **`01011010₂`**
+      3. Pasa `111100101₂` a hexadecimal. → `1 1110 0101` = **`1E5₁₆`**
+      4. Pasa `C0₁₆` a decimal. → 12·16 + 0 = **192**, el primer número de muchas IP privadas
+      5. ¿Cuántos bits necesitas para distinguir 100 cosas? → 2⁶ = 64 no llega y 2⁷ = 128 sí: **7 bits**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - A decimal: suma cifra × base^posición, contando desde 0 por la derecha.
+      - Desde decimal: divide entre la base y lee los restos de abajo arriba.
+      - Hexadecimal son grupos de 4 bits y octal grupos de 3, siempre desde la derecha.
+      - Con *n* bits hay 2ⁿ valores, del 0 al 2ⁿ − 1.
+      </div>
 
   - slug: unidades
     titulo: Unidades de información
     contenido: |
-      - **Bit**: 0 o 1, la unidad mínima. **Byte** = 8 bits.
-      - **Prefijos decimales (SI)**, potencias de 10: kB = 1000 B,
-        MB = 1000 kB… Los usan los fabricantes de discos y las velocidades.
-      - **Prefijos binarios (IEC)**, potencias de 2: KiB = 1024 B,
-        MiB = 1024 KiB… Los usa (casi siempre) el sistema operativo.
+      ### Del bit a la palabra
 
-      | Decimal | Valor | Binario | Valor |
+      El **bit** (*binary digit*, símbolo **b** minúscula) es la unidad mínima de información: un 0 o un 1. Como con un bit solo podemos distinguir dos cosas, se agrupan:
+
+      ![Tamaño comparado de bit, nibble, byte y palabra de 16 bits](esquema:tema1/bit-byte "Cada agrupación tiene un uso típico.")
+
+      | Unidad | Bits | Valores | Sin signo | Con signo (Ca2) |
+      |---|---|---|---|---|
+      | **Bit** (b) | 1 | 2 | 0 a 1 | |
+      | **Nibble** | 4 | 16 | 0 a 15 | −8 a 7 |
+      | **Byte** (B) | 8 | 256 | 0 a 255 | −128 a 127 |
+      | **Palabra** (*word*) | 16 | 65.536 | 0 a 65.535 | −32.768 a 32.767 |
+      | **Doble palabra** | 32 | ≈ 4.295 millones | 0 a 2³² − 1 | −2³¹ a 2³¹ − 1 |
+      | **Cuádruple palabra** | 64 | ≈ 1,8 × 10¹⁹ | 0 a 2⁶⁴ − 1 | −2⁶³ a 2⁶³ − 1 |
+
+      El **byte** es la unidad de referencia: es lo mínimo que se puede direccionar en memoria y lo que ocupa una letra del alfabeto inglés. El **nibble** es justo una cifra hexadecimal. En cuanto a la **palabra**, estos 16 bits son la definición histórica; también se llama palabra a la cantidad de bits que maneja la CPU de una vez, que hoy suelen ser 64.
+
+      > **b y B no son lo mismo.** `b` minúscula es bit y `B` mayúscula es byte. Para pasar de bits a bytes, **divide entre 8**. De bytes a bits, **multiplica por 8**.
+
+      ### Dos familias de prefijos: 1000 o 1024
+
+      Aquí está la confusión más famosa de la informática. Los prefijos kilo, mega o giga significan 1000, 1000² y 1000³ en todo el mundo científico. Pero la memoria se direcciona en binario, así que sus tamaños naturales son potencias de 2, y la más cercana a 1000 es **2¹⁰ = 1024**. Durante décadas se llamó «kilo» a las dos cosas.
+
+      Para deshacer el lío se crearon los **prefijos binarios** (norma IEC), que llevan una **i**:
+
+      | Decimal (SI) | Bytes | Binario (IEC) | Bytes | Diferencia |
+      |---|---|---|---|---|
+      | kB, kilobyte | 10³ | **KiB**, kibibyte | 2¹⁰ = 1.024 | 2,4 % |
+      | MB, megabyte | 10⁶ | **MiB**, mebibyte | 2²⁰ = 1.048.576 | 4,9 % |
+      | GB, gigabyte | 10⁹ | **GiB**, gibibyte | 2³⁰ ≈ 1,074 × 10⁹ | 7,4 % |
+      | TB, terabyte | 10¹² | **TiB**, tebibyte | 2⁴⁰ ≈ 1,100 × 10¹² | 10,0 % |
+      | PB, petabyte | 10¹⁵ | **PiB**, pebibyte | 2⁵⁰ ≈ 1,126 × 10¹⁵ | 12,6 % |
+
+      Después vienen exa (E), zetta (Z) y yotta (Y), con sus parejas Ei, Zi y Yi. Observa que la diferencia **crece** con cada escalón.
+
+      **¿Quién usa cada una?**
+
+      - **Potencias de 1000:** fabricantes de discos y velocidades de red.
+      - **Potencias de 1024:** la memoria RAM y **Windows**, que divide entre 1024 pero escribe «GB». Un módulo de «16 GB» son en realidad 16 GiB.
+
+      **¿Por qué mi disco de 1 TB muestra 931 GB?** El fabricante te vende 10¹² bytes, y te los da. Windows los divide entre 2³⁰: 10¹² ÷ 1.073.741.824 ≈ **931**. Lo que muestra son GiB con la etiqueta equivocada. No falta espacio: son las mismas naranjas contadas en docenas más grandes.
+
+      > **En los exámenes,** mira qué criterio pide el enunciado. En muchos ejercicios de clase se escribe KB, MB o GB y se espera que uses 1024.
+
+      ### Velocidades y tiempo de descarga
+
+      Las velocidades de red se dan en **bits** por segundo y los archivos se miden en **bytes**. Una fibra de 600 Mb/s descarga como mucho a 600 ÷ 8 = **75 MB/s**.
+
+      Para calcular el tiempo, pon todo en la misma unidad: **tiempo = tamaño ÷ velocidad**.
+
+      **Ejemplo:** ¿cuánto tarda un archivo de 3 GB por una línea de 100 Mb/s?
+
+      1. Tamaño en bits: 3 × 10⁹ B × 8 = 24 × 10⁹ b
+      2. Velocidad: 100 × 10⁶ b/s
+      3. Tiempo: 24 × 10⁹ ÷ 10⁸ = **240 s = 4 minutos**
+
+      En la práctica tarda algo más, porque parte de la velocidad se gasta en las cabeceras de los protocolos.
+
+      ### Submúltiplos: para medir tiempos
+
+      | Prefijo | Símbolo | Valor | Ejemplo |
       |---|---|---|---|
-      | kB (kilo) | 10³ | KiB (kibi) | 2¹⁰ = 1024 |
-      | MB (mega) | 10⁶ | MiB (mebi) | 2²⁰ |
-      | GB (giga) | 10⁹ | GiB (gibi) | 2³⁰ |
-      | TB (tera) | 10¹² | TiB (tebi) | 2⁴⁰ |
-      | PB (peta) | 10¹⁵ | PiB (pebi) | 2⁵⁰ |
+      | mili | m | 10⁻³ | Un *ping* se mide en milisegundos (ms) |
+      | micro | µ | 10⁻⁶ | Un SSD responde en unos 100 microsegundos (µs) |
+      | nano | n | 10⁻⁹ | La RAM responde en decenas de nanosegundos (ns) |
+      | pico | p | 10⁻¹² | Un ciclo de una CPU a 4 GHz son 250 picosegundos (ps) |
 
-      **Por qué un disco de 1 TB muestra unos 931 GiB**: 10¹² B ÷ 2³⁰ ≈ 931.
+      Cuidado con las mayúsculas: `m` es mili y `M` es mega.
 
-      **Velocidades en bits**: una conexión de 600 Mbps (megabits por
-      segundo) descarga como máximo 600 ÷ 8 = **75 MB/s**.
+      ### Cómo se guarda el texto
 
-      ### Codificación de caracteres
-      **ASCII** usa 7 bits (128 caracteres: `A` = 65, `a` = 97, `0` = 48).
-      **ASCII extendido / ISO-8859-1** usa 8 bits. **Unicode** recoge todos
-      los alfabetos; **UTF-8** lo codifica con 1 a 4 bytes y es compatible
-      con ASCII.
+      Un ordenador solo guarda números, así que hace falta un acuerdo sobre qué número representa cada letra. Ese acuerdo es una **codificación de caracteres**.
+
+      ![La palabra Hola convertida en códigos decimales, hexadecimales y binarios](esquema:tema1/ascii-hola "Cuatro letras, cuatro bytes. La O mayúscula y la o minúscula tendrían códigos distintos.")
+
+      - **ASCII:** 7 bits, 128 caracteres. Tiene lo necesario para el inglés: letras sin tilde, cifras, signos y códigos de control como el salto de línea.
+      - **ASCII extendido (como ISO-8859-1):** 8 bits, 256 caracteres. Añade ñ, tildes y ç, pero cada región hizo su versión, y un texto abierto con la tabla equivocada salía lleno de símbolos raros.
+      - **Unicode:** un catálogo único que da un número a cada carácter de todos los idiomas, emojis incluidos.
+      - **UTF-8:** la forma más usada de escribir Unicode en bytes. Usa **de 1 a 4 bytes** por carácter y los 128 primeros coinciden con ASCII. La `a` ocupa 1 byte, la `ñ` 2, el `€` 3 y la mayoría de los emojis, 4 o más.
+
+      > **Códigos para recordar:** `0` = 48, `A` = 65, `a` = 97. Van seguidos, así que `C` = 67. Entre mayúscula y minúscula hay siempre 32 de diferencia, es decir, un solo bit.
+
+      Si alguna vez ves `EspaÃ±a` en una web, ya sabes qué ha pasado: el texto está en UTF-8, donde la ñ son 2 bytes, y alguien lo ha leído como ISO-8859-1, que los toma por 2 letras.
+
+      ### Cómo se guarda una imagen
+
+      La misma idea sirve para todo. Una imagen es una cuadrícula de píxeles y cada píxel guarda tres bytes: rojo, verde y azul. Una foto de 1920 × 1080 sin comprimir ocupa 1920 × 1080 × 3 = 6.220.800 bytes, unos **5,9 MiB**. Por eso existen formatos comprimidos como JPG o PNG.
+
+      ### Ejercicios resueltos paso a paso
+
+      El método es siempre el mismo: **escribe las unidades al lado de cada número**. Si se van cancelando y al final queda la que buscas, la operación está bien planteada. En estos ejercicios se usa el criterio de clase: 1024 para tamaños y 1000 para velocidades.
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>¿Cuántos bytes son 35 GB?</summary>
+
+      **Paso 1.** Bajo la escalera de unidades: de GB a MB, de MB a KB y de KB a bytes. Son **tres escalones**.
+
+      **Paso 2.** Cada escalón hacia una unidad más pequeña **multiplica** por 1024:
+
+      | De | A | Operación | Resultado |
+      |---|---|---|---|
+      | GB | MB | 35 × 1024 | 35.840 MB |
+      | MB | KB | 35.840 × 1024 | 36.700.160 KB |
+      | KB | B | 36.700.160 × 1024 | **37.580.963.840 B** |
+
+      **Comprobación.** Paso a una unidad más pequeña, así que el número tiene que crecer. ✔ Y con 1000 habrían sido 35.000.000.000, un valor parecido pero menor. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Cuántos bits son 4 MB?</summary>
+
+      **Paso 1.** Dos escalones hasta bytes, y uno más de bytes a bits. Los dos primeros son × 1024 y el último **× 8**.
+
+      **Paso 2.** Opero:
+
+      - 4 MB × 1024 = 4096 KB
+      - 4096 KB × 1024 = 4.194.304 B
+      - 4.194.304 B × 8 = **33.554.432 b**
+
+      **El fallo típico** es multiplicar también por 1024 en el último paso. De byte a bit siempre es 8.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Cuánto tarda en transferirse un archivo de 7,7 GB a 28 Mbit/s?</summary>
+
+      **Paso 1. Datos.** El tamaño está en giga**bytes** y la velocidad en mega**bits** por segundo. Antes de dividir hay que pasarlo todo a la misma unidad: bits.
+
+      **Paso 2. Tamaño en bits** (criterio 1024):
+
+      7,7 × 1024 × 1024 × 1024 × 8 = **66.142.496.358,4 bits**
+
+      **Paso 3. Velocidad en bits por segundo** (criterio 1000, porque es una velocidad):
+
+      28 × 1000 × 1000 = **28.000.000 bit/s**
+
+      **Paso 4. Despejo el tiempo.** Si velocidad = cantidad ÷ tiempo, entonces tiempo = cantidad ÷ velocidad:
+
+      66.142.496.358,4 bits ÷ 28.000.000 bit/s = **2.362,23 s**
+
+      **Paso 5. Lo paso a algo legible.** 2.362 ÷ 60 = 39 minutos, y sobran 2.362 − 39 × 60 = 22 segundos: unos **39 min 22 s**.
+
+      **Comprobación a ojo.** 28 Mbit/s son 3,5 MB/s, y 7.700 MB ÷ 3,5 ≈ 2.200 s. Es del mismo orden. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Un ordenador hace 93,2 GFlop/s. ¿Cuánto tarda en hacer una operación?</summary>
+
+      **Paso 1. Entiendo la unidad.** Un *Flop* es una operación con decimales, así que 93,2 GFlop/s son 93,2 × 10⁹ operaciones **cada segundo**.
+
+      **Paso 2. Planteo.** tiempo = operaciones ÷ velocidad, con una sola operación:
+
+      1 ÷ (93,2 × 10⁹) = 0,01073 × 10⁻⁹ = **1,073 × 10⁻¹¹ s**
+
+      **Paso 3. Busco un prefijo cómodo.** Los prefijos van de tres en tres, y el más cercano es pico (10⁻¹²). Para bajar el exponente de −11 a −12, multiplico el número por 10:
+
+      1,073 × 10⁻¹¹ s = 10,73 × 10⁻¹² s = **10,73 ps**
+
+      En ese tiempo la luz recorre unos 3 milímetros.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>El byte <code>11100001</code>: ¿qué puede significar?</summary>
+
+      Este ejercicio enseña algo importante: **los mismos bits significan cosas distintas según cómo se interpreten**.
+
+      **Como número sin signo.** Sumo los pesos: 128 + 64 + 32 + 1 = **225**.
+
+      **Como carácter.** Busco el 225 en la tabla. Es mayor que 127, así que no está en ASCII básico. En ISO-8859-1 es la letra **á**.
+
+      **Como entero en Ca1.** Empieza por 1, luego es negativo. Invierto todo: `00011110` = 16 + 8 + 4 + 2 = 30. Es el **−30**.
+
+      **Como entero en Ca2.** También es negativo. Deshago el Ca2: primero resto 1 (`11100000`) y después invierto (`00011111`) = 16 + 8 + 4 + 2 + 1 = 31. Es el **−31**.
+
+      | Interpretación | Valor |
+      |---|---|
+      | Sin signo | 225 |
+      | ISO-8859-1 | á |
+      | Ca1 | −30 |
+      | Ca2 | −31 |
+
+      El complemento a 1 y a 2 se explican en la sección de números enteros.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>La palabra «León» en binario, hexadecimal y decimal</summary>
+
+      **Paso 1.** Busco el código de cada letra. `L` es mayúscula: si A = 65, la L está 11 lugares después, 65 + 11 = 76. `e` es minúscula: 97 + 4 = 101. `n`: 97 + 13 = 110. La `ó` lleva tilde, así que no está en ASCII y la busco en la tabla ISO-8859-1: 243.
+
+      **Paso 2.** Paso cada código a binario de 8 bits y agrupo de 4 en 4 para el hexadecimal:
+
+      | Letra | Decimal | Binario | Hexadecimal |
+      |---|---|---|---|
+      | L | 76 | `0100 1100` | 4C |
+      | e | 101 | `0110 0101` | 65 |
+      | ó | 243 | `1111 0011` | F3 |
+      | n | 110 | `0110 1110` | 6E |
+
+      **Ojo con la ó.** En UTF-8 ocupa 2 bytes (`C3 B3`), de modo que la palabra ocuparía 5 bytes en lugar de 4.
+      </details>
+
+      ### Ahora tú
+
+      Practicar sin mirar es lo que más ayuda a recordar. Aquí solo tienes el resultado; si te atascas, busca arriba un ejercicio del mismo tipo.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. ¿Cuántos bits son 4 KiB? → 4 × 1024 × 8 = **32.768 bits**
+      2. ¿Cuántos MB/s como máximo da una línea de 1 Gb/s? → 1000 ÷ 8 = **125 MB/s**
+      3. ¿Cuántos GiB verá Windows en un disco de 500 GB? → 500 × 10⁹ ÷ 2³⁰ ≈ **465,7 GiB**
+      4. ¿Cuánto tarda en copiarse un archivo de 2 GB por una red de 1 Gb/s? → 16 × 10⁹ ÷ 10⁹ = **16 s**
+      5. ¿Qué palabra es `82 65 77` en ASCII? → **RAM**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - 1 byte = 8 bits. **b** es bit y **B** es byte.
+      - Sin «i», potencias de 1000. Con «i», potencias de 1024.
+      - Redes en bits por segundo, archivos en bytes: divide entre 8.
+      - ASCII son 7 bits. UTF-8 usa de 1 a 4 bytes y es compatible con ASCII.
+      </div>
 
   - slug: boole
     titulo: Álgebra de Boole y puertas lógicas
     contenido: |
-      Variables con dos valores (0 = falso, 1 = verdadero) y tres operaciones
-      básicas.
+      En 1854 **George Boole** publicó un álgebra en la que las variables solo pueden valer **verdadero (1)** o **falso (0)**. Parecía una curiosidad filosófica, hasta que se vio que un interruptor hace exactamente eso: está encendido o apagado. En 1924, Walther Bothe construyó un circuito electrónico que hacía la operación AND, trabajo por el que recibiría el Nobel de Física en 1954. Hoy, todo lo que calcula un ordenador se reduce a combinaciones de estas operaciones.
 
-      | A | B | NOT A | A AND B | A OR B | A XOR B | A NAND B | A NOR B |
-      |---|---|---|---|---|---|---|---|
-      | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 1 |
-      | 0 | 1 | 1 | 0 | 1 | 1 | 1 | 0 |
-      | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
-      | 1 | 1 | 0 | 1 | 1 | 0 | 0 | 0 |
+      ### Las tres operaciones básicas
 
-      - **AND** (·): 1 solo si **todas** son 1.
-      - **OR** (+): 1 si **alguna** es 1.
-      - **XOR** (⊕): 1 si son **distintas**.
-      - **NAND** y **NOR** son AND y OR negadas (con cualquiera de ellas se
-        puede construir todo lo demás).
+      - **AND (Y), se escribe A · B.** Da 1 solo si **todas** las entradas son 1. *«Para entrar en la web necesito el usuario **y** la contraseña».*
+      - **OR (O), se escribe A + B.** Da 1 si **al menos una** entrada es 1. *«Puedo pagar con tarjeta **o** en efectivo»*, y si llevo las dos cosas, también.
+      - **NOT (NO), se escribe ¬A o A con una raya encima.** Invierte: el 0 pasa a 1 y el 1 a 0. Es la única que tiene una sola entrada.
 
-      **Leyes de De Morgan**: `NOT(A AND B) = NOT A OR NOT B` y
-      `NOT(A OR B) = NOT A AND NOT B`.
+      Se ven muy bien con interruptores. En AND están **en serie**: la corriente necesita que ambos estén cerrados. En OR están **en paralelo**: basta con un camino.
 
-      Operaciones bit a bit: `1100 AND 1010 = 1000`,
-      `1100 OR 1010 = 1110`, `1100 XOR 1010 = 0110`. El AND es justo lo que
-      se hace con la máscara de red para obtener la dirección de red.
+      ![Dos interruptores en serie para AND y dos en paralelo para OR](esquema:tema1/interruptores "Interruptor cerrado = 1. Bombilla encendida = resultado 1.")
+
+      > **Cuidado con el símbolo +.** En Boole es OR, no una suma: 1 + 1 = 1. Si alguna es verdadera, el resultado es verdadero, y no se puede ser «más verdadero».
+
+      ### Tablas de verdad
+
+      Una **tabla de verdad** recoge el resultado para todas las combinaciones de entrada. Con *n* entradas tiene **2ⁿ filas**. Para no olvidar ninguna, escribe las entradas contando en binario: 00, 01, 10, 11.
+
+      De las tres básicas salen otras tres muy usadas. **NAND** y **NOR** son AND y OR con el resultado invertido. **XOR** (O exclusivo) da 1 cuando las entradas son **distintas**: es el «o» de *«¿carne o pescado?»*, donde no valen las dos.
+
+      | A | B | AND | OR | XOR | NAND | NOR |
+      |---|---|---|---|---|---|---|
+      | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+      | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
+      | 1 | 0 | 0 | 1 | 1 | 1 | 0 |
+      | 1 | 1 | 1 | 1 | 0 | 0 | 0 |
+
+      ### Puertas lógicas
+
+      Una **puerta lógica** es el circuito, hecho con transistores, que realiza una de estas operaciones. Cada una tiene su símbolo:
+
+      ![Símbolos de las puertas AND, OR, NOT, NAND, NOR y XOR](esquema:tema1/puertas-logicas "El círculo pequeño a la salida significa «negado». NAND es una AND con círculo.")
+
+      NAND y NOR se llaman **puertas universales** porque usando solo una de ellas se puede construir cualquier otra. Por ejemplo, si metes la misma señal por las dos entradas de una NAND, tienes una NOT.
+
+      ### Reglas para simplificar
+
+      Simplificar una expresión significa necesitar menos puertas, y también escribir condiciones `if` más claras:
+
+      | Regla | Con AND | Con OR |
+      |---|---|---|
+      | Elemento neutro | A · 1 = A | A + 0 = A |
+      | Elemento dominante | A · 0 = 0 | A + 1 = 1 |
+      | Idempotencia | A · A = A | A + A = A |
+      | Complementario | A · ¬A = 0 | A + ¬A = 1 |
+      | **De Morgan** | ¬(A · B) = ¬A + ¬B | ¬(A + B) = ¬A · ¬B |
+
+      **Leyes de De Morgan en palabras:** al negar un paréntesis, se niega cada parte **y se cambia el Y por el O**. «No es cierto que tenga perro y gato» equivale a «no tengo perro **o** no tengo gato». En código, `not (a and b)` es lo mismo que `not a or not b`.
+
+      ### Operaciones bit a bit
+
+      Con números de varios bits, la operación se aplica **columna a columna**, y cada columna es independiente: no hay acarreos. Con A = `11010010` y B = `10110110`:
+
+      | Operación | Resultado |
+      |---|---|
+      | A | `11010010` |
+      | B | `10110110` |
+      | A AND B | `10010010` |
+      | A OR B | `11110110` |
+      | A XOR B | `01100100` |
+      | A NAND B | `01101101` |
+      | A NOR B | `00001001` |
+      | NOT A | `00101101` |
+
+      **Para qué sirve en la práctica:**
+
+      - **AND conserva o borra bits.** Donde pones un 1 se conserva, donde pones un 0 se borra. Es lo que hace la **máscara de red**: para la IP 192.168.1.130 con máscara 255.255.255.192, el último byte es `10000010 AND 11000000 = 10000000`, así que la red es 192.168.1.**128**.
+      - **OR enciende bits** sin tocar los demás. Así se añade un permiso.
+      - **XOR cambia bits,** y aplicado dos veces deja todo como estaba. Por eso se usa en cifrado y en la **paridad de RAID 5**.
+
+      ### De puertas a calculadora: el semisumador
+
+      ¿Cómo suma un ordenador con puertas lógicas? Mira la suma de dos bits: 0 + 0 = 0, 0 + 1 = 1, 1 + 0 = 1 y 1 + 1 = 10. La cifra de la derecha coincide con **XOR**, y el acarreo, con **AND**. Con dos puertas ya tienes un sumador:
+
+      ![Semisumador: XOR da la suma y AND da el acarreo](esquema:tema1/semisumador "Con más puertas se tiene en cuenta el acarreo anterior y, encadenando, se suman números de 64 bits. Eso es parte de la ALU.")
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary><code>00111001 NOR 10011001</code></summary>
+
+      **Paso 1.** Recuerdo la regla: NOR es una OR con el resultado invertido, así que da 1 solo si **los dos** bits son 0.
+
+      **Paso 2.** Pongo un número debajo del otro y aplico la regla en cada columna. No hay acarreos, así que da igual por dónde empiece:
+
+      | | b7 | b6 | b5 | b4 | b3 | b2 | b1 | b0 |
+      |---|---|---|---|---|---|---|---|---|
+      | A | 0 | 0 | 1 | 1 | 1 | 0 | 0 | 1 |
+      | B | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 1 |
+      | NOR | **0** | **1** | **0** | **0** | **0** | **1** | **1** | **0** |
+
+      **Resultado: `01000110`**
+
+      **Otra forma de verlo.** Hago primero la OR (`10111001`) y después la invierto (`01000110`).
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>10100110 AND 00110110</code></summary>
+
+      **Paso 1.** Recuerdo la regla: AND da 1 solo si **los dos** bits son 1.
+
+      **Paso 2.** Pongo un número debajo del otro y aplico la regla en cada columna. No hay acarreos, así que da igual por dónde empiece:
+
+      | | b7 | b6 | b5 | b4 | b3 | b2 | b1 | b0 |
+      |---|---|---|---|---|---|---|---|---|
+      | A | 1 | 0 | 1 | 0 | 0 | 1 | 1 | 0 |
+      | B | 0 | 0 | 1 | 1 | 0 | 1 | 1 | 0 |
+      | AND | **0** | **0** | **1** | **0** | **0** | **1** | **1** | **0** |
+
+      **Resultado: `00100110`**
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>10100101 OR 11000011</code></summary>
+
+      **Paso 1.** Recuerdo la regla: OR da 1 si **alguno** de los dos bits es 1.
+
+      **Paso 2.** Pongo un número debajo del otro y aplico la regla en cada columna. No hay acarreos, así que da igual por dónde empiece:
+
+      | | b7 | b6 | b5 | b4 | b3 | b2 | b1 | b0 |
+      |---|---|---|---|---|---|---|---|---|
+      | A | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 1 |
+      | B | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 |
+      | OR | **1** | **1** | **1** | **0** | **0** | **1** | **1** | **1** |
+
+      **Resultado: `11100111`**
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>00111001 AND 10011101</code></summary>
+
+      **Paso 1.** Recuerdo la regla: AND da 1 solo si **los dos** bits son 1.
+
+      **Paso 2.** Pongo un número debajo del otro y aplico la regla en cada columna. No hay acarreos, así que da igual por dónde empiece:
+
+      | | b7 | b6 | b5 | b4 | b3 | b2 | b1 | b0 |
+      |---|---|---|---|---|---|---|---|---|
+      | A | 0 | 0 | 1 | 1 | 1 | 0 | 0 | 1 |
+      | B | 1 | 0 | 0 | 1 | 1 | 1 | 0 | 1 |
+      | AND | **0** | **0** | **0** | **1** | **1** | **0** | **0** | **1** |
+
+      **Resultado: `00011001`**
+
+      **Fíjate en la primera columna:** arriba hay un 0 y abajo un 1. Es muy fácil copiar el 1 por inercia, pero en AND basta un 0 para que el resultado sea 0.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>11010101 OR 01100101</code></summary>
+
+      **Paso 1.** Recuerdo la regla: OR da 1 si **alguno** de los dos bits es 1.
+
+      **Paso 2.** Pongo un número debajo del otro y aplico la regla en cada columna. No hay acarreos, así que da igual por dónde empiece:
+
+      | | b7 | b6 | b5 | b4 | b3 | b2 | b1 | b0 |
+      |---|---|---|---|---|---|---|---|---|
+      | A | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 1 |
+      | B | 0 | 1 | 1 | 0 | 0 | 1 | 0 | 1 |
+      | OR | **1** | **1** | **1** | **1** | **0** | **1** | **0** | **1** |
+
+      **Resultado: `11110101`**
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>NOT 11010101</code></summary>
+
+      NOT solo tiene una entrada. Cambio cada 0 por 1 y cada 1 por 0:
+
+      | Entrada | `11010101` |
+      |---|---|
+      | **Resultado** | **`00101010`** |
+
+      **Comprobación.** Si sumo el número y su negado tienen que salir ocho unos: 213 + 42 = 255 = `11111111`. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>NOT 10100110</code></summary>
+
+      NOT solo tiene una entrada. Cambio cada 0 por 1 y cada 1 por 0:
+
+      | Entrada | `10100110` |
+      |---|---|
+      | **Resultado** | **`01011001`** |
+
+      **Comprobación.** Si sumo el número y su negado tienen que salir ocho unos: 166 + 89 = 255 = `11111111`. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Tabla de verdad de <code>S = A · (P + V)</code></summary>
+
+      Es la alarma de una casa: suena (S) si está **activada** (A) **y** se abre la **puerta** (P) **o** la **ventana** (V).
+
+      **Paso 1.** Hay 3 entradas, así que necesito 2³ = **8 filas**. Las escribo contando en binario, de 000 a 111.
+
+      **Paso 2.** Añado una columna para el paréntesis, P + V, que se calcula primero.
+
+      **Paso 3.** Hago el AND de esa columna con A.
+
+      | A | P | V | P + V | S = A · (P + V) |
+      |---|---|---|---|---|
+      | 0 | 0 | 0 | 0 | 0 |
+      | 0 | 0 | 1 | 1 | 0 |
+      | 0 | 1 | 0 | 1 | 0 |
+      | 0 | 1 | 1 | 1 | 0 |
+      | 1 | 0 | 0 | 0 | 0 |
+      | 1 | 0 | 1 | 1 | **1** |
+      | 1 | 1 | 0 | 1 | **1** |
+      | 1 | 1 | 1 | 1 | **1** |
+
+      **Compruebo que tiene sentido.** Con la alarma apagada (A = 0) no suena nunca. Con la alarma activada suena en todos los casos menos cuando todo está cerrado. ✔
+      </details>
+
+      ### Ahora tú
+
+      Practicar sin mirar es lo que más ayuda a recordar. Aquí solo tienes el resultado; si te atascas, busca arriba un ejercicio del mismo tipo.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. `11110000 AND 10101010` → **`10100000`**
+      2. `11110000 XOR 10101010` → **`01011010`**
+      3. Una alarma suena si está activada **y** se abre la puerta **o** la ventana. ¿Expresión? → **S = A · (P + V)**
+      4. Simplifica `not (edad >= 18 and tiene_entrada)` → **`edad < 18 or not tiene_entrada`**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - AND: todas. OR: alguna. XOR: distintas. NOT: la contraria.
+      - NAND y NOR son las negadas, y son universales.
+      - De Morgan: al negar, niega cada parte y cambia Y por O.
+      - Bit a bit no hay acarreos. AND es la operación de la máscara de red.
+      </div>
 
   - slug: aritmetica-binaria
     titulo: Aritmética binaria
     contenido: |
-      | Suma | Resultado | | Resta | Resultado |
-      |---|---|---|---|---|
-      | 0 + 0 | 0 | | 0 − 0 | 0 |
-      | 0 + 1 | 1 | | 1 − 0 | 1 |
-      | 1 + 0 | 1 | | 1 − 1 | 0 |
-      | 1 + 1 | 0 y me llevo 1 | | 0 − 1 | 1 y debo 1 |
-      | 1 + 1 + 1 | 1 y me llevo 1 | | | |
+      Sumar en binario es igual que en decimal, solo que nos «llevamos una» mucho antes. En decimal ocurre al llegar a 10, y en binario al llegar a 2. A diferencia de las operaciones lógicas, aquí **cada columna afecta a la siguiente**, así que siempre se empieza por la derecha.
+
+      ### La suma
+
+      | Operación | Escribo | Me llevo |
+      |---|---|---|
+      | 0 + 0 | 0 | 0 |
+      | 0 + 1 o 1 + 0 | 1 | 0 |
+      | 1 + 1 (son 2, `10₂`) | 0 | **1** |
+      | 1 + 1 + 1 (son 3, `11₂`) | 1 | **1** |
+
+      Lo que nos llevamos se llama **acarreo** (*carry*).
+
+      ![Suma binaria de 93 y 54 con los acarreos marcados](esquema:tema1/suma-binaria "Los acarreos van en la fila de arriba. Comprueba siempre el resultado en decimal: 93 + 54 = 147.")
+
+      > **No confundas la suma lógica con la aritmética.** En Boole, 1 + 1 = 1 (OR). En aritmética, 1 + 1 = `10₂`.
+
+      ### La resta
+
+      Funciona con **préstamos**: si arriba hay un 0 y abajo un 1, pides prestado a la columna de la izquierda.
+
+      | Operación | Escribo | Debo |
+      |---|---|---|
+      | 0 − 0 | 0 | 0 |
+      | 1 − 0 | 1 | 0 |
+      | 1 − 1 | 0 | 0 |
+      | 0 − 1 | 1 | **1** |
 
       ```
-        1 1 1        ← acarreos
-        0 1 1 1   (7)
-      + 0 1 0 1   (5)
+        1 1 0 1   (13)
+      − 0 1 1 0   (6)
       ---------
-        1 1 0 0   (12)
+        0 1 1 1   (7)
       ```
 
-      **Multiplicar por 2ⁿ** = desplazar n posiciones a la izquierda
-      (`101 × 100 = 10100`). **Dividir por 2ⁿ** = desplazar a la derecha.
+      A mano se hace así, pero los ordenadores no restan de esta forma. Usan un truco para convertir la resta en suma, el **complemento a 2**, que verás en la sección siguiente.
 
-      **Desbordamiento (overflow)**: el resultado no cabe en los bits
-      disponibles. Con 4 bits sin signo, `1111 + 0001 = 1 0000` → el 1 se
-      pierde.
+      ### La multiplicación
+
+      Es más fácil que en decimal, porque la única tabla que hay que saber es la del 0 y la del 1. Si la cifra de abajo es 1, **copias** el número de arriba; si es 0, escribes ceros. En cada fila te desplazas un lugar a la izquierda, y al final sumas:
+
+      ```
+              1 0 1 1   (11)
+            ×   1 0 1   (5)
+            ---------
+              1 0 1 1       ← × 1: copio
+            0 0 0 0         ← × 0: ceros
+        + 1 0 1 1           ← × 1: copio
+        -------------
+          1 1 0 1 1 1   (55)
+      ```
+
+      **Atajo: desplazar bits.** Igual que en decimal multiplicar por 10 es añadir un cero, en binario añadir un cero multiplica **por 2**. Multiplicar por 2ⁿ es desplazar *n* posiciones a la izquierda, y dividir entre 2ⁿ es desplazarlas a la derecha, perdiendo el resto. `101` (5) desplazado dos lugares es `10100` (20).
+
+      ### El desbordamiento (*overflow*)
+
+      Un ordenador guarda los números en huecos de tamaño fijo. Si el resultado necesita más bits de los que hay, **el que sobra se pierde y el resultado es incorrecto**.
+
+      ![Suma de 200 y 100 en 8 bits: el noveno bit no cabe y queda 44](esquema:tema1/desbordamiento "300 necesita 9 bits. Al perder el noveno, que vale 256, queda 300 − 256 = 44.")
+
+      Es como un cuentakilómetros antiguo: después de 99999 vuelve a 00000.
+
+      **No es solo teoría:**
+
+      - En 1996, el primer vuelo del cohete **Ariane 5** se destruyó menos de un minuto después de despegar, porque un número de 64 bits se convirtió a un entero de 16 en el que no cabía.
+      - Muchos sistemas cuentan los segundos desde 1970 en un entero de 32 bits con signo, que se desborda en **enero de 2038**.
+
+      ### Elegir bien el tamaño
+
+      Si un tipo pequeño puede desbordarse, ¿por qué no usar siempre el más grande? Porque tiene un coste: ocupa más memoria, llena antes la caché y hace más lentos los cálculos con muchos datos. En una lista de cien millones de edades, usar 8 bytes en lugar de 1 son 800 MB en lugar de 100 MB.
+
+      La regla: calcula el valor máximo que puede aparecer, **incluidos los resultados intermedios**, y elige el tipo más pequeño que lo admita con margen. Una edad cabe en un byte. Los visitantes de una web popular, no.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary><code>10000100 + 00111110</code></summary>
+
+      **Paso 1.** Empiezo por la columna de la derecha y avanzo hacia la izquierda. En cada una sumo los dos bits y el acarreo que venga de la anterior:
+
+      | Columna (peso) | Sumo | Total | Escribo | Me llevo |
+      |---|---|---|---|---|
+      | 1.ª (1) | 0 + 0 | 0 = `0₂` | **0** | 0 |
+      | 2.ª (2) | 0 + 1 | 1 = `1₂` | **1** | 0 |
+      | 3.ª (4) | 1 + 1 | 2 = `10₂` | **0** | 1 |
+      | 4.ª (8) | 0 + 1 + 1 | 2 = `10₂` | **0** | 1 |
+      | 5.ª (16) | 0 + 1 + 1 | 2 = `10₂` | **0** | 1 |
+      | 6.ª (32) | 0 + 1 + 1 | 2 = `10₂` | **0** | 1 |
+      | 7.ª (64) | 0 + 0 + 1 | 1 = `1₂` | **1** | 0 |
+      | 8.ª (128) | 1 + 0 | 1 = `1₂` | **1** | 0 |
+
+      **Paso 2.** Leo las cifras escritas de abajo arriba y queda colocada así:
+
+      ```
+            1 1 1 1         ← acarreos
+          1 0 0 0 0 1 0 0   (132)
+      +   0 0 1 1 1 1 1 0   (62)
+        ------------------
+          1 1 0 0 0 0 1 0   (194)
+      ```
+
+      **Paso 3.** Del último bit no me llevo nada, así que cabe en 8 bits y no hay desbordamiento.
+
+      **Comprobación.** En decimal: 132 + 62 = 194. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>10101101 + 01000110</code></summary>
+
+      **Paso 1.** Empiezo por la columna de la derecha y avanzo hacia la izquierda. En cada una sumo los dos bits y el acarreo que venga de la anterior:
+
+      | Columna (peso) | Sumo | Total | Escribo | Me llevo |
+      |---|---|---|---|---|
+      | 1.ª (1) | 1 + 0 | 1 = `1₂` | **1** | 0 |
+      | 2.ª (2) | 0 + 1 | 1 = `1₂` | **1** | 0 |
+      | 3.ª (4) | 1 + 1 | 2 = `10₂` | **0** | 1 |
+      | 4.ª (8) | 1 + 0 + 1 | 2 = `10₂` | **0** | 1 |
+      | 5.ª (16) | 0 + 0 + 1 | 1 = `1₂` | **1** | 0 |
+      | 6.ª (32) | 1 + 0 | 1 = `1₂` | **1** | 0 |
+      | 7.ª (64) | 0 + 1 | 1 = `1₂` | **1** | 0 |
+      | 8.ª (128) | 1 + 0 | 1 = `1₂` | **1** | 0 |
+
+      **Paso 2.** Leo las cifras escritas de abajo arriba y queda colocada así:
+
+      ```
+                1 1         ← acarreos
+          1 0 1 0 1 1 0 1   (173)
+      +   0 1 0 0 0 1 1 0   (70)
+        ------------------
+          1 1 1 1 0 0 1 1   (243)
+      ```
+
+      **Paso 3.** Del último bit no me llevo nada, así que cabe en 8 bits y no hay desbordamiento.
+
+      **Comprobación.** En decimal: 173 + 70 = 243. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary><code>11001101 + 00010110</code></summary>
+
+      **Paso 1.** Empiezo por la columna de la derecha y avanzo hacia la izquierda. En cada una sumo los dos bits y el acarreo que venga de la anterior:
+
+      | Columna (peso) | Sumo | Total | Escribo | Me llevo |
+      |---|---|---|---|---|
+      | 1.ª (1) | 1 + 0 | 1 = `1₂` | **1** | 0 |
+      | 2.ª (2) | 0 + 1 | 1 = `1₂` | **1** | 0 |
+      | 3.ª (4) | 1 + 1 | 2 = `10₂` | **0** | 1 |
+      | 4.ª (8) | 1 + 0 + 1 | 2 = `10₂` | **0** | 1 |
+      | 5.ª (16) | 0 + 1 + 1 | 2 = `10₂` | **0** | 1 |
+      | 6.ª (32) | 0 + 0 + 1 | 1 = `1₂` | **1** | 0 |
+      | 7.ª (64) | 1 + 0 | 1 = `1₂` | **1** | 0 |
+      | 8.ª (128) | 1 + 0 | 1 = `1₂` | **1** | 0 |
+
+      **Paso 2.** Leo las cifras escritas de abajo arriba y queda colocada así:
+
+      ```
+              1 1 1         ← acarreos
+          1 1 0 0 1 1 0 1   (205)
+      +   0 0 0 1 0 1 1 0   (22)
+        ------------------
+          1 1 1 0 0 0 1 1   (227)
+      ```
+
+      **Paso 3.** Del último bit no me llevo nada, así que cabe en 8 bits y no hay desbordamiento.
+
+      **Comprobación.** En decimal: 205 + 22 = 227. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Suma con desbordamiento: <code>10010011 + 11010110</code></summary>
+
+      **Paso 1.** Sumo columna a columna, igual que siempre:
+
+      | Columna (peso) | Sumo | Total | Escribo | Me llevo |
+      |---|---|---|---|---|
+      | 1.ª (1) | 1 + 0 | 1 = `1₂` | **1** | 0 |
+      | 2.ª (2) | 1 + 1 | 2 = `10₂` | **0** | 1 |
+      | 3.ª (4) | 0 + 1 + 1 | 2 = `10₂` | **0** | 1 |
+      | 4.ª (8) | 0 + 0 + 1 | 1 = `1₂` | **1** | 0 |
+      | 5.ª (16) | 1 + 1 | 2 = `10₂` | **0** | 1 |
+      | 6.ª (32) | 0 + 0 + 1 | 1 = `1₂` | **1** | 0 |
+      | 7.ª (64) | 0 + 1 | 1 = `1₂` | **1** | 0 |
+      | 8.ª (128) | 1 + 1 | 2 = `10₂` | **0** | 1 |
+
+      **Paso 2.** En la última columna **me llevo 1 y ya no quedan columnas**. El resultado completo tiene 9 bits:
+
+      ```
+        1     1   1 1       ← acarreos
+          1 0 0 1 0 0 1 1   (147)
+      +   1 1 0 1 0 1 1 0   (214)
+        ------------------
+        1 0 1 1 0 1 0 0 1   (361 con 9 bits)
+      ```
+
+      **Paso 3.** En un byte solo caben los 8 de la derecha, `01101001` = **105**, que no es correcto.
+
+      **Paso 4. ¿Cuánto falta?** El bit perdido valía 256, y 361 − 256 = 105. ✔
+
+      **¿Cómo lo habría evitado?** Con 8 bits el máximo es 255. Como 147 + 214 lo supera, hacían falta al menos 9 bits. En un programa usaría un tipo de 16.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Multiplicación: <code>110101 × 1010</code></summary>
+
+      **Paso 1.** Coloco los números. El de abajo tiene 4 cifras, así que saldrán 4 filas.
+
+      **Paso 2.** Recorro el de abajo de derecha a izquierda. Si la cifra es 1 copio el de arriba, y si es 0 pongo ceros. Cada fila empieza un lugar más a la izquierda:
+
+      ```
+                1 1 0 1 0 1   (53)
+              ×     1 0 1 0   (10)
+              -------------
+                0 0 0 0 0 0       ← cifra 0
+              1 1 0 1 0 1         ← cifra 1
+            0 0 0 0 0 0           ← cifra 0
+          1 1 0 1 0 1             ← cifra 1
+        -------------------
+        1 0 0 0 0 1 0 0 1 0   (530)
+      ```
+
+      **Paso 3.** Sumo las filas. Las de ceros no aportan, así que en realidad es `1101010` + `110101000`, es decir, 106 + 424 = 530.
+
+      **Comprobación.** 53 × 10 = 530, y `1000010010₂` = 512 + 16 + 2 = 530. ✔
+      </details>
+
+      ### Ahora tú
+
+      Practicar sin mirar es lo que más ayuda a recordar. Aquí solo tienes el resultado; si te atascas, busca arriba un ejercicio del mismo tipo.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. `01101100 + 00011011` → 108 + 27 = 135 = **`10000111`**
+      2. `110 × 11` → 6 × 3 = 18 = **`10010`**
+      3. En 8 bits sin signo, ¿cuánto da 250 + 10? → 260 − 256 = **4**, por desbordamiento
+      4. ¿Cuánto es `1101` desplazado un lugar a la izquierda? → **`11010`**, es decir, 26
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - 1 + 1 = 0 y me llevo 1. 1 + 1 + 1 = 1 y me llevo 1.
+      - Desplazar a la izquierda multiplica por 2, y a la derecha divide entre 2.
+      - Desbordamiento: el resultado no cabe, se pierde el bit extra y sale un valor erróneo.
+      </div>
 
   - slug: enteros
     titulo: Números enteros en binario
     contenido: |
-      | Método | Positivos | Negativos | Rango con n bits | Ceros |
+      Con 8 bits hay 256 combinaciones. Si solo queremos naturales, van del 0 al 255. Pero ¿cómo escribimos un −5, si solo tenemos ceros y unos y no existe el símbolo «−»?
+
+      La respuesta es **repartir las combinaciones**: la mitad para los negativos y la otra mitad para el cero y los positivos.
+
+      - **Sin signo (*unsigned*):** de 0 a 255
+      - **Con signo (*signed*):** de −128 a 127
+
+      > **Los bits no dicen qué son.** El byte `11111011` es 251 si lo lees sin signo y −5 si lo lees en complemento a 2. Es el programa, a través del **tipo de dato**, quien decide cómo interpretarlo.
+
+      En todos los métodos que siguen, el bit de la izquierda (**MSB**) indica el signo: **0 es positivo y 1 es negativo**. Y en todos, los positivos se escriben igual. Solo cambian los negativos.
+
+      ### Método 1: signo-magnitud
+
+      Es el más intuitivo: el primer bit es el signo y el resto, el valor.
+
+      - +20 = `0 0010100`
+      - −20 = `1 0010100`
+
+      Tiene dos problemas. El cero aparece dos veces (`00000000` y `10000000`), y las sumas no salen: si sumas esos dos números tal cual, obtienes `10101000`, que sería −40 en lugar de 0.
+
+      ### Método 2: complemento a 1 (Ca1)
+
+      Para obtener el negativo, **se invierten todos los bits**.
+
+      - +20 = `00010100`
+      - −20 = `11101011`
+
+      Las sumas mejoran, pero sigue habiendo dos ceros: `00000000` y `11111111`.
+
+      ### Método 3: complemento a 2 (Ca2)
+
+      Es el que usan los ordenadores. Se calcula el Ca1 **y se suma 1**:
+
+      1. Escribe el positivo con todos los bits: 20 = `00010100`
+      2. Invierte: `11101011`
+      3. Suma 1: `11101100` → **−20 en Ca2**
+
+      **Atajo sin sumar:** empieza por la derecha, **copia todo hasta el primer 1 incluido** e invierte lo que quede a su izquierda.
+
+      ![Atajo del complemento a 2 con el número 20: se copian los bits hasta el primer 1 y se invierte el resto](esquema:tema1/atajo-ca2 "Da el mismo resultado que invertir y sumar 1.")
+
+      **Para leer un número en Ca2:** si empieza por 0, léelo normal. Si empieza por 1, es negativo: vuelve a hacer el Ca2 y ponle el signo menos. También puedes sumar los pesos dando al primer bit un valor **negativo**: `11101100` = −128 + 64 + 32 + 8 + 4 = **−20**.
+
+      ### Por qué funciona: la rueda
+
+      Coloca las 16 combinaciones de 4 bits en un círculo. Sumar 1 es avanzar un paso. Si estás en el 0 y retrocedes uno, llegas a `1111`, de modo que ese tiene que ser el −1:
+
+      ![Rueda con las 16 combinaciones de 4 bits y su valor en complemento a 2](esquema:tema1/rueda-ca2 "Entre el 7 y el −8 está la frontera: cruzarla es desbordamiento.")
+
+      En la rueda se ve también por qué hay **un solo cero** y por qué queda **un negativo más** que positivos: el hueco del segundo cero lo aprovecha el −8.
+
+      ### La gran ventaja: restar es sumar
+
+      Como **A − B = A + (−B)**, basta con calcular el Ca2 de B y sumar. La misma parte de la ALU sirve para sumar y para restar.
+
+      **Ejemplo: 45 − 20**
+
+      ```
+          0 0 1 0 1 1 0 1   (45)
+        + 1 1 1 0 1 1 0 0   (−20 en Ca2)
+        -----------------
+        1 0 0 0 1 1 0 0 1   (25)
+        ↑
+        acarreo que se descarta
+      ```
+
+      Aquí perder el noveno bit **es correcto**: forma parte del método.
+
+      ### Comparación de los tres métodos
+
+      | | Signo-magnitud | Ca1 | Ca2 |
+      |---|---|---|---|
+      | Negativo | Cambia solo el bit de signo | Invierte todo | Invierte y suma 1 |
+      | −20 en 8 bits | `10010100` | `11101011` | `11101100` |
+      | Ceros | Dos | Dos | **Uno** |
+      | Rango con *n* bits | −(2ⁿ⁻¹ − 1) a 2ⁿ⁻¹ − 1 | −(2ⁿ⁻¹ − 1) a 2ⁿ⁻¹ − 1 | **−2ⁿ⁻¹** a 2ⁿ⁻¹ − 1 |
+      | Rango con 8 bits | −127 a 127 | −127 a 127 | **−128 a 127** |
+
+      Y con 4 bits, para que lo compares número a número:
+
+      | Decimal | Ca1 | Ca2 | | Decimal | Ca1 | Ca2 |
+      |---|---|---|---|---|---|---|
+      | 7 | 0111 | 0111 | | −0 | 1111 | no existe |
+      | 6 | 0110 | 0110 | | −1 | 1110 | 1111 |
+      | 5 | 0101 | 0101 | | −2 | 1101 | 1110 |
+      | 4 | 0100 | 0100 | | −3 | 1100 | 1101 |
+      | 3 | 0011 | 0011 | | −4 | 1011 | 1100 |
+      | 2 | 0010 | 0010 | | −5 | 1010 | 1011 |
+      | 1 | 0001 | 0001 | | −6 | 1001 | 1010 |
+      | 0 | 0000 | 0000 | | −7 | 1000 | 1001 |
+      | | | | | −8 | no existe | 1000 |
+
+      ### Cuidado con el rango
+
+      El bit de signo «gasta» sitio. El número 150 cabe en un byte sin signo (`10010110`), pero **no con signo**, porque el máximo es 127. Para guardar −150 hacen falta al menos 9 bits, y en la práctica se usan 16.
+
+      Con signo, el desbordamiento se reconoce fácilmente: **sumas dos positivos y sale un negativo, o al revés**. En un byte, 100 + 50 da `10010110`, que se lee como −106.
+
+      ### Ampliar el número de bits
+
+      Para pasar un número con signo de 4 a 8 bits se **repite el bit de signo** por la izquierda. Se llama **extensión de signo**:
+
+      - `0101` (+5) → `00000101` (+5)
+      - `1011` (−5) → `11111011` (−5)
+
+      Si rellenaras el segundo con ceros quedaría `00001011`, que es +11.
+
+      ### Ejercicios resueltos paso a paso
+
+      **Negativos en complemento a 1**
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>−24 en complemento a 1 (8 bits)</summary>
+
+      **Paso 1.** Paso el número **positivo** a binario. El signo menos lo dejo para el final:
+
+      | División | Cociente | Resto |
+      |---|---|---|
+      | 24 ÷ 2 | 12 | **0** ← última cifra (LSB) |
+      | 12 ÷ 2 | 6 | **0** |
+      | 6 ÷ 2 | 3 | **0** |
+      | 3 ÷ 2 | 1 | **1** |
+      | 1 ÷ 2 | 0 | **1** ← primera cifra (MSB) |
+
+      **Paso 2.** Leyendo los restos **de abajo arriba** sale `11000`. Tiene 5 cifras, así que completo con 3 ceros a la izquierda para llegar a 8: `00011000`. Este paso es imprescindible: si invierto antes de rellenar, el resultado sale mal.
+
+      **Paso 3.** Invierto todos los bits: `00011000` → **`11100111`**
+
+      **Comprobación.** Empieza por 1, así que es negativo. ✔ Si lo vuelvo a invertir obtengo `00011000` = 24. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>−64 en complemento a 1 (8 bits)</summary>
+
+      **Paso 1.** Paso el número **positivo** a binario. El signo menos lo dejo para el final:
+
+      | División | Cociente | Resto |
+      |---|---|---|
+      | 64 ÷ 2 | 32 | **0** ← última cifra (LSB) |
+      | 32 ÷ 2 | 16 | **0** |
+      | 16 ÷ 2 | 8 | **0** |
+      | 8 ÷ 2 | 4 | **0** |
+      | 4 ÷ 2 | 2 | **0** |
+      | 2 ÷ 2 | 1 | **0** |
+      | 1 ÷ 2 | 0 | **1** ← primera cifra (MSB) |
+
+      **Paso 2.** Leyendo los restos **de abajo arriba** sale `1000000`. Tiene 7 cifras, así que completo con un cero a la izquierda para llegar a 8: `01000000`. Este paso es imprescindible: si invierto antes de rellenar, el resultado sale mal.
+
+      **Paso 3.** Invierto todos los bits: `01000000` → **`10111111`**
+
+      **Comprobación.** Empieza por 1, así que es negativo. ✔ Si lo vuelvo a invertir obtengo `01000000` = 64. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>−108 en complemento a 1 (8 bits)</summary>
+
+      **Paso 1.** Paso el número **positivo** a binario. El signo menos lo dejo para el final:
+
+      | División | Cociente | Resto |
+      |---|---|---|
+      | 108 ÷ 2 | 54 | **0** ← última cifra (LSB) |
+      | 54 ÷ 2 | 27 | **0** |
+      | 27 ÷ 2 | 13 | **1** |
+      | 13 ÷ 2 | 6 | **1** |
+      | 6 ÷ 2 | 3 | **0** |
+      | 3 ÷ 2 | 1 | **1** |
+      | 1 ÷ 2 | 0 | **1** ← primera cifra (MSB) |
+
+      **Paso 2.** Leyendo los restos **de abajo arriba** sale `1101100`. Tiene 7 cifras, así que completo con un cero a la izquierda para llegar a 8: `01101100`. Este paso es imprescindible: si invierto antes de rellenar, el resultado sale mal.
+
+      **Paso 3.** Invierto todos los bits: `01101100` → **`10010011`**
+
+      **Comprobación.** Empieza por 1, así que es negativo. ✔ Si lo vuelvo a invertir obtengo `01101100` = 108. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>−99 en complemento a 1 (8 bits)</summary>
+
+      **Paso 1.** Paso el número **positivo** a binario. El signo menos lo dejo para el final:
+
+      | División | Cociente | Resto |
+      |---|---|---|
+      | 99 ÷ 2 | 49 | **1** ← última cifra (LSB) |
+      | 49 ÷ 2 | 24 | **1** |
+      | 24 ÷ 2 | 12 | **0** |
+      | 12 ÷ 2 | 6 | **0** |
+      | 6 ÷ 2 | 3 | **0** |
+      | 3 ÷ 2 | 1 | **1** |
+      | 1 ÷ 2 | 0 | **1** ← primera cifra (MSB) |
+
+      **Paso 2.** Leyendo los restos **de abajo arriba** sale `1100011`. Tiene 7 cifras, así que completo con un cero a la izquierda para llegar a 8: `01100011`. Este paso es imprescindible: si invierto antes de rellenar, el resultado sale mal.
+
+      **Paso 3.** Invierto todos los bits: `01100011` → **`10011100`**
+
+      **Comprobación.** Empieza por 1, así que es negativo. ✔ Si lo vuelvo a invertir obtengo `01100011` = 99. ✔
+      </details>
+
+      **Negativos en complemento a 2**
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>−100 en complemento a 2 (8 bits)</summary>
+
+      **Paso 1.** Paso el número **positivo** a binario:
+
+      | División | Cociente | Resto |
+      |---|---|---|
+      | 100 ÷ 2 | 50 | **0** ← última cifra (LSB) |
+      | 50 ÷ 2 | 25 | **0** |
+      | 25 ÷ 2 | 12 | **1** |
+      | 12 ÷ 2 | 6 | **0** |
+      | 6 ÷ 2 | 3 | **0** |
+      | 3 ÷ 2 | 1 | **1** |
+      | 1 ÷ 2 | 0 | **1** ← primera cifra (MSB) |
+
+      **Paso 2.** Leyendo los restos **de abajo arriba** sale `1100100`. Tiene 7 cifras, así que completo con un cero a la izquierda para llegar a 8: `01100100`.
+
+      **Paso 3.** Invierto todos los bits y obtengo el Ca1: `01100100` → `10011011`
+
+      **Paso 4.** Sumo 1, porque Ca2 = Ca1 + 1:
+
+      ```
+                    1 1     ← acarreos
+          1 0 0 1 1 0 1 1
+      +   0 0 0 0 0 0 0 1
+        ------------------
+          1 0 0 1 1 1 0 0
+      ```
+
+      **Resultado: −100 = `10011100`**
+
+      **Comprobación con el atajo.** En `01100100` copio desde la derecha hasta el primer 1 (`100`) e invierto lo que queda (`01100` → `10011`): `10011` + `100` = `10011100`. ✔
+
+      **Comprobación con los pesos.** El primero cuenta en negativo: −128 + 16 + 8 + 4 = −100. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>−28 en complemento a 2 (8 bits)</summary>
+
+      **Paso 1.** Paso el número **positivo** a binario:
+
+      | División | Cociente | Resto |
+      |---|---|---|
+      | 28 ÷ 2 | 14 | **0** ← última cifra (LSB) |
+      | 14 ÷ 2 | 7 | **0** |
+      | 7 ÷ 2 | 3 | **1** |
+      | 3 ÷ 2 | 1 | **1** |
+      | 1 ÷ 2 | 0 | **1** ← primera cifra (MSB) |
+
+      **Paso 2.** Leyendo los restos **de abajo arriba** sale `11100`. Tiene 5 cifras, así que completo con 3 ceros a la izquierda para llegar a 8: `00011100`.
+
+      **Paso 3.** Invierto todos los bits y obtengo el Ca1: `00011100` → `11100011`
+
+      **Paso 4.** Sumo 1, porque Ca2 = Ca1 + 1:
+
+      ```
+                    1 1     ← acarreos
+          1 1 1 0 0 0 1 1
+      +   0 0 0 0 0 0 0 1
+        ------------------
+          1 1 1 0 0 1 0 0
+      ```
+
+      **Resultado: −28 = `11100100`**
+
+      **Comprobación con el atajo.** En `00011100` copio desde la derecha hasta el primer 1 (`100`) e invierto lo que queda (`00011` → `11100`): `11100` + `100` = `11100100`. ✔
+
+      **Comprobación con los pesos.** El primero cuenta en negativo: −128 + 64 + 32 + 4 = −28. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>−45 en complemento a 2 (8 bits)</summary>
+
+      **Paso 1.** Paso el número **positivo** a binario:
+
+      | División | Cociente | Resto |
+      |---|---|---|
+      | 45 ÷ 2 | 22 | **1** ← última cifra (LSB) |
+      | 22 ÷ 2 | 11 | **0** |
+      | 11 ÷ 2 | 5 | **1** |
+      | 5 ÷ 2 | 2 | **1** |
+      | 2 ÷ 2 | 1 | **0** |
+      | 1 ÷ 2 | 0 | **1** ← primera cifra (MSB) |
+
+      **Paso 2.** Leyendo los restos **de abajo arriba** sale `101101`. Tiene 6 cifras, así que completo con 2 ceros a la izquierda para llegar a 8: `00101101`.
+
+      **Paso 3.** Invierto todos los bits y obtengo el Ca1: `00101101` → `11010010`
+
+      **Paso 4.** Sumo 1, porque Ca2 = Ca1 + 1:
+
+      ```
+                            ← acarreos
+          1 1 0 1 0 0 1 0
+      +   0 0 0 0 0 0 0 1
+        ------------------
+          1 1 0 1 0 0 1 1
+      ```
+
+      **Resultado: −45 = `11010011`**
+
+      **Comprobación con el atajo.** En `00101101` copio desde la derecha hasta el primer 1 (`1`) e invierto lo que queda (`0010110` → `1101001`): `1101001` + `1` = `11010011`. ✔
+
+      **Comprobación con los pesos.** El primero cuenta en negativo: −128 + 64 + 16 + 2 + 1 = −45. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>−38 en complemento a 2 (8 bits)</summary>
+
+      **Paso 1.** Paso el número **positivo** a binario:
+
+      | División | Cociente | Resto |
+      |---|---|---|
+      | 38 ÷ 2 | 19 | **0** ← última cifra (LSB) |
+      | 19 ÷ 2 | 9 | **1** |
+      | 9 ÷ 2 | 4 | **1** |
+      | 4 ÷ 2 | 2 | **0** |
+      | 2 ÷ 2 | 1 | **0** |
+      | 1 ÷ 2 | 0 | **1** ← primera cifra (MSB) |
+
+      **Paso 2.** Leyendo los restos **de abajo arriba** sale `100110`. Tiene 6 cifras, así que completo con 2 ceros a la izquierda para llegar a 8: `00100110`.
+
+      **Paso 3.** Invierto todos los bits y obtengo el Ca1: `00100110` → `11011001`
+
+      **Paso 4.** Sumo 1, porque Ca2 = Ca1 + 1:
+
+      ```
+                      1     ← acarreos
+          1 1 0 1 1 0 0 1
+      +   0 0 0 0 0 0 0 1
+        ------------------
+          1 1 0 1 1 0 1 0
+      ```
+
+      **Resultado: −38 = `11011010`**
+
+      **Comprobación con el atajo.** En `00100110` copio desde la derecha hasta el primer 1 (`10`) e invierto lo que queda (`001001` → `110110`): `110110` + `10` = `11011010`. ✔
+
+      **Comprobación con los pesos.** El primero cuenta en negativo: −128 + 64 + 16 + 8 + 2 = −38. ✔
+      </details>
+
+      **Signo, extensión y resta**
+
+      <details class="ejercicio" markdown="1">
+      <summary>Pasar de 4 a 8 bits: <code>1000</code> (Ca1), <code>0011</code> (Ca2), <code>0010</code> (Ca1) y <code>0111</code> (Ca2)</summary>
+
+      **Paso 1.** Miro el bit de la izquierda (MSB), que es el signo.
+
+      **Paso 2.** Relleno los 4 bits que faltan **repitiendo ese bit**. La regla es la misma en Ca1 y en Ca2:
+
+      | 4 bits | Método | MSB | 8 bits | Valor |
       |---|---|---|---|---|
-      | **Signo-magnitud** | Bit de signo 0 + valor | Bit de signo 1 + valor | −(2ⁿ⁻¹−1) … 2ⁿ⁻¹−1 | Dos (+0 y −0) |
-      | **Complemento a 1 (Ca1)** | Igual | Se invierten todos los bits | −(2ⁿ⁻¹−1) … 2ⁿ⁻¹−1 | Dos |
-      | **Complemento a 2 (Ca2)** | Igual | Ca1 + 1 | **−2ⁿ⁻¹ … 2ⁿ⁻¹−1** | Uno |
+      | `1000` | Ca1 | 1 | `1111 1000` | −7 |
+      | `0011` | Ca2 | 0 | `0000 0011` | 3 |
+      | `0010` | Ca1 | 0 | `0000 0010` | 2 |
+      | `0111` | Ca2 | 0 | `0000 0111` | 7 |
 
-      **Ejemplo con 8 bits: −5**
-      - +5 = `00000101`
-      - Signo-magnitud: `10000101`
-      - Ca1: `11111010`
-      - Ca2: `11111010 + 1 = 11111011`
+      **Comprobación del primero.** En Ca1, `1000` invertido es `0111` = 7, luego es −7. Y `11111000` invertido es `00000111` = 7, también −7. ✔
+      </details>
 
-      **Truco para Ca2**: copia los bits de derecha a izquierda hasta el
-      primer 1 (incluido) e invierte el resto. `00000101` → `11111011`.
+      <details class="ejercicio" markdown="1">
+      <summary>¿Positivo o negativo? <code>00110011</code>, <code>00010011</code>, <code>01110011</code> y <code>10011100</code></summary>
 
-      Los ordenadores usan **Ca2** porque solo tiene un cero y la resta se
-      convierte en suma: `A − B = A + Ca2(B)`, descartando el acarreo final.
-      Con 8 bits el rango es de **−128 a 127**.
+      No hace falta convertir nada: basta con mirar el **primer bit por la izquierda**, tanto en Ca1 como en Ca2.
+
+      | Número | MSB | Signo |
+      |---|---|---|
+      | `00110011` | 0 | Positivo |
+      | `00010011` | 0 | Positivo |
+      | `01110011` | 0 | Positivo |
+      | `10011100` | 1 | **Negativo** |
+
+      Esto solo vale si te dicen que el número **tiene signo**. Sin signo, `10011100` es simplemente 156.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Restar sumando: 100 − 38</summary>
+
+      **Paso 1.** Escribo la resta como una suma: 100 − 38 = 100 + (−38).
+
+      **Paso 2.** Paso 100 a binario: `01100100`.
+
+      **Paso 3.** Paso −38 a Ca2. Es el ejercicio de más arriba: `11011010`.
+
+      **Paso 4.** Sumo:
+
+      ```
+        1 1                 ← acarreos
+          0 1 1 0 0 1 0 0   (100)
+      +   1 1 0 1 1 0 1 0   (−38)
+        ------------------
+        1 0 0 1 1 1 1 1 0   (62)
+      ```
+
+      **Paso 5.** El noveno bit se **descarta**, porque en Ca2 forma parte del método. Queda `00111110` = 32 + 16 + 8 + 4 + 2 = **62**.
+
+      **¿Y cómo sé que no es un desbordamiento?** Porque he sumado un positivo y un negativo, y eso nunca se desborda. Solo hay que sospechar cuando los dos tienen el mismo signo y el resultado sale con el contrario. ✔
+      </details>
+
+      ### Ahora tú
+
+      Practicar sin mirar es lo que más ayuda a recordar. Aquí solo tienes el resultado; si te atascas, busca arriba un ejercicio del mismo tipo.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. −36 en Ca2 con 8 bits → 36 = `00100100` → **`11011100`**
+      2. −36 en Ca1 con 8 bits → **`11011011`**
+      3. ¿Qué número es `10011100` en Ca2? → −128 + 16 + 8 + 4 = **−100**
+      4. Calcula 30 − 50 en Ca2 → `00011110 + 11001110` = **`11101100`** = −20
+      5. ¿Rango en Ca2 con 16 bits? → **−32.768 a 32.767**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Los positivos se escriben igual en los tres métodos. El MSB marca el signo.
+      - Ca1: invertir. Ca2: invertir y sumar 1.
+      - Ca2 tiene un solo cero y convierte la resta en suma.
+      - Para ampliar bits se repite el bit de signo.
+      </div>
 
   - slug: reales
     titulo: Números reales (coma flotante)
     contenido: |
-      Se usa notación científica en binario: `±1,mantisa × 2^exponente`. El
-      estándar **IEEE 754** define:
+      Hasta aquí, números sin decimales. Pero el mundo está lleno de ellos: precios, coordenadas, temperaturas. ¿Cómo se guardan con un número fijo de bits?
 
-      | Formato | Bits | Signo | Exponente | Mantisa | Sesgo |
-      |---|---|---|---|---|---|
-      | Simple precisión (`float`) | 32 | 1 | 8 | 23 | 127 |
-      | Doble precisión (`double`) | 64 | 1 | 11 | 52 | 1023 |
+      ### El problema de la coma fija
 
-      **Ejemplo: 5,75 en simple precisión**
-      1. 5,75 = `101,11₂` (0,75 = 0,5 + 0,25 = `0,11₂`)
-      2. Normalizar: `1,0111 × 2²`
-      3. Signo `0`; exponente `2 + 127 = 129 = 10000001`; mantisa `0111` y
-         ceros hasta 23 bits.
-      4. `0 10000001 01110000000000000000000` = `40B80000₁₆`
+      La primera idea sería reservar, por ejemplo, 16 bits para la parte entera y 16 para la decimal. Así no cabría la distancia al Sol, porque es demasiado grande, ni el tamaño de un átomo, porque es demasiado pequeño. Y para números normales estaríamos desaprovechando bits.
 
-      Muchos decimales (como 0,1) no tienen representación exacta en binario:
-      por eso en programación `0.1 + 0.2` no da exactamente `0.3`.
+      ### La solución: notación científica
+
+      Es lo que haces en física. En vez de escribir todos los ceros, dices **cuánto hay que mover la coma**:
+
+      - 0,00000000034 = 3,4 × 10⁻¹⁰
+      - 324.000.000.000 = 3,24 × 10¹¹
+
+      La coma «flota» a donde haga falta, y de ahí el nombre. Solo hay que guardar tres cosas:
+
+      - **Signo:** positivo o negativo.
+      - **Mantisa:** las cifras significativas. Determina la **precisión**.
+      - **Exponente:** cuántas posiciones se mueve la coma. Determina el **rango**, es decir, lo grande o pequeño que puede ser el número.
+
+      La base no se guarda, porque siempre es la misma: en un ordenador, 2.
+
+      > **Es un reparto.** Con los bits que hay, si das más a la mantisa ganas precisión y pierdes rango, y al revés.
+
+      ### El estándar IEEE 754
+
+      Al principio cada fabricante hacía el reparto a su manera, y los datos de un ordenador no servían en otro. En **1985** se acordó el estándar **IEEE 754**, que hoy usa prácticamente todo el mundo:
+
+      ![Reparto de bits en simple precisión, 1, 8 y 23, y en doble precisión, 1, 11 y 52](esquema:tema1/ieee754 "Los dos formatos más usados. Dibujados a escala.")
+
+      | Formato | Bits | Exponente | Mantisa | Sesgo | Cifras fiables | Máximo aproximado |
+      |---|---|---|---|---|---|---|
+      | **Simple** (`float`) | 32 | 8 | 23 | 127 | unas 7 | 3,4 × 10³⁸ |
+      | **Doble** (`double`) | 64 | 11 | 52 | 1023 | unas 15 o 16 | 1,8 × 10³⁰⁸ |
+
+      También existen la **media precisión** (16 bits), muy usada en gráficos e inteligencia artificial, y la **cuádruple** (128 bits), para cálculo científico. En Python, un `float` es de doble precisión.
+
+      Dos detalles del estándar que hay que entender:
+
+      - **El 1 que no se guarda.** Al escribir un número binario en notación científica, la primera cifra es siempre 1 (`1,0111 × 2²`), porque si fuera 0 moveríamos la coma. Como siempre es 1, no se guarda, y así se gana un bit gratis.
+      - **El sesgo.** El exponente puede ser negativo. En lugar de usar Ca2, se le suma una cantidad fija (127 en simple precisión) para que siempre salga positivo. Un exponente 3 se guarda como 130, y un −1, como 126.
+
+      ### Ejemplo: convertir −13,25 a simple precisión
+
+      ![Los cinco pasos para convertir −13,25: binario, normalizar, signo, exponente y mantisa](esquema:tema1/ejemplo-ieee754 "Cada color corresponde a uno de los tres campos.")
+
+      1. **Pasa a binario** sin el signo: 13 = `1101` y 0,25 = `0,01`, así que 13,25 = `1101,01`.
+      2. **Normaliza:** mueve la coma hasta dejar un solo 1 delante. Se mueve 3 lugares: `1,10101 × 2³`.
+      3. **Signo:** negativo → `1`.
+      4. **Exponente:** 3 + 127 = 130 → `10000010`.
+      5. **Mantisa:** lo que hay detrás de la coma, `10101`, completado con ceros **por la derecha** hasta 23 bits.
+
+      Resultado: `1 10000010 10101000000000000000000`, que en hexadecimal es `C1540000₁₆`.
+
+      **A la inversa.** ¿Qué número es `0 01111110 10000000000000000000000`?
+
+      - Signo 0 → positivo.
+      - Exponente `01111110` = 126 → 126 − 127 = −1.
+      - Mantisa → `1,1` (recuerda poner delante el 1 que no se guarda).
+      - `1,1 × 2⁻¹` = `0,11₂` = 0,5 + 0,25 = **0,75**.
+
+      ### Por qué 0,1 + 0,2 no es 0,3
+
+      Hay infinitos números reales y solo 2³² o 2⁶⁴ combinaciones, así que la mayoría **no se puede guardar exactamente** y se redondea al más cercano.
+
+      ![Recta con los valores representables más juntos cerca del cero y más separados al alejarse](esquema:tema1/recta-flotante "Cada marca es un número que se puede guardar. Al pasar cada potencia de 2, la separación se duplica.")
+
+      En decimal, 1/3 no se puede escribir con un número finito de cifras. En binario le pasa lo mismo a 0,1, que sale periódico: `0,0001100110011…`. Al cortarlo queda un error diminuto que a veces asoma:
+
+      ```
+      >>> 0.1 + 0.2
+      0.30000000000000004
+      ```
+
+      **Consecuencias al programar:**
+
+      - **No compares decimales con `==`.** Comprueba si la diferencia es muy pequeña. En Python: `math.isclose(a, b)`.
+      - **No uses coma flotante para dinero.** Guarda céntimos en un entero o usa un tipo decimal (`Decimal` en Python, `DECIMAL` en SQL).
+      - **No uses más precisión de la necesaria:** el doble de bits ocupa el doble de memoria.
+
+      ### Valores especiales
+
+      El estándar reserva los exponentes con todo ceros y todo unos para casos especiales:
+
+      | Exponente | Mantisa | Significado |
+      |---|---|---|
+      | Todo 0 | Todo 0 | **Cero** (hay +0 y −0) |
+      | Todo 0 | Distinta de 0 | **Números subnormales:** muy cercanos a cero, con menos precisión |
+      | Todo 1 | Todo 0 | **Infinito** (+∞ o −∞) |
+      | Todo 1 | Distinta de 0 | **NaN** (*Not a Number*), como 0 ÷ 0 |
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>−118,625 a simple precisión</summary>
+
+      **Paso 1. Parte entera a binario.** Me olvido del signo y divido 118 entre 2:
+
+      | División | Cociente | Resto |
+      |---|---|---|
+      | 118 ÷ 2 | 59 | **0** ← última cifra (LSB) |
+      | 59 ÷ 2 | 29 | **1** |
+      | 29 ÷ 2 | 14 | **1** |
+      | 14 ÷ 2 | 7 | **0** |
+      | 7 ÷ 2 | 3 | **1** |
+      | 3 ÷ 2 | 1 | **1** |
+      | 1 ÷ 2 | 0 | **1** ← primera cifra (MSB) |
+
+      De abajo arriba: `1110110`.
+
+      **Paso 2. Parte decimal a binario.** Multiplico por 2 y apunto la parte entera:
+
+      | Multiplico | Resultado | Cifra |
+      |---|---|---|
+      | 0,625 × 2 | 1,25 | **1** |
+      | 0,25 × 2 | 0,5 | **0** |
+      | 0,5 × 2 | 1,0 | **1** |
+
+      De arriba abajo: `101`. Todo junto: `1110110,101`.
+
+      **Paso 3. Normalizo.** Muevo la coma hasta dejar un solo 1 delante. La muevo **6 lugares a la izquierda**, así que el exponente es 6:
+
+      `1110110,101` = `1,110110101 × 2⁶`
+
+      **Paso 4. Signo.** Es negativo → `1`.
+
+      **Paso 5. Exponente.** Le sumo el sesgo: 6 + 127 = 133 = 128 + 4 + 1 → `10000101`.
+
+      **Paso 6. Mantisa.** Copio lo que hay **detrás** de la coma, `110110101`, sin el 1 de delante. Son 9 bits, así que añado 14 ceros **a la derecha** hasta tener 23.
+
+      **Paso 7. Lo junto y lo paso a hexadecimal** agrupando de 4 en 4:
+
+      | Signo | Exponente | Mantisa |
+      |---|---|---|
+      | `1` | `10000101` | `11011010100000000000000` |
+
+      `1100 0010 1110 1101 0100 0000 0000 0000` = **`C2ED4000₁₆`**
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>0,15625 a simple precisión (exponente negativo)</summary>
+
+      **Paso 1. A binario.** No hay parte entera. Multiplico por 2 la decimal:
+
+      | Multiplico | Resultado | Cifra |
+      |---|---|---|
+      | 0,15625 × 2 | 0,3125 | **0** |
+      | 0,3125 × 2 | 0,625 | **0** |
+      | 0,625 × 2 | 1,25 | **1** |
+      | 0,25 × 2 | 0,5 | **0** |
+      | 0,5 × 2 | 1,0 | **1** |
+
+      Resultado: `0,00101`.
+
+      **Paso 2. Normalizo.** Esta vez la coma se mueve **3 lugares a la derecha** hasta pasar el primer 1, así que el exponente es **negativo**: `1,01 × 2⁻³`.
+
+      **Paso 3. Signo.** Positivo → `0`.
+
+      **Paso 4. Exponente.** −3 + 127 = 124 = 64 + 32 + 16 + 8 + 4 → `01111100`. Aquí se ve para qué sirve el sesgo: el exponente era negativo y se guarda como un número positivo.
+
+      **Paso 5. Mantisa.** `01` y 21 ceros.
+
+      **Resultado:** `0 01111100 01000000000000000000000` = **`3E200000₁₆`**
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué número es <code>42280000₁₆</code>?</summary>
+
+      **Paso 1. A binario,** cada cifra son 4 bits: `0100 0010 0010 1000 0000 0000 0000 0000`.
+
+      **Paso 2. Separo los campos:** 1 bit, 8 bits y 23 bits:
+
+      | Signo | Exponente | Mantisa |
+      |---|---|---|
+      | `0` | `10000100` | `01010000000000000000000` |
+
+      **Paso 3. Signo.** 0 → positivo.
+
+      **Paso 4. Exponente.** `10000100` = 132. **Resto** el sesgo: 132 − 127 = **5**.
+
+      **Paso 5. Mantisa.** Delante pongo el 1 que no se guarda: `1,0101`.
+
+      **Paso 6. Deshago la notación científica.** Muevo la coma 5 lugares a la derecha: `1,0101 × 2⁵` = `101010` = 32 + 8 + 2 = **42**.
+      </details>
+
+      ### Ahora tú
+
+      Practicar sin mirar es lo que más ayuda a recordar. Aquí solo tienes el resultado; si te atascas, busca arriba un ejercicio del mismo tipo.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. Convierte 5,75 a simple precisión → `101,11` = `1,0111 × 2²`, exponente 129 → **`0 10000001 01110000000000000000000`** (`40B80000₁₆`)
+      2. ¿Qué exponente se guarda para `1,01 × 2⁻⁴`? → −4 + 127 = **123** = `01111011`
+      3. ¿Qué número es `1 10000000 00000000000000000000000`? → −1,0 × 2¹ = **−2**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Un real se guarda como signo + exponente + mantisa.
+      - Más mantisa es más precisión. Más exponente es más rango.
+      - Simple: 1 + 8 + 23, sesgo 127. Doble: 1 + 11 + 52, sesgo 1023.
+      - Muchos decimales se redondean: ni `==` ni dinero en coma flotante.
+      </div>
 
 conceptos:
   - {termino: Sistema informático, seccion: sistema-informatico, definicion: "Conjunto de hardware, software y componente humano que procesa información."}
-  - {termino: Arquitectura de Von Neumann, seccion: sistema-informatico, definicion: "Modelo en el que programas y datos comparten la misma memoria y la CPU los lee secuencialmente por los buses."}
-  - {termino: Unidad de control (UC), seccion: sistema-informatico, definicion: "Parte de la CPU que busca, decodifica las instrucciones y coordina al resto de componentes."}
-  - {termino: ALU, seccion: sistema-informatico, definicion: "Unidad aritmético-lógica: hace las operaciones matemáticas y lógicas."}
-  - {termino: Registro, seccion: sistema-informatico, definicion: "Memoria interna de la CPU, la más rápida. Ej.: contador de programa (PC), registro de instrucción (IR)."}
-  - {termino: Memoria caché, seccion: sistema-informatico, definicion: "Memoria muy rápida y pequeña entre la CPU y la RAM (niveles L1, L2, L3)."}
-  - {termino: Memoria volátil, seccion: sistema-informatico, definicion: "Pierde su contenido al quitar la corriente (RAM). La ROM y los discos no son volátiles."}
-  - {termino: Bus de direcciones, seccion: sistema-informatico, definicion: "Indica la posición de memoria a la que se accede. Su anchura limita la memoria direccionable."}
+  - {termino: Arquitectura de Von Neumann, seccion: arquitectura, definicion: "Modelo en el que programas y datos comparten la misma memoria y la CPU los lee secuencialmente por los buses."}
+  - {termino: Unidad de control (UC), seccion: arquitectura, definicion: "Parte de la CPU que busca, decodifica las instrucciones y coordina al resto de componentes."}
+  - {termino: ALU, seccion: arquitectura, definicion: "Unidad aritmético-lógica: hace las operaciones matemáticas y lógicas."}
+  - {termino: Registro, seccion: arquitectura, definicion: "Memoria interna de la CPU, la más rápida. Ej.: contador de programa (PC), registro de instrucción (IR)."}
+  - {termino: Memoria caché, seccion: componentes, definicion: "Memoria muy rápida y pequeña entre la CPU y la RAM (niveles L1, L2, L3)."}
+  - {termino: Memoria volátil, seccion: arquitectura, definicion: "Pierde su contenido al quitar la corriente (RAM). La ROM y los discos no son volátiles."}
+  - {termino: Bus de direcciones, seccion: arquitectura, definicion: "Indica la posición de memoria a la que se accede. Su anchura limita la memoria direccionable."}
   - {termino: Sistema posicional, seccion: numeracion, definicion: "El valor de cada cifra depende de su posición: cifra × base^posición."}
   - {termino: Hexadecimal, seccion: numeracion, definicion: "Base 16 (0-9, A-F). Cada cifra equivale a 4 bits. Se usa en MAC, colores, memoria."}
   - {termino: Octal, seccion: numeracion, definicion: "Base 8. Cada cifra equivale a 3 bits. Se usa en los permisos de Linux (755)."}
@@ -257,6 +3019,37 @@ conceptos:
   - {termino: Complemento a 2, seccion: enteros, definicion: "Ca1 + 1. Un único cero y rango −2ⁿ⁻¹ … 2ⁿ⁻¹−1 (8 bits: −128 a 127). Es el que usan los ordenadores."}
   - {termino: IEEE 754, seccion: reales, definicion: "Estándar de coma flotante: signo, exponente con sesgo y mantisa. Simple (32 bits) y doble (64 bits)."}
   - {termino: Sesgo (exceso), seccion: reales, definicion: "Valor que se suma al exponente para guardarlo sin signo: 127 en simple precisión, 1023 en doble."}
+  - {termino: Software de base, seccion: sistema-informatico, definicion: "Hace que el hardware se pueda usar y da servicio al resto de programas. Su pieza principal es el sistema operativo."}
+  - {termino: Cuello de botella, seccion: sistema-informatico, definicion: "El componente más lento, que limita el rendimiento de todo el sistema."}
+  - {termino: Mainframe, seccion: sistema-informatico, definicion: "Ordenador pensado para procesar muchísimas transacciones a la vez sin fallar (bancos, aerolíneas). No busca un cálculo único muy rápido, como el supercomputador."}
+  - {termino: Contador de programa (PC), seccion: arquitectura, definicion: "Registro que guarda la dirección de la próxima instrucción."}
+  - {termino: Ciclo de instrucción, seccion: arquitectura, definicion: "Búsqueda, decodificación, ejecución y almacenamiento del resultado. La CPU lo repite sin parar."}
+  - {termino: Principio de localidad, seccion: arquitectura, definicion: "Los programas tienden a reutilizar los mismos datos y los cercanos. Es lo que hace útil la caché."}
+  - {termino: Factor de forma, seccion: componentes, definicion: "Estándar que fija el tamaño, los anclajes y la posición de los conectores de una placa base (ATX, microATX, Mini-ITX)."}
+  - {termino: Chipset, seccion: componentes, definicion: "Comunica la CPU con el resto de dispositivos. Antes eran dos chips, puente norte y sur. Hoy el norte está dentro de la CPU."}
+  - {termino: DDR, seccion: componentes, definicion: "Double Data Rate: memoria que transfiere datos dos veces por ciclo. Las generaciones no son compatibles entre sí."}
+  - {termino: GPU, seccion: componentes, definicion: "Procesador gráfico: miles de núcleos sencillos que hacen la misma operación sobre muchos datos a la vez."}
+  - {termino: LGA y PGA, seccion: componentes, definicion: "Tipos de zócalo. En LGA los pines están en la placa; en PGA, en el procesador."}
+  - {termino: Hilos (SMT), seccion: componentes, definicion: "Un núcleo atiende dos tareas a la vez aprovechando las partes que una deja libres. No equivale a doblar los núcleos."}
+  - {termino: Doble canal, seccion: componentes, definicion: "Dos módulos de RAM iguales, uno por canal, que trabajan a la vez y duplican el ancho de banda."}
+  - {termino: PCI Express, seccion: componentes, definicion: "Conector de expansión actual. El número tras la x indica los carriles: x1, x4, x8 o x16."}
+  - {termino: EPS 4+4, seccion: puertos, definicion: "Conector de alimentación del procesador, a 12 V. Si se olvida, el equipo no arranca."}
+  - {termino: USB tipo C, seccion: puertos, definicion: "Es una forma de conector, ovalada y reversible. No indica la velocidad."}
+  - {termino: Latencia de un disco duro, seccion: almacenamiento, definicion: "Tiempo de búsqueda del brazo más media vuelta del plato. Son milisegundos."}
+  - {termino: NVMe, seccion: almacenamiento, definicion: "Protocolo para SSD que van por PCI Express. No es lo mismo que M.2, que es la forma."}
+  - {termino: TBW, seccion: almacenamiento, definicion: "Terabytes que el fabricante garantiza poder escribir en un SSD."}
+  - {termino: 80 PLUS, seccion: fuente-y-caja, definicion: "Sello de eficiencia de una fuente: al menos el 80 % de lo que toma del enchufe llega al equipo."}
+  - {termino: SAI, seccion: fuente-y-caja, definicion: "Aparato con batería que mantiene el equipo encendido el tiempo justo para guardar y apagar bien."}
+  - {termino: TDP, seccion: fuente-y-caja, definicion: "Vatios que orientan sobre el calor de un procesador. El disipador debe superarlos."}
+  - {termino: POST, seccion: montaje, definicion: "Comprobación que hace la placa al encender. Si algo esencial falla, avisa con pitidos o luces."}
+  - {termino: Kernel, seccion: sistema-operativo, definicion: "Núcleo del SO. Permanece en memoria y gestiona CPU, memoria, dispositivos e interrupciones."}
+  - {termino: Shell, seccion: sistema-operativo, definicion: "Interfaz que recibe tus órdenes y se las pasa al sistema. Puede ser de texto (bash, PowerShell) o gráfica."}
+  - {termino: Micronúcleo, seccion: sistema-operativo, definicion: "Diseño en el que el núcleo hace lo mínimo y el resto son servicios aislados. Más robusto, pero con más mensajes que un núcleo monolítico."}
+  - {termino: Firmware, seccion: sistema-operativo, definicion: "Software grabado en un chip no volátil del propio aparato. Ejemplo: BIOS/UEFI."}
+  - {termino: MSB y LSB, seccion: numeracion, definicion: "Bit más significativo (izquierda, el que más vale) y menos significativo (derecha)."}
+  - {termino: Nibble, seccion: unidades, definicion: "Grupo de 4 bits. Equivale a una cifra hexadecimal."}
+  - {termino: Extensión de signo, seccion: enteros, definicion: "Para ampliar los bits de un número con signo se repite el MSB por la izquierda: 1011 pasa a 11111011."}
+  - {termino: Mantisa, seccion: reales, definicion: "Cifras significativas de un número en coma flotante. Cuantos más bits, más precisión."}
 
 comandos:
   - {sistema: linux, seccion: numeracion, nombre: printf / bc, descripcion: "Convertir entre bases desde la terminal.", sintaxis: "printf '%x\\n' 255 | echo 'obase=2; 11' | bc", ejemplo: "printf '%d\\n' 0xFF       # 255\nprintf '%o\\n' 493        # 755\necho 'obase=2; 11' | bc   # 1011\necho $((2#1011))          # 11"}
@@ -317,6 +3110,77 @@ preguntas:
   - enunciado: ¿Qué código ASCII tiene la letra A mayúscula?
     opciones: ["65", "97", "48", "1"]
     correcta: 0
+  - enunciado: "¿Qué guarda el contador de programa (PC)?"
+    opciones: ["La dirección de la próxima instrucción", "El resultado de la última operación", "El número de programas abiertos", "La instrucción que se ejecuta ahora"]
+    correcta: 0
+    explicacion: "La instrucción que se ejecuta ahora está en el registro de instrucción (IR)."
+  - enunciado: "¿Cuál es el orden correcto del ciclo de instrucción?"
+    opciones: ["Búsqueda, decodificación, ejecución, almacenamiento", "Decodificación, búsqueda, ejecución, almacenamiento", "Ejecución, búsqueda, decodificación, almacenamiento", "Búsqueda, ejecución, decodificación, almacenamiento"]
+    correcta: 0
+    explicacion: "No se puede decodificar una instrucción que aún no se ha traído, ni ejecutar una que no se ha interpretado."
+  - enunciado: "Un equipo con 4 GB de RAM y disco mecánico va a tirones. ¿Qué mejora se notará menos?"
+    opciones: ["Cambiar la CPU por una más rápida", "Ampliar la RAM", "Poner un SSD", "Ampliar la RAM y poner un SSD"]
+    correcta: 0
+    explicacion: "El cuello de botella está en la memoria y el disco, no en la CPU."
+  - enunciado: "¿Dónde están hoy las funciones del puente norte?"
+    opciones: ["Dentro del procesador", "En la fuente de alimentación", "En el disco", "En la tarjeta de red"]
+    correcta: 0
+    explicacion: "El controlador de memoria y las líneas de la gráfica se han integrado en la CPU."
+  - enunciado: "¿Por qué no entra un módulo DDR4 en una ranura DDR3?"
+    opciones: ["La muesca está en otra posición", "Es más largo", "Usa otro color", "Necesita un cable adicional"]
+    correcta: 0
+    explicacion: "Además cambian el número de contactos y el voltaje."
+  - enunciado: "Montas un equipo con un i5-14400F y sin tarjeta gráfica. ¿Qué pasa?"
+    opciones: ["No hay imagen", "Funciona, pero más lento", "La placa genera la imagen", "Solo funciona el HDMI"]
+    correcta: 0
+    explicacion: "La F indica que el procesador no tiene gráfica integrada."
+  - enunciado: "Un equipo consume 240 W. ¿Qué fuente trabaja entre el 50 y el 80 %?"
+    opciones: ["350 W", "250 W", "600 W", "750 W"]
+    correcta: 0
+    explicacion: "240 ÷ 350 = 69 %. Con 250 W va al 96 %, y con 600 W al 40 %."
+  - enunciado: "Un SSD M.2 nuevo encaja en la placa, pero no lo reconoce. ¿Qué causa es más probable?"
+    opciones: ["Es un M.2 SATA y la ranura solo admite NVMe", "Le falta el cable de datos", "M.2 solo sirve para tarjetas WiFi", "Necesita un conector Molex"]
+    correcta: 0
+    explicacion: "M.2 es la forma. Por ella puede ir SATA o NVMe, y no todas las ranuras admiten los dos."
+  - enunciado: "¿Cuánto espera de media el giro un disco de 7200 rpm?"
+    opciones: ["4,17 ms", "8,33 ms", "0,12 ms", "72 ms"]
+    correcta: 0
+    explicacion: "7200 rpm son 120 vueltas por segundo, 8,33 ms por vuelta. De media se espera media vuelta."
+  - enunciado: "Giran los ventiladores, pero el equipo recién montado no arranca. ¿Qué cable se olvida más?"
+    opciones: ["El EPS del procesador", "El de audio frontal", "El del LED del disco", "El de red"]
+    correcta: 0
+    explicacion: "La placa recibe corriente por el ATX, pero el procesador necesita la suya."
+  - enunciado: "¿Qué indica que un cable sea USB-C?"
+    opciones: ["Solo la forma del conector", "Que va a 10 Gb/s", "Que transmite vídeo", "Que es USB4"]
+    correcta: 0
+    explicacion: "Muchos cables USB-C de carga solo llegan a la velocidad de USB 2.0."
+  - enunciado: "Un SAI de 1000 VA con factor de potencia 0,6, ¿cuántos vatios da?"
+    opciones: ["600 W", "1000 W", "1600 W", "60 W"]
+    correcta: 0
+    explicacion: "Vatios = VA × factor de potencia."
+  - enunciado: "¿Qué conector de vídeo es solo analógico?"
+    opciones: ["VGA", "HDMI", "DisplayPort", "DVI-D"]
+    correcta: 0
+    explicacion: "HDMI y DisplayPort son digitales y también llevan audio. DVI-D es solo digital."
+  - enunciado: "¿Qué diferencia hay entre kernel y shell?"
+    opciones: ["El kernel gestiona el hardware y el shell interpreta tus órdenes", "Son lo mismo", "El shell gestiona la memoria y el kernel dibuja las ventanas", "El kernel solo existe en Windows"]
+    correcta: 0
+  - enunciado: "Pasas 1011 (Ca2) de 4 a 8 bits. ¿Qué obtienes?"
+    opciones: ["11111011", "00001011", "10110000", "10001011"]
+    correcta: 0
+    explicacion: "Se repite el bit de signo. Sigue siendo −5."
+  - enunciado: "¿Cuánto da 200 + 100 en un byte sin signo?"
+    opciones: ["44", "300", "255", "0"]
+    correcta: 0
+    explicacion: "300 − 256 = 44: se pierde el noveno bit."
+  - enunciado: "¿Qué es 0 AND 1?"
+    opciones: ["0", "1", "10", "Depende del acarreo"]
+    correcta: 0
+    explicacion: "En AND basta un 0 para que el resultado sea 0, y en las operaciones lógicas no hay acarreos."
+  - enunciado: "¿Cuánto tarda en descargarse un archivo de 3 GB a 100 Mb/s (con prefijos decimales)?"
+    opciones: ["240 s", "30 s", "300 s", "24 s"]
+    correcta: 0
+    explicacion: "3 GB son 24.000 megabits, y 24.000 ÷ 100 = 240 s."
 
 retos:
   - slug: permisos-en-octal-y-binario

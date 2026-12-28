@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <text class="b" x="120" y="20">Con un hub</text>
+  <text class="b" x="360" y="20">Con un switch</text>
+  <text class="b" x="600" y="20">Con un router</text>
+  <rect class="az suave" x="10" y="34" width="220" height="220" rx="12"/>
+  <rect class="ro suave" x="24" y="60" width="192" height="170" rx="12"/>
+  <line class="lin" x1="120" y1="150" x2="60" y2="100"/>
+  <rect class="gr" x="32" y="78" width="56" height="34" rx="5"/>
+  <path class="lin" d="M60 112V120M46 120H74"/>
+  <line class="lin" x1="120" y1="150" x2="180" y2="100"/>
+  <rect class="gr" x="152" y="78" width="56" height="34" rx="5"/>
+  <path class="lin" d="M180 112V120M166 120H194"/>
+  <line class="lin" x1="120" y1="150" x2="60" y2="200"/>
+  <rect class="gr" x="32" y="178" width="56" height="34" rx="5"/>
+  <path class="lin" d="M60 212V220M46 220H74"/>
+  <line class="lin" x1="120" y1="150" x2="180" y2="200"/>
+  <rect class="gr" x="152" y="178" width="56" height="34" rx="5"/>
+  <path class="lin" d="M180 212V220M166 220H194"/>
+  <rect class="ro" x="90" y="135" width="60" height="30" rx="8"/>
+  <text class="b" x="120" y="155">Hub</text>
+  <rect class="az suave" x="250" y="34" width="220" height="220" rx="12"/>
+  <ellipse class="ro suave" cx="330.0" cy="125.0" rx="62" ry="24" transform="rotate(-140 330.0 125.0)"/>
+  <line class="lin" x1="360" y1="150" x2="300" y2="100"/>
+  <rect class="gr" x="278" y="78" width="44" height="34" rx="5"/>
+  <path class="lin" d="M300 112V120M286 120H314"/>
+  <ellipse class="ro suave" cx="390.0" cy="125.0" rx="62" ry="24" transform="rotate(-40 390.0 125.0)"/>
+  <line class="lin" x1="360" y1="150" x2="420" y2="100"/>
+  <rect class="gr" x="398" y="78" width="44" height="34" rx="5"/>
+  <path class="lin" d="M420 112V120M406 120H434"/>
+  <ellipse class="ro suave" cx="330.0" cy="175.0" rx="62" ry="24" transform="rotate(140 330.0 175.0)"/>
+  <line class="lin" x1="360" y1="150" x2="300" y2="200"/>
+  <rect class="gr" x="278" y="178" width="44" height="34" rx="5"/>
+  <path class="lin" d="M300 212V220M286 220H314"/>
+  <ellipse class="ro suave" cx="390.0" cy="175.0" rx="62" ry="24" transform="rotate(40 390.0 175.0)"/>
+  <line class="lin" x1="360" y1="150" x2="420" y2="200"/>
+  <rect class="gr" x="398" y="178" width="44" height="34" rx="5"/>
+  <path class="lin" d="M420 212V220M406 220H434"/>
+  <rect class="mo" x="323" y="135" width="74" height="30" rx="8"/>
+  <text class="b" x="360" y="155">Switch</text>
+  <rect class="az suave" x="490" y="34" width="104" height="220" rx="12"/>
+  <line class="lin" x1="542" y1="100" x2="601" y2="146"/>
+  <ellipse class="ro suave" cx="542" cy="155" rx="20" ry="62"/><ellipse class="ro suave" cx="572" cy="120" rx="44" ry="18" transform="rotate(40 572 120)"/>
+  <line class="lin" x1="542" y1="200" x2="542" y2="100"/>
+  <rect class="gr" x="520" y="190" width="44" height="34" rx="5"/>
+  <path class="lin" d="M542 224V232M528 232H556"/>
+  <rect class="mo" x="509" y="77" width="66" height="26" rx="8"/>
+  <text class="b" x="542" y="95">Switch</text>
+  <rect class="az suave" x="608" y="34" width="104" height="220" rx="12"/>
+  <line class="lin" x1="660" y1="100" x2="601" y2="146"/>
+  <ellipse class="ro suave" cx="660" cy="155" rx="20" ry="62"/><ellipse class="ro suave" cx="630" cy="120" rx="44" ry="18" transform="rotate(-40 630 120)"/>
+  <line class="lin" x1="660" y1="200" x2="660" y2="100"/>
+  <rect class="gr" x="638" y="190" width="44" height="34" rx="5"/>
+  <path class="lin" d="M660 224V232M646 232H674"/>
+  <rect class="mo" x="627" y="77" width="66" height="26" rx="8"/>
+  <text class="b" x="660" y="95">Switch</text>
+  <line class="lin" x1="542" y1="100" x2="601" y2="150"/>
+  <line class="lin" x1="660" y1="100" x2="601" y2="150"/>
+  <circle class="am" cx="601" cy="150" r="20"/>
+  <text class="b" x="601" y="155">R</text>
+  <text class="s2" x="120" y="280">1 de colisión</text>
+  <text class="s2" x="120" y="300">1 de difusión</text>
+  <text class="s2" x="360" y="280">4 de colisión</text>
+  <text class="s2" x="360" y="300">1 de difusión</text>
+  <text class="s2" x="601" y="280">4 de colisión</text>
+  <text class="s2" x="601" y="300">2 de difusión</text>
+</svg>

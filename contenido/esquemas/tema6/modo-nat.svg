@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" text-anchor="middle">
+  <defs><marker id="p-modo-nat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="10" y="15" width="390" height="235" rx="14"/>
+  <text class="b" x="24" y="37" text-anchor="start">Tu equipo (anfitrión)</text>
+  <rect class="mo" x="33" y="80" width="84" height="52" rx="6"/>
+  <rect class="gr" x="68" y="132" width="14" height="9" rx="0"/>
+  <rect class="gr" x="51" y="141" width="48" height="6" rx="3"/>
+  <text class="b" x="75" y="165">VM</text>
+  <text class="s" x="75" y="182">10.0.2.15</text>
+  <rect class="am" x="200" y="85" width="170" height="64" rx="8"/>
+  <text class="b" x="285" y="113">NAT de VirtualBox</text>
+  <text class="s" x="285" y="131">router virtual 10.0.2.2</text>
+  <line class="lin" x1="121" y1="110" x2="196" y2="110" marker-end="url(#p-modo-nat)"/>
+  <text class="s" x="285" y="175">Cambia la IP de la VM por</text>
+  <text class="s" x="285" y="193">la tuya: 192.168.1.10</text>
+  <rect class="gr" x="455" y="85" width="100" height="64" rx="8"/>
+  <text class="b" x="505" y="113">Router</text>
+  <text class="s" x="505" y="131">192.168.1.1</text>
+  <line class="lin" x1="374" y1="117" x2="451" y2="117" marker-end="url(#p-modo-nat)"/>
+  <path class="gr" d="M607 139a20 20 0 0 1 2 -40a28 28 0 0 1 52 -10a23 23 0 0 1 40 12a19 19 0 0 1 0 38z"/>
+  <text class="b" x="655" y="123">Internet</text>
+  <line class="lin" x1="559" y1="117" x2="586" y2="117" marker-end="url(#p-modo-nat)"/>
+  <rect class="az" x="472" y="185" width="66" height="52" rx="6"/>
+  <rect class="gr" x="498" y="237" width="14" height="9" rx="0"/>
+  <rect class="gr" x="481" y="246" width="48" height="6" rx="3"/>
+  <text class="s" x="550" y="215" text-anchor="start">Otro equipo</text>
+  <line class="lin corte" x1="468" y1="222" x2="374" y2="150"/>
+  <circle class="ro" cx="408" cy="176" r="11"/>
+  <line class="corte" x1="403" y1="171" x2="413" y2="181"/>
+  <line class="corte" x1="403" y1="181" x2="413" y2="171"/>
+</svg>

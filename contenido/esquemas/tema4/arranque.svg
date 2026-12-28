@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-arranque" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="10" y="20" width="150" height="84" rx="8"/>
+  <text class="b" x="85" y="49">Firmware</text>
+  <text class="s" x="85" y="67">BIOS o UEFI</text>
+  <text class="s" x="85" y="85">comprueba</text>
+  <line class="lin" x1="162" y1="62" x2="187" y2="62" marker-end="url(#p-arranque)"/>
+  <rect class="am" x="190" y="20" width="150" height="84" rx="8"/>
+  <text class="b" x="265" y="49">GRUB</text>
+  <text class="s" x="265" y="67">elige sistema</text>
+  <text class="s" x="265" y="85">y carga el kernel</text>
+  <line class="lin" x1="342" y1="62" x2="367" y2="62" marker-end="url(#p-arranque)"/>
+  <rect class="ro" x="370" y="20" width="150" height="84" rx="8"/>
+  <text class="b" x="445" y="49">Kernel</text>
+  <text class="s" x="445" y="67">detecta el</text>
+  <text class="s" x="445" y="85">hardware</text>
+  <line class="lin" x1="522" y1="62" x2="547" y2="62" marker-end="url(#p-arranque)"/>
+  <rect class="mo" x="550" y="20" width="150" height="84" rx="8"/>
+  <text class="b" x="625" y="49">systemd</text>
+  <text class="s" x="625" y="67">PID 1</text>
+  <text class="s" x="625" y="85">el primer proceso</text>
+  <line class="lin" x1="625" y1="108" x2="625" y2="150" marker-end="url(#p-arranque)"/>
+  <text class="s" x="612" y="134" text-anchor="end">arranca a la vez</text>
+  <rect class="marco" x="10" y="156" width="700" height="126" rx="12"/>
+  <text class="b" x="120" y="180">Servicios, en paralelo</text>
+  <rect class="ve" x="24" y="196" width="104" height="42" rx="8"/>
+  <text class="b" x="76" y="222">Red</text>
+  <rect class="ve" x="137" y="196" width="104" height="42" rx="8"/>
+  <text class="b" x="189" y="222">Registros</text>
+  <rect class="ve" x="250" y="196" width="104" height="42" rx="8"/>
+  <text class="b" x="302" y="222">Sonido</text>
+  <rect class="ve" x="363" y="196" width="104" height="42" rx="8"/>
+  <text class="b" x="415" y="222">Impresión</text>
+  <rect class="ve" x="476" y="196" width="104" height="42" rx="8"/>
+  <text class="b" x="528" y="222">cron</text>
+  <rect class="ve" x="589" y="196" width="104" height="42" rx="8"/>
+  <text class="b" x="641" y="222">SSH</text>
+  <text class="s" x="360" y="266">y, si es un equipo de escritorio, la pantalla de inicio de sesión</text>
+</svg>

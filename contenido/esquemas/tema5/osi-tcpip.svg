@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" text-anchor="middle">
+  <text class="b" x="200" y="20">Modelo OSI</text>
+  <text class="b" x="580" y="20">Modelo TCP/IP</text>
+  <rect class="ve" x="20" y="34" width="365" height="45" rx="6"/>
+  <circle class="num" cx="45" cy="56" r="13"/>
+  <text class="nb" x="45" y="61">7</text>
+  <text class="b" x="222" y="53">Aplicación</text>
+  <text class="s" x="222" y="70">servicios para los programas</text>
+  <rect class="ve" x="20" y="85" width="365" height="45" rx="6"/>
+  <circle class="num" cx="45" cy="107" r="13"/>
+  <text class="nb" x="45" y="112">6</text>
+  <text class="b" x="222" y="104">Presentación</text>
+  <text class="s" x="222" y="121">formato y cifrado</text>
+  <rect class="ve" x="20" y="136" width="365" height="45" rx="6"/>
+  <circle class="num" cx="45" cy="158" r="13"/>
+  <text class="nb" x="45" y="163">5</text>
+  <text class="b" x="222" y="155">Sesión</text>
+  <text class="s" x="222" y="172">abrir y cerrar el diálogo</text>
+  <rect class="am" x="20" y="187" width="365" height="45" rx="6"/>
+  <circle class="num" cx="45" cy="209" r="13"/>
+  <text class="nb" x="45" y="214">4</text>
+  <text class="b" x="222" y="206">Transporte</text>
+  <text class="s" x="222" y="223">de proceso a proceso: puertos</text>
+  <rect class="az" x="20" y="238" width="365" height="45" rx="6"/>
+  <circle class="num" cx="45" cy="260" r="13"/>
+  <text class="nb" x="45" y="265">3</text>
+  <text class="b" x="222" y="257">Red</text>
+  <text class="s" x="222" y="274">de red a red: direcciones IP</text>
+  <rect class="mo" x="20" y="289" width="365" height="45" rx="6"/>
+  <circle class="num" cx="45" cy="311" r="13"/>
+  <text class="nb" x="45" y="316">2</text>
+  <text class="b" x="222" y="308">Enlace de datos</text>
+  <text class="s" x="222" y="325">de equipo a equipo: MAC</text>
+  <rect class="mo" x="20" y="340" width="365" height="45" rx="6"/>
+  <circle class="num" cx="45" cy="362" r="13"/>
+  <text class="nb" x="45" y="367">1</text>
+  <text class="b" x="222" y="359">Física</text>
+  <text class="s" x="222" y="376">bits convertidos en señales</text>
+  <rect class="ve" x="455" y="34" width="245" height="147" rx="8"/>
+  <text class="b" x="577.5" y="103.5">Aplicación</text>
+  <text class="s" x="577.5" y="121.5">HTTP, DNS, SMTP, DHCP</text>
+  <path class="lin" d="M390 36H400V179H390M400 107.5H448"/>
+  <rect class="am" x="455" y="187" width="245" height="45" rx="8"/>
+  <text class="b" x="577.5" y="205.5">Transporte</text>
+  <text class="s" x="577.5" y="223.5">TCP, UDP</text>
+  <path class="lin" d="M390 189H400V230H390M400 209.5H448"/>
+  <rect class="az" x="455" y="238" width="245" height="45" rx="8"/>
+  <text class="b" x="577.5" y="256.5">Internet</text>
+  <text class="s" x="577.5" y="274.5">IP, ICMP</text>
+  <path class="lin" d="M390 240H400V281H390M400 260.5H448"/>
+  <rect class="mo" x="455" y="289" width="245" height="96" rx="8"/>
+  <text class="b" x="577.5" y="333">Acceso a la red</text>
+  <text class="s" x="577.5" y="351">Ethernet, Wi-Fi</text>
+  <path class="lin" d="M390 291H400V383H390M400 337.0H448"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" text-anchor="middle">
+  <defs><marker id="p-prioridad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="ro" x="30" y="50" width="471.4" height="44" rx="4"/>
+  <text class="b" x="265.7" y="70">Tiempo real</text>
+  <text class="s2" x="265.7" y="87">reservado al sistema</text>
+  <rect class="ve" x="501.4" y="50" width="188.6" height="44" rx="4"/>
+  <text class="b" x="595.7" y="70">Procesos normales</text>
+  <text class="s2" x="595.7" y="87">lo que ajusta nice</text>
+  <text class="s" x="30" y="40">0</text>
+  <text class="s" x="501.4" y="40">100</text>
+  <text class="s" x="595.7" y="40">120</text>
+  <text class="s" x="685.3" y="40">139</text>
+  <line class="lin" x1="620" y1="18" x2="60" y2="18" marker-end="url(#p-prioridad)"/>
+  <text class="s" x="340" y="12"></text>
+  <text class="s" x="360" y="36">Más prioridad hacia la izquierda</text>
+  <line class="lin tenue" x1="501.4" y1="98" x2="60" y2="140"/>
+  <line class="lin tenue" x1="690" y1="98" x2="660" y2="140"/>
+  <rect class="am" x="60" y="144" width="307.7" height="40" rx="4"/>
+  <text class="b" x="213.8" y="169">solo con sudo</text>
+  <rect class="ve" x="367.7" y="144" width="292.3" height="40" rx="4"/>
+  <text class="b" x="513.8" y="169">cualquier usuario</text>
+  <line class="lin" x1="60" y1="184" x2="60" y2="192"/>
+  <text class="b" x="60" y="209">−20</text>
+  <text class="m" x="60" y="230">0</text>
+  <line class="lin" x1="213.8" y1="184" x2="213.8" y2="192"/>
+  <text class="b" x="213.8" y="209">−10</text>
+  <text class="m" x="213.8" y="230">10</text>
+  <line class="lin" x1="367.7" y1="184" x2="367.7" y2="192"/>
+  <text class="b" x="367.7" y="209">0</text>
+  <text class="m" x="367.7" y="230">20</text>
+  <line class="lin" x1="521.5" y1="184" x2="521.5" y2="192"/>
+  <text class="b" x="521.5" y="209">10</text>
+  <text class="m" x="521.5" y="230">30</text>
+  <line class="lin" x1="660" y1="184" x2="660" y2="192"/>
+  <text class="b" x="660" y="209">19</text>
+  <text class="m" x="660" y="230">39</text>
+  <text class="s" x="24" y="209">nice</text>
+  <text class="s" x="24" y="230">PR</text>
+  <text class="s" x="360" y="258">Normal: nice 0, PR 20, nivel 120 del kernel</text>
+</svg>

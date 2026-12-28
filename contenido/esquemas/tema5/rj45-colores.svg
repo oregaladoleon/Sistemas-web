@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <text class="b" x="182" y="20">T568A</text>
+  <rect class="gr" x="30" y="32" width="304" height="190" rx="10"/>
+  <rect class="oro" x="48" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="58" y="100">1</text>
+  <rect x="47" y="110" width="22" height="106" fill="#ffffff" stroke="#475569"/>
+  <rect x="54" y="110" width="8" height="106" fill="#22c55e"/>
+  <text class="xs" x="62" y="232" text-anchor="end" transform="rotate(-60 62 232)">bl/verde</text>
+  <rect class="oro" x="83" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="93" y="100">2</text>
+  <rect x="82" y="110" width="22" height="106" fill="#22c55e" stroke="#475569"/>
+  <text class="xs" x="97" y="232" text-anchor="end" transform="rotate(-60 97 232)">verde</text>
+  <rect class="oro" x="118" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="128" y="100">3</text>
+  <rect x="117" y="110" width="22" height="106" fill="#ffffff" stroke="#475569"/>
+  <rect x="124" y="110" width="8" height="106" fill="#f97316"/>
+  <text class="xs" x="132" y="232" text-anchor="end" transform="rotate(-60 132 232)">bl/naranja</text>
+  <rect class="oro" x="153" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="163" y="100">4</text>
+  <rect x="152" y="110" width="22" height="106" fill="#3b82f6" stroke="#475569"/>
+  <text class="xs" x="167" y="232" text-anchor="end" transform="rotate(-60 167 232)">azul</text>
+  <rect class="oro" x="188" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="198" y="100">5</text>
+  <rect x="187" y="110" width="22" height="106" fill="#ffffff" stroke="#475569"/>
+  <rect x="194" y="110" width="8" height="106" fill="#3b82f6"/>
+  <text class="xs" x="202" y="232" text-anchor="end" transform="rotate(-60 202 232)">bl/azul</text>
+  <rect class="oro" x="223" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="233" y="100">6</text>
+  <rect x="222" y="110" width="22" height="106" fill="#f97316" stroke="#475569"/>
+  <text class="xs" x="237" y="232" text-anchor="end" transform="rotate(-60 237 232)">naranja</text>
+  <rect class="oro" x="258" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="268" y="100">7</text>
+  <rect x="257" y="110" width="22" height="106" fill="#ffffff" stroke="#475569"/>
+  <rect x="264" y="110" width="8" height="106" fill="#92400e"/>
+  <text class="xs" x="272" y="232" text-anchor="end" transform="rotate(-60 272 232)">bl/marrón</text>
+  <rect class="oro" x="293" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="303" y="100">8</text>
+  <rect x="292" y="110" width="22" height="106" fill="#92400e" stroke="#475569"/>
+  <text class="xs" x="307" y="232" text-anchor="end" transform="rotate(-60 307 232)">marrón</text>
+  <text class="b" x="537" y="20">T568B</text>
+  <rect class="gr" x="385" y="32" width="304" height="190" rx="10"/>
+  <rect class="oro" x="403" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="413" y="100">1</text>
+  <rect x="402" y="110" width="22" height="106" fill="#ffffff" stroke="#475569"/>
+  <rect x="409" y="110" width="8" height="106" fill="#f97316"/>
+  <text class="xs" x="417" y="232" text-anchor="end" transform="rotate(-60 417 232)">bl/naranja</text>
+  <rect class="oro" x="438" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="448" y="100">2</text>
+  <rect x="437" y="110" width="22" height="106" fill="#f97316" stroke="#475569"/>
+  <text class="xs" x="452" y="232" text-anchor="end" transform="rotate(-60 452 232)">naranja</text>
+  <rect class="oro" x="473" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="483" y="100">3</text>
+  <rect x="472" y="110" width="22" height="106" fill="#ffffff" stroke="#475569"/>
+  <rect x="479" y="110" width="8" height="106" fill="#22c55e"/>
+  <text class="xs" x="487" y="232" text-anchor="end" transform="rotate(-60 487 232)">bl/verde</text>
+  <rect class="oro" x="508" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="518" y="100">4</text>
+  <rect x="507" y="110" width="22" height="106" fill="#3b82f6" stroke="#475569"/>
+  <text class="xs" x="522" y="232" text-anchor="end" transform="rotate(-60 522 232)">azul</text>
+  <rect class="oro" x="543" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="553" y="100">5</text>
+  <rect x="542" y="110" width="22" height="106" fill="#ffffff" stroke="#475569"/>
+  <rect x="549" y="110" width="8" height="106" fill="#3b82f6"/>
+  <text class="xs" x="557" y="232" text-anchor="end" transform="rotate(-60 557 232)">bl/azul</text>
+  <rect class="oro" x="578" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="588" y="100">6</text>
+  <rect x="577" y="110" width="22" height="106" fill="#22c55e" stroke="#475569"/>
+  <text class="xs" x="592" y="232" text-anchor="end" transform="rotate(-60 592 232)">verde</text>
+  <rect class="oro" x="613" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="623" y="100">7</text>
+  <rect x="612" y="110" width="22" height="106" fill="#ffffff" stroke="#475569"/>
+  <rect x="619" y="110" width="8" height="106" fill="#92400e"/>
+  <text class="xs" x="627" y="232" text-anchor="end" transform="rotate(-60 627 232)">bl/marrón</text>
+  <rect class="oro" x="648" y="40" width="20" height="40" rx="2"/>
+  <text class="b" x="658" y="100">8</text>
+  <rect x="647" y="110" width="22" height="106" fill="#92400e" stroke="#475569"/>
+  <text class="xs" x="662" y="232" text-anchor="end" transform="rotate(-60 662 232)">marrón</text>
+  <text class="s" x="360" y="316">Las dos se diferencian solo en que intercambian el par verde y el par naranja</text>
+</svg>

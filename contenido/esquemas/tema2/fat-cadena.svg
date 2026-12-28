@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <defs><marker id="p-fat-cadena" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="am" x="10" y="14" width="210" height="96" rx="8"/>
+  <text class="b" x="115" y="38">Carpeta</text>
+  <text class="m" x="115" y="64">foto.jpg</text>
+  <text class="s2" x="115" y="92">primer clúster: 5</text>
+  <text class="b" x="20" y="150" text-anchor="start">Tabla FAT</text>
+  <rect class="gr" x="20" y="182" width="80" height="44" rx="4"/>
+  <text class="s" x="60" y="176">2</text>
+  <text class="s" x="60" y="210">FIN</text>
+  <rect class="gr" x="20" y="246" width="80" height="34" rx="4"/>
+  <text class="s" x="60" y="268">otro</text>
+  <rect class="gr" x="106" y="182" width="80" height="44" rx="4"/>
+  <text class="s" x="146" y="176">3</text>
+  <text class="s" x="146" y="210">libre</text>
+  <rect class="gr" x="106" y="246" width="80" height="34" rx="4"/>
+  <text class="s" x="146" y="268">libre</text>
+  <rect class="gr" x="192" y="182" width="80" height="44" rx="4"/>
+  <text class="s" x="232" y="176">4</text>
+  <text class="s" x="232" y="210">libre</text>
+  <rect class="gr" x="192" y="246" width="80" height="34" rx="4"/>
+  <text class="s" x="232" y="268">libre</text>
+  <rect class="az" x="278" y="182" width="80" height="44" rx="4"/>
+  <text class="s" x="318" y="176">5</text>
+  <text class="b" x="318" y="210">6</text>
+  <rect class="ve" x="278" y="246" width="80" height="34" rx="4"/>
+  <text class="s2" x="318" y="268">parte 1</text>
+  <rect class="az" x="364" y="182" width="80" height="44" rx="4"/>
+  <text class="s" x="404" y="176">6</text>
+  <text class="b" x="404" y="210">9</text>
+  <rect class="ve" x="364" y="246" width="80" height="34" rx="4"/>
+  <text class="s2" x="404" y="268">parte 2</text>
+  <rect class="gr" x="450" y="182" width="80" height="44" rx="4"/>
+  <text class="s" x="490" y="176">7</text>
+  <text class="s" x="490" y="210">libre</text>
+  <rect class="gr" x="450" y="246" width="80" height="34" rx="4"/>
+  <text class="s" x="490" y="268">libre</text>
+  <rect class="gr" x="536" y="182" width="80" height="44" rx="4"/>
+  <text class="s" x="576" y="176">8</text>
+  <text class="s" x="576" y="210">libre</text>
+  <rect class="gr" x="536" y="246" width="80" height="34" rx="4"/>
+  <text class="s" x="576" y="268">libre</text>
+  <rect class="az" x="622" y="182" width="80" height="44" rx="4"/>
+  <text class="s" x="662" y="176">9</text>
+  <text class="b" x="662" y="210">FIN</text>
+  <rect class="ve" x="622" y="246" width="80" height="34" rx="4"/>
+  <text class="s2" x="662" y="268">parte 3</text>
+  <path class="lin" d="M224 62H318V160" marker-end="url(#p-fat-cadena)"/>
+  <text class="s" x="325" y="80" text-anchor="start">empieza aquí</text>
+  <path class="lin" d="M330 160Q364 122 400 160" marker-end="url(#p-fat-cadena)"/>
+  <path class="lin" d="M414 160Q540 95 660 160" marker-end="url(#p-fat-cadena)"/>
+</svg>

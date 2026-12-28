@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 205" text-anchor="middle">
+  <rect class="az" x="8" y="8" width="168" height="188" rx="8"/>
+  <circle class="fondo" cx="92" cy="44" r="28"/>
+  <circle class="lin gorda" cx="92" cy="44" r="28"/>
+  <circle class="pin" cx="92" cy="31.4" r="5"/>
+  <rect class="pin" x="85.3" y="38.4" width="13.4" height="12.6" rx="3"/>
+  <rect class="pin" x="88.1" y="49.6" width="7.8" height="12.6" rx="1"/>
+  <text class="b" x="92" y="96">BY · Reconocimiento</text>
+  <text class="s" x="92" y="122">¿Debo citar?</text>
+  <text class="s2" x="92" y="150">Sí, siempre.</text>
+  <text class="s2" x="92" y="168">Está en las seis.</text>
+  <rect class="am" x="186" y="8" width="168" height="188" rx="8"/>
+  <circle class="fondo" cx="270" cy="44" r="28"/>
+  <circle class="lin gorda" cx="270" cy="44" r="28"/>
+  <text class="g" x="270" y="53.2">€</text>
+  <line class="corte" x1="250.4" y1="24.4" x2="289.6" y2="63.6"/>
+  <text class="b" x="270" y="96">NC · No comercial</text>
+  <text class="s" x="270" y="122">¿Puedo ganar dinero?</text>
+  <text class="s2" x="270" y="150">No con esta obra.</text>
+  <rect class="ro" x="364" y="8" width="168" height="188" rx="8"/>
+  <circle class="fondo" cx="448" cy="44" r="28"/>
+  <circle class="lin gorda" cx="448" cy="44" r="28"/>
+  <rect class="pin" x="436.2" y="35.6" width="23.5" height="5.6" rx="1"/>
+  <rect class="pin" x="436.2" y="46.8" width="23.5" height="5.6" rx="1"/>
+  <text class="b" x="448" y="96">ND · Sin derivadas</text>
+  <text class="s" x="448" y="122">¿Puedo cambiarla?</text>
+  <text class="s2" x="448" y="150">No: tal cual.</text>
+  <rect class="ve" x="542" y="8" width="168" height="188" rx="8"/>
+  <circle class="fondo" cx="626" cy="44" r="28"/>
+  <circle class="lin gorda" cx="626" cy="44" r="28"/>
+  <path class="lin gorda" d="M613.4 39.8A13.4 13.4 0 1 1 613.4 49.6"/>
+  <text class="b" x="626" y="96">SA · Compartir igual</text>
+  <text class="s" x="626" y="122">¿Y mi versión?</text>
+  <text class="s2" x="626" y="150">Con la misma</text>
+  <text class="s2" x="626" y="168">licencia.</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" text-anchor="middle">
+  <defs><marker id="p-csma-cd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="250" y="8" width="220" height="48" rx="8"/>
+  <text class="b" x="360" y="28">1. ¿Está libre el cable?</text>
+  <text class="s" x="360" y="46">escucho antes de hablar</text>
+  <line class="lin" x1="360" y1="58" x2="360" y2="92" marker-end="url(#p-csma-cd)"/>
+  <text class="b" x="368" y="80" text-anchor="start">Sí</text>
+  <path class="lin" d="M248 32H160V20Q160 8 175 8H215Q246 8 252 14" marker-end="url(#p-csma-cd)"/>
+  <text class="s" x="150" y="50">No: espero</text>
+  <rect class="ve" x="250" y="96" width="220" height="48" rx="8"/>
+  <text class="b" x="360" y="116">2. Transmito</text>
+  <text class="s" x="360" y="134">y sigo escuchando</text>
+  <line class="lin" x1="360" y1="146" x2="360" y2="180" marker-end="url(#p-csma-cd)"/>
+  <rect class="am" x="250" y="184" width="220" height="48" rx="8"/>
+  <text class="b" x="360" y="204">3. ¿Hay colisión?</text>
+  <text class="s" x="360" y="222">lo que oigo no es lo mío</text>
+  <line class="lin" x1="474" y1="208" x2="540" y2="208" marker-end="url(#p-csma-cd)"/>
+  <text class="b" x="506" y="200">No</text>
+  <rect class="ve" x="544" y="184" width="166" height="48" rx="8"/>
+  <text class="b" x="627" y="204">Enviado</text>
+  <text class="s" x="627" y="222">fin</text>
+  <line class="lin" x1="360" y1="234" x2="360" y2="268" marker-end="url(#p-csma-cd)"/>
+  <text class="b" x="368" y="256" text-anchor="start">Sí</text>
+  <rect class="ro" x="250" y="272" width="220" height="48" rx="8"/>
+  <text class="b" x="360" y="292">4. Paro y aviso</text>
+  <text class="s" x="360" y="310">señal de atasco (jam)</text>
+  <line class="lin" x1="360" y1="322" x2="360" y2="344" marker-end="url(#p-csma-cd)"/>
+  <rect class="mo" x="210" y="348" width="300" height="48" rx="8"/>
+  <text class="b" x="360" y="368">5. Espero un tiempo al azar</text>
+  <text class="s" x="360" y="386">más largo cuantas más colisiones</text>
+  <path class="lin" d="M206 372H70V130Q70 70 246 40" marker-end="url(#p-csma-cd)"/>
+  <text class="s" x="80" y="240" text-anchor="start">y vuelvo a empezar</text>
+</svg>

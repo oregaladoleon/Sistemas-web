@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" text-anchor="middle">
+  <defs><marker id="p-sistema-informatico" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="5" y="90" width="105" height="60" rx="8"/>
+  <text class="b" x="57.5" y="116">Entrada</text>
+  <text class="s" x="57.5" y="134">datos</text>
+  <line class="lin" x1="114" y1="120" x2="146" y2="120" marker-end="url(#p-sistema-informatico)"/>
+  <rect class="marco" x="150" y="10" width="420" height="230" rx="16"/>
+  <text class="b" x="360" y="34">Sistema informático</text>
+  <rect class="az" x="170" y="50" width="185" height="72" rx="8"/>
+  <text class="b" x="262.5" y="82">Hardware</text>
+  <text class="s" x="262.5" y="100">lo que se toca</text>
+  <rect class="mo" x="365" y="50" width="185" height="72" rx="8"/>
+  <text class="b" x="457.5" y="82">Software</text>
+  <text class="s" x="457.5" y="100">lo que da las órdenes</text>
+  <rect class="ve" x="217" y="162" width="286" height="62" rx="8"/>
+  <text class="b" x="360" y="189">Componente humano</text>
+  <text class="s" x="360" y="207">diseña, administra y usa</text>
+  <line class="lin" x1="262" y1="126" x2="300" y2="158" marker-start="url(#p-sistema-informatico)" marker-end="url(#p-sistema-informatico)"/>
+  <line class="lin" x1="458" y1="126" x2="420" y2="158" marker-start="url(#p-sistema-informatico)" marker-end="url(#p-sistema-informatico)"/>
+  <line class="lin" x1="574" y1="120" x2="606" y2="120" marker-end="url(#p-sistema-informatico)"/>
+  <rect class="gr" x="610" y="90" width="105" height="60" rx="8"/>
+  <text class="b" x="662.5" y="116">Salida</text>
+  <text class="s" x="662.5" y="134">información</text>
+</svg>

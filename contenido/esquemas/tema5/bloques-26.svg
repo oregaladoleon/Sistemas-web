@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" text-anchor="middle">
+  <defs><marker id="p-bloques-26" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="20" y="40" width="166" height="70" rx="4"/>
+  <text class="b" x="103" y="68">0 a 63</text>
+  <text class="xs" x="103" y="90">192.168.10.0/26</text>
+  <text class="s" x="24" y="30" text-anchor="start">.0</text>
+  <rect class="ve" x="190" y="40" width="166" height="70" rx="4"/>
+  <text class="b" x="273" y="68">64 a 127</text>
+  <text class="xs" x="273" y="90">192.168.10.64/26</text>
+  <text class="s" x="194" y="30" text-anchor="start">.64</text>
+  <rect class="az" x="360" y="40" width="166" height="70" rx="4"/>
+  <text class="b" x="443" y="68">128 a 191</text>
+  <text class="xs" x="443" y="90">192.168.10.128/26</text>
+  <text class="s" x="364" y="30" text-anchor="start">.128</text>
+  <rect class="az" x="530" y="40" width="166" height="70" rx="4"/>
+  <text class="b" x="613" y="68">192 a 255</text>
+  <text class="xs" x="613" y="90">192.168.10.192/26</text>
+  <text class="s" x="534" y="30" text-anchor="start">.192</text>
+  <line class="lin marca" x1="224.5" y1="150" x2="224.5" y2="114" marker-end="url(#p-bloques-26)"/>
+  <text class="b" x="224.5" y="170">192.168.10.77</text>
+  <text class="s" x="224.5" y="190">red .64 · broadcast .127</text>
+</svg>

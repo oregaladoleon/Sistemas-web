@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-cc-arbol" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="am" d="M360 8L485 50L360 92L235 50Z"/>
+  <text class="s2" x="360" y="46">¿Tu proyecto es</text>
+  <text class="s2" x="360" y="64">comercial?</text>
+  <line class="lin" x1="485" y1="50" x2="560" y2="50"/>
+  <line class="lin" x1="560" y1="50" x2="560" y2="84" marker-end="url(#p-cc-arbol)"/>
+  <text class="b" x="522.5" y="42">Sí</text>
+  <path class="am" d="M560 86L680 126L560 166L440 126Z"/>
+  <text class="s2" x="560" y="122">¿Vas a</text>
+  <text class="s2" x="560" y="140">modificarla?</text>
+  <line class="lin" x1="235" y1="50" x2="160" y2="50"/>
+  <line class="lin" x1="160" y1="50" x2="160" y2="84" marker-end="url(#p-cc-arbol)"/>
+  <text class="b" x="197.5" y="42">No</text>
+  <path class="am" d="M160 86L280 126L160 166L40 126Z"/>
+  <text class="s2" x="160" y="122">¿Vas a</text>
+  <text class="s2" x="160" y="140">modificarla?</text>
+  <line class="lin" x1="110" y1="150" x2="85" y2="196" marker-end="url(#p-cc-arbol)"/>
+  <text class="b" x="71" y="182">Sí</text>
+  <rect class="az" x="2" y="200" width="166" height="54" rx="8"/>
+  <text class="b" x="85" y="223">Todas menos ND</text>
+  <text class="s" x="85" y="241">BY, SA y NC</text>
+  <line class="lin" x1="210" y1="150" x2="262" y2="196" marker-end="url(#p-cc-arbol)"/>
+  <text class="b" x="276" y="182">No</text>
+  <rect class="ve" x="179" y="200" width="166" height="54" rx="8"/>
+  <text class="b" x="262" y="223">Las seis</text>
+  <text class="s" x="262" y="241">siempre citando</text>
+  <line class="lin" x1="510" y1="150" x2="458" y2="196" marker-end="url(#p-cc-arbol)"/>
+  <text class="b" x="444" y="182">Sí</text>
+  <rect class="am" x="375" y="200" width="166" height="54" rx="8"/>
+  <text class="b" x="458" y="223">BY, BY-SA</text>
+  <text class="s" x="458" y="241">fuera NC y ND</text>
+  <line class="lin" x1="610" y1="150" x2="635" y2="196" marker-end="url(#p-cc-arbol)"/>
+  <text class="b" x="649" y="182">No</text>
+  <rect class="az" x="552" y="200" width="166" height="54" rx="8"/>
+  <text class="b" x="635" y="223">BY, BY-SA, BY-ND</text>
+  <text class="s" x="635" y="241">fuera NC</text>
+  <text class="s" x="360" y="284">CC0 y dominio público valen en los cuatro casos</text>
+</svg>

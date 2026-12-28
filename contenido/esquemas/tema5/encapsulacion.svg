@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-encapsulacion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="8" y="30" text-anchor="start">Aplicación</text>
+  <text class="s" x="8" y="48" text-anchor="start">datos</text>
+  <rect class="ve" x="400" y="12" width="200" height="44" rx="4"/>
+  <text class="b" x="500" y="39">Datos</text>
+  <line class="lin" x1="500" y1="58" x2="500" y2="72" marker-end="url(#p-encapsulacion)"/>
+  <text class="b" x="8" y="92" text-anchor="start">Transporte</text>
+  <text class="s" x="8" y="110" text-anchor="start">segmento</text>
+  <rect class="ve" x="400" y="74" width="200" height="44" rx="4"/>
+  <text class="b" x="500" y="101">Datos</text>
+  <rect class="am" x="310" y="74" width="88" height="44" rx="4"/>
+  <text class="b" x="354" y="101">Cab. TCP</text>
+  <line class="lin" x1="500" y1="120" x2="500" y2="134" marker-end="url(#p-encapsulacion)"/>
+  <text class="b" x="8" y="154" text-anchor="start">Red</text>
+  <text class="s" x="8" y="172" text-anchor="start">paquete</text>
+  <rect class="ve" x="400" y="136" width="200" height="44" rx="4"/>
+  <text class="b" x="500" y="163">Datos</text>
+  <rect class="am" x="310" y="136" width="88" height="44" rx="4"/>
+  <text class="b" x="354" y="163">Cab. TCP</text>
+  <rect class="az" x="220" y="136" width="88" height="44" rx="4"/>
+  <text class="b" x="264" y="163">Cab. IP</text>
+  <line class="lin" x1="500" y1="182" x2="500" y2="196" marker-end="url(#p-encapsulacion)"/>
+  <text class="b" x="8" y="216" text-anchor="start">Enlace</text>
+  <text class="s" x="8" y="234" text-anchor="start">trama</text>
+  <rect class="ve" x="400" y="198" width="200" height="44" rx="4"/>
+  <text class="b" x="500" y="225">Datos</text>
+  <rect class="am" x="310" y="198" width="88" height="44" rx="4"/>
+  <text class="b" x="354" y="225">Cab. TCP</text>
+  <rect class="az" x="220" y="198" width="88" height="44" rx="4"/>
+  <text class="b" x="264" y="225">Cab. IP</text>
+  <rect class="mo" x="116" y="198" width="102" height="44" rx="4"/>
+  <text class="b" x="167" y="225">Cab. Ethernet</text>
+  <rect class="mo" x="602" y="198" width="60" height="44" rx="4"/>
+  <text class="b" x="632" y="225">FCS</text>
+  <text class="b" x="8" y="278" text-anchor="start">Física</text>
+  <rect class="gr" x="116" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="132.2" y="277">1</text>
+  <rect class="gr" x="152.4" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="168.6" y="277">0</text>
+  <rect class="gr" x="188.8" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="205" y="277">1</text>
+  <rect class="gr" x="225.2" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="241.4" y="277">1</text>
+  <rect class="gr" x="261.6" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="277.8" y="277">0</text>
+  <rect class="gr" x="298" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="314.2" y="277">1</text>
+  <rect class="gr" x="334.4" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="350.6" y="277">0</text>
+  <rect class="gr" x="370.8" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="387" y="277">0</text>
+  <rect class="gr" x="407.2" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="423.4" y="277">1</text>
+  <rect class="gr" x="443.6" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="459.8" y="277">0</text>
+  <rect class="gr" x="480" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="496.2" y="277">1</text>
+  <rect class="gr" x="516.4" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="532.6" y="277">1</text>
+  <rect class="gr" x="552.8" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="569" y="277">0</text>
+  <rect class="gr" x="589.2" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="605.4" y="277">1</text>
+  <rect class="gr" x="625.6" y="256" width="32.4" height="30" rx="5"/>
+  <text class="m b" x="641.8" y="277">0</text>
+</svg>

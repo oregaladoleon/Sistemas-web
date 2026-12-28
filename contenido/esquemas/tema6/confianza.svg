@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" text-anchor="middle">
+  <defs><marker id="p-confianza" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az suave" x="20" y="30" width="250" height="165" rx="14"/>
+  <rect class="am suave" x="450" y="30" width="250" height="165" rx="14"/>
+  <text class="b" x="145" y="58">Dominio A</text>
+  <text class="s" x="145" y="78">tiene el recurso</text>
+  <text class="b" x="575" y="58">Dominio B</text>
+  <text class="s" x="575" y="78">tiene los usuarios</text>
+  <rect class="az" x="85" y="105" width="120" height="60" rx="8"/>
+  <text class="b" x="145" y="140">Carpeta</text>
+  <circle class="am" cx="545" cy="112" r="9"/>
+  <path class="am" d="M530 142a15 17 0 0 1 30 0z"/>
+  <circle class="am" cx="605" cy="112" r="9"/>
+  <path class="am" d="M590 142a15 17 0 0 1 30 0z"/>
+  <line class="lin gorda" x1="274" y1="85" x2="446" y2="85" marker-end="url(#p-confianza)"/>
+  <rect class="fondo" x="305.9" y="55" width="108.2" height="20" rx="5"/>
+  <text class="s" x="360" y="70">A confía en B</text>
+  <line class="lin marca" x1="446" y1="145" x2="274" y2="145" marker-end="url(#p-confianza)"/>
+  <rect class="fondo" x="309.6" y="159" width="100.8" height="20" rx="5"/>
+  <text class="s" x="360" y="174">B accede a A</text>
+  <text class="s" x="360" y="228">Quien confía entrega las llaves de su casa</text>
+</svg>

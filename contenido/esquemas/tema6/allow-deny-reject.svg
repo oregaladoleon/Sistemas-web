@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" text-anchor="middle">
+  <defs><marker id="p-allow-deny-reject" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="10" y="12" width="110" height="58" rx="8"/>
+  <text class="b" x="65" y="46">Cliente</text>
+  <rect class="ve" x="270" y="12" width="170" height="58" rx="8"/>
+  <text class="b" x="355" y="37">allow</text>
+  <text class="s" x="355" y="55">Pasa al servicio</text>
+  <line class="lin" x1="124" y1="32" x2="266" y2="32" marker-end="url(#p-allow-deny-reject)"/>
+  <line class="lin" x1="444" y1="41" x2="536" y2="41" marker-end="url(#p-allow-deny-reject)"/>
+  <rect class="ve" x="540" y="12" width="170" height="58" rx="8"/>
+  <text class="b" x="625" y="37">Servicio</text>
+  <text class="s" x="625" y="55">conectado</text>
+  <rect class="az" x="10" y="92" width="110" height="58" rx="8"/>
+  <text class="b" x="65" y="126">Cliente</text>
+  <rect class="gr" x="270" y="92" width="170" height="58" rx="8"/>
+  <text class="b" x="355" y="117">deny</text>
+  <text class="s" x="355" y="135">No contesta</text>
+  <line class="lin" x1="124" y1="112" x2="266" y2="112" marker-end="url(#p-allow-deny-reject)"/>
+  <text class="b" x="580" y="126">Espera… y se rinde</text>
+  <circle class="ro" cx="250" cy="137" r="11"/>
+  <line class="corte" x1="245" y1="132" x2="255" y2="142"/>
+  <line class="corte" x1="245" y1="142" x2="255" y2="132"/>
+  <rect class="az" x="10" y="172" width="110" height="58" rx="8"/>
+  <text class="b" x="65" y="206">Cliente</text>
+  <rect class="ro" x="270" y="172" width="170" height="58" rx="8"/>
+  <text class="b" x="355" y="197">reject</text>
+  <text class="s" x="355" y="215">Contesta «no»</text>
+  <line class="lin" x1="124" y1="192" x2="266" y2="192" marker-end="url(#p-allow-deny-reject)"/>
+  <text class="b" x="580" y="206">Error al instante</text>
+  <line class="lin" x1="266" y1="214" x2="124" y2="214" marker-end="url(#p-allow-deny-reject)"/>
+</svg>

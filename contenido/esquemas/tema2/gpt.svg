@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 215" text-anchor="middle">
+  <defs><marker id="p-gpt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="8" y="50" width="82" height="80" rx="8"/>
+  <text class="b" x="49" y="86">MBR</text>
+  <text class="s" x="49" y="104">protector</text>
+  <text class="xs" x="49" y="150">sector 0</text>
+  <rect class="am" x="94" y="50" width="82" height="80" rx="8"/>
+  <text class="b" x="135" y="86">Cabecera</text>
+  <text class="s" x="135" y="104">CRC, GUID</text>
+  <text class="xs" x="135" y="150">sector 1</text>
+  <rect class="ve" x="180" y="50" width="92" height="80" rx="8"/>
+  <text class="b" x="226" y="86">Tabla</text>
+  <text class="s" x="226" y="104">128 entradas</text>
+  <text class="xs" x="226" y="150">sectores 2 a 33</text>
+  <rect class="az" x="276" y="50" width="86" height="80" rx="4"/>
+  <text class="b" x="319" y="95">Partición 1</text>
+  <rect class="az" x="366" y="50" width="86" height="80" rx="4"/>
+  <text class="b" x="409" y="95">Partición 2</text>
+  <rect class="az" x="456" y="50" width="70" height="80" rx="4"/>
+  <text class="b" x="491" y="95">…</text>
+  <rect class="ve" x="530" y="50" width="92" height="80" rx="8"/>
+  <text class="b" x="576" y="86">Tabla</text>
+  <text class="s" x="576" y="104">copia</text>
+  <rect class="am" x="626" y="50" width="86" height="80" rx="8"/>
+  <text class="b" x="669" y="86">Cabecera</text>
+  <text class="s" x="669" y="104">copia</text>
+  <text class="xs" x="669" y="150">último sector</text>
+  <text class="s" x="140" y="28">Principio del disco</text>
+  <text class="s" x="622" y="28">Final del disco</text>
+  <path class="lin" d="M226 160V186H576V136" marker-end="url(#p-gpt)"/>
+  <text class="s" x="400" y="205">Si la primera se daña, se recupera de aquí</text>
+</svg>

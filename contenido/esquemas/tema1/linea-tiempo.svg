@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" text-anchor="middle">
+  <defs><marker id="p-linea-tiempo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <line class="lin gorda" x1="20" y1="115" x2="705" y2="115" marker-end="url(#p-linea-tiempo)"/>
+  <circle class="az" cx="62" cy="115" r="8"/>
+  <line class="lin" x1="62" y1="107" x2="62" y2="84"/>
+  <text class="b" x="62" y="58">Antigüedad</text>
+  <text class="s" x="62" y="78">Ábaco</text>
+  <circle class="az" cx="179" cy="115" r="8"/>
+  <line class="lin" x1="179" y1="123" x2="179" y2="146"/>
+  <text class="b" x="179" y="160">1623 y 1642</text>
+  <text class="s" x="179" y="180">Calculadoras</text>
+  <text class="s" x="179" y="198">de engranajes</text>
+  <circle class="am" cx="296" cy="115" r="8"/>
+  <line class="lin" x1="296" y1="107" x2="296" y2="84"/>
+  <text class="b" x="296" y="40">1890</text>
+  <text class="s" x="296" y="60">Tarjetas perforadas</text>
+  <text class="s" x="296" y="78">de Hollerith</text>
+  <circle class="ro" cx="413" cy="115" r="8"/>
+  <line class="lin" x1="413" y1="123" x2="413" y2="146"/>
+  <text class="b" x="413" y="160">1945</text>
+  <text class="s" x="413" y="180">Von Neumann:</text>
+  <text class="s" x="413" y="198">programa en memoria</text>
+  <circle class="mo" cx="530" cy="115" r="8"/>
+  <line class="lin" x1="530" y1="107" x2="530" y2="84"/>
+  <text class="b" x="530" y="40">1971</text>
+  <text class="s" x="530" y="60">Primer</text>
+  <text class="s" x="530" y="78">microprocesador</text>
+  <circle class="ve" cx="647" cy="115" r="8"/>
+  <line class="lin" x1="647" y1="123" x2="647" y2="146"/>
+  <text class="b" x="647" y="160">1981</text>
+  <text class="s" x="647" y="180">Ordenador</text>
+  <text class="s" x="647" y="198">personal de IBM</text>
+</svg>

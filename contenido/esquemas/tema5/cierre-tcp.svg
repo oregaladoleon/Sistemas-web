@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-cierre-tcp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="95" y="8" width="150" height="42" rx="8"/>
+  <text class="b" x="170" y="34">Cliente</text>
+  <rect class="ve" x="475" y="8" width="150" height="42" rx="8"/>
+  <text class="b" x="550" y="34">Servidor</text>
+  <line class="lin tenue" x1="170" y1="52" x2="170" y2="292"/>
+  <line class="lin tenue" x1="550" y1="52" x2="550" y2="292"/>
+  <line class="lin marca" x1="174" y1="84" x2="546" y2="106" marker-end="url(#p-cierre-tcp)"/>
+  <text class="b" x="360" y="83">FIN</text>
+  <line class="lin" x1="546" y1="130" x2="174" y2="152" marker-end="url(#p-cierre-tcp)"/>
+  <text class="b" x="360" y="129">ACK</text>
+  <line class="lin" x1="546" y1="200" x2="174" y2="222" marker-end="url(#p-cierre-tcp)"/>
+  <text class="b" x="360" y="199">FIN</text>
+  <line class="lin marca" x1="174" y1="246" x2="546" y2="268" marker-end="url(#p-cierre-tcp)"/>
+  <text class="b" x="360" y="245">ACK</text>
+  <text class="s" x="155" y="90" text-anchor="end">He terminado</text>
+  <text class="s" x="565" y="136" text-anchor="start">De acuerdo</text>
+  <text class="s" x="565" y="172" text-anchor="start">aún puede enviar datos</text>
+  <text class="s" x="565" y="206" text-anchor="start">Yo también he terminado</text>
+  <text class="s" x="155" y="252" text-anchor="end">De acuerdo</text>
+</svg>

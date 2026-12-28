@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" text-anchor="middle">
+  <defs><marker id="p-elegir-transferencia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="20" y="15" width="210" height="95" rx="8"/>
+  <text class="b" x="125" y="49.5">scp</text>
+  <text class="s" x="125" y="67.5">Copiar algo suelto</text>
+  <text class="s" x="125" y="85.5">como cp</text>
+  <line class="lin" x1="125" y1="114" x2="125" y2="148" marker-end="url(#p-elegir-transferencia)"/>
+  <rect class="ve" x="255" y="15" width="210" height="95" rx="8"/>
+  <text class="b" x="360" y="49.5">rsync</text>
+  <text class="s" x="360" y="67.5">Mantener iguales</text>
+  <text class="s" x="360" y="85.5">solo las diferencias</text>
+  <line class="lin" x1="360" y1="114" x2="360" y2="148" marker-end="url(#p-elegir-transferencia)"/>
+  <rect class="am" x="490" y="15" width="210" height="95" rx="8"/>
+  <text class="b" x="595" y="49.5">sftp</text>
+  <text class="s" x="595" y="67.5">Explorar y elegir</text>
+  <text class="s" x="595" y="85.5">sesión interactiva</text>
+  <line class="lin" x1="595" y1="114" x2="595" y2="148" marker-end="url(#p-elegir-transferencia)"/>
+  <rect class="mo" x="20" y="152" width="680" height="60" rx="30"/>
+  <text class="b" x="360" y="178">SSH</text>
+  <text class="s2" x="360" y="198">mismo usuario, misma clave, mismo puerto</text>
+</svg>

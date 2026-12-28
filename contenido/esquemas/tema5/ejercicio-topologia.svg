@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" text-anchor="middle">
+  <line class="lin gorda" x1="145" y1="190" x2="325" y2="190"/>
+  <line class="lin gorda" x1="375" y1="190" x2="535" y2="190"/>
+  <line class="lin gorda" x1="585" y1="190" x2="640" y2="190"/>
+  <path class="gr" d="M644 204C628 204 628 186 643 186C644 169 668 167 672 179C682 168 701 175 698 188C715 188 715 204 700 204Z"/>
+  <text class="b" x="672" y="198"></text>
+  <text class="xs" x="674" y="194">Internet</text>
+  <text class="b" x="235" y="180">S7</text>
+  <text class="b" x="455" y="180">S6</text>
+  <line class="lin" x1="120" y1="165" x2="120" y2="112"/>
+  <rect class="az" x="20" y="40" width="200" height="70" rx="8"/>
+  <text class="b" x="120" y="62">S3: 20 PC</text>
+  <text class="s" x="120" y="80">en Token Ring</text>
+  <text class="s" x="120" y="98">PC1 y PC2</text>
+  <line class="lin" x1="120" y1="215" x2="120" y2="290"/>
+  <rect class="ve" x="20" y="294" width="200" height="86" rx="8"/>
+  <text class="b" x="120" y="324">S4: 10 PC y servidor</text>
+  <text class="s" x="120" y="342">de ficheros, con switch</text>
+  <text class="s" x="120" y="360">PC3 y PC4</text>
+  <line class="lin" x1="350" y1="165" x2="350" y2="112"/>
+  <rect class="am" x="255" y="40" width="190" height="70" rx="8"/>
+  <text class="b" x="350" y="71">S1: 50 portátiles</text>
+  <text class="s" x="350" y="89">con punto de acceso Wi-Fi</text>
+  <line class="lin" x1="350" y1="215" x2="350" y2="290"/>
+  <rect class="mo" x="255" y="294" width="190" height="86" rx="8"/>
+  <text class="b" x="350" y="333">S2: 31 PC</text>
+  <text class="s" x="350" y="351">PC5 y PC6</text>
+  <line class="lin" x1="560" y1="215" x2="560" y2="290"/>
+  <rect class="ro" x="465" y="294" width="190" height="86" rx="8"/>
+  <text class="b" x="560" y="333">S5</text>
+  <text class="s" x="560" y="351">Servidor web</text>
+  <circle class="am" cx="120" cy="190" r="25"/>
+  <text class="b" x="120" y="195">R3</text>
+  <circle class="am" cx="350" cy="190" r="25"/>
+  <text class="b" x="350" y="195">R2</text>
+  <circle class="am" cx="560" cy="190" r="25"/>
+  <text class="b" x="560" y="195">R1</text>
+  <text class="xs" x="126" y="158" text-anchor="start">eth0</text>
+  <text class="xs" x="150" y="206" text-anchor="start">eth1</text>
+  <text class="xs" x="126" y="234" text-anchor="start">eth2</text>
+  <text class="xs" x="356" y="158" text-anchor="start">eth0</text>
+  <text class="xs" x="380" y="206" text-anchor="start">eth1</text>
+  <text class="xs" x="356" y="234" text-anchor="start">eth2</text>
+  <text class="xs" x="320" y="206" text-anchor="end">eth3</text>
+  <text class="xs" x="566" y="234" text-anchor="start">eth0</text>
+  <text class="xs" x="530" y="206" text-anchor="end">eth1</text>
+  <text class="xs" x="588" y="206" text-anchor="start">ppp0</text>
+  <text class="xs" x="610" y="140">IP pública 200.32.16.12/24</text>
+  <text class="xs" x="610" y="156">gateway 200.32.16.1</text>
+  <text class="s" x="360" y="410">Red de la empresa: 192.168.21.0/24</text>
+</svg>

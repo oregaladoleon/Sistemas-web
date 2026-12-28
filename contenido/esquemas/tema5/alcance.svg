@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <ellipse class="gr" cx="360" cy="165" rx="345" ry="155"/>
+  <ellipse class="mo" cx="360" cy="190" rx="255" ry="122"/>
+  <ellipse class="az" cx="360" cy="218" rx="165" ry="86"/>
+  <ellipse class="ve" cx="360" cy="250" rx="80" ry="46"/>
+  <text class="b" x="360" y="36">WAN</text>
+  <text class="s" x="360" y="54">países y continentes: Internet</text>
+  <text class="b" x="360" y="98">MAN</text>
+  <text class="s" x="360" y="116">una ciudad</text>
+  <text class="b" x="360" y="158">LAN</text>
+  <text class="s" x="360" y="176">una casa o un edificio</text>
+  <text class="b" x="360" y="246">PAN</text>
+  <text class="s" x="360" y="264">unos pocos metros</text>
+</svg>

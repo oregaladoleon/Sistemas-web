@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" text-anchor="middle">
+  <rect class="gr" x="8" y="30" width="16" height="86" rx="2"/>
+  <text class="xs" x="16" y="136">GPT</text>
+  <rect class="az" x="28" y="30" width="91" height="86" rx="4"/>
+  <text class="g" x="73" y="58">A</text>
+  <text class="b" x="73" y="82">NTFS</text>
+  <text class="s2" x="73" y="102">2 GiB</text>
+  <rect class="az" x="123" y="30" width="91" height="86" rx="4"/>
+  <text class="g" x="168" y="58">B</text>
+  <text class="b" x="168" y="82">NTFS</text>
+  <text class="s2" x="168" y="102">2 GiB</text>
+  <rect class="ve" x="218" y="30" width="91" height="86" rx="4"/>
+  <text class="g" x="263" y="58">C</text>
+  <text class="b" x="263" y="82">exFAT</text>
+  <text class="s2" x="263" y="102">2 GiB</text>
+  <rect class="am" x="313" y="30" width="91" height="86" rx="4"/>
+  <text class="g" x="358" y="58">D</text>
+  <text class="b" x="358" y="82">ext4</text>
+  <text class="s2" x="358" y="102">2 GiB</text>
+  <rect class="am" x="408" y="30" width="91" height="86" rx="4"/>
+  <text class="g" x="453" y="58">E</text>
+  <text class="b" x="453" y="82">ext4</text>
+  <text class="s2" x="453" y="102">2 GiB</text>
+  <rect class="mo" x="503" y="30" width="91" height="86" rx="4"/>
+  <text class="g" x="548" y="58">F</text>
+  <text class="b" x="548" y="82">HFS+</text>
+  <text class="s2" x="548" y="102">2 GiB</text>
+  <rect class="mo" x="598" y="30" width="91" height="86" rx="4"/>
+  <text class="g" x="643" y="58">G</text>
+  <text class="b" x="643" y="82">HFS+</text>
+  <text class="s2" x="643" y="102">2 GiB</text>
+  <rect class="gr" x="693" y="30" width="16" height="86" rx="2"/>
+  <text class="xs" x="696" y="136">resto</text>
+  <path class="lin" d="M28 146V152H214V146"/>
+  <text class="b" x="121" y="172">Windows</text>
+  <path class="lin" d="M218 146V152H309V146"/>
+  <text class="b" x="263.5" y="172">Intercambio</text>
+  <path class="lin" d="M313 146V152H499V146"/>
+  <text class="b" x="406" y="172">Linux</text>
+  <path class="lin" d="M503 146V152H689V146"/>
+  <text class="b" x="596" y="172">macOS antiguo</text>
+</svg>

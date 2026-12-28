@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" text-anchor="middle">
+  <defs><marker id="p-flujo-aire" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="170" y="40" width="380" height="270" rx="10"/>
+  <text class="s" x="150" y="330"></text>
+  <rect class="placa" x="200" y="60" width="150" height="170" rx="4"/>
+  <rect class="metal" x="236" y="84" width="56" height="56" rx="4"/>
+  <text class="b" x="264" y="117">CPU</text>
+  <rect class="mo" x="200" y="176" width="190" height="22" rx="3"/>
+  <text class="s2" x="295" y="192">Gráfica</text>
+  <rect class="am" x="180" y="246" width="130" height="54" rx="5"/>
+  <text class="b" x="245" y="278">Fuente</text>
+  <rect class="mo" x="440" y="226" width="70" height="66" rx="5"/>
+  <text class="s2" x="475" y="263">Discos</text>
+  <rect class="az" x="532" y="80" width="14" height="54" rx="4"/>
+  <rect class="az" x="532" y="150" width="14" height="54" rx="4"/>
+  <rect class="ro" x="174" y="84" width="14" height="54" rx="4"/>
+  <rect class="ro" x="290" y="44" width="60" height="12" rx="4"/>
+  <line class="lin gorda" x1="640" y1="107" x2="556" y2="107" marker-end="url(#p-flujo-aire)"/>
+  <line class="lin gorda" x1="640" y1="177" x2="556" y2="177" marker-end="url(#p-flujo-aire)"/>
+  <line class="lin" x1="500" y1="107" x2="310" y2="110" marker-end="url(#p-flujo-aire)"/>
+  <line class="lin" x1="500" y1="170" x2="400" y2="184" marker-end="url(#p-flujo-aire)"/>
+  <line class="lin gorda" x1="164" y1="111" x2="70" y2="111" marker-end="url(#p-flujo-aire)"/>
+  <line class="lin gorda" x1="320" y1="34" x2="320" y2="6" marker-end="url(#p-flujo-aire)"/>
+  <line class="lin" x1="176" y1="274" x2="120" y2="274" marker-end="url(#p-flujo-aire)"/>
+  <text class="b" x="648" y="103" text-anchor="start">Aire</text>
+  <text class="b" x="648" y="121" text-anchor="start">frío</text>
+  <text class="b" x="62" y="96" text-anchor="end">Aire</text>
+  <text class="b" x="62" y="114" text-anchor="end">caliente</text>
+  <text class="s" x="562" y="330">Frontal</text>
+  <text class="s" x="160" y="330">Trasera</text>
+</svg>

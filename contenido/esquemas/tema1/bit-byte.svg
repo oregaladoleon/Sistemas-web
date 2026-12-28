@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" text-anchor="middle">
+  <text class="b" x="90" y="32" text-anchor="end">Bit</text>
+  <rect class="ro" x="105" y="8" width="23" height="38" rx="4"/>
+  <text class="m" x="116.5" y="33">0</text>
+  <text class="s" x="142" y="32" text-anchor="start">0 o 1</text>
+  <text class="b" x="90" y="94" text-anchor="end">Nibble</text>
+  <rect class="am" x="105" y="70" width="23" height="38" rx="4"/>
+  <text class="m" x="116.5" y="95">0</text>
+  <rect class="am" x="132" y="70" width="23" height="38" rx="4"/>
+  <text class="m" x="143.5" y="95">1</text>
+  <rect class="am" x="159" y="70" width="23" height="38" rx="4"/>
+  <text class="m" x="170.5" y="95">1</text>
+  <rect class="am" x="186" y="70" width="23" height="38" rx="4"/>
+  <text class="m" x="197.5" y="95">0</text>
+  <text class="s" x="223" y="94" text-anchor="start">una cifra hexadecimal</text>
+  <text class="b" x="90" y="156" text-anchor="end">Byte</text>
+  <rect class="ve" x="105" y="132" width="23" height="38" rx="4"/>
+  <text class="m" x="116.5" y="157">0</text>
+  <rect class="ve" x="132" y="132" width="23" height="38" rx="4"/>
+  <text class="m" x="143.5" y="157">1</text>
+  <rect class="ve" x="159" y="132" width="23" height="38" rx="4"/>
+  <text class="m" x="170.5" y="157">1</text>
+  <rect class="ve" x="186" y="132" width="23" height="38" rx="4"/>
+  <text class="m" x="197.5" y="157">0</text>
+  <rect class="ve" x="213" y="132" width="23" height="38" rx="4"/>
+  <text class="m" x="224.5" y="157">1</text>
+  <rect class="ve" x="240" y="132" width="23" height="38" rx="4"/>
+  <text class="m" x="251.5" y="157">0</text>
+  <rect class="ve" x="267" y="132" width="23" height="38" rx="4"/>
+  <text class="m" x="278.5" y="157">0</text>
+  <rect class="ve" x="294" y="132" width="23" height="38" rx="4"/>
+  <text class="m" x="305.5" y="157">1</text>
+  <text class="s" x="331" y="156" text-anchor="start">una letra ASCII</text>
+  <text class="b" x="90" y="218" text-anchor="end">Palabra</text>
+  <rect class="az" x="105" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="116.5" y="219">0</text>
+  <rect class="az" x="132" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="143.5" y="219">1</text>
+  <rect class="az" x="159" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="170.5" y="219">1</text>
+  <rect class="az" x="186" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="197.5" y="219">0</text>
+  <rect class="az" x="213" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="224.5" y="219">1</text>
+  <rect class="az" x="240" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="251.5" y="219">0</text>
+  <rect class="az" x="267" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="278.5" y="219">0</text>
+  <rect class="az" x="294" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="305.5" y="219">1</text>
+  <rect class="az" x="321" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="332.5" y="219">0</text>
+  <rect class="az" x="348" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="359.5" y="219">1</text>
+  <rect class="az" x="375" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="386.5" y="219">1</text>
+  <rect class="az" x="402" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="413.5" y="219">0</text>
+  <rect class="az" x="429" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="440.5" y="219">1</text>
+  <rect class="az" x="456" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="467.5" y="219">0</text>
+  <rect class="az" x="483" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="494.5" y="219">0</text>
+  <rect class="az" x="510" y="194" width="23" height="38" rx="4"/>
+  <text class="m" x="521.5" y="219">1</text>
+  <text class="s" x="547" y="218" text-anchor="start">16 bits (2 bytes)</text>
+</svg>

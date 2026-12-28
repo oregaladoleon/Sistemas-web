@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" text-anchor="middle">
+  <circle class="gr" cx="36" cy="56" r="17"/>
+  <text class="b" x="36" y="61">0</text>
+  <rect class="gr" x="70" y="36" width="250" height="40" rx="5"/>
+  <text class="b" x="84" y="61" text-anchor="start">Apagar</text>
+  <text class="m" x="700" y="61" text-anchor="end">poweroff.target</text>
+  <circle class="ro" cx="36" cy="104" r="17"/>
+  <text class="b" x="36" y="109">1</text>
+  <rect class="ro" x="70" y="84" width="140" height="40" rx="5"/>
+  <text class="b" x="84" y="109" text-anchor="start">Rescate</text>
+  <text class="s2" x="200" y="109" text-anchor="end">root</text>
+  <text class="m" x="700" y="109" text-anchor="end">rescue.target</text>
+  <circle class="am" cx="36" cy="152" r="17"/>
+  <text class="b" x="36" y="157">2</text>
+  <rect class="am" x="70" y="132" width="220" height="40" rx="5"/>
+  <text class="b" x="84" y="157" text-anchor="start">Multiusuario</text>
+  <text class="s2" x="280" y="157" text-anchor="end">sin red</text>
+  <text class="m" x="700" y="157" text-anchor="end">multi-user.target</text>
+  <circle class="ve" cx="36" cy="200" r="17"/>
+  <text class="b" x="36" y="205">3</text>
+  <rect class="ve" x="70" y="180" width="300" height="40" rx="5"/>
+  <text class="b" x="84" y="205" text-anchor="start">Multiusuario</text>
+  <text class="s2" x="360" y="205" text-anchor="end">+ red</text>
+  <text class="m" x="700" y="205" text-anchor="end">multi-user.target</text>
+  <circle class="gr" cx="36" cy="248" r="17"/>
+  <text class="b" x="36" y="253">4</text>
+  <rect class="gr" x="70" y="228" width="250" height="40" rx="5"/>
+  <text class="b" x="84" y="253" text-anchor="start">Sin uso</text>
+  <text class="m" x="700" y="253" text-anchor="end">multi-user.target</text>
+  <circle class="az" cx="36" cy="296" r="17"/>
+  <text class="b" x="36" y="301">5</text>
+  <rect class="az" x="70" y="276" width="390" height="40" rx="5"/>
+  <text class="b" x="84" y="301" text-anchor="start">Gráfico</text>
+  <text class="s2" x="450" y="301" text-anchor="end">+ escritorio</text>
+  <text class="m" x="700" y="301" text-anchor="end">graphical.target</text>
+  <circle class="gr" cx="36" cy="344" r="17"/>
+  <text class="b" x="36" y="349">6</text>
+  <rect class="gr" x="70" y="324" width="250" height="40" rx="5"/>
+  <text class="b" x="84" y="349" text-anchor="start">Reiniciar</text>
+  <text class="m" x="700" y="349" text-anchor="end">reboot.target</text>
+  <text class="s" x="70" y="22" text-anchor="start">Runlevel (System V)</text>
+  <text class="s" x="700" y="22" text-anchor="end">Target (systemd)</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-pesos-posicion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="20" y="24" text-anchor="start">Decimal (base 10)</text>
+  <text class="s" x="190" y="52">10³ = 1000</text>
+  <rect class="az" x="150" y="60" width="80" height="44" rx="6"/>
+  <text class="m b" x="190" y="89">2</text>
+  <text class="s" x="190" y="124">2000</text>
+  <text class="s" x="300" y="52">10² = 100</text>
+  <rect class="az" x="260" y="60" width="80" height="44" rx="6"/>
+  <text class="m b" x="300" y="89">0</text>
+  <text class="s" x="300" y="124">0</text>
+  <text class="s" x="410" y="52">10¹ = 10</text>
+  <rect class="az" x="370" y="60" width="80" height="44" rx="6"/>
+  <text class="m b" x="410" y="89">2</text>
+  <text class="s" x="410" y="124">20</text>
+  <text class="s" x="520" y="52">10⁰ = 1</text>
+  <rect class="az" x="480" y="60" width="80" height="44" rx="6"/>
+  <text class="m b" x="520" y="89">6</text>
+  <text class="s" x="520" y="124">6</text>
+  <text class="b" x="590" y="89" text-anchor="start">= 2026</text>
+  <line class="lin tenue" x1="20" y1="146" x2="700" y2="146"/>
+  <text class="b" x="20" y="174" text-anchor="start">Binario (base 2)</text>
+  <text class="s" x="52" y="204">2⁷ = 128</text>
+  <rect class="ve" x="22" y="212" width="60" height="44" rx="6"/>
+  <text class="m b" x="52" y="241">1</text>
+  <text class="s" x="52" y="276">128</text>
+  <text class="s" x="122" y="204">2⁶ = 64</text>
+  <rect class="ve" x="92" y="212" width="60" height="44" rx="6"/>
+  <text class="m b" x="122" y="241">1</text>
+  <text class="s" x="122" y="276">64</text>
+  <text class="s" x="192" y="204">2⁵ = 32</text>
+  <rect class="gr" x="162" y="212" width="60" height="44" rx="6"/>
+  <text class="m b" x="192" y="241">0</text>
+  <text class="s" x="192" y="276">0</text>
+  <text class="s" x="262" y="204">2⁴ = 16</text>
+  <rect class="ve" x="232" y="212" width="60" height="44" rx="6"/>
+  <text class="m b" x="262" y="241">1</text>
+  <text class="s" x="262" y="276">16</text>
+  <text class="s" x="332" y="204">2³ = 8</text>
+  <rect class="gr" x="302" y="212" width="60" height="44" rx="6"/>
+  <text class="m b" x="332" y="241">0</text>
+  <text class="s" x="332" y="276">0</text>
+  <text class="s" x="402" y="204">2² = 4</text>
+  <rect class="ve" x="372" y="212" width="60" height="44" rx="6"/>
+  <text class="m b" x="402" y="241">1</text>
+  <text class="s" x="402" y="276">4</text>
+  <text class="s" x="472" y="204">2¹ = 2</text>
+  <rect class="ve" x="442" y="212" width="60" height="44" rx="6"/>
+  <text class="m b" x="472" y="241">1</text>
+  <text class="s" x="472" y="276">2</text>
+  <text class="s" x="542" y="204">2⁰ = 1</text>
+  <rect class="gr" x="512" y="212" width="60" height="44" rx="6"/>
+  <text class="m b" x="542" y="241">0</text>
+  <text class="s" x="542" y="276">0</text>
+  <text class="b" x="592" y="241" text-anchor="start">= 214</text>
+  <text class="s" x="52" y="312" text-anchor="start">MSB: el que más vale</text>
+  <text class="s" x="572" y="312" text-anchor="end">LSB: el que menos</text>
+  <line class="lin" x1="44" y1="308" x2="44" y2="284" marker-end="url(#p-pesos-posicion)"/>
+  <line class="lin" x1="542" y1="298" x2="542" y2="284" marker-end="url(#p-pesos-posicion)"/>
+</svg>

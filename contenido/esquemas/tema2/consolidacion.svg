@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" text-anchor="middle">
+  <defs><marker id="p-consolidacion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="150" y="22">Antes: cuatro máquinas</text>
+  <text class="b" x="550" y="22">Después: una</text>
+  <rect class="metal" x="8" y="40" width="70" height="150" rx="5"/>
+  <text class="s2" x="43" y="62">Correo</text>
+  <rect class="fondo" x="16" y="76" width="54" height="100" rx="2"/>
+  <rect class="az" x="16" y="166" width="54" height="10" rx="2"/>
+  <text class="s" x="43" y="130">10 %</text>
+  <rect class="az" x="416" y="58" width="64" height="60" rx="5"/>
+  <text class="s2" x="448" y="93">Correo</text>
+  <rect class="metal" x="84" y="40" width="70" height="150" rx="5"/>
+  <text class="s2" x="119" y="62">Web</text>
+  <rect class="fondo" x="92" y="76" width="54" height="100" rx="2"/>
+  <rect class="ve" x="92" y="161" width="54" height="15" rx="2"/>
+  <text class="s" x="119" y="130">15 %</text>
+  <rect class="ve" x="486" y="58" width="64" height="60" rx="5"/>
+  <text class="s2" x="518" y="93">Web</text>
+  <rect class="metal" x="160" y="40" width="70" height="150" rx="5"/>
+  <text class="s2" x="195" y="62">Datos</text>
+  <rect class="fondo" x="168" y="76" width="54" height="100" rx="2"/>
+  <rect class="am" x="168" y="161" width="54" height="15" rx="2"/>
+  <text class="s" x="195" y="130">15 %</text>
+  <rect class="am" x="556" y="58" width="64" height="60" rx="5"/>
+  <text class="s2" x="588" y="93">Datos</text>
+  <rect class="metal" x="236" y="40" width="70" height="150" rx="5"/>
+  <text class="s2" x="271" y="62">Ficheros</text>
+  <rect class="fondo" x="244" y="76" width="54" height="100" rx="2"/>
+  <rect class="mo" x="244" y="166" width="54" height="10" rx="2"/>
+  <text class="s" x="271" y="130">10 %</text>
+  <rect class="mo" x="626" y="58" width="64" height="60" rx="5"/>
+  <text class="s2" x="658" y="93">Ficheros</text>
+  <rect class="metal" x="404" y="40" width="298" height="150" rx="6"/>
+  <line class="lin gorda" x1="322" y1="115" x2="396" y2="115" marker-end="url(#p-consolidacion)"/>
+  <rect class="az" x="413" y="50" width="66" height="66" rx="5"/>
+  <text class="s2" x="446" y="88">Correo</text>
+  <rect class="ve" x="484" y="50" width="66" height="66" rx="5"/>
+  <text class="s2" x="517" y="88">Web</text>
+  <rect class="am" x="555" y="50" width="66" height="66" rx="5"/>
+  <text class="s2" x="588" y="88">Datos</text>
+  <rect class="mo" x="626" y="50" width="66" height="66" rx="5"/>
+  <text class="s2" x="659" y="88">Ficheros</text>
+  <rect class="ro" x="413" y="126" width="279" height="24" rx="4"/>
+  <text class="s2" x="552" y="143">Hipervisor</text>
+  <text class="b" x="552" y="176">Uso: 60 %</text>
+  <text class="s" x="156" y="216">4 facturas de luz, 4 averías posibles</text>
+  <text class="s" x="552" y="216">Igual de separadas, un solo equipo</text>
+</svg>

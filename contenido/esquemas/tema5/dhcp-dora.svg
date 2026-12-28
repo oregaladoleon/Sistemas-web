@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <defs><marker id="p-dhcp-dora" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="95" y="8" width="150" height="42" rx="8"/>
+  <text class="b" x="170" y="34">Cliente</text>
+  <rect class="ve" x="475" y="8" width="150" height="42" rx="8"/>
+  <text class="b" x="550" y="34">Servidor DHCP</text>
+  <line class="lin tenue" x1="170" y1="52" x2="170" y2="282"/>
+  <line class="lin tenue" x1="550" y1="52" x2="550" y2="282"/>
+  <line class="lin marca" x1="174" y1="82" x2="546" y2="104" marker-end="url(#p-dhcp-dora)"/>
+  <text class="b" x="360" y="81">Discover</text>
+  <line class="lin" x1="546" y1="134" x2="174" y2="156" marker-end="url(#p-dhcp-dora)"/>
+  <text class="b" x="360" y="133">Offer</text>
+  <line class="lin marca" x1="174" y1="186" x2="546" y2="208" marker-end="url(#p-dhcp-dora)"/>
+  <text class="b" x="360" y="185">Request</text>
+  <line class="lin" x1="546" y1="238" x2="174" y2="260" marker-end="url(#p-dhcp-dora)"/>
+  <text class="b" x="360" y="237">Ack</text>
+  <text class="s" x="155" y="88" text-anchor="end">¿Hay alguien?</text>
+  <text class="s" x="155" y="104" text-anchor="end">No tengo IP</text>
+  <text class="s" x="565" y="140" text-anchor="start">Te ofrezco la .112</text>
+  <text class="s" x="155" y="192" text-anchor="end">Acepto la .112</text>
+  <text class="s" x="565" y="244" text-anchor="start">Tuya durante 24 h</text>
+  <text class="s" x="360" y="282"></text>
+</svg>

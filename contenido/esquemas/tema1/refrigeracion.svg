@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" text-anchor="middle">
+  <defs><marker id="p-refrigeracion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="190" y="10" width="300" height="34" rx="8"/>
+  <text class="b" x="340" y="32">Ventilador</text>
+  <rect class="az" x="200" y="54" width="15" height="100" rx="2"/>
+  <rect class="az" x="229.5" y="54" width="15" height="100" rx="2"/>
+  <rect class="az" x="259" y="54" width="15" height="100" rx="2"/>
+  <rect class="az" x="288.5" y="54" width="15" height="100" rx="2"/>
+  <rect class="az" x="318" y="54" width="15" height="100" rx="2"/>
+  <rect class="az" x="347.5" y="54" width="15" height="100" rx="2"/>
+  <rect class="az" x="377" y="54" width="15" height="100" rx="2"/>
+  <rect class="az" x="406.5" y="54" width="15" height="100" rx="2"/>
+  <rect class="az" x="436" y="54" width="15" height="100" rx="2"/>
+  <rect class="az" x="465.5" y="54" width="15" height="100" rx="2"/>
+  <rect class="az" x="190" y="154" width="300" height="26" rx="3"/>
+  <text class="b" x="340" y="172">Disipador</text>
+  <rect class="am" x="250" y="184" width="180" height="8" rx="2"/>
+  <rect class="ro" x="250" y="196" width="180" height="34" rx="3"/>
+  <text class="b" x="340" y="218">Procesador</text>
+  <rect class="mo" x="230" y="234" width="220" height="18" rx="3"/>
+  <rect class="placa" x="90" y="256" width="500" height="22" rx="3"/>
+  <text class="s2" x="340" y="272">Placa base</text>
+  <line class="lin" x1="525" y1="188" x2="434" y2="188" marker-end="url(#p-refrigeracion)"/>
+  <text class="s" x="530" y="193" text-anchor="start">Pasta térmica</text>
+  <line class="lin" x1="525" y1="243" x2="454" y2="243" marker-end="url(#p-refrigeracion)"/>
+  <text class="s" x="530" y="248" text-anchor="start">Zócalo</text>
+  <line class="lin" x1="525" y1="100" x2="494" y2="100" marker-end="url(#p-refrigeracion)"/>
+  <text class="s" x="530" y="105" text-anchor="start">Aletas</text>
+  <line class="lin gorda" x1="150" y1="230" x2="150" y2="30" marker-end="url(#p-refrigeracion)"/>
+  <text class="s" x="136" y="130" transform="rotate(-90 136 130)">El calor sube</text>
+</svg>

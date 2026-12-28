@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" text-anchor="middle">
+  <defs><marker id="p-estados-puerto" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="5" y="22" width="90" height="50" rx="8"/>
+  <text class="b" x="50" y="52">nmap</text>
+  <line class="lin" x1="99" y1="36" x2="400" y2="36" marker-end="url(#p-estados-puerto)"/>
+  <text class="s" x="250" y="27">¿Hay alguien?</text>
+  <line class="lin" x1="400" y1="60" x2="99" y2="60" marker-end="url(#p-estados-puerto)"/>
+  <text class="b" x="250" y="80">«Aquí estoy»</text>
+  <rect class="ve" x="405" y="15" width="310" height="64" rx="8"/>
+  <text class="b" x="560" y="43">Abierto</text>
+  <text class="s" x="560" y="61">Hay un programa escuchando</text>
+  <rect class="az" x="5" y="110" width="90" height="50" rx="8"/>
+  <text class="b" x="50" y="140">nmap</text>
+  <line class="lin" x1="99" y1="124" x2="400" y2="124" marker-end="url(#p-estados-puerto)"/>
+  <text class="s" x="250" y="115">¿Hay alguien?</text>
+  <line class="lin" x1="400" y1="148" x2="99" y2="148" marker-end="url(#p-estados-puerto)"/>
+  <text class="b" x="250" y="168">«Aquí no hay nadie»</text>
+  <rect class="am" x="405" y="103" width="310" height="64" rx="8"/>
+  <text class="b" x="560" y="131">Cerrado</text>
+  <text class="s" x="560" y="149">No hay ningún programa</text>
+  <rect class="az" x="5" y="198" width="90" height="50" rx="8"/>
+  <text class="b" x="50" y="228">nmap</text>
+  <line class="lin" x1="99" y1="212" x2="400" y2="212" marker-end="url(#p-estados-puerto)"/>
+  <text class="s" x="250" y="203">¿Hay alguien?</text>
+  <line class="lin tenue" x1="400" y1="236" x2="270" y2="236"/>
+  <text class="b" x="250" y="256">(silencio)</text>
+  <rect class="ro" x="405" y="191" width="310" height="64" rx="8"/>
+  <text class="b" x="560" y="219">Filtrado</text>
+  <text class="s" x="560" y="237">Un cortafuegos lo oculta</text>
+</svg>

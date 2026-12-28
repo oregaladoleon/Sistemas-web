@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" text-anchor="middle">
+  <defs><marker id="p-arranque-dual" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="8" y="60" width="130" height="64" rx="8"/>
+  <text class="b" x="73" y="88">BIOS</text>
+  <text class="s" x="73" y="106">busca el disco</text>
+  <line class="lin" x1="140" y1="92" x2="168" y2="92" marker-end="url(#p-arranque-dual)"/>
+  <rect class="mo" x="170" y="60" width="150" height="64" rx="8"/>
+  <text class="b" x="245" y="88">GRUB</text>
+  <text class="s" x="245" y="106">menú de arranque</text>
+  <line class="lin" x1="322" y1="80" x2="398" y2="42" marker-end="url(#p-arranque-dual)"/>
+  <line class="lin" x1="322" y1="104" x2="398" y2="146" marker-end="url(#p-arranque-dual)"/>
+  <rect class="ve" x="400" y="10" width="150" height="60" rx="8"/>
+  <text class="b" x="475" y="36">Núcleo de Linux</text>
+  <text class="s" x="475" y="54">carga Linux Mint</text>
+  <rect class="az" x="400" y="118" width="150" height="60" rx="8"/>
+  <text class="b" x="475" y="144">Cargador</text>
+  <text class="s" x="475" y="162">de Windows</text>
+  <line class="lin" x1="552" y1="40" x2="588" y2="40" marker-end="url(#p-arranque-dual)"/>
+  <line class="lin" x1="552" y1="148" x2="588" y2="148" marker-end="url(#p-arranque-dual)"/>
+  <rect class="ve" x="592" y="24" width="116" height="32" rx="6"/>
+  <text class="b" x="650" y="45">Linux Mint</text>
+  <rect class="az" x="592" y="132" width="116" height="32" rx="6"/>
+  <text class="b" x="650" y="153">Windows</text>
+  <text class="s" x="245" y="148">espera unos segundos</text>
+  <text class="s" x="245" y="166">y arranca el primero</text>
+</svg>

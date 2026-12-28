@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <defs><marker id="p-formatos-disco" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="metal" x="20" y="15" width="204" height="235.2" rx="8"/>
+  <circle class="gr" cx="122" cy="110" r="74"/>
+  <circle class="metal" cx="122" cy="110" r="14"/>
+  <text class="s" x="122" y="232"></text>
+  <text class="b" x="122" y="276">HDD de 3,5&quot;</text>
+  <text class="s2" x="122" y="220">147 × 102 mm</text>
+  <rect class="az" x="290" y="85" width="140" height="165" rx="8"/>
+  <text class="b" x="360" y="165">SSD</text>
+  <text class="s2" x="360" y="185">100 × 70 mm</text>
+  <text class="b" x="360" y="276">SSD de 2,5&quot;</text>
+  <rect class="placa" x="520" y="90" width="44" height="160" rx="3"/>
+  <rect class="chip" x="526" y="100" width="32" height="28" rx="2"/>
+  <rect class="chip" x="526" y="138" width="32" height="28" rx="2"/>
+  <rect class="chip" x="526" y="176" width="32" height="28" rx="2"/>
+  <rect class="oro" x="524" y="244" width="36" height="6" rx="0"/>
+  <circle class="agujero" cx="542" cy="90" r="7"/>
+  <line class="lin" x1="590" y1="92" x2="590" y2="248" marker-start="url(#p-formatos-disco)" marker-end="url(#p-formatos-disco)"/>
+  <text class="s" x="600" y="175" text-anchor="start">80 mm</text>
+  <line class="lin" x1="520" y1="76" x2="564" y2="76" marker-start="url(#p-formatos-disco)" marker-end="url(#p-formatos-disco)"/>
+  <text class="s" x="542" y="66">22 mm</text>
+  <text class="b" x="560" y="276">M.2 2280</text>
+</svg>

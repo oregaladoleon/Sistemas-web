@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" text-anchor="middle">
+  <text class="s" x="60" y="24"></text>
+  <text class="b" x="65" y="48">Completa</text>
+  <rect class="az" x="135" y="12" width="80" height="60" rx="8"/>
+  <text class="b" x="175" y="38">Jue</text>
+  <text class="s" x="175" y="56">completa</text>
+  <text class="b" x="640" y="40">1 copia</text>
+  <text class="s" x="640" y="59">un paso</text>
+  <text class="b" x="65" y="126">Diferencial</text>
+  <rect class="az" x="135" y="90" width="80" height="60" rx="8"/>
+  <text class="b" x="175" y="116">Dom</text>
+  <text class="s" x="175" y="134">completa</text>
+  <text class="b" x="223" y="126">+</text>
+  <rect class="am" x="231" y="90" width="80" height="60" rx="8"/>
+  <text class="b" x="271" y="116">Jue</text>
+  <text class="s" x="271" y="134">diferencial</text>
+  <text class="b" x="640" y="118">2 copias</text>
+  <text class="s" x="640" y="137">dos pasos</text>
+  <text class="b" x="65" y="204">Incremental</text>
+  <rect class="az" x="135" y="168" width="80" height="60" rx="8"/>
+  <text class="b" x="175" y="194">Dom</text>
+  <text class="s" x="175" y="212">completa</text>
+  <text class="b" x="223" y="204">+</text>
+  <rect class="am" x="231" y="168" width="80" height="60" rx="8"/>
+  <text class="b" x="271" y="194">Lun</text>
+  <text class="s" x="271" y="212">incr.</text>
+  <text class="b" x="319" y="204">+</text>
+  <rect class="am" x="327" y="168" width="80" height="60" rx="8"/>
+  <text class="b" x="367" y="194">Mar</text>
+  <text class="s" x="367" y="212">incr.</text>
+  <text class="b" x="415" y="204">+</text>
+  <rect class="am" x="423" y="168" width="80" height="60" rx="8"/>
+  <text class="b" x="463" y="194">Mié</text>
+  <text class="s" x="463" y="212">incr.</text>
+  <text class="b" x="511" y="204">+</text>
+  <rect class="am" x="519" y="168" width="80" height="60" rx="8"/>
+  <text class="b" x="559" y="194">Jue</text>
+  <text class="s" x="559" y="212">incr.</text>
+  <text class="b" x="640" y="196">5 copias</text>
+  <text class="s" x="640" y="215">en orden</text>
+</svg>

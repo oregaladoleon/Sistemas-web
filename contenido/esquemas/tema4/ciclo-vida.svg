@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" text-anchor="middle">
+  <defs><marker id="p-ciclo-vida" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="ro" x="8" y="60" width="90" height="88" rx="8"/>
+  <text class="b" x="53" y="88">Nightly</text>
+  <text class="s2" x="53" y="110">cada noche</text>
+  <line class="lin" x1="99" y1="104" x2="109" y2="104" marker-end="url(#p-ciclo-vida)"/>
+  <rect class="ro" x="110" y="60" width="90" height="88" rx="8"/>
+  <text class="b" x="155" y="88">Alpha</text>
+  <text class="s2" x="155" y="110">incompleta</text>
+  <line class="lin" x1="201" y1="104" x2="211" y2="104" marker-end="url(#p-ciclo-vida)"/>
+  <rect class="am" x="212" y="60" width="90" height="88" rx="8"/>
+  <text class="b" x="257" y="88">Beta</text>
+  <text class="s2" x="257" y="110">completa,</text>
+  <text class="s2" x="257" y="127">con fallos</text>
+  <line class="lin" x1="303" y1="104" x2="313" y2="104" marker-end="url(#p-ciclo-vida)"/>
+  <rect class="am" x="314" y="60" width="90" height="88" rx="8"/>
+  <text class="b" x="359" y="88">RC</text>
+  <text class="s2" x="359" y="110">candidata</text>
+  <text class="s2" x="359" y="127">a final</text>
+  <line class="lin" x1="405" y1="104" x2="415" y2="104" marker-end="url(#p-ciclo-vida)"/>
+  <rect class="ve" x="416" y="60" width="90" height="88" rx="8"/>
+  <text class="b" x="461" y="88">Estable</text>
+  <text class="s2" x="461" y="110">la versión</text>
+  <text class="s2" x="461" y="127">final</text>
+  <line class="lin" x1="507" y1="104" x2="517" y2="104" marker-end="url(#p-ciclo-vida)"/>
+  <rect class="ve" x="518" y="60" width="90" height="88" rx="8"/>
+  <text class="b" x="563" y="88">LTS</text>
+  <text class="s2" x="563" y="110">estable con</text>
+  <text class="xs" x="563" y="127">soporte largo</text>
+  <line class="lin" x1="609" y1="104" x2="619" y2="104" marker-end="url(#p-ciclo-vida)"/>
+  <rect class="gr" x="620" y="60" width="90" height="88" rx="8"/>
+  <text class="b" x="665" y="88">Obsoleta</text>
+  <text class="s2" x="665" y="110">sin arreglos</text>
+  <text class="s2" x="665" y="127">No instalar</text>
+  <line class="lin" x1="20" y1="38" x2="690" y2="38" marker-end="url(#p-ciclo-vida)"/>
+  <text class="s" x="355" y="26">Más probada y más estable</text>
+  <rect class="am" x="212" y="166" width="192" height="8" rx="3"/>
+  <rect class="ve" x="416" y="166" width="192" height="8" rx="3"/>
+  <rect class="ro" x="8" y="166" width="192" height="8" rx="3"/>
+  <text class="s" x="104" y="196">Solo desarrollo</text>
+  <text class="s" x="308" y="196">Probar y dar avisos</text>
+  <text class="s" x="512" y="196">Trabajo y servidores</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-sort-uniq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="m b" x="80" y="28">original</text>
+  <text class="s" x="80" y="48">6 líneas</text>
+  <rect class="ro" x="20" y="70" width="120" height="30" rx="6"/>
+  <text class="m" x="80" y="90">rojo</text>
+  <rect class="az" x="20" y="106" width="120" height="30" rx="6"/>
+  <text class="m" x="80" y="126">azul</text>
+  <rect class="ro" x="20" y="142" width="120" height="30" rx="6"/>
+  <text class="m" x="80" y="162">rojo</text>
+  <rect class="ro" x="20" y="178" width="120" height="30" rx="6"/>
+  <text class="m" x="80" y="198">rojo</text>
+  <rect class="ve" x="20" y="214" width="120" height="30" rx="6"/>
+  <text class="m" x="80" y="234">verde</text>
+  <rect class="az" x="20" y="250" width="120" height="30" rx="6"/>
+  <text class="m" x="80" y="270">azul</text>
+  <text class="m b" x="250" y="28">uniq</text>
+  <text class="s" x="250" y="48">solo: falla</text>
+  <rect class="ro" x="190" y="70" width="120" height="30" rx="6"/>
+  <text class="m" x="250" y="90">rojo</text>
+  <rect class="az" x="190" y="106" width="120" height="30" rx="6"/>
+  <text class="m" x="250" y="126">azul</text>
+  <rect class="ro" x="190" y="142" width="120" height="30" rx="6"/>
+  <text class="m" x="250" y="162">rojo</text>
+  <rect class="ve" x="190" y="178" width="120" height="30" rx="6"/>
+  <text class="m" x="250" y="198">verde</text>
+  <rect class="az" x="190" y="214" width="120" height="30" rx="6"/>
+  <text class="m" x="250" y="234">azul</text>
+  <line class="corte" x1="340" y1="20" x2="340" y2="285"/>
+  <text class="m b" x="430" y="28">sort</text>
+  <text class="s" x="430" y="48">juntas</text>
+  <rect class="az" x="370" y="70" width="120" height="30" rx="6"/>
+  <text class="m" x="430" y="90">azul</text>
+  <rect class="az" x="370" y="106" width="120" height="30" rx="6"/>
+  <text class="m" x="430" y="126">azul</text>
+  <rect class="ro" x="370" y="142" width="120" height="30" rx="6"/>
+  <text class="m" x="430" y="162">rojo</text>
+  <rect class="ro" x="370" y="178" width="120" height="30" rx="6"/>
+  <text class="m" x="430" y="198">rojo</text>
+  <rect class="ro" x="370" y="214" width="120" height="30" rx="6"/>
+  <text class="m" x="430" y="234">rojo</text>
+  <rect class="ve" x="370" y="250" width="120" height="30" rx="6"/>
+  <text class="m" x="430" y="270">verde</text>
+  <line class="lin" x1="494" y1="170" x2="536" y2="170" marker-end="url(#p-sort-uniq)"/>
+  <text class="m b" x="605" y="28">| uniq -c</text>
+  <text class="s" x="605" y="48">agrupa y cuenta</text>
+  <rect class="az" x="545" y="124" width="120" height="30" rx="6"/>
+  <text class="m" x="605" y="144">2 azul</text>
+  <rect class="ro" x="545" y="160" width="120" height="30" rx="6"/>
+  <text class="m" x="605" y="180">3 rojo</text>
+  <rect class="ve" x="545" y="196" width="120" height="30" rx="6"/>
+  <text class="m" x="605" y="216">1 verde</text>
+</svg>

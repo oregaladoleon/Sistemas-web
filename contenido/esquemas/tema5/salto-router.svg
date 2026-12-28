@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <defs><marker id="p-salto-router" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <line class="lin gorda" x1="80" y1="70" x2="325" y2="70"/>
+  <line class="lin gorda" x1="395" y1="70" x2="640" y2="70"/>
+  <rect class="az" x="27" y="48" width="56" height="34" rx="5"/>
+  <path class="lin" d="M55 82V90M41 90H69"/>
+  <text class="b" x="55" y="70">PC</text>
+  <circle class="am" cx="360" cy="70" r="34"/>
+  <text class="b" x="360" y="75">Router</text>
+  <rect class="ve" x="642" y="42" width="40" height="54" rx="4"/>
+  <path class="lin" d="M650 54H666"/>
+  <circle class="pin" cx="673" cy="54" r="2"/>
+  <path class="lin" d="M650 66H666"/>
+  <circle class="pin" cx="673" cy="66" r="2"/>
+  <path class="lin" d="M650 78H666"/>
+  <circle class="pin" cx="673" cy="78" r="2"/>
+  <text class="b" x="662" y="120">Servidor</text>
+  <text class="xs" x="55" y="122">192.168.1.10</text>
+  <text class="xs" x="55" y="138">MAC A</text>
+  <text class="xs" x="330" y="122" text-anchor="end">MAC R1</text>
+  <text class="xs" x="390" y="122" text-anchor="start">MAC R2</text>
+  <text class="xs" x="662" y="138">10.0.0.5 · MAC S</text>
+  <text class="s" x="200" y="58">Red 192.168.1.0</text>
+  <text class="s" x="520" y="58">Red 10.0.0.0</text>
+  <rect class="mo" x="60" y="160" width="265" height="120" rx="8"/>
+  <text class="b" x="192" y="180">Trama</text>
+  <text class="m" x="192" y="198">MAC A → MAC R1</text>
+  <rect class="az" x="74" y="210" width="237" height="58" rx="6"/>
+  <text class="b" x="192" y="230">Paquete</text>
+  <text class="m" x="192" y="252">192.168.1.10 → 10.0.0.5</text>
+  <rect class="mo" x="400" y="160" width="265" height="120" rx="8"/>
+  <text class="b" x="532" y="180">Trama</text>
+  <text class="m" x="532" y="198">MAC R2 → MAC S</text>
+  <rect class="az" x="414" y="210" width="237" height="58" rx="6"/>
+  <text class="b" x="532" y="230">Paquete</text>
+  <text class="m" x="532" y="252">192.168.1.10 → 10.0.0.5</text>
+  <line class="lin" x1="330" y1="220" x2="394" y2="220" marker-end="url(#p-salto-router)"/>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-tipos-sai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="10" y="42" text-anchor="start">Offline</text>
+  <text class="s" x="10" y="61" text-anchor="start">protege de cortes</text>
+  <rect class="gr" x="160" y="14" width="90" height="40" rx="8"/>
+  <text class="b" x="205" y="39">Red</text>
+  <rect class="ve" x="600" y="14" width="100" height="40" rx="8"/>
+  <text class="b" x="650" y="39">Equipo</text>
+  <line class="lin" x1="254" y1="34" x2="596" y2="34" marker-end="url(#p-tipos-sai)"/>
+  <rect class="am" x="340" y="58" width="110" height="36" rx="8"/>
+  <text class="b" x="395" y="81">Batería</text>
+  <path class="lin corte" d="M454 76H560V42" marker-end="url(#p-tipos-sai)"/>
+  <text class="s" x="425" y="24">paso directo</text>
+  <text class="s" x="575" y="80" text-anchor="start">si falla</text>
+  <line class="lin tenue" x1="10" y1="104" x2="710" y2="104"/>
+  <text class="b" x="10" y="150" text-anchor="start">Interactivo</text>
+  <text class="s" x="10" y="169" text-anchor="start">cortes y tensión</text>
+  <rect class="gr" x="160" y="122" width="90" height="40" rx="8"/>
+  <text class="b" x="205" y="147">Red</text>
+  <rect class="az" x="350" y="120" width="140" height="44" rx="8"/>
+  <text class="b" x="420" y="147">Regulador</text>
+  <rect class="ve" x="600" y="122" width="100" height="40" rx="8"/>
+  <text class="b" x="650" y="147">Equipo</text>
+  <line class="lin" x1="254" y1="142" x2="346" y2="142" marker-end="url(#p-tipos-sai)"/>
+  <line class="lin" x1="494" y1="142" x2="596" y2="142" marker-end="url(#p-tipos-sai)"/>
+  <rect class="am" x="365" y="176" width="110" height="32" rx="8"/>
+  <text class="b" x="420" y="197">Batería</text>
+  <path class="lin corte" d="M479 192H560V150" marker-end="url(#p-tipos-sai)"/>
+  <text class="s" x="575" y="194" text-anchor="start">si falla</text>
+  <line class="lin tenue" x1="10" y1="220" x2="710" y2="220"/>
+  <text class="b" x="10" y="266" text-anchor="start">Online</text>
+  <text class="s" x="10" y="285" text-anchor="start">protección total</text>
+  <rect class="gr" x="160" y="238" width="90" height="40" rx="8"/>
+  <text class="b" x="205" y="263">Red</text>
+  <rect class="az" x="290" y="238" width="110" height="40" rx="8"/>
+  <text class="b" x="345" y="263">A continua</text>
+  <rect class="az" x="450" y="238" width="110" height="40" rx="8"/>
+  <text class="b" x="505" y="263">A alterna</text>
+  <rect class="ve" x="600" y="238" width="100" height="40" rx="8"/>
+  <text class="b" x="650" y="263">Equipo</text>
+  <line class="lin" x1="254" y1="258" x2="286" y2="258" marker-end="url(#p-tipos-sai)"/>
+  <line class="lin" x1="404" y1="258" x2="446" y2="258" marker-end="url(#p-tipos-sai)"/>
+  <line class="lin" x1="564" y1="258" x2="596" y2="258" marker-end="url(#p-tipos-sai)"/>
+  <rect class="am" x="370" y="290" width="110" height="32" rx="8"/>
+  <text class="b" x="425" y="311">Batería</text>
+  <line class="lin" x1="425" y1="288" x2="425" y2="264" marker-start="url(#p-tipos-sai)" marker-end="url(#p-tipos-sai)"/>
+</svg>

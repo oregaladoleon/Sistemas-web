@@ -1,11 +1,16 @@
 """Valida que los YAML de /contenido se cargan y son coherentes."""
 
+import re
+from pathlib import Path
+
+from django.conf import settings
 from django.core.management import call_command
 from django.test import TestCase
 
 from quiz.models import Pregunta
 from retos.models import Reto
-from temario.models import Tema
+from temario.models import Seccion, Tema
+from temario.templatetags.markdown_extras import creditos_fotos, markdown, ruta_esquema
 
 
 class ContenidoTests(TestCase):
@@ -52,3 +57,24 @@ class ContenidoTests(TestCase):
         antes = Pregunta.objects.count()
         call_command("cargar_contenido", verbosity=0)
         self.assertEqual(Pregunta.objects.count(), antes)
+
+    def test_los_esquemas_existen_y_se_incrustan(self):
+        """Cada ![..](esquema:..) apunta a un SVG de contenido/esquemas y acaba dentro de la página."""
+        for seccion in Seccion.objects.all():
+            nombres = re.findall(r"\]\(esquema:([^ )]+)", seccion.contenido)
+            for nombre in nombres:
+                with self.subTest(seccion=seccion.slug, esquema=nombre):
+                    self.assertTrue(ruta_esquema(nombre).exists())
+            self.assertEqual(markdown(seccion.contenido).count('<figure class="esquema">'), len(nombres))
+
+    def test_las_fotos_existen_y_tienen_creditos(self):
+        """Cada ![..](foto:temaN/nombre) tiene su JPG en static/fotos y su autor y licencia."""
+        for seccion in Seccion.objects.all():
+            fotos = re.findall(r"\]\(foto:([\w-]+)/([\w-]+)", seccion.contenido)
+            for tema, nombre in fotos:
+                with self.subTest(seccion=seccion.slug, foto=nombre):
+                    self.assertTrue((Path(settings.BASE_DIR) / "static/fotos" / tema / f"{nombre}.jpg").exists())
+                    creditos = creditos_fotos(tema).get(nombre, {})
+                    for campo in ("autor", "licencia", "origen"):
+                        self.assertTrue(creditos.get(campo), campo)
+            self.assertEqual(markdown(seccion.contenido).count('<figure class="foto">'), len(fotos))

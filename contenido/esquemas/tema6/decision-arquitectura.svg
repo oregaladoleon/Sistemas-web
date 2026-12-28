@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-decision-arquitectura" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="40" y="15" width="230" height="58" rx="8"/>
+  <text class="b" x="155" y="40">¿Datos sensibles o que</text>
+  <text class="s" x="155" y="58">haya que controlar?</text>
+  <line class="lin" x1="155" y1="75" x2="155" y2="95" marker-end="url(#p-decision-arquitectura)"/>
+  <text class="s" x="172" y="90" text-anchor="start">No</text>
+  <line class="lin" x1="274" y1="44" x2="455" y2="125" marker-end="url(#p-decision-arquitectura)"/>
+  <text class="s" x="325" y="45">Sí</text>
+  <rect class="az" x="40" y="97" width="230" height="58" rx="8"/>
+  <text class="b" x="155" y="122">¿Más de unos 10-20</text>
+  <text class="s" x="155" y="140">usuarios o equipos?</text>
+  <line class="lin" x1="155" y1="157" x2="155" y2="177" marker-end="url(#p-decision-arquitectura)"/>
+  <text class="s" x="172" y="172" text-anchor="start">No</text>
+  <line class="lin" x1="274" y1="126" x2="455" y2="133" marker-end="url(#p-decision-arquitectura)"/>
+  <text class="s" x="325" y="117">Sí</text>
+  <rect class="az" x="40" y="179" width="230" height="58" rx="8"/>
+  <text class="b" x="155" y="204">¿La gente cambia</text>
+  <text class="s" x="155" y="222">de equipo?</text>
+  <line class="lin" x1="274" y1="208" x2="455" y2="141" marker-end="url(#p-decision-arquitectura)"/>
+  <text class="s" x="325" y="187">Sí</text>
+  <line class="lin" x1="155" y1="239" x2="155" y2="262" marker-end="url(#p-decision-arquitectura)"/>
+  <text class="s" x="172" y="255" text-anchor="start">No</text>
+  <rect class="ve" x="40" y="264" width="230" height="56" rx="8"/>
+  <text class="b" x="155" y="288">Grupo de trabajo</text>
+  <text class="s" x="155" y="306">sencillo y sin coste</text>
+  <rect class="mo" x="460" y="85" width="240" height="96" rx="8"/>
+  <text class="b" x="580" y="120">Red cliente-servidor</text>
+  <text class="s" x="580" y="138">control central, copias,</text>
+  <text class="s" x="580" y="156">permisos y un administrador</text>
+</svg>

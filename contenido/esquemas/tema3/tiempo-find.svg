@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" text-anchor="middle">
+  <defs><marker id="p-tiempo-find" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <line class="lin gorda" x1="700" y1="110" x2="20" y2="110" marker-end="url(#p-tiempo-find)"/>
+  <text class="b" x="690" y="140">ahora</text>
+  <text class="s" x="32" y="140">pasado</text>
+  <line class="marca" x1="540" y1="100" x2="540" y2="120"/>
+  <text class="s" x="540" y="140">24 h</text>
+  <line class="marca" x1="390" y1="100" x2="390" y2="120"/>
+  <text class="s" x="390" y="140">48 h</text>
+  <line class="marca" x1="240" y1="100" x2="240" y2="120"/>
+  <text class="s" x="240" y="140">72 h</text>
+  <line class="marca" x1="90" y1="100" x2="90" y2="120"/>
+  <text class="s" x="90" y="140">96 h</text>
+  <rect class="ve" x="543" y="56" width="144" height="36" rx="6"/>
+  <text class="m" x="615" y="79">-mtime 0</text>
+  <rect class="az" x="393" y="56" width="144" height="36" rx="6"/>
+  <text class="m" x="465" y="79">-mtime 1</text>
+  <rect class="am" x="243" y="56" width="144" height="36" rx="6"/>
+  <text class="m" x="315" y="79">-mtime 2</text>
+  <rect class="mo" x="93" y="56" width="144" height="36" rx="6"/>
+  <text class="m" x="165" y="79">-mtime 3</text>
+  <line class="lin" x1="388" y1="34" x2="30" y2="34" marker-end="url(#p-tiempo-find)"/>
+  <text class="m xs" x="230" y="24">-mtime +1 (más de 48 h)</text>
+  <text class="m xs" x="615" y="42">= -mtime -1</text>
+  <text class="s" x="360" y="186">find cuenta días completos y tira los decimales:</text>
+  <text class="s" x="360" y="206">47 horas son 1 día, no 1,96. Por eso +1 empieza en las 48 horas.</text>
+</svg>

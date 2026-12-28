@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-smp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="20" y="28" text-anchor="start">Un núcleo: por turnos</text>
+  <text class="s" x="70" y="67">Núcleo 1</text>
+  <rect class="az" x="130" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="145.5" y="66">A</text>
+  <rect class="am" x="164" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="179.5" y="66">B</text>
+  <rect class="ve" x="198" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="213.5" y="66">C</text>
+  <rect class="mo" x="232" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="247.5" y="66">D</text>
+  <rect class="az" x="266" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="281.5" y="66">A</text>
+  <rect class="am" x="300" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="315.5" y="66">B</text>
+  <rect class="ve" x="334" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="349.5" y="66">C</text>
+  <rect class="mo" x="368" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="383.5" y="66">D</text>
+  <rect class="az" x="402" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="417.5" y="66">A</text>
+  <rect class="am" x="436" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="451.5" y="66">B</text>
+  <rect class="ve" x="470" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="485.5" y="66">C</text>
+  <rect class="mo" x="504" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="519.5" y="66">D</text>
+  <rect class="az" x="538" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="553.5" y="66">A</text>
+  <rect class="am" x="572" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="587.5" y="66">B</text>
+  <rect class="ve" x="606" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="621.5" y="66">C</text>
+  <rect class="mo" x="640" y="44" width="31" height="34" rx="4"/>
+  <text class="b" x="655.5" y="66">D</text>
+  <text class="b" x="20" y="128" text-anchor="start">Dos núcleos: dos a la vez (SMP)</text>
+  <text class="s" x="70" y="167">Núcleo 1</text>
+  <text class="s" x="70" y="209">Núcleo 2</text>
+  <rect class="az" x="130" y="144" width="31" height="34" rx="4"/>
+  <text class="b" x="145.5" y="166">A</text>
+  <rect class="ve" x="164" y="144" width="31" height="34" rx="4"/>
+  <text class="b" x="179.5" y="166">C</text>
+  <rect class="az" x="198" y="144" width="31" height="34" rx="4"/>
+  <text class="b" x="213.5" y="166">A</text>
+  <rect class="ve" x="232" y="144" width="31" height="34" rx="4"/>
+  <text class="b" x="247.5" y="166">C</text>
+  <rect class="az" x="266" y="144" width="31" height="34" rx="4"/>
+  <text class="b" x="281.5" y="166">A</text>
+  <rect class="ve" x="300" y="144" width="31" height="34" rx="4"/>
+  <text class="b" x="315.5" y="166">C</text>
+  <rect class="az" x="334" y="144" width="31" height="34" rx="4"/>
+  <text class="b" x="349.5" y="166">A</text>
+  <rect class="ve" x="368" y="144" width="31" height="34" rx="4"/>
+  <text class="b" x="383.5" y="166">C</text>
+  <rect class="am" x="130" y="186" width="31" height="34" rx="4"/>
+  <text class="b" x="145.5" y="208">B</text>
+  <rect class="mo" x="164" y="186" width="31" height="34" rx="4"/>
+  <text class="b" x="179.5" y="208">D</text>
+  <rect class="am" x="198" y="186" width="31" height="34" rx="4"/>
+  <text class="b" x="213.5" y="208">B</text>
+  <rect class="mo" x="232" y="186" width="31" height="34" rx="4"/>
+  <text class="b" x="247.5" y="208">D</text>
+  <rect class="am" x="266" y="186" width="31" height="34" rx="4"/>
+  <text class="b" x="281.5" y="208">B</text>
+  <rect class="mo" x="300" y="186" width="31" height="34" rx="4"/>
+  <text class="b" x="315.5" y="208">D</text>
+  <rect class="am" x="334" y="186" width="31" height="34" rx="4"/>
+  <text class="b" x="349.5" y="208">B</text>
+  <rect class="mo" x="368" y="186" width="31" height="34" rx="4"/>
+  <text class="b" x="383.5" y="208">D</text>
+  <line class="lin corte" x1="402" y1="140" x2="402" y2="240"/>
+  <line class="lin corte" x1="674" y1="40" x2="674" y2="240"/>
+  <line class="lin" x1="130" y1="250" x2="700" y2="250" marker-end="url(#p-smp)"/>
+  <text class="s" x="402" y="272">Termina aquí</text>
+  <text class="s" x="655" y="272">y aquí con uno solo</text>
+  <text class="s" x="130" y="272" text-anchor="start">Inicio</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" text-anchor="middle">
+  <text class="m xs" x="210" y="30">a.txt</text>
+  <text class="m xs" x="302" y="30">nota.txt</text>
+  <text class="m xs" x="394" y="30">nota1.txt</text>
+  <text class="m xs" x="486" y="30">nota2.txt</text>
+  <text class="m xs" x="578" y="30">nota10.txt</text>
+  <text class="m xs" x="670" y="30">nota1.pdf</text>
+  <rect class="az" x="8" y="46" width="140" height="36" rx="6"/>
+  <text class="m" x="78" y="69">*.txt</text>
+  <rect class="ve" x="168" y="46" width="84" height="36" rx="6"/>
+  <text class="b" x="210" y="69">sí</text>
+  <rect class="ve" x="260" y="46" width="84" height="36" rx="6"/>
+  <text class="b" x="302" y="69">sí</text>
+  <rect class="ve" x="352" y="46" width="84" height="36" rx="6"/>
+  <text class="b" x="394" y="69">sí</text>
+  <rect class="ve" x="444" y="46" width="84" height="36" rx="6"/>
+  <text class="b" x="486" y="69">sí</text>
+  <rect class="ve" x="536" y="46" width="84" height="36" rx="6"/>
+  <text class="b" x="578" y="69">sí</text>
+  <rect class="gr" x="628" y="46" width="84" height="36" rx="6"/>
+  <text class="s" x="670" y="69">no</text>
+  <rect class="az" x="8" y="92" width="140" height="36" rx="6"/>
+  <text class="m" x="78" y="115">nota?.txt</text>
+  <rect class="gr" x="168" y="92" width="84" height="36" rx="6"/>
+  <text class="s" x="210" y="115">no</text>
+  <rect class="gr" x="260" y="92" width="84" height="36" rx="6"/>
+  <text class="s" x="302" y="115">no</text>
+  <rect class="ve" x="352" y="92" width="84" height="36" rx="6"/>
+  <text class="b" x="394" y="115">sí</text>
+  <rect class="ve" x="444" y="92" width="84" height="36" rx="6"/>
+  <text class="b" x="486" y="115">sí</text>
+  <rect class="gr" x="536" y="92" width="84" height="36" rx="6"/>
+  <text class="s" x="578" y="115">no</text>
+  <rect class="gr" x="628" y="92" width="84" height="36" rx="6"/>
+  <text class="s" x="670" y="115">no</text>
+  <rect class="az" x="8" y="138" width="140" height="36" rx="6"/>
+  <text class="m" x="78" y="161">nota[12].*</text>
+  <rect class="gr" x="168" y="138" width="84" height="36" rx="6"/>
+  <text class="s" x="210" y="161">no</text>
+  <rect class="gr" x="260" y="138" width="84" height="36" rx="6"/>
+  <text class="s" x="302" y="161">no</text>
+  <rect class="ve" x="352" y="138" width="84" height="36" rx="6"/>
+  <text class="b" x="394" y="161">sí</text>
+  <rect class="ve" x="444" y="138" width="84" height="36" rx="6"/>
+  <text class="b" x="486" y="161">sí</text>
+  <rect class="gr" x="536" y="138" width="84" height="36" rx="6"/>
+  <text class="s" x="578" y="161">no</text>
+  <rect class="ve" x="628" y="138" width="84" height="36" rx="6"/>
+  <text class="b" x="670" y="161">sí</text>
+  <rect class="az" x="8" y="184" width="140" height="36" rx="6"/>
+  <text class="m" x="78" y="207">nota*</text>
+  <rect class="gr" x="168" y="184" width="84" height="36" rx="6"/>
+  <text class="s" x="210" y="207">no</text>
+  <rect class="ve" x="260" y="184" width="84" height="36" rx="6"/>
+  <text class="b" x="302" y="207">sí</text>
+  <rect class="ve" x="352" y="184" width="84" height="36" rx="6"/>
+  <text class="b" x="394" y="207">sí</text>
+  <rect class="ve" x="444" y="184" width="84" height="36" rx="6"/>
+  <text class="b" x="486" y="207">sí</text>
+  <rect class="ve" x="536" y="184" width="84" height="36" rx="6"/>
+  <text class="b" x="578" y="207">sí</text>
+  <rect class="ve" x="628" y="184" width="84" height="36" rx="6"/>
+  <text class="b" x="670" y="207">sí</text>
+  <rect class="az" x="8" y="230" width="140" height="36" rx="6"/>
+  <text class="m" x="78" y="253">?.txt</text>
+  <rect class="ve" x="168" y="230" width="84" height="36" rx="6"/>
+  <text class="b" x="210" y="253">sí</text>
+  <rect class="gr" x="260" y="230" width="84" height="36" rx="6"/>
+  <text class="s" x="302" y="253">no</text>
+  <rect class="gr" x="352" y="230" width="84" height="36" rx="6"/>
+  <text class="s" x="394" y="253">no</text>
+  <rect class="gr" x="444" y="230" width="84" height="36" rx="6"/>
+  <text class="s" x="486" y="253">no</text>
+  <rect class="gr" x="536" y="230" width="84" height="36" rx="6"/>
+  <text class="s" x="578" y="253">no</text>
+  <rect class="gr" x="628" y="230" width="84" height="36" rx="6"/>
+  <text class="s" x="670" y="253">no</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" text-anchor="middle">
+  <path class="lin" d="M360 62V74H360V86"/>
+  <path class="lin" d="M360 118V130H360V142"/>
+  <path class="lin" d="M360 174V191H180V208"/>
+  <path class="lin" d="M360 174V191H360V208"/>
+  <path class="lin" d="M360 174V191H540V208"/>
+  <path class="lin" d="M180 240V256H180V272"/>
+  <path class="lin" d="M360 240V256H360V272"/>
+  <path class="lin" d="M540 240V256H540V272"/>
+  <rect class="gr" x="310" y="30" width="100" height="32" rx="6"/>
+  <text class="b" x="360" y="51">/</text>
+  <rect class="gr" x="310" y="86" width="100" height="32" rx="6"/>
+  <text class="b" x="360" y="107">home</text>
+  <rect class="gr" x="310" y="142" width="100" height="32" rx="6"/>
+  <text class="b" x="360" y="163">ana</text>
+  <rect class="gr" x="130" y="208" width="100" height="32" rx="6"/>
+  <text class="b" x="180" y="229">docs</text>
+  <rect class="ve" x="310" y="208" width="100" height="32" rx="6"/>
+  <text class="b" x="360" y="229">fotos</text>
+  <rect class="gr" x="490" y="208" width="100" height="32" rx="6"/>
+  <text class="b" x="540" y="229">web</text>
+  <rect class="am" x="130" y="272" width="100" height="32" rx="6"/>
+  <text class="b" x="180" y="293">notas.txt</text>
+  <rect class="am" x="310" y="272" width="100" height="32" rx="6"/>
+  <text class="b" x="360" y="293">playa.jpg</text>
+  <rect class="gr" x="490" y="272" width="100" height="32" rx="6"/>
+  <text class="b" x="540" y="293">css</text>
+  <text class="s" x="430" y="46" text-anchor="start">la raíz</text>
+  <text class="s" x="430" y="158" text-anchor="start">tu carpeta personal: ~</text>
+  <text class="b" x="422" y="229" text-anchor="start">← aquí</text>
+</svg>

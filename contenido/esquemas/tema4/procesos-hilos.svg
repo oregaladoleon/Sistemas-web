@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-procesos-hilos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="175" y="22">Tres procesos</text>
+  <text class="b" x="545" y="22">Un proceso con tres hilos</text>
+  <line class="lin tenue" x1="362" y1="10" x2="362" y2="290"/>
+  <rect class="marco" x="10" y="38" width="108" height="190" rx="10"/>
+  <rect class="az" x="18" y="48" width="92" height="80" rx="8"/>
+  <text class="b" x="64" y="75">Memoria</text>
+  <text class="s" x="64" y="93">comunes</text>
+  <text class="s" x="64" y="111">y propios</text>
+  <rect class="am" x="18" y="150" width="92" height="60" rx="8"/>
+  <text class="b" x="64" y="176">Hilo</text>
+  <text class="s" x="64" y="194">su CPU</text>
+  <line class="lin" x1="64" y1="132" x2="64" y2="147" marker-start="url(#p-procesos-hilos)" marker-end="url(#p-procesos-hilos)"/>
+  <rect class="marco" x="125" y="38" width="108" height="190" rx="10"/>
+  <rect class="az" x="133" y="48" width="92" height="80" rx="8"/>
+  <text class="b" x="179" y="75">Memoria</text>
+  <text class="s" x="179" y="93">comunes</text>
+  <text class="s" x="179" y="111">y propios</text>
+  <rect class="am" x="133" y="150" width="92" height="60" rx="8"/>
+  <text class="b" x="179" y="176">Hilo</text>
+  <text class="s" x="179" y="194">su CPU</text>
+  <line class="lin" x1="179" y1="132" x2="179" y2="147" marker-start="url(#p-procesos-hilos)" marker-end="url(#p-procesos-hilos)"/>
+  <rect class="marco" x="240" y="38" width="108" height="190" rx="10"/>
+  <rect class="az" x="248" y="48" width="92" height="80" rx="8"/>
+  <text class="b" x="294" y="75">Memoria</text>
+  <text class="s" x="294" y="93">comunes</text>
+  <text class="s" x="294" y="111">y propios</text>
+  <rect class="am" x="248" y="150" width="92" height="60" rx="8"/>
+  <text class="b" x="294" y="176">Hilo</text>
+  <text class="s" x="294" y="194">su CPU</text>
+  <line class="lin" x1="294" y1="132" x2="294" y2="147" marker-start="url(#p-procesos-hilos)" marker-end="url(#p-procesos-hilos)"/>
+  <path class="lin" d="M64 232C64 262 179 262 179 234" marker-end="url(#p-procesos-hilos)"/>
+  <path class="lin" d="M179 232C179 262 294 262 294 234" marker-end="url(#p-procesos-hilos)"/>
+  <text class="s" x="179" y="284">Se comunican con mensajes</text>
+  <rect class="marco" x="378" y="38" width="332" height="190" rx="10"/>
+  <rect class="az" x="390" y="48" width="308" height="60" rx="8"/>
+  <text class="b" x="544" y="74">Memoria compartida</text>
+  <text class="s" x="544" y="92">datos comunes, una sola vez</text>
+  <rect class="am" x="390" y="150" width="96" height="60" rx="8"/>
+  <text class="b" x="438" y="176">Hilo 1</text>
+  <text class="s" x="438" y="194">su CPU</text>
+  <line class="lin" x1="438" y1="112" x2="438" y2="147" marker-start="url(#p-procesos-hilos)" marker-end="url(#p-procesos-hilos)"/>
+  <rect class="am" x="496" y="150" width="96" height="60" rx="8"/>
+  <text class="b" x="544" y="176">Hilo 2</text>
+  <text class="s" x="544" y="194">su CPU</text>
+  <line class="lin" x1="544" y1="112" x2="544" y2="147" marker-start="url(#p-procesos-hilos)" marker-end="url(#p-procesos-hilos)"/>
+  <rect class="am" x="602" y="150" width="96" height="60" rx="8"/>
+  <text class="b" x="650" y="176">Hilo 3</text>
+  <text class="s" x="650" y="194">su CPU</text>
+  <line class="lin" x1="650" y1="112" x2="650" y2="147" marker-start="url(#p-procesos-hilos)" marker-end="url(#p-procesos-hilos)"/>
+  <text class="s" x="545" y="262">Todos leen y escriben la misma memoria</text>
+</svg>

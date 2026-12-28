@@ -6,6 +6,8 @@
 # Formato:
 #   tema:       datos del tema
 #   secciones:  teoría en Markdown (admite tablas y diagramas ```mermaid)
+#               Esquemas: ![texto](esquema:tema2/nombre "Pie")
+#               Fotos:    ![texto](foto:tema2/nombre "Pie")
 #   conceptos:  glosario / flashcards (seccion = slug de una sección)
 #   comandos:   chuleta (sistema: linux | cmd | powershell | diskpart)
 #   preguntas:  test (correcta = índice desde 0, o lista si hay varias)
@@ -16,195 +18,1847 @@ tema:
   slug: software
   titulo: Software
   resumen: |
-    Licencias de software, sistemas de archivos, volúmenes y RAID, el proceso
-    de arranque (BIOS/UEFI, MBR/GPT, gestores de arranque) y virtualización.
+    Tipos de software y licencias, sistemas de archivos y particiones, volúmenes
+    y RAID, el arranque del equipo (BIOS y UEFI), virtualización y nube.
 
 secciones:
-  - slug: licencias
-    titulo: Licencias de software
+  - slug: tipos-software
+    titulo: "Qué es el software y cómo se clasifica"
     contenido: |
-      Una **licencia** es el contrato entre el autor de un programa y quien lo usa:
-      fija qué puede hacer el usuario (ejecutar, copiar, modificar, distribuir…).
-      El **copyright** (derecho de autor) es la protección legal que tiene el autor
-      sobre su obra.
+      En el tema 1 montamos el ordenador. Una máquina así, sin programas, solo gasta luz. El **software** es la parte que no se toca: los programas, sus datos y su documentación. Le dice al hardware qué hacer.
 
-      Según lo que permiten, hablamos de tres grandes familias:
+      Todo este tema responde a una pregunta: ¿qué tiene que pasar para que un programa acabe funcionando en tu equipo? Hace falta tener derecho a usarlo (**licencias**), un sitio donde guardarlo (**sistemas de archivos, particiones y RAID**), algo que ponga en marcha el sistema (**arranque**) y una máquina donde ejecutarlo, que puede ser real o simulada (**virtualización y nube**).
 
-      - **Software propietario**: el autor conserva casi todos los derechos. Normalmente
-        solo puedes ejecutarlo. Variantes: *freeware* (gratis, pero cerrado),
-        *shareware* (prueba limitada) y *freemium*.
-      - **Software libre / FOSS**: garantiza las 4 libertades (usar, estudiar,
-        distribuir y mejorar). Dentro hay licencias:
-          - **Permisivas** (MIT, BSD, Apache): puedes crear obras derivadas cerradas.
-          - **Copyleft fuerte** (GPL): las obras derivadas deben usar la misma licencia.
-          - **Copyleft débil** (LGPL, MPL): las modificaciones del original mantienen
-            la licencia, pero puedes enlazarlo desde software con otra licencia.
-      - **Dominio público**: sin derechos de autor; se puede hacer cualquier cosa.
+      ### Las tres grandes familias
 
-      | Derecho | Dominio público | Permisiva (BSD) | Copyleft (GPL) | Freeware | Propietaria |
+      ![Aplicaciones, software de programación y software de sistema apoyados sobre el hardware](esquema:tema2/familias-software "Cada bloque se apoya en el de abajo. Tú usas aplicaciones, y ellas usan el sistema.")
+
+      - **Software de sistema.** Hace que el equipo funcione y sirve de base a todo lo demás: el sistema operativo, los controladores (*drivers*), el firmware, el gestor de arranque.
+      - **Software de programación.** Sirve para crear otros programas: editores, compiladores, intérpretes, depuradores. Es el que más vas a usar en DAW.
+      - **Software de aplicación.** Resuelve necesidades de una persona: escribir, navegar, facturar, jugar.
+
+      > **Pregunta que lo aclara casi siempre:** si lo quito, ¿deja de funcionar el equipo o solo dejo de poder hacer una tarea? Si cae el equipo, es de sistema. Si solo pierdo una tarea, es una aplicación.
+
+      ### Aplicaciones de propósito general y específico
+
+      Las aplicaciones se dividen según lo amplio que sea su uso:
+
+      | | Propósito general | Propósito específico |
+      |---|---|---|
+      | **Para qué** | Tareas que cualquiera puede necesitar | Un trabajo concreto de un sector |
+      | **Quién la usa** | Público muy amplio | Profesionales de ese campo |
+      | **Ejemplos** | Ofimática, navegador, reproductor, juegos, calculadora | Contabilidad (ContaPlus), entornos de desarrollo (NetBeans, Visual Studio), administración de bases de datos (phpMyAdmin), diseño y maquetación |
+
+      La frontera no siempre es nítida. Una hoja de cálculo es de propósito general aunque la uses para llevar la contabilidad: lo que cuenta es **para qué se diseñó**, no para qué la usas tú.
+
+      ### Clasificación de los sistemas operativos
+
+      El software de sistema más importante es el sistema operativo. En el tema 1 lo clasificamos por cómo está construido por dentro. Ahora lo miramos desde fuera, por **lo que permite hacer**. Son cuatro criterios independientes, así que un mismo sistema tiene una etiqueta en cada uno:
+
+      ![Cuatro criterios para clasificar sistemas operativos: usuarios, tareas, procesadores y servicios](esquema:tema2/clasificacion-so "Son cuatro preguntas distintas sobre el mismo sistema, no cuatro cajones donde elegir uno.")
+
+      **1. ¿A cuántos usuarios atiende a la vez?**
+
+      - **Monousuario:** a uno solo. Ejemplo: MS-DOS.
+      - **Multiusuario:** a varios al mismo tiempo, cada uno con su sesión, sus ficheros y sus permisos. Ejemplos: UNIX, Linux, Windows Server.
+
+      Ojo con la trampa: que un sistema tenga *varias cuentas* no basta. Un Windows de escritorio tiene varias cuentas, pero solo deja trabajar a una persona a la vez. Por eso suele clasificarse como monousuario.
+
+      **2. ¿Cuántas tareas ejecuta a la vez?**
+
+      - **Monotarea:** hasta que un programa no termina, no empieza otro. Ejemplo: MS-DOS.
+      - **Multitarea:** reparte el tiempo de CPU en turnos tan cortos que todo parece simultáneo. Ejemplos: Windows, Linux, macOS.
+
+      **3. ¿Cuántos procesadores aprovecha?**
+
+      - **Monoproceso:** solo sabe usar uno, aunque haya más.
+      - **Multiproceso:** reparte el trabajo entre varios procesadores o núcleos. Hoy lo son casi todos.
+
+      **4. ¿Cómo ofrece sus servicios?**
+
+      - **De escritorio o local:** gestiona un único equipo. Ejemplos: Windows 11, macOS.
+      - **De red:** añade servicios para otros equipos (archivos, usuarios, impresoras), y el usuario sabe que se conecta a otra máquina. Ejemplo: Windows Server. Es el centro del tema 6.
+      - **Distribuido:** varios equipos se presentan como si fueran **uno solo**, y el usuario no sabe en cuál se ejecuta su trabajo.
+
+      > **Diferencia con los apuntes.** El esquema de clase, en «número de procesadores», separa CISC (Intel, AMD) y RISC (Motorola, Digital). Eso clasifica el *procesador* por su juego de instrucciones, no el sistema operativo por cuántos procesadores usa. También pone UNIX y Linux como ejemplos de sistema distribuido. Por sí solos son multiusuario y de red. Si te lo preguntan en un examen, ten en cuenta la versión de clase.
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Clasifica MS-DOS, Ubuntu Server y Windows 11 con los cuatro criterios</summary>
+
+      **Paso 1.** No busco una etiqueta por sistema. Respondo a las cuatro preguntas para cada uno.
+
+      **Paso 2.** Relleno la tabla:
+
+      | | Usuarios | Tareas | Procesadores | Servicios |
+      |---|---|---|---|---|
+      | **MS-DOS** | Monousuario | Monotarea | Monoproceso | Local |
+      | **Ubuntu Server** | Multiusuario | Multitarea | Multiproceso | De red |
+      | **Windows 11** | Monousuario (una sesión activa) | Multitarea | Multiproceso | De escritorio |
+
+      **Comprobación.** ¿Hay alguna combinación imposible? Un sistema multiusuario tiene que ser multitarea, porque atender a dos personas a la vez ya son dos tareas. Ubuntu Server lo cumple. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿De qué tipo es un controlador de impresora? → **Software de sistema.** Permite que el SO use el hardware.
+      2. ¿Y VS Code? → **Software de programación.** También es correcto llamarlo aplicación de propósito específico.
+      3. ¿Un sistema multitarea es siempre multiusuario? → **No.** Windows 11 hace muchas cosas a la vez para una sola persona.
+      4. ¿Un procesador de textos es de propósito general o específico? → **General.**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Software de sistema, de programación y de aplicación.
+      - Propósito general: lo usa cualquiera. Específico: un trabajo concreto.
+      - Un SO se clasifica con cuatro preguntas: usuarios, tareas, procesadores y servicios.
+      - Multiusuario implica multitarea, pero no al revés.
+      </div>
+
+  - slug: licencias
+    titulo: "Licencias de software"
+    contenido: |
+      Cuando compras una silla puedes pintarla, serrarla o revenderla. Con un programa no pasa lo mismo: lo que consigues casi nunca es el programa, sino un **permiso para usarlo**. Ese permiso es la licencia.
+
+      ### Dos ideas que se confunden: copyright y licencia
+
+      - **Copyright (derechos de autor).** Es la protección que la ley da a quien crea una obra: un programa, un texto, una foto. Nace **solo, en el momento de crearla**. No hace falta registrarla ni poner el símbolo ©.
+      - **Licencia.** Es el contrato con el que el autor, que tiene esos derechos, te deja hacer algunas cosas: ejecutar, copiar, modificar, distribuir…
+
+      De ahí sale la regla más importante del tema:
+
+      > **Sin licencia no hay permiso.** Si encuentras en GitHub un proyecto que no dice nada de licencias, *no* es de uso libre. Al revés: todos los derechos son del autor y, en principio, no puedes copiarlo en tu proyecto. Verlo no es lo mismo que poder usarlo.
+
+      Los derechos no duran para siempre. En España, para obras de personas físicas, lo general es toda la vida del autor y **70 años** más. Después la obra pasa al **dominio público**.
+
+      ### El mapa completo
+
+      Las licencias se entienden mejor como una escala que como una lista de nombres. A la izquierda puedes hacer cualquier cosa; a la derecha, casi nada:
+
+      ![Escala de licencias, de dominio público a propietaria y secreto comercial](esquema:tema2/escala-licencias "Cuanto más a la derecha, menos derechos tienes como usuario.")
+
+      ### Software de dominio público
+
+      No tiene derechos de autor que respetar: ni condiciones, ni permisos, ni obligación de citar. Se llega aquí porque los derechos **caducaron** o porque el autor **renunció** a ellos. Ejemplo: **SQLite**, la base de datos que llevan todos los móviles.
+
+      Si el autor pone aunque sea una sola condición («puedes usarlo si me citas»), ya no es dominio público: es una licencia muy permisiva.
+
+      ### Software libre: las cuatro libertades
+
+      Un programa es **libre** si garantiza estas cuatro libertades. Se numeran desde el 0, como en programación:
+
+      | Libertad | Permite | Ejemplo |
+      |---|---|---|
+      | **0. Usar** | Ejecutarlo para cualquier propósito | Usar GIMP en tu empresa y cobrar por el trabajo |
+      | **1. Estudiar y adaptar** | Ver cómo funciona y cambiarlo. Exige tener el **código fuente** | Traducir un programa a otro idioma |
+      | **2. Distribuir** | Dar o vender copias | Instalar LibreOffice en toda un aula |
+      | **3. Mejorar y publicar** | Compartir tus versiones modificadas | Enviar una corrección al proyecto |
+
+      Si falta una sola, no es software libre.
+
+      > **Libre no significa gratis.** Viene de libertad, no de precio (en inglés *free* significa las dos cosas, y de ahí el lío). Se puede cobrar por software libre: Red Hat vende soporte de Linux. Y hay programas gratuitos que no son libres, como Discord o IrfanView.
+
+      **FOSS** (*Free and Open-Source Software*) agrupa el software libre y el de **código abierto** (*open source*). En la práctica casi siempre son los mismos programas. La diferencia es de enfoque: «libre» habla de derechos del usuario y «código abierto», de una buena forma de desarrollar.
+
+      ### Copyleft: la libertad que se hereda
+
+      Todas las licencias libres te dejan modificar el programa. La pregunta que las separa es otra: **si publico mi versión modificada, ¿tengo que dar las mismas libertades a los demás?**
+
+      ![Lo que ocurre con tu programa al usar código permisivo, con copyleft débil y con copyleft fuerte](esquema:tema2/copyleft "La obligación aparece cuando distribuyes el programa, no cuando lo usas en casa.")
+
+      - **Permisivas (sin copyleft): MIT, BSD, Apache, PHP.** Haz lo que quieras, incluso meter el código en un producto cerrado. Solo tienes que conservar el aviso de autoría.
+      - **Copyleft débil (robustas débiles): LGPL, MPL, EPL.** Si modificas *esa pieza*, tus cambios en ella se publican con la misma licencia. El resto de tu programa puede llevar la que quieras. Es muy común en **bibliotecas**.
+      - **Copyleft fuerte (robustas fuertes): GPL, AGPL.** Si incorporas ese código y distribuyes el resultado, **todo** el programa tiene que ser GPL, con su código fuente disponible.
+
+      **Copyleft** es un juego de palabras con *copyright*: usa los derechos de autor justo para lo contrario, para impedir que alguien cierre la obra. No es «sin derechos».
+
+      **Analogía de la receta.** Un amigo te da su receta de mojo. *Permisiva:* «Haz lo que quieras, pero di que es mía». *Copyleft débil:* «Si cambias mi mojo, comparte la receta del mojo; la del plato que acompaña es cosa tuya». *Copyleft fuerte:* «Si sirves un plato con mi mojo, publica la receta del plato entero».
+
+      **El matiz de la AGPL.** Con la GPL, si usas el programa en tu servidor y la gente solo lo visita por la web, no lo estás distribuyendo, así que no tienes que publicar tus cambios. La **AGPL** cierra ese hueco: ofrecerlo por red también obliga. Para quien hace aplicaciones web es una diferencia muy importante.
+
+      > **Correcciones a los apuntes.** El listado de clase clasifica como copyleft fuerte tres licencias que conviene revisar. **OpenSSL** no tiene copyleft: era permisiva, y desde la versión 3.0 usa Apache 2.0. **EPL** es de copyleft débil. Y la *Common Public License* aparece con las siglas «GPL», cuando sus siglas son **CPL** y es una licencia distinta. Si en clase se corrige con la tabla original, tenlo en cuenta.
+
+      ### Software propietario
+
+      El autor conserva los derechos y solo te deja usarlo según sus condiciones, que aparecen en el **CLUF o EULA** (ese texto que se acepta sin leer). No tienes el código fuente y no puedes modificarlo.
+
+      **Según el precio:**
+
+      | Tipo | Cómo funciona | Ejemplo |
+      |---|---|---|
+      | **Freeware** | Gratis y completo, pero cerrado | IrfanView (uso personal) |
+      | **Shareware** | Gratis para probarlo, con límite de **tiempo** (trial) o de **funciones** (demo) | WinRAR |
+      | **Freemium** | La versión básica es gratis para siempre y la avanzada se paga | Spotify |
+      | **De pago** | Pagas una licencia o una suscripción | Microsoft Office |
+
+      **Según cómo se vende:**
+
+      - **OEM.** Viene con un equipo nuevo y va ligada a él. Es más barata. Es el Windows que ya trae el portátil.
+      - **Retail.** La caja o la clave de tienda. Es tuya y puedes pasarla a otro equipo.
+      - **Por volumen.** Un contrato para muchos equipos, pensado para empresas y centros educativos. No se puede ceder a terceros.
+
+      ### Qué puedes hacer con cada una
+
+      | Derecho | Dominio público | Permisiva (MIT) | Copyleft (GPL) | Freeware | Propietaria de pago |
       |---|---|---|---|---|---|
       | Ejecutar | Sí | Sí | Sí | Sí | Sí |
       | Copiar | Sí | Sí | Sí | A menudo | No |
       | Modificar | Sí | Sí | Sí | No | No |
-      | Distribuir | Sí | Sí | Misma licencia | A menudo | No |
-      | Sublicenciar | Sí | Sí | No | No | No |
-      | Ejemplo | SQLite | Apache | Linux, GIMP | Irfanview | Windows |
+      | Distribuir | Sí | Sí, con el aviso | Sí, con la misma licencia | A menudo | No |
+      | Cerrar una versión derivada | Sí | Sí | **No** | No | No |
+      | Ejemplo | SQLite | Servidor web Apache* | Linux, GIMP | IrfanView | Windows |
 
-      ### Creative Commons
-      Para obras que no son software (textos, imágenes, música) se usan las
-      licencias **Creative Commons**, que combinan cuatro condiciones:
-      **BY** (reconocer autoría), **SA** (compartir igual), **NC** (no comercial)
-      y **ND** (sin obras derivadas). La más abierta es *CC BY*; la más restrictiva,
-      *CC BY-NC-ND*. *CC0* equivale a dominio público.
+      \* Apache usa la licencia Apache 2.0, también permisiva.
+
+      ### Ejercicios resueltos paso a paso
+
+      Casi todos los ejercicios de licencias se resuelven con las mismas tres preguntas, en este orden:
+
+      ![Árbol de decisión: tengo el código y las cuatro libertades, puedo cerrar mi versión, afecta a todo el programa](esquema:tema2/arbol-licencias "Con tres preguntas llegas a la columna correcta de la tabla.")
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Clasifica: Apache, Apple Source, BSD, EPL, Freemium, Freeware, GPL, LGPL, MIT, MPL, OEM, PHP, Shareware, OpenSSL y Por volumen</summary>
+
+      **Paso 1. ¿Es libre?** Aparto las que no dan las cuatro libertades. Son las que hablan de *precio* o de *forma de venta*: Freemium, Freeware, Shareware, OEM y Por volumen. Todas son **propietarias**.
+
+      **Paso 2. Separo las propietarias.** Freeware, Shareware y Freemium se pueden usar sin pagar, al menos al principio. OEM y Por volumen se pagan, aunque el precio vaya incluido en el del ordenador.
+
+      **Paso 3. En las libres, ¿puedo cerrar mi versión modificada?** Si la respuesta es sí, es permisiva: Apache, BSD, MIT, PHP y OpenSSL.
+
+      **Paso 4. En las que quedan, ¿la obligación afecta a todo o solo a la pieza?** Solo a la pieza: LGPL, MPL, Apple Source y EPL. A todo: GPL.
+
+      | Permisiva | Copyleft débil * | Copyleft fuerte * | Propietaria sin pagar | Propietaria de pago |
+      |---|---|---|---|---|
+      | Apache, BSD, MIT, PHP, OpenSSL | Apple Source, LGPL, MPL, EPL | GPL | Freeware, Shareware, Freemium | OEM, Por volumen |
+
+      \* Las dos columnas con asterisco son **copyleft**.
+
+      **Comprobación.** Cuento: 5 + 4 + 1 + 3 + 2 = 15 licencias, las mismas del enunciado. ✔
+
+      **Ojo:** en la práctica entregada, EPL y OpenSSL estaban en «robusta fuerte» porque así figuran en los apuntes. Aquí están donde corresponde según sus propios textos.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Haces una web para un cliente que quiere el código cerrado. ¿Qué bibliotecas puedes usar?</summary>
+
+      Tienes tres candidatas: A con licencia **MIT**, B con **LGPL** y C con **GPL**. La vas a entregar al cliente, así que hay distribución.
+
+      **Paso 1. Biblioteca A (MIT).** Es permisiva. Puedo usarla en un producto cerrado. Obligación: conservar el aviso de copyright y el texto de la licencia. **Sí.**
+
+      **Paso 2. Biblioteca B (LGPL).** Copyleft débil. Puedo usarla desde código cerrado si la mantengo como pieza separada. Si modifico la propia biblioteca, publico esos cambios. **Sí, con condiciones.**
+
+      **Paso 3. Biblioteca C (GPL).** Copyleft fuerte. Al entregar el programa, todo tendría que ser GPL y el cliente tendría derecho al código. Choca con lo que pide. **No.**
+
+      **Conclusión:** elijo A y, si necesito B, no la modifico. Si solo existiera C, buscaría una alternativa o preguntaría al autor si vende otra licencia. Muchos proyectos ofrecen las dos.
+
+      **Comprobación.** La pregunta clave era «¿puedo cerrar el conjunto?»: MIT sí, LGPL sí pero no la pieza, GPL no. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Un equipo de oficina solo con software libre</summary>
+
+      **Paso 1.** Escribo qué necesita la persona, no qué programas conozco: navegar, documentos, correo, multimedia y comprimir.
+
+      **Paso 2.** Busco un programa libre para cada uso y compruebo su licencia **en su web oficial**, no en un portal de descargas.
+
+      | Uso | Programa | Licencia | Tipo |
+      |---|---|---|---|
+      | Navegador | Firefox | MPL 2.0 | Copyleft débil |
+      | Ofimática | LibreOffice | MPL 2.0 | Copyleft débil |
+      | Correo | Thunderbird | MPL 2.0 | Copyleft débil |
+      | Multimedia | VLC | GPL 2 o posterior | Copyleft fuerte |
+      | Compresor | 7-Zip | LGPL, con partes BSD | Copyleft débil |
+      | Imágenes | GIMP | GPL 3 | Copyleft fuerte |
+
+      **Paso 3.** ¿Y la garantía? Ninguno la da. Casi todas las licencias libres dicen que el programa se entrega «tal cual» (*as is*). No es una señal de mala calidad: el autor lo regala y no puede responder de lo que hagas con él. Si la empresa necesita garantías, contrata soporte.
+
+      **Comprobación.** ¿Afecta la GPL de GIMP a los carteles que haga la oficina? No. La licencia es del *programa*, no de lo que creas con él. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿Freeware y software libre son lo mismo? → **No.** Freeware es gratis pero cerrado.
+      2. Un repositorio público sin fichero de licencia, ¿se puede copiar? → **No sin permiso.** Se aplica el copyright.
+      3. Modificas un programa GPL y lo usas solo en tu casa. ¿Tienes que publicarlo? → **No.** La obligación nace al distribuirlo.
+      4. ¿Puede Apple usar código BSD en macOS sin publicar el resultado? → **Sí.** Es permisiva, y de hecho lo hace.
+      5. ¿Qué licencia pondrías a una biblioteca que quieres que use todo el mundo, incluso en productos cerrados, pero cuyas mejoras quieres recuperar? → **LGPL o MPL.**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - El copyright nace solo. La licencia es el permiso. Sin licencia, no hay permiso.
+      - Libre = usar, estudiar, distribuir y mejorar. No significa gratis.
+      - Permisiva: puedes cerrar tu versión. Copyleft débil: se hereda en la pieza. Copyleft fuerte: se hereda en todo.
+      - Propietario según precio: freeware, shareware, freemium. Según venta: OEM, retail, volumen.
+      </div>
+
+  - slug: creative-commons
+    titulo: "Licencias Creative Commons"
+    contenido: |
+      Las licencias anteriores están pensadas para programas. Pero una web también lleva fotos, música, textos y vídeos. Para esas obras se crearon las licencias **Creative Commons (CC)**.
+
+      Su gran ventaja es que son **estándar y se entienden de un vistazo**. Sin ellas, para usar una foto tendrías que escribir a su autor. Con ellas, el autor ya ha contestado por adelantado a las preguntas típicas.
+
+      ### Cuatro piezas
+
+      Una licencia CC se construye combinando cuatro condiciones:
+
+      ![Las cuatro condiciones: BY reconocer, NC no comercial, ND sin derivadas, SA compartir igual](esquema:tema2/cc-condiciones "Cada pieza responde a una pregunta. BY está siempre presente en las seis licencias.")
+
+      - **BY, reconocimiento.** Tienes que citar al autor. Está en las seis.
+      - **NC, no comercial.** No puedes usar la obra con fines comerciales. El autor sí puede: es dueño de sus derechos y además puede venderte un permiso aparte.
+      - **ND, sin obra derivada.** Puedes difundirla, pero **tal cual**. Recortarla, traducirla o usar un trozo en un montaje es crear una obra derivada.
+      - **SA, compartir igual.** Puedes modificarla, pero tu versión lleva la misma licencia. Es el copyleft del mundo CC.
+
+      ### ¿Por qué salen exactamente seis?
+
+      Con BY fija, quedan dos decisiones. **¿Uso comercial?** Sí o no: 2 opciones. **¿Modificaciones?** Sí, sí con la misma licencia (SA), o no (ND): 3 opciones. 2 × 3 = **6 licencias**.
+
+      SA y ND nunca van juntas, y es lógico: SA dice cómo licenciar las obras derivadas, y con ND no puede haberlas.
+
+      ![Las seis licencias en una tabla de dos por tres: con o sin uso comercial, y tres opciones de modificación](esquema:tema2/cc-seis "Dos filas por tres columnas. Si recuerdas las dos preguntas, no hay que memorizar la lista.")
+
+      | Licencia | ¿Uso comercial? | ¿Modificar? | ¿Con qué licencia sale tu versión? |
+      |---|---|---|---|
+      | **CC BY** | Sí | Sí | La que quieras, citando |
+      | **CC BY-SA** | Sí | Sí | La misma |
+      | **CC BY-ND** | Sí | No | No hay versión |
+      | **CC BY-NC** | No | Sí | Otra, pero sin permitir el uso comercial del original |
+      | **CC BY-NC-SA** | No | Sí | La misma |
+      | **CC BY-NC-ND** | No | No | No hay versión |
+
+      Fuera de las seis está **CC0**: el autor renuncia a todos los derechos que la ley le permite. En la práctica equivale al dominio público, y ni siquiera hay que citar.
+
+      ### Otros símbolos que verás
+
+      - **©** *Copyright.* Todos los derechos reservados. Hay que pedir permiso.
+      - **🄯** (una C al revés) *Copyleft.* Indica la filosofía de compartir igual, pero **no es una licencia concreta**. Busca cuál es antes de usar la obra.
+      - **© tachado.** Dominio público: sin restricciones de autor.
+      - **Ningún símbolo.** Se trata como ©. Es el error más frecuente: «no ponía nada, así que la usé».
+
+      ### Cómo citar bien
+
+      La regla que recomienda Creative Commons se recuerda con **TASL**: **T**ítulo, **A**utor, **S**ource (enlace al original) y **L**icencia (con enlace). Si la has modificado, dilo.
+
+      > «Atardecer en el Teide», de Ana Pérez, disponible en ejemplo.org/foto, con licencia CC BY 4.0. Recortada del original.
+
+      ### Ejercicios resueltos paso a paso
+
+      ![Árbol de decisión para saber qué licencias CC sirven según si es comercial y si se modifica](esquema:tema2/cc-arbol "Responde a las dos preguntas sobre tu proyecto y mira qué licencias te quedan.")
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Un cliente te paga por una web y necesitas recortar una foto. ¿Qué licencias te sirven?</summary>
+
+      **Paso 1. ¿Es comercial?** Sí, es para un negocio y te pagan. Tacho todas las que llevan **NC**: BY-NC, BY-NC-SA y BY-NC-ND.
+
+      **Paso 2. ¿Modifico la obra?** Sí, recortar es modificar. Tacho las que llevan **ND**: BY-ND.
+
+      **Paso 3.** Quedan **CC BY** y **CC BY-SA**, además de CC0 y el dominio público.
+
+      **Paso 4. Compruebo qué me obliga cada una.** Con BY, citar. Con BY-SA, citar y publicar *la foto recortada* con BY-SA. La web no pasa a ser BY-SA por mostrarla, solo la foto derivada.
+
+      **Resultado:** la más cómoda es **CC0**, después **CC BY**.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>La tabla completa: ocho situaciones y diez tipos de obra</summary>
+
+      Las letras: **A** BY · **B** BY-SA · **C** BY-NC · **D** BY-NC-SA · **E** BY-ND · **F** BY-NC-ND · **G** © · **H** copyleft · **I** dominio público · **J** sin ninguna marca.
+
+      **Paso 1.** Descarto las que nunca puedo usar con seguridad: **G**, porque exige permiso, y **J**, porque sin marca se trata como ©.
+
+      **Paso 2.** Traduzco cada frase a condiciones. «Modificar» tacha las ND. «Me pagan» tacha las NC. «Cambiar la licencia» tacha las SA. «No citar» tacha todas las BY.
+
+      | Situación | Qué tacho | Quedan |
+      |---|---|---|
+      | 1. Necesito modificarla | ND | A, B, C, D, H, I |
+      | 2. No la modifico, pero el cliente me paga | NC | A, B, E, H, I |
+      | 3. No comercial, la modifico **y cambio la licencia** | ND y SA | A, C, I |
+      | 4. No quiero citar al autor | Todas las BY | I |
+      | 5. Quiero que se conserve la misma licencia | Las que no obligan a ello | B, D, H |
+      | 6. Sin ningún tipo de restricción | Todas menos una | I |
+      | 7. Tal cual, proyecto personal no comercial | Ninguna | A, B, C, D, E, F, H, I |
+      | 8. No comercial, modifico y conservo la licencia | ND | A, B, C, D, H, I |
+
+      **Paso 3. Matices.**
+
+      - En la 1, C y D solo valen si tu proyecto **no es comercial**.
+      - En la 3, **D no vale**: lleva SA, que obliga justamente a mantener la licencia. C sí permite otra licencia, pero respetando el «no comercial».
+      - En la 4, H es dudosa. Las licencias copyleft suelen exigir que se mantenga la autoría, y el símbolo solo no aclara cuál es. Si quiero estar *totalmente seguro*, me quedo con I.
+      - En la 5 entiendo «que la licencia **obligue** a conservarse». Si lo lees como «que me *permita* conservarla», valen más.
+
+      **Comprobación.** I (dominio público) tiene que aparecer en todas las situaciones en las que me dan libertad: está en todas menos la 5, porque no obliga a nada. ✔
+
+      **Ojo:** la práctica entregada marcaba D en la situación 3, H en la 4 y no marcaba H en la 2. Repásalo con estos argumentos.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Montar una web legal con presupuesto cero</summary>
+
+      **Paso 1.** Hago una lista de materiales y, para cada uno, escribo qué le voy a hacer: la imagen de portada la recorto, el vídeo lo dejo igual, la música suena de fondo.
+
+      **Paso 2.** Para el **contenido**, uso el árbol: web de un cliente (comercial) y modifico → CC0, CC BY o CC BY-SA. Busco con el filtro de licencia en Openverse o Wikimedia Commons.
+
+      **Paso 3.** Para los **programas**, la pregunta es otra: ¿me deja su licencia usarlos en un trabajo pagado? GIMP, Audacity e Inkscape, sí, por la libertad 0. En un freeware hay que mirar si es gratis solo para uso personal.
+
+      **Paso 4.** Guardo una prueba de cada licencia: enlace, fecha y captura. Las páginas cambian y dentro de dos años querrás demostrar que lo hiciste bien.
+
+      **Paso 5.** Pongo una página de créditos con el formato TASL.
+
+      **Los dos fallos típicos:** usar una imagen porque «sale en Google Imágenes», y fiarse de «música sin copyright» en YouTube. Esa frase no es una licencia: busca las condiciones en la web del autor.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿Cuál es la CC más abierta de las seis? → **CC BY.** ¿Y la más restrictiva? → **CC BY-NC-ND.**
+      2. ¿Existe CC BY-ND-SA? → **No.** Son condiciones incompatibles.
+      3. Traduces un artículo con CC BY-ND. ¿Puedes publicarlo? → **No.** Una traducción es una obra derivada.
+      4. El autor de una foto BY-NC la vende a una revista. ¿Incumple? → **No.** La condición es para los demás.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - BY cita, NC no cobres, ND no toques, SA comparte igual.
+      - Seis licencias = 2 opciones de uso comercial × 3 de modificación.
+      - ¿Comercial? Fuera NC. ¿Modificas? Fuera ND. ¿Cambias la licencia? Fuera SA.
+      - Sin símbolo significa ©, no «libre».
+      </div>
 
   - slug: sistemas-archivos
-    titulo: Sistemas de archivos
+    titulo: "Sistemas de archivos"
     contenido: |
-      Un **sistema de archivos** organiza los bytes del disco: sabe qué bloques
-      pertenecen a cada fichero y cuáles están libres. Un **directorio** es, en el
-      fondo, un fichero especial con la lista de lo que contiene.
+      Un disco es, físicamente, una fila larguísima de casillas numeradas llenas de ceros y unos. No sabe qué es una carpeta ni dónde acaba tu foto. Quien pone orden es el **sistema de archivos**: decide qué casillas son de cada fichero, cuáles están libres, cómo se llama cada cosa y quién puede verla.
 
-      | Sistema | Dónde se usa | Puntos clave |
+      **Analogía de la biblioteca.** Las estanterías son el disco y los libros, los datos. El sistema de archivos es el **catálogo**. Si se quema el catálogo, los libros siguen ahí, pero no hay quien encuentre nada.
+
+      ### Ficheros, directorios y bloques
+
+      - **Fichero:** una colección de bytes con un nombre y unos **metadatos** (tamaño, fechas, permisos).
+      - **Directorio o carpeta:** un fichero especial cuyo contenido es una lista: «este nombre está en tal sitio». Una carpeta no *contiene* los ficheros, los **apunta**.
+      - **Sector:** la unidad mínima que lee el disco. Clásicamente 512 bytes, y 4 KiB en los modernos.
+      - **Bloque o clúster:** la unidad mínima que reparte el sistema de archivos. Son varios sectores juntos, normalmente 4 KiB. Windows lo llama **tamaño de unidad de asignación** al formatear.
+
+      La regla que lo explica casi todo: **un bloque pertenece a un solo fichero**. Si sobra sitio al final, se pierde. A ese hueco se le llama *slack space*, o fragmentación interna.
+
+      ![Un fichero de 10 KiB en bloques de 4 KiB y en un bloque de 64 KiB, con el espacio desperdiciado](esquema:tema2/bloques-slack "El mismo fichero de 10 KiB. Con bloques de 4 KiB se pierden 2 KiB; con uno de 64 KiB, 54 KiB.")
+
+      | | Bloque pequeño | Bloque grande |
       |---|---|---|
-      | **FAT32** | USB pequeños, tarjetas | Muy compatible. Ficheros de **máx. 4 GB**. Sin journaling. |
-      | **exFAT** | USB y tarjetas grandes | Sin el límite de 4 GB. Muy compatible. Sin journaling. |
-      | **NTFS** | Windows | Journaling, permisos (ACL), compresión, cifrado. Usa la **MFT**. |
-      | **HFS+ / APFS** | macOS | Catálogo en árbol B+. |
-      | **ext4** | Linux | Journaling, **inodos**. |
+      | **Desperdicio** | Poco | Mucho si hay ficheros pequeños |
+      | **Nº de bloques que gestionar** | Muchos, tablas más grandes | Pocos |
+      | **Velocidad con ficheros grandes** | Menor, hay más trozos que localizar | Mayor |
+      | **Fragmentación** | Más probable | Menos probable |
+      | **Recomendado para** | Código, textos, configuración | Vídeo, copias de seguridad, bases de datos |
 
-      ### Journaling
-      Antes de modificar el disco, el sistema apunta en un **diario (journal)** lo
-      que va a hacer. Si se va la luz a mitad, al arrancar solo tiene que revisar el
-      diario para dejar todo coherente, en vez de comprobar el disco entero.
+      Por eso el valor por defecto suele ser 4 KiB: un término medio razonable.
 
-      ```mermaid
-      flowchart LR
-        A[Petición de escritura] --> B[Se anota en el journal]
-        B --> C[Se escribe en disco]
-        C --> D[Se borra la entrada del journal]
-        C -. corte de luz .-> E[Al arrancar: se lee el journal y se deshace o completa]
+      ### FAT: la cadena de pistas
+
+      **FAT** (*File Allocation Table*) nació con los primeros PC. Su idea es muy simple. La carpeta guarda el nombre y el **primer clúster** del fichero. Para saber cuál es el siguiente, se mira una tabla, la FAT, que en la casilla de cada clúster dice cuál viene después.
+
+      ![La entrada de directorio indica el clúster 5 y la tabla FAT encadena 5, 6, 9 y fin](esquema:tema2/fat-cadena "Como un juego de pistas: cada casilla te dice a dónde ir. La marca FIN avisa de que no hay más.")
+
+      **Siguiendo la imagen paso a paso:** la carpeta dice que `foto.jpg` empieza en el clúster 5. Leo el clúster 5 y miro la casilla 5 de la FAT: pone 6. Leo el 6 y miro su casilla: pone 9. Leo el 9 y su casilla dice FIN. El fichero ocupa los clústeres 5, 6 y 9.
+
+      Aquí se ve también su punto débil: para llegar al final hay que recorrer toda la cadena, y si se estropea una casilla, se pierde el resto del fichero. Por eso la FAT se guarda por duplicado.
+
+      Las variantes comparten esa idea y cambian los números:
+
+      - **FAT12 y FAT16:** disquetes y discos antiguos. El número indica los bits por casilla.
+      - **FAT32:** la que lee todo: televisores, coches, consolas, cámaras. Su límite es **4 GiB por fichero** (menos un byte), porque el tamaño se guarda en 32 bits: 2³² bytes = 4 GiB.
+      - **exFAT:** la FAT moderna para memorias grandes. Elimina ese límite y la leen Windows, macOS y Linux.
+
+      Ninguna tiene permisos de usuario ni journaling. A cambio, funcionan en todas partes.
+
+      > **¿Y el límite de 32 GB?** Durante décadas Windows no ha dejado *crear* particiones FAT32 mayores de 32 GB, pero era una limitación de su herramienta, no de FAT32, que llega a **2 TB** con sectores de 512 bytes. En 2026 Microsoft lo subió a 2 TB en el comando `format`, en versiones de prueba de Windows 11.
+
+      ### NTFS: la base de datos de Windows
+
+      **NTFS** es el sistema de Windows desde Windows NT. Su centro es la **MFT** (*Master File Table*), una base de datos donde **cada fichero tiene su ficha**. En la ficha hay *atributos*: información estándar (fechas, solo lectura, oculto), el nombre, el descriptor de seguridad con los permisos y los datos.
+
+      ![Fichas de la MFT: un fichero pequeño guarda los datos dentro de la ficha y uno grande apunta a bloques del disco](esquema:tema2/mft "Un fichero diminuto cabe entero en su ficha. Es muy rápido: se lee todo de una vez.")
+
+      Cuando un atributo cabe en la ficha se llama **interno** (residente). Si no cabe, la ficha guarda punteros a los bloques donde está, y es **externo** (no residente).
+
+      Qué aporta frente a FAT:
+
+      - **Permisos detallados** con listas de control de acceso (**ACL**): quién puede leer, escribir o ejecutar.
+      - **Journaling** para sobrevivir a los apagones (siguiente sección).
+      - **Compresión, cifrado y cuotas** de disco por usuario.
+      - **Directorios en árbol B+**, que encuentran un nombre entre miles en muy pocos pasos.
+
+      Su inconveniente es el espacio de gestión: al formatear reserva alrededor de un 12,5 % del volumen como zona para que la MFT crezca sin fragmentarse. Ese espacio se puede usar si el disco se llena, pero aun así NTFS no es buena idea en memorias muy pequeñas.
+
+      > **Compresión de NTFS: quién paga.** Si marcas «comprimir» al formatear un disco vacío, no se comprime nada en ese momento. Se aplica a **lo que vayas guardando**, y tiene un coste: la CPU comprime al escribir y descomprime al leer.
+
+      ### ext4: los inodos de Linux
+
+      En **ext4**, el sistema habitual de Linux, cada fichero tiene un **inodo**: una ficha numerada con su tipo, tamaño, permisos, dueño, fechas y dónde están sus bloques. Tiene todo **menos el nombre**.
+
+      El nombre está en el directorio, que es una lista de parejas «nombre → número de inodo».
+
+      ![Dos nombres en directorios distintos apuntan al mismo inodo, que apunta a los bloques de datos](esquema:tema2/inodos "Dos nombres, un solo fichero. Eso es un enlace duro.")
+
+      Separar nombre y ficha parece raro, pero permite algo muy útil: que un fichero tenga **varios nombres**. Es el **enlace duro** (*hard link*). Ninguno es «el original»: los dos valen lo mismo. El inodo lleva la cuenta de cuántos nombres tiene, y los datos solo se borran cuando llega a **cero**. NTFS también los admite.
+
+      **Compruébalo en tu Linux Mint:**
+
       ```
+      $ echo "hola" > apuntes.txt
+      $ ln apuntes.txt copia.txt        # crea un enlace duro
+      $ ls -li apuntes.txt copia.txt
+      1311 -rw-rw-r-- 2 oscar oscar 5 ene 10 10:00 apuntes.txt
+      1311 -rw-rw-r-- 2 oscar oscar 5 ene 10 10:00 copia.txt
+      $ rm apuntes.txt
+      $ cat copia.txt
+      hola
+      ```
+
+      El primer número, 1311, es el inodo: es el mismo en los dos. El 2 que va tras los permisos es la cuenta de nombres. Al borrar uno, el fichero sigue ahí con el otro.
+
+      ### HFS+ y APFS: los de Apple
+
+      - **HFS+** fue el sistema de los Mac desde 1998. Guarda toda la información en un **catálogo** en forma de árbol B, parecido en espíritu a la MFT. Los ficheros `.DS_Store` que aparecen en los pendrives usados en un Mac los crea macOS para guardar ahí la configuración de cada carpeta.
+      - **APFS** es su sustituto desde 2017, pensado para SSD. Usa **copy-on-write**: al modificar un dato escribe la versión nueva en otro sitio y, solo cuando está completa, cambia el puntero. Así nunca hay un estado a medias, y sacar una instantánea es casi instantáneo.
+
+      ### Comparativa
+
+      | | FAT32 | exFAT | NTFS | ext4 | HFS+ | APFS |
+      |---|---|---|---|---|---|---|
+      | **Principal en** | USB pequeños | USB grandes | Windows | Linux | macOS antiguo | macOS actual |
+      | **Año** | 1996 | 2006 | 1993 | 2008 | 1998 | 2017 |
+      | **Estructura** | Tabla y cadena | Tabla, cadena y mapa de bits | MFT y árbol B+ | Inodos y árbol H | Árbol B | Árbol B |
+      | **Máx. fichero** | **4 GiB** | 16 EiB | 16 TiB * | 16 TiB | 8 EiB | 8 EiB |
+      | **Máx. volumen** | 2 TiB * | 128 PiB | 256 TiB * | 1 EiB | 8 EiB | 8 EiB |
+      | **Journaling** | No | No | Sí | Sí | Sí | Copy-on-write |
+      | **Permisos** | No | No | ACL | UNIX y ACL | UNIX y ACL | UNIX y ACL |
+      | **Cifrado** | No | No | Sí | Sí | Con FileVault | Sí |
+      | **Compresión** | No | No | Sí | No | Parcial | Parcial |
+      | **Cuotas** | No | No | Sí | Sí | Sí | Sí |
+
+      \* Dependen del tamaño de sector o de bloque. En NTFS, con bloques de 4 KiB el máximo de volumen y de fichero es 16 TiB, con 64 KiB son 256 TiB, y las versiones recientes (Windows 10 1709 y Server 2019) llegan a 8 PiB.
+
+      > **Los números de los apuntes no coinciden del todo**, y es normal: cada fuente mezcla límites teóricos y prácticos. No memorices exabytes. Memoriza el **4 GiB de FAT32** y quién tiene journaling y permisos, que es lo que cambia tus decisiones.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>¿Cuánto disco ocupan de verdad 1.000 ficheros de 5 KiB?</summary>
+
+      Los guardamos en un disco con bloques de **4 KiB** y en otro con bloques de **64 KiB**.
+
+      **Paso 1. Bloques por fichero.** Divido y redondeo **hacia arriba**, porque medio bloque no se puede asignar.
+
+      - Con 4 KiB: 5 ÷ 4 = 1,25 → **2 bloques**
+      - Con 64 KiB: 5 ÷ 64 = 0,08 → **1 bloque**
+
+      **Paso 2. Espacio ocupado por cada uno.**
+
+      - 2 × 4 = **8 KiB**
+      - 1 × 64 = **64 KiB**
+
+      **Paso 3. Multiplico por 1.000.**
+
+      | | Datos reales | Ocupado | Desperdicio |
+      |---|---|---|---|
+      | Bloques de 4 KiB | 5.000 KiB | 8.000 KiB | 3.000 KiB (38 %) |
+      | Bloques de 64 KiB | 5.000 KiB | 64.000 KiB | 59.000 KiB (92 %) |
+
+      **Comprobación.** El desperdicio por fichero tiene que ser menor que un bloque: 8 − 5 = 3 < 4 y 64 − 5 = 59 < 64. ✔
+
+      **Dónde verlo.** En las propiedades de una carpeta en Windows aparecen «Tamaño» y «Tamaño en disco». La diferencia es justo esto.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Sigue la cadena FAT de un fichero</summary>
+
+      La carpeta dice que `notas.txt` empieza en el clúster **3** y la tabla es:
+
+      | Casilla | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+      |---|---|---|---|---|---|---|---|
+      | Contenido | FIN | 7 | libre | FIN | libre | 8 | 5 |
+
+      **Paso 1.** Empiezo en el 3. Su casilla dice **7**.
+
+      **Paso 2.** La casilla 7 dice **8**.
+
+      **Paso 3.** La casilla 8 dice **5**.
+
+      **Paso 4.** La casilla 5 dice **FIN**. He terminado.
+
+      **Resultado:** 3 → 7 → 8 → 5, cuatro clústeres. Si cada uno es de 4 KiB, ocupa 16 KiB en disco, y su tamaño real está entre 12 KiB y 16 KiB, porque el último puede estar a medias.
+
+      **Está fragmentado:** los trozos no son consecutivos. En un disco mecánico el cabezal tiene que saltar; en un SSD casi no se nota.
+
+      **Comprobación.** El clúster 2 es de otro fichero (dice FIN y nadie de nuestra cadena lo apunta), y el 4 y el 6 están libres. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Quieres que nadie más lea tus documentos. ¿Qué buscas en el sistema de archivos?</summary>
+
+      **Paso 1. Permisos.** Impiden que *otro usuario del mismo equipo* abra tus ficheros. Los tienen NTFS, ext4, HFS+ y APFS. FAT32 y exFAT, no.
+
+      **Paso 2. ¿Bastan?** No. Los permisos los hace cumplir el sistema operativo. Si alguien se lleva el disco y lo conecta a otro equipo donde es administrador, se los salta.
+
+      **Paso 3. Cifrado.** Convierte los datos en algo ilegible sin la clave, estén donde estén. Es lo que protege frente al robo.
+
+      **Respuesta:** permisos **y** cifrado, por tanto NTFS, ext4 o APFS. En la práctica se suele cifrar la unidad entera, con BitLocker en Windows, LUKS en Linux o FileVault en Mac.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿Por qué FAT32 no admite ficheros de 4 GiB o más? → **El tamaño se guarda en 32 bits.**
+      2. ¿Dónde está el nombre de un fichero en ext4? → **En el directorio, no en el inodo.**
+      3. Un fichero tiene 3 enlaces duros y borras 2. ¿Se pierden los datos? → **No.** Queda un nombre.
+      4. ¿Qué bloque elegirías para un disco de grabaciones de vídeo? → **Grande.**
+      5. ¿Cuánto ocupa en disco un fichero de 1 byte con bloques de 4 KiB? → **4 KiB**, salvo que quepa dentro de la ficha de la MFT.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - El sistema de archivos es el catálogo del disco. Un bloque es de un solo fichero.
+      - FAT: cadena de clústeres, compatible y básica. FAT32: 4 GiB por fichero.
+      - NTFS: una ficha por fichero en la MFT, con permisos ACL.
+      - ext4: inodo con todo menos el nombre, y por eso existen los enlaces duros.
+      - APFS: el actual de Apple, con copy-on-write.
+      </div>
+
+  - slug: journaling
+    titulo: "Journaling y qué sistema elegir"
+    contenido: |
+      ### El problema: un apagón a mitad de camino
+
+      Guardar un fichero parece una sola acción, pero son varias: reservar bloques, escribir los datos, actualizar la ficha y añadir el nombre a la carpeta. ¿Y si se va la luz entre la segunda y la tercera?
+
+      El disco queda **incoherente**: bloques marcados como ocupados que no son de nadie, o una carpeta que apunta a un fichero que no existe. En FAT32 o ext2, la única solución es revisar el disco **entero** al arrancar (`chkdsk` en Windows, `fsck` en Linux), y eso en un disco grande puede llevar horas.
+
+      ### La solución: apuntarlo antes de hacerlo
+
+      El **journaling**, o registro por diario, añade una libreta (el *journal*) donde se apunta lo que se va a hacer **antes** de hacerlo:
+
+      ![Cinco pasos del journaling: bloquear, anotar en el diario, comprobar, escribir en disco y borrar la anotación](esquema:tema2/journal-pasos "Primero se promete por escrito, luego se cumple, y al final se tacha.")
+
+      1. Se **bloquean** las estructuras que van a cambiar, para que nadie más las toque.
+      2. Se **anota** el cambio en el diario.
+      3. Se **comprueba** que la anotación está completa.
+      4. Se **escribe** el cambio en su sitio definitivo.
+      5. Se **borra** la anotación: ya no hace falta.
+
+      Es lo que en bases de datos se llama una **transacción**: o se hace todo, o no se hace nada. Nunca se queda a medias.
+
+      ### Qué pasa si se va la luz
+
+      ![Tres momentos posibles del corte y qué hace el sistema al arrancar en cada uno](esquema:tema2/journal-corte "Sea cual sea el momento, al arrancar basta con leer el diario.")
+
+      - **Mientras anotaba:** la anotación está incompleta y se ignora. El disco no se había tocado. Pierdes ese último cambio, pero todo es coherente.
+      - **Mientras escribía en el disco:** la anotación está completa, así que el sistema sabe qué quedó a medias. Según el sistema de archivos, **rehace** el cambio o lo **deshace**.
+      - **Después de escribir, antes de borrar la nota:** se repite el cambio, que da el mismo resultado.
+
+      Leer el diario son **segundos**, frente a las horas de revisar el disco entero.
+
+      > **Qué no hace el journaling.** Protege la *estructura* del sistema de archivos, no tu trabajo. Si no habías guardado el documento, se pierde igual. Por defecto, ext4 y NTFS solo apuntan los **metadatos**, no el contenido. Y desde luego no es una copia de seguridad.
+
+      **El precio** es escribir un poco más en cada operación. En un disco de sistema compensa siempre. En un pendrive pequeño que vas moviendo, no tanto.
 
       ### ¿Qué sistema elijo?
-      - **USB o tarjeta**: FAT32 si es < 4 GB; exFAT si es mayor o vas a guardar
-        ficheros de más de 4 GB.
-      - **Disco externo**: uno con journaling. NTFS si lo usas en Windows y Linux;
-        ext4 si solo es Linux.
-      - **Instalar un SO**: Windows → NTFS (obligatorio); Linux → ext4.
+
+      Con tres preguntas se resuelve casi siempre:
+
+      ![Árbol: si es para instalar un SO, si se mueve entre equipos y si habrá ficheros de más de 4 GiB](esquema:tema2/elegir-fs "Primero para qué es, luego quién lo va a leer y, por último, el tamaño de los ficheros.")
+
+      **Para instalar un sistema operativo.** Es imprescindible tener journaling (el SO escribe sin parar) y permisos (para proteger los ficheros del sistema), además de admitir ficheros grandes. Son deseables el cifrado y las instantáneas. Casi no hay elección: Windows → **NTFS**, Linux → **ext4** (hay otros, como Btrfs o XFS), macOS → **APFS**.
+
+      **Para un disco externo.** Si vas a guardar datos importantes, busca journaling: NTFS si lo usas con Windows y Linux, ext4 si solo con Linux, APFS si solo con Mac. Si tiene que servir en todos, **exFAT**, sabiendo que renuncias al journaling.
+
+      **Para un pendrive o tarjeta.** exFAT es lo normal. FAT32 si lo va a leer un aparato antiguo, como una tele, un coche o una impresora, y ningún fichero llega a 4 GiB.
+
+      ### Quién lee qué
+
+      | | Windows | Linux | macOS |
+      |---|---|---|---|
+      | **FAT32 y exFAT** | Lee y escribe | Lee y escribe | Lee y escribe |
+      | **NTFS** | Lee y escribe | Lee y escribe | **Solo lee** |
+      | **ext4** | No (sí a través de WSL) | Lee y escribe | No |
+      | **HFS+** | No | Lee, con limitaciones al escribir | Lee y escribe |
+      | **APFS** | No | No de serie | Lee y escribe |
+
+      Se refiere a lo que hace cada sistema **sin instalar nada**. Con programas de terceros se amplía.
+
+      > **Extrae siempre con seguridad.** El sistema guarda en RAM parte de lo que «ya ha escrito» para ir más rápido. Si arrancas el pendrive de golpe, eso se pierde. Expulsar o desmontar obliga a escribirlo todo. En FAT32 y exFAT, sin diario, es aún más importante.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Elige el sistema de archivos en cinco casos</summary>
+
+      Aplico siempre el mismo orden: **para qué es**, **quién lo lee** y **qué tamaño** tienen los ficheros.
+
+      | Caso | Razonamiento | Elección |
+      |---|---|---|
+      | Pendrive para llevar una película de 7 GiB del PC al Mac de un amigo | Se mueve y pasa de 4 GiB | **exFAT** |
+      | Pendrive con música para un coche de 2012 | Aparato antiguo, ficheros pequeños | **FAT32** |
+      | Segundo disco interno con tus proyectos, PC con Windows y Linux | Datos importantes, lo leen los dos | **NTFS** |
+      | Partición raíz de un servidor Ubuntu | Instala un SO Linux | **ext4** |
+      | Disco de copias de un MacBook actual | Solo Mac | **APFS** |
+
+      **Comprobación.** Repaso cada elección buscando el fallo: ¿alguno de los equipos no puede leerlo?, ¿hay algún fichero que no quepa? En los cinco casos, no. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>El pendrive de Linux Mint, ¿por qué va en FAT32?</summary>
+
+      **Paso 1.** ¿Quién lo tiene que leer? No el sistema operativo, que aún no ha arrancado, sino el **firmware UEFI** de la placa.
+
+      **Paso 2.** ¿Qué entiende la UEFI? La especificación le obliga a leer **FAT**. NTFS y ext4, no.
+
+      **Paso 3.** ¿Cabe todo? Los ficheros de la imagen de Mint no llegan a 4 GiB, así que el límite no molesta.
+
+      **Conclusión:** para *arrancar*, FAT32 es lo adecuado. Si además quieres que lo que hagas en modo *live* se conserve (persistencia), se añade una segunda partición **ext4**.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿Qué se escribe primero, el dato o la anotación? → **La anotación.**
+      2. ¿Qué sistemas de la tabla no tienen diario? → **FAT32 y exFAT.** APFS tampoco usa diario clásico, pero consigue lo mismo con copy-on-write.
+      3. ¿Journaling evita que pierdas un documento sin guardar? → **No.**
+      4. Un Mac abre tu disco NTFS pero no te deja copiar nada dentro. ¿Está roto? → **No.** macOS lee NTFS pero no escribe.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Journaling: anotar, comprobar, escribir y borrar la nota. O todo o nada.
+      - Tras un corte se lee el diario en segundos, en vez de revisar el disco entero.
+      - SO: NTFS, ext4 o APFS. Para mover ficheros: exFAT. Para aparatos antiguos: FAT32.
+      - Expulsa siempre antes de desenchufar.
+      </div>
+
+  - slug: particiones
+    titulo: "Particiones: preparar un disco"
+    contenido: |
+      Compras un disco nuevo, lo conectas y no aparece en el explorador de archivos. No está roto: está **en blanco**. Antes de usarlo hay que hacer tres cosas, siempre en el mismo orden.
+
+      ![Tres operaciones: elegir tabla MBR o GPT, crear particiones, formatear, y por último montar](esquema:tema2/preparar-disco "Es como construir un piso: el plano, los tabiques y los armarios. Al final, la puerta para entrar.")
+
+      1. **Inicializar:** elegir el esquema de particionado, **MBR** o **GPT**. Es la tabla donde se apunta cómo está dividido el disco.
+      2. **Particionar:** dividir el disco en una o más zonas.
+      3. **Formatear:** poner un sistema de archivos en cada partición.
+
+      Y para poder entrar, **montar**: en Windows se asigna una letra (`D:`) y en Linux un directorio (`/mnt/datos`).
+
+      ### Qué es una partición
+
+      Una **partición** es una división *lógica* de un disco. Físicamente sigue siendo un solo aparato, pero el sistema operativo ve varias unidades independientes, cada una con su propio sistema de archivos.
+
+      | Ventajas | Desventajas |
+      |---|---|
+      | Separar el sistema de tus datos: reinstalas sin tocar los documentos | Puedes quedarte sin sitio en una teniendo de sobra en otra |
+      | Instalar varios sistemas operativos | Cambiar tamaños después es lento y tiene riesgo |
+      | Un sistema de archivos distinto en cada una | Más complejo para quien empieza |
+      | Si se llena una, por ejemplo la de registros, no bloquea el resto | **No protege si falla el disco**: caen todas |
+
+      ### MBR: el esquema clásico
+
+      El **MBR** (*Master Boot Record*) es el **sector 0**, el primero del disco. En solo **512 bytes** tiene que caber todo:
+
+      ![Reparto de los 512 bytes del MBR: código de arranque, firma de disco, tabla de particiones y firma final](esquema:tema2/mbr "La tabla son 64 bytes: 4 entradas de 16. Ahí está el origen del límite de 4 particiones.")
+
+      | Parte | Bytes | Para qué |
+      |---|---|---|
+      | Código de arranque | 440 | El pequeño programa que inicia el arranque |
+      | Firma del disco | 4 | Identificador del disco |
+      | Relleno | 2 | Normalmente a cero |
+      | **Tabla de particiones** | **64** | 4 entradas de 16 bytes |
+      | Firma de arranque | 2 | `0xAA55`: avisa de que hay código de arranque |
+      | **Total** | **512** | |
+
+      Los límites de MBR salen de ese tamaño, no son un capricho:
+
+      - **4 particiones**, porque en 64 bytes caben 4 entradas de 16.
+      - **2 TiB**, porque cada entrada cuenta los sectores con 32 bits: 2³² sectores × 512 bytes = 2 TiB.
+      - **Sin copia:** si se estropea ese sector, se pierde la tabla.
+
+      **Cómo tener más de 4.** Una de las cuatro puede ser **extendida**: una caja que no guarda datos, sino otras particiones, llamadas **lógicas**.
+
+      ![Disco MBR con tres particiones primarias y una extendida que contiene varias lógicas](esquema:tema2/extendida "Tres primarias y una extendida con lógicas dentro. La extendida solo es el contenedor.")
+
+      - **Primaria:** se puede marcar como *activa*, y es desde donde arranca un sistema con BIOS.
+      - **Extendida:** como máximo una. No se formatea.
+      - **Lógica:** va dentro de la extendida. Sirve para datos y Linux también arranca desde ella.
+
+      En Linux se distinguen por el número: `sda1` a `sda4` son primarias o extendida, y las lógicas empiezan **siempre en `sda5`**, aunque no existan las anteriores.
+
+      ### GPT: el esquema actual
+
+      **GPT** (*GUID Partition Table*) forma parte del estándar UEFI y elimina esos límites:
+
+      ![Estructura de un disco GPT: MBR protector, cabecera, tabla, particiones y copia de tabla y cabecera al final](esquema:tema2/gpt "La tabla está dos veces, una al principio y otra al final. Si una se daña, se recupera de la otra.")
+
+      - **MBR protector** (sector 0). Un MBR falso que dice «este disco tiene una única partición que lo ocupa todo». Evita que un programa antiguo, que no entiende GPT, crea que está vacío y lo borre.
+      - **Cabecera** (sector 1). Guarda el identificador del disco, dónde está la tabla y una suma de comprobación **CRC**, que detecta si algo se ha corrompido.
+      - **Tabla de particiones.** Hasta **128** en la práctica. Todas son iguales: ya no hay primarias, extendidas ni lógicas.
+      - **Copia de seguridad** de tabla y cabecera al final del disco.
+
+      Cada partición se identifica con un **GUID**, un número de 128 bits (16 bytes) prácticamente irrepetible.
+
+      > **Corrección a los apuntes.** Dicen que el GUID del disco ocupa 32 bytes. Son **16 bytes**, que se escriben con **32 cifras hexadecimales**. De ahí la confusión.
+
+      ### MBR frente a GPT
+
+      | | MBR | GPT |
+      |---|---|---|
+      | **Particiones** | 4 primarias, o 3 y una extendida | 128 |
+      | **Tamaño máximo** | 2 TiB | Prácticamente sin límite |
+      | **Copia de la tabla** | No | Sí, al final del disco |
+      | **Comprobación de errores** | No | CRC |
+      | **Firmware** | BIOS (y UEFI en modo compatible) | UEFI |
+      | **Cuándo usarlo** | Equipos o sistemas antiguos | **Todo lo demás** |
+
+      > **¿Una BIOS puede usar GPT?** La tabla de clase dice que no. Es cierto para *arrancar Windows*. Para guardar datos no hay problema, y Linux puede arrancar con GRUB en BIOS y GPT si añades una partición pequeña especial (*BIOS boot*).
+
+      ### Ejercicio resuelto: un disco para tres sistemas operativos
+
+      Tenemos un disco virtual vacío de **14 GiB** y queremos siete particiones de unos 2 GiB: dos para Windows, una para intercambiar datos, dos para Linux y dos para un macOS antiguo.
+
+      ![Disco de 14 GiB con siete particiones: dos NTFS, una exFAT, dos ext4 y dos HFS+](esquema:tema2/disco-siete "El resultado final. A la derecha siempre queda un resto sin asignar.")
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Paso 1 y 2. ¿Se ve el disco? ¿Qué tabla elijo?</summary>
+
+      **Paso 1.** En Linux abro el explorador y el disco no sale, porque no hay ningún sistema de archivos que mostrar. Pero el *dispositivo* sí existe:
+
+      ```
+      $ lsblk
+      NAME   SIZE TYPE MOUNTPOINTS
+      sda     60G disk
+      ├─sda1 512M part /boot/efi
+      └─sda2  59G part /
+      sdb     14G disk
+      ```
+
+      `sdb` no tiene particiones colgando: está limpio.
+
+      **Paso 2.** Quiero **siete** particiones. Comparo:
+
+      - Con **GPT**: 7 particiones normales. Fácil.
+      - Con **MBR**: solo caben 4, así que necesito 3 primarias + 1 extendida con 4 lógicas dentro. También sale: 3 + 4 = 7.
+
+      El disco es de 14 GiB, así que el límite de 2 TiB no decide. Elijo **GPT** si el equipo es moderno. Si el enunciado pide **la más compatible con equipos antiguos**, esa es **MBR**.
+
+      **Ojo:** en la práctica entregada se decía que la más compatible es GPT. GPT es la más *moderna y flexible*. La que entienden incluso los equipos viejos es MBR.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Paso 3. ¿Qué sistema de archivos pongo en cada una?</summary>
+
+      | Partición | Uso | Sistema | Por qué |
+      |---|---|---|---|
+      | A y B | Windows | **NTFS** | Es el nativo y el que exige para instalarse |
+      | C | Intercambio | **exFAT** | Lo leen y escriben los tres, sin el límite de 4 GiB |
+      | D y E | Linux | **ext4** | El habitual, con permisos y journaling |
+      | F y G | macOS antiguo | **HFS+** | El de los Mac anteriores a 2017. En uno actual sería APFS |
+
+      En **GParted**: menú *Dispositivo → Crear tabla de particiones*, elijo `gpt`, y después *Partición → Nueva* siete veces. GParted trabaja con una **lista de operaciones pendientes**: no toca el disco hasta que pulsas *Aplicar*.
+
+      Con comandos, para las tres primeras:
+
+      ```
+      sudo parted /dev/sdb mklabel gpt
+      sudo parted /dev/sdb mkpart winA ntfs 1MiB 2GiB
+      sudo parted /dev/sdb mkpart winB ntfs 2GiB 4GiB
+      sudo parted /dev/sdb mkpart datos 4GiB 6GiB
+      sudo mkfs.ntfs -f -L WIN_A /dev/sdb1
+      sudo mkfs.ntfs -f -L WIN_B /dev/sdb2
+      sudo mkfs.exfat -L DATOS /dev/sdb3
+      ```
+
+      **Comprueba dos veces la letra del disco.** `mkfs` sobre el disco equivocado lo borra sin preguntar.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Paso 4. ¿Ya se pueden usar? ¿Quién ve cada una?</summary>
+
+      Todavía falta **montarlas**. En Linux: `sudo mkdir -p /mnt/datos` y `sudo mount /dev/sdb3 /mnt/datos`. Windows asigna una letra a las que reconoce.
+
+      ¿Quién ve qué, sin instalar nada?
+
+      | | A y B (NTFS) | C (exFAT) | D y E (ext4) | F y G (HFS+) |
+      |---|---|---|---|---|
+      | **Windows** | Sí | Sí | No | No |
+      | **Linux** | Sí | Sí | Sí | Sí, con límites al escribir |
+      | **macOS** | Solo lectura | Sí | No | Sí |
+
+      **Comprobación.** La única columna con «Sí» en los tres es la C, justo la que creamos para intercambiar. ✔
+
+      **¿Por qué dos particiones por sistema?** Una para el sistema y otra para tus datos. Si hay que reinstalar, se formatea la primera y no pierdes nada. En Linux es la separación típica entre `/` y `/home`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Paso 5. Elimina la C y reparte su espacio entre B y D</summary>
+
+      La C ocupa 2 GiB, así que B y D pasan de 2 a **3 GiB** cada una.
+
+      **Paso 5a.** Desmonto y borro la C. Queda un hueco de 2 GiB **entre** B y D.
+
+      **Paso 5b. Amplío B.** Su hueco está a la *derecha*. Es la operación fácil: B empieza en el mismo sitio y solo se mueve el final. Rápido.
+
+      **Paso 5c. Amplío D.** Su hueco está a la *izquierda*. Hay que mover el **principio** de la partición, y eso obliga a **copiar todos sus datos** a la nueva posición. Lento y delicado: si se va la luz a mitad, se pueden perder.
+
+      **Paso 5d.** Reviso la lista de operaciones y pulso *Aplicar*.
+
+      **Comprobación.** Antes: 2 + 2 + 2 = 6 GiB. Después: 3 + 3 = 6 GiB. ✔
+
+      **Regla:** solo se puede crecer hacia espacio libre **contiguo**. Y antes de redimensionar, copia de seguridad.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Por qué al final sobra espacio sin asignar?</summary>
+
+      Pides 7 particiones de 2 GiB en un disco de 14 GiB y la última no llega a 2 GiB, o queda 1 MiB suelto. Hay tres motivos:
+
+      1. **La propia tabla ocupa.** GPT necesita sectores al principio y al final del disco.
+      2. **Alineación.** Las particiones empiezan en múltiplos de 1 MiB para encajar con los bloques internos de los SSD. El primer MiB queda reservado.
+      3. **Redondeo.** Los tamaños se ajustan a esos múltiplos.
+
+      No es un error, ni merece la pena intentar recuperarlo.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. Tienes un disco de 6 TiB. ¿MBR o GPT? → **GPT.** Con MBR solo aprovecharías 2 TiB.
+      2. En MBR con 3 primarias, ¿puedes crear 5 particiones más? → **Sí:** una extendida con 5 lógicas.
+      3. ¿Qué nombre tendrá la primera lógica en `sdb`? → **`sdb5`.**
+      4. ¿Para qué sirve el MBR protector? → **Para que las herramientas antiguas no crean que el disco está vacío.**
+      5. ¿Particionar protege de un fallo del disco? → **No.** Es el mismo aparato.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Disco nuevo: tabla, particiones, formato y montaje.
+      - MBR: 512 bytes, 4 particiones, 2 TiB, sin copia. Con extendida y lógicas se pasa de 4.
+      - GPT: 128 particiones, copia al final, CRC y MBR protector.
+      - Una partición crece solo hacia espacio contiguo, y es más fácil por la derecha.
+      </div>
 
   - slug: volumenes
-    titulo: Volúmenes y discos dinámicos
+    titulo: "Volúmenes y discos dinámicos"
     contenido: |
-      Un **volumen** es una zona de almacenamiento formateada con un sistema de
-      archivos, creada a partir de uno o varios discos. En Windows, con **discos
-      dinámicos**, existen estos tipos:
+      Una partición vive en un solo disco. ¿Y si necesitas una unidad más grande que cualquiera de tus discos, o una que sobreviva si uno se rompe? Para eso existe un concepto más flexible: el volumen.
 
-      | Volumen | Discos | Tolerante a fallos | Equivale a |
+      Un **volumen** es una unidad de almacenamiento con su sistema de archivos y su letra, que puede ocupar espacio de **uno o varios discos**. Para ti es una sola unidad. Debajo puede haber cinco discos.
+
+      > **Partición y volumen no son lo mismo.** La partición describe *cómo está cortado un disco*. El volumen describe *lo que ve el usuario*. En el caso más simple coinciden: una partición formateada es un volumen.
+
+      ### Discos básicos y dinámicos en Windows
+
+      - **Básico.** El de siempre, con particiones. Es el valor por defecto.
+      - **Dinámico.** Windows guarda en el disco una pequeña base de datos que describe los volúmenes, y así estos pueden repartirse entre varios discos.
+
+      Al crear un volumen de varios discos, Windows avisa de que los convertirá en dinámicos. Ten en cuenta dos cosas: volver a básico obliga a **borrar los volúmenes**, y otros sistemas operativos pueden no entenderlos.
+
+      > **Estado actual.** Microsoft tiene los discos dinámicos marcados como **obsoletos** (salvo para reflejar el disco de arranque) y recomienda **Espacios de almacenamiento** (*Storage Spaces*). En Linux el papel equivalente lo hacen **LVM** y `mdadm`. Los conceptos son los mismos, y son los que entran en clase.
+
+      ### Los cinco tipos de volumen
+
+      ![Reparto de los datos en volumen simple, distribuido, seccionado, reflejado y RAID-5](esquema:tema2/tipos-volumen "Los números son trozos de un mismo fichero. Fíjate en qué disco cae cada uno.")
+
+      **Simple.** Usa espacio de un solo disco. Se puede extender dentro de él, y si lo extiendes a otro, pasa a ser distribuido.
+
+      **Distribuido** (*spanned*). Suma el espacio de 2 a 32 discos y los llena **uno detrás de otro**, como quien llena un vaso y sigue con el siguiente. Los discos pueden ser de tamaños distintos y se aprovecha todo. No va más rápido, y si falla un disco se pierde el volumen.
+
+      **Seccionado** (*striped*, RAID 0). Reparte los datos en trozos **alternos** entre los discos, como quien reparte cartas. Trabajan todos a la vez, así que es el más rápido. Tampoco aguanta fallos y no se puede extender.
+
+      **Reflejado** (*mirror*, RAID 1). Escribe **lo mismo en dos discos**. Si uno muere, sigues trabajando con el otro. A cambio, dos discos te dan la capacidad de uno.
+
+      **RAID-5.** Reparte los datos entre tres o más discos y añade **paridad**, un valor calculado que permite reconstruir lo que había en el disco que falle. Windows lo reserva para las versiones de **servidor**.
+
+      | Volumen | Discos | Capacidad útil | ¿Aguanta un fallo? | Velocidad | Equivale a |
+      |---|---|---|---|---|---|
+      | **Simple** | 1 | Toda | No | Normal | Sin RAID |
+      | **Distribuido** | 2 a 32 | La suma de todos | No | Normal | JBOD |
+      | **Seccionado** | 2 a 32 | N × el menor | No | La mayor | RAID 0 |
+      | **Reflejado** | 2 | La del menor | **Sí** | Lee más rápido | RAID 1 |
+      | **RAID-5** | 3 a 32 | (N − 1) × el menor | **Sí** | Lee rápido, escribe lento | RAID 5 |
+
+      > **Distribuido o seccionado, no los confundas.** Los dos suman discos y ninguno protege. En el *distribuido* un fichero suele estar entero en un disco. En el *seccionado* está troceado entre todos: de ahí la velocidad.
+
+      ### Ejercicio resuelto: tres discos nuevos en Windows
+
+      Añadimos tres discos virtuales a la máquina de clase: **disco 1 de 6 GiB, disco 2 de 6,5 GiB y disco 3 de 7 GiB**.
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Paso 1. Los discos no aparecen en «Este equipo». ¿Por qué?</summary>
+
+      El explorador muestra **volúmenes**, no discos. Estos tres no tienen tabla, ni particiones, ni formato.
+
+      **Qué hago.** Abro **Administración de discos** (`diskmgmt.msc`). Al entrar detecta los discos nuevos y pregunta el estilo de particiones: MBR o GPT.
+
+      **Qué elijo.** Con 6 o 7 GiB sirven los dos. Si fueran de 6 o 7 **TiB**, tendría que ser **GPT**, porque MBR solo direcciona 2 TiB.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Paso 2. Disco 1 como volumen simple</summary>
+
+      1. Botón derecho sobre el espacio sin asignar → **Nuevo volumen simple**.
+      2. **Tamaño:** el máximo.
+      3. **Letra:** la que propone, por ejemplo `E:`.
+      4. **Sistema de archivos:** NTFS, porque solo lo usará Windows y aprovecho permisos y journaling.
+      5. **Tamaño de unidad de asignación:** el predeterminado, 4 KiB. Es el bloque de la sección de sistemas de archivos.
+      6. **Formato rápido** y finalizar.
+
+      **Comprobación.** Ya aparece en «Este equipo». Creo una carpeta y copio un fichero para asegurarme.
+
+      Lo mismo con comandos, en una consola de administrador:
+
+      ```
+      diskpart
+      list disk
+      select disk 1
+      create partition primary
+      format fs=ntfs label=DATOS1 quick
+      assign letter=E
+      ```
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Paso 3. Discos 2 y 3 juntos: ¿cuánto espacio obtengo?</summary>
+
+      Los discos son de 6,5 y 7 GiB. Comparo las tres posibilidades:
+
+      | Volumen | Cálculo | Capacidad | Sin usar |
       |---|---|---|---|
-      | Simple | 1 | No | — |
-      | Distribuido | 2–32 (se van llenando uno tras otro) | No | JBOD |
-      | Seccionado | 2+ (datos intercalados) | No | RAID 0 |
-      | Reflejado | 2 (copia exacta) | Sí | RAID 1 |
-      | RAID-5 | 3+ (datos + paridad) | Sí | RAID 5 |
+      | **Distribuido** | 6,5 + 7 | **13,5 GiB** | 0 |
+      | **Seccionado** | 2 × 6,5 | **13 GiB** | 0,5 GiB del disco 3 |
+      | **Reflejado** | el menor | **6,5 GiB** | 0,5 GiB del disco 3 |
 
-      Para crear volúmenes que no sean simples el disco debe convertirse a
-      **dinámico** (`convert dynamic` en diskpart).
+      **¿Por qué manda el menor?** En el seccionado se escribe un trozo en cada disco por turnos. Cuando el pequeño se llena, ya no hay pareja con la que alternar. En el reflejado, la copia no puede ser mayor que el disco donde se guarda.
+
+      **Comprobación con la práctica.** Con el seccionado, Windows mostraba una unidad de 12,9 GB: son los 13 GiB menos lo que ocupan las tablas y la gestión de los discos dinámicos. ✔
+
+      El medio gigabyte que sobra en el disco 3 queda «sin asignar» y se puede usar para otro volumen simple.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Paso 4. ¿Qué se pierde si se rompe cada disco?</summary>
+
+      | Se rompe | Con 2 y 3 en **seccionado** | Con 2 y 3 en **reflejado** |
+      |---|---|---|
+      | **Disco 1** | Se pierde `E:` | Se pierde `E:` |
+      | **Disco 2** | Se pierde el volumen **entero** | Nada: sigue el disco 3 |
+      | **Disco 3** | Se pierde el volumen **entero** | Nada: sigue el disco 2 |
+
+      **Razonamiento.** El disco 1 es simple, así que no hay copia en ningún caso. En el seccionado, medio fichero no sirve de nada, y por eso basta que falle uno para perderlo todo.
+
+      **¿Se pueden abrir el 2 y el 3 por separado?** No. Para Windows son una sola unidad con una sola letra.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Convertir a dinámico y crear un volumen con <code>diskpart</code></summary>
+
+      Quieres que los discos 2 y 3 formen un reflejado:
+
+      ```
+      list disk
+      select disk 2
+      convert dynamic
+      select disk 3
+      convert dynamic
+      create volume mirror disk=2,3
+      format fs=ntfs label=SEGURO quick
+      assign letter=K
+      ```
+
+      **Los parámetros que preguntan en clase:** `size` es el tamaño, siempre en **MB** (de 1024 KB, es decir, MiB). Para 3 GiB se pone `size=3072`. Si no lo pones, usa todo el espacio posible. `disk` es el **número** del disco que sale en `list disk`.
+
+      **Error típico:** «El disco no es dinámico». Falta el `convert dynamic`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Montar un volumen en una carpeta en vez de en una letra</summary>
+
+      En Windows no es obligatorio usar una letra. Al crear el volumen puedes elegir **«Montar en la siguiente carpeta NTFS vacía»**, por ejemplo `C:\diskito`. Todo lo que guardes ahí va en realidad al otro disco.
+
+      **Condiciones:** la carpeta tiene que estar **vacía** y en un volumen **NTFS**, porque FAT no tiene la función que hace falta (los puntos de reanálisis).
+
+      Es la misma idea que el `mount` de Linux, donde todo se monta siempre en un directorio.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. Discos de 1, 2 y 4 TB en un volumen distribuido. ¿Capacidad? → **7 TB.**
+      2. ¿Y los mismos en seccionado? → **3 TB** (3 × 1).
+      3. ¿Qué volúmenes toleran fallos? → **Reflejado y RAID-5.**
+      4. Un volumen simple se extiende a otro disco. ¿Qué es ahora? → **Distribuido.**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Un volumen es lo que ve el usuario, y puede ocupar varios discos.
+      - Distribuido: uno tras otro. Seccionado: alternando. Reflejado: copia. RAID-5: datos y paridad.
+      - Con discos distintos manda el **menor**, salvo en el distribuido.
+      - Los discos dinámicos están obsoletos en Windows, pero los conceptos siguen vigentes.
+      </div>
 
   - slug: raid
-    titulo: RAID
+    titulo: "RAID"
     contenido: |
-      **RAID** combina varios discos para ganar velocidad, tolerancia a fallos o
-      ambas cosas. ⚠️ **RAID no es una copia de seguridad**: si borras un fichero,
-      se borra en todos los discos.
+      **RAID** (*Redundant Array of Independent Disks*) junta varios discos para que se comporten como uno solo y conseguir **velocidad**, **tolerancia a fallos** o las dos cosas.
 
-      | RAID | Mín. discos | Lectura | Escritura | Capacidad útil | Fallos que aguanta |
+      La idea surge de un problema real. Un disco acaba fallando, y en un servidor con 20 discos no es cuestión de *si* fallará alguno, sino de *cuándo*. RAID permite que ese día el servicio siga funcionando.
+
+      Todos los niveles combinan tres trucos:
+
+      - **Dividir (*striping*):** repartir los datos entre los discos. Da velocidad.
+      - **Copiar (*mirroring*):** guardar lo mismo en dos sitios. Da seguridad y cuesta mucho espacio.
+      - **Paridad:** guardar un dato calculado que permite reconstruir los demás. Da seguridad gastando menos.
+
+      > **RAID no es una copia de seguridad.** Protege de que se rompa un disco, y de nada más. Si borras un fichero o te entra un ransomware, el cambio llega a todos los discos al instante. Hace falta una copia aparte.
+
+      ### Hardware o software
+
+      - **Por hardware:** una tarjeta controladora hace el trabajo y el sistema operativo ve un único disco. Es más rápido y más caro, y si se rompe la tarjeta necesitas otra compatible.
+      - **Por software:** lo gestiona el sistema operativo (`mdadm` en Linux, los volúmenes en Windows). Es gratis y usa un poco de CPU.
+
+      Muchos equipos permiten el cambio **en caliente** (*hot swap*), sin apagar, y tener un disco **de reserva** (*hot spare*), conectado y vacío, que entra solo cuando falla otro.
+
+      ### RAID 0 y RAID 1: los dos extremos
+
+      ![RAID 0 reparte los bloques entre dos discos y RAID 1 guarda los mismos bloques en ambos](esquema:tema2/raid-0-1 "Mismo fichero, A B C D. A la izquierda, repartido. A la derecha, copiado.")
+
+      **RAID 0, dividir.** El fichero se trocea y cada disco guarda una parte. Con dos discos se lee y escribe el doble de rápido, y se usa el 100 % de la capacidad. Pero **si falla uno, se pierde todo**, así que es *más* frágil que un disco solo. El cero es buena pista: cero protección. Para trabajos temporales, como edición de vídeo o cachés, con los originales en otro sitio.
+
+      **RAID 1, copiar.** Todos los discos guardan lo mismo. Mientras quede uno vivo, tienes los datos. La lectura mejora, porque se puede leer de varios a la vez. La escritura no, porque hay que escribir en todos. Es ideal para el disco del sistema de un servidor o datos críticos de poco volumen.
+
+      ### La paridad: reconstruir lo que falta
+
+      Es la idea más bonita del tema, y la clave de RAID 5. ¿Cómo se puede recuperar un disco entero sin tener su copia?
+
+      **Con números primero.** Tengo dos cajas con 5 y 3, y en una tercera apunto la suma, 8. Si se pierde la primera, la calculo: 8 − 3 = 5. Con *un* dato extra protejo *cualquiera* de las tres cajas.
+
+      Los ordenadores usan **XOR** en vez de la suma (la viste en el tema 1): da 1 si los bits son distintos y 0 si son iguales. Tiene dos ventajas: no hay acarreos, y **la misma operación sirve para calcular y para recuperar**.
+
+      ![Paridad con XOR: D1 1011 y D2 0110 dan P 1101, y si falla D2 se recupera con D1 XOR P](esquema:tema2/paridad-xor "Arriba, el cálculo. Abajo, el disco 2 ha muerto y se reconstruye con los otros dos.")
+
+      Funciona con cualquier número de discos: el bit de paridad es 1 si hay una cantidad **impar** de unos.
+
+      ### RAID 5 y RAID 6: dividir con paridad
+
+      ![RAID 5 con un bloque de paridad por fila y RAID 6 con dos, repartidos entre los discos](esquema:tema2/raid-5-6 "En cada fila la paridad cae en un disco distinto. Por eso se llama paridad distribuida.")
+
+      **RAID 5.** Mínimo **3 discos**. En cada fila, uno guarda la paridad de los demás. Se pierde la capacidad de **un solo disco**, da igual cuántos haya. Aguanta **1 fallo**.
+
+      ¿Por qué se reparte la paridad? Si estuviera siempre en el mismo disco (eso es RAID 4), ese disco trabajaría en todas las escrituras y sería un cuello de botella.
+
+      Su punto débil es la **escritura**. Para cambiar un bloque pequeño hay que leer el dato antiguo y la paridad antigua, calcular y escribir los dos nuevos: cuatro operaciones en vez de una.
+
+      **RAID 6.** Mínimo **4 discos**. Lleva **dos** paridades diferentes y aguanta **2 fallos cualesquiera**. Se pierde la capacidad de dos discos y escribe aún más lento.
+
+      ¿Cuándo hace falta? Con discos muy grandes. Reconstruir uno de 20 TB lleva **más de un día** con todos los demás trabajando a tope, y si otro falla en ese rato, RAID 5 lo pierde todo.
+
+      **RAID 5E y 6E.** Integran el disco de reserva en el conjunto: en lugar de tenerlo parado, su espacio vacío se reparte entre todos. Así todos trabajan y se gana algo de velocidad. Necesitan un disco más que el original (4 y 5).
+
+      ### RAID 10: espejos en paralelo
+
+      ![RAID 10 con cuatro discos: dos parejas en espejo, y los datos divididos entre las parejas](esquema:tema2/raid-10 "Se lee de abajo arriba: primero parejas en espejo (1), luego se reparte entre ellas (0).")
+
+      Mínimo **4 discos**. Es rápido, porque divide y no calcula paridad, y es seguro, porque cada dato está dos veces. Cuesta la **mitad de la capacidad**. Es el preferido para bases de datos.
+
+      **¿Cuántos fallos aguanta?** Uno seguro. Dos, solo si son de **parejas distintas**. Si caen los dos de la misma pareja, se pierde todo.
+
+      > **No es lo mismo 1+0 que 0+1.** En RAID 0+1 se divide primero y luego se copia el conjunto. Con 4 discos, cuando falla uno cae toda su mitad, y cualquier fallo en la otra mitad es fatal. Por eso se usa 1+0.
+
+      ### Tabla resumen
+
+      *N* es el número de discos y *T* el tamaño del **menor**.
+
+      | RAID | Mín. | Capacidad útil | Fallos que aguanta | Lectura | Escritura | Úsalo para |
+      |---|---|---|---|---|---|---|
+      | **0** | 2 | N · T | **0** | N× | N× | Datos temporales |
+      | **1** | 2 | T | N − 1 | N× | 1× | Disco del sistema |
+      | **5** | 3 | (N − 1) · T | 1 | (N − 1)× | < 1× | NAS y archivos |
+      | **6** | 4 | (N − 2) · T | 2 | (N − 2)× | < 1× | Discos muy grandes |
+      | **10** | 4 | (N ÷ 2) · T | 1 seguro, más si caen en parejas distintas | N× | (N ÷ 2)× | Bases de datos |
+
+      Las velocidades son máximos teóricos respecto a un solo disco. El «< 1×» se refiere a escrituras pequeñas y dispersas.
+
+      ### Cómo hacer una copia de seguridad de verdad
+
+      ![Regla 3-2-1: tres copias, en dos soportes distintos, una fuera](esquema:tema2/regla-321 "El original cuenta como una de las tres copias.")
+
+      RAID mantiene el **servicio**. La copia de seguridad te permite **volver atrás**. La regla **3-2-1** es la más usada: 3 copias de los datos, en 2 tipos de soporte, 1 fuera del edificio.
+
+      ### Ejercicios resueltos paso a paso
+
+      **El método para cualquier ejercicio de capacidad**
+
+      1. Busco el disco **más pequeño**: es *T*.
+      2. Cuento los discos: *N*.
+      3. Aplico la fórmula del nivel para la capacidad **útil**.
+      4. **Redundancia** = N · T − útil.
+      5. **Desaprovechado** = suma de todos los discos − N · T.
+      6. Compruebo que las tres partes suman el total.
+
+      ![Cuatro discos de 10, 10, 8 y 14 TiB: solo se usan 8 de cada uno y sobran 2, 2, 0 y 6](esquema:tema2/raid-desiguales "La línea marca el tamaño del menor. Lo que queda por encima no se usa.")
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Cuatro discos de 10, 10, 8 y 14 TiB: capacidad en cada RAID</summary>
+
+      **Paso 1.** El menor es de 8 TiB → **T = 8**.
+
+      **Paso 2.** Son cuatro → **N = 4**. Se usan 4 × 8 = **32 TiB**.
+
+      **Paso 3.** La suma real es 10 + 10 + 8 + 14 = **42 TiB**. Se desaprovechan 42 − 32 = **10 TiB**, en todos los niveles.
+
+      **Paso 4.** Aplico las fórmulas:
+
+      | | RAID 0 | RAID 1 | RAID 5 | RAID 6 | RAID 10 |
       |---|---|---|---|---|---|
-      | **0** (striping) | 2 | N× | N× | 100 % | 0 |
-      | **1** (espejo) | 2 | N× | 1× | 100/N % | N−1 |
-      | **5** (paridad distribuida) | 3 | (N−1)× | < 1× | (N−1)/N | 1 |
-      | **6** (doble paridad) | 4 | (N−2)× | < 1× | (N−2)/N | 2 |
-      | **10** (1+0) | 4 | 4× | 2× | 50 % | 1 (o 2 si son de espejos distintos) |
+      | **Cálculo de la útil** | 4 × 8 | 8 | 3 × 8 | 2 × 8 | 2 × 8 |
+      | **Útil (TiB)** | **32** | **8** | **24** | **16** | **16** |
+      | **Redundancia (TiB)** | 0 | 24 | 8 | 16 | 16 |
+      | **Desaprovechado (TiB)** | 10 | 10 | 10 | 10 | 10 |
+      | **Escritura** | 4× | 1× | — | — | 2× |
+      | **Lectura** | 4× | 4× | — | — | 4× |
+      | **Fallos que aguanta** | 0 | 3 | 1 | 2 | 1 (2 con suerte) |
+      | **Discos mínimos** | 2 | 2 | 3 | 4 | 4 |
 
-      **Truco para calcular la capacidad**: con discos iguales de tamaño *T*,
-      RAID 5 da `(N−1)·T` y RAID 6 da `(N−2)·T`. Ejemplo: 4 discos de 2 TB en
-      RAID 5 → 6 TB útiles.
+      **Comprobación.** Cada columna suma 42: 32+0+10, 8+24+10, 24+8+10, 16+16+10, 16+16+10. ✔
 
-      ```mermaid
-      flowchart TB
-        subgraph RAID1[RAID 1 · espejo]
-          D1[Disco 1: A B C] --- D2[Disco 2: A B C]
-        end
-        subgraph RAID0[RAID 0 · striping]
-          E1[Disco 1: A C E] --- E2[Disco 2: B D F]
-        end
-      ```
+      **Ojo con el RAID 0.** En la práctica entregada aparecían 42 TiB útiles y nada desaprovechado. Eso sería un volumen *distribuido*. Lo confirma el ejercicio de los discos de 6,5 y 7 GiB, donde el seccionado daba el doble del menor. (El RAID 0 por software de Linux sí puede aprovechar el sobrante, pero no es lo que se pide.)
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Hemos elegido bien esos discos? ¿Qué quinto disco añadirías?</summary>
+
+      **Paso 1.** No. Se tiran 10 de 42 TiB, casi un 24 %. Lo ideal es que sean **iguales**.
+
+      **Paso 2. ¿Y el quinto?** Mientras siga el de 8 TiB, cualquier disco mayor solo aportará 8.
+
+      - Hoy, lo justo es uno de **8 TiB**. RAID 5 pasaría a 4 × 8 = 32 TiB útiles.
+      - Pensando en el futuro, uno de **10 TiB**. Ahora desperdicia 2, pero cuando cambie el de 8 por otro de 10, T sube a 10 y RAID 5 daría 4 × 10 = 40 TiB.
+
+      **Recomendación:** el de 10 TiB, si la diferencia de precio es pequeña y piensas sustituir el de 8.
+
+      **Un truco de profesional:** compra discos del mismo tamaño, pero de **lotes distintos**. Los del mismo lote tienden a fallar por las mismas fechas.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Calcula la paridad y recupera un disco</summary>
+
+      RAID 5 con 4 discos. En una fila hay D1 = `1100`, D2 = `1010` y D3 = `0111`.
+
+      **Paso 1. Paridad.** Cuento los unos de cada columna: si son impares, 1; si son pares, 0.
+
+      | | b3 | b2 | b1 | b0 |
+      |---|---|---|---|---|
+      | D1 | 1 | 1 | 0 | 0 |
+      | D2 | 1 | 0 | 1 | 0 |
+      | D3 | 0 | 1 | 1 | 1 |
+      | Nº de unos | 2 | 2 | 2 | 1 |
+      | **P** | **0** | **0** | **0** | **1** |
+
+      **Paso 2. Se rompe el disco 2.** Me quedan D1 = `1100`, D3 = `0111` y P = `0001`. Repito la misma operación con los tres:
+
+      | | b3 | b2 | b1 | b0 |
+      |---|---|---|---|---|
+      | D1 | 1 | 1 | 0 | 0 |
+      | D3 | 0 | 1 | 1 | 1 |
+      | P | 0 | 0 | 0 | 1 |
+      | Nº de unos | 1 | 2 | 1 | 2 |
+      | **D2** | **1** | **0** | **1** | **0** |
+
+      **Comprobación.** D2 era `1010`. ✔
+
+      **¿Y si se rompen dos?** Con una sola ecuación no se despejan dos incógnitas. Por eso RAID 5 aguanta uno y RAID 6 necesita una segunda paridad.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Al revés: necesitas 20 TB útiles con discos de 4 TB. ¿Cuántos compras?</summary>
+
+      **Paso 1.** Despejo N en cada fórmula.
+
+      - **RAID 5:** (N − 1) · 4 = 20 → N − 1 = 5 → **N = 6**
+      - **RAID 6:** (N − 2) · 4 = 20 → N − 2 = 5 → **N = 7**
+      - **RAID 10:** (N ÷ 2) · 4 = 20 → N ÷ 2 = 5 → **N = 10**
+
+      **Paso 2.** Comparo lo que compro con cada uno:
+
+      | | Discos | Fallos seguros | Aprovechamiento |
+      |---|---|---|---|
+      | RAID 5 | 6 | 1 | 83 % |
+      | RAID 6 | 7 | 2 | 71 % |
+      | RAID 10 | 10 | 1 | 50 % |
+
+      **Conclusión.** Para guardar archivos, RAID 6: por un disco más aguantas el doble de fallos. Para una base de datos con muchas escrituras, RAID 10.
+
+      **Comprobación.** (7 − 2) × 4 = 20 ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué RAID recomiendas en cada caso?</summary>
+
+      Me pregunto por orden: ¿puedo perder los datos?, ¿se escribe mucho?, ¿cuántos discos hay?
+
+      | Caso | Razonamiento | RAID |
+      |---|---|---|
+      | Disco temporal para montar vídeo, originales en un NAS | Se puede perder, y prima la velocidad | **0** |
+      | Servidor pequeño con 2 discos | Con dos y seguridad, no hay otra opción | **1** |
+      | NAS de oficina, 4 discos, sobre todo lectura | Equilibrio entre espacio y seguridad | **5** |
+      | 8 discos de 20 TB con archivo histórico | Reconstrucción muy larga: riesgo de segundo fallo | **6** |
+      | Base de datos de una tienda online | Muchas escrituras pequeñas | **10** |
+
+      En **todos** añado copia de seguridad aparte.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. 5 discos de 6 TB en RAID 6 → **18 TB** útiles.
+      2. 3 discos de 2 TB en RAID 1 → **2 TB**, y aguanta 2 fallos.
+      3. 6 discos de 1 TB en RAID 10 → **3 TB.**
+      4. D1 = `1001`, P = `1100` en un RAID 5 de 3 discos. ¿D2? → **`0101`.**
+      5. Borras una carpeta en un RAID 1. ¿La recuperas del otro disco? → **No.** También se ha borrado allí.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - 0 divide, 1 copia, 5 una paridad, 6 dos paridades, 10 divide entre espejos.
+      - Útil: N·T, T, (N−1)·T, (N−2)·T, N/2·T. Manda siempre el disco menor.
+      - La paridad es un XOR: se calcula y se recupera con la misma operación.
+      - RAID no es backup. Regla 3-2-1.
+      </div>
 
   - slug: arranque
-    titulo: Arranque del sistema
+    titulo: "Arranque del sistema"
     contenido: |
-      ### Firmware: BIOS vs UEFI
+      Pulsas el botón y unos segundos después aparece el escritorio. En medio hay un problema curioso: el sistema operativo está en el disco, y para leer el disco hace falta un programa… que está en el disco.
+
+      Se resuelve con una **cadena**: un programa diminuto carga a otro mayor, que carga a otro. Por eso se llama *boot*, de *bootstrap*: levantarse tirando de los cordones de las propias botas.
+
+      ### El primer eslabón: el firmware
+
+      Lo primero que ejecuta la CPU está en un chip de la placa base, el **firmware**. Puede ser la antigua **BIOS** o la actual **UEFI**. Hace tres cosas:
+
+      1. **POST** (*Power-On Self-Test*): comprueba memoria, CPU, gráfica, teclado… Si algo falla y no hay imagen, avisa con pitidos o luces.
+      2. **Inicializa** los dispositivos.
+      3. **Busca** desde dónde arrancar, siguiendo el **orden de arranque**, y cede el control.
+
+      ### BIOS frente a UEFI
+
+      **BIOS** (*Basic Input/Output System*) viene de los años 70 y 80. Trabaja en modo de 16 bits y solo puede usar 1 MiB de memoria al arrancar. Con los años se quedó corta, y Intel creó **EFI**, que desde 2005 mantiene un grupo de fabricantes con el nombre de **UEFI** (*Unified Extensible Firmware Interface*).
+
       | | BIOS | UEFI |
       |---|---|---|
-      | Año | 1975 | 2007 |
-      | Bits | 16 | 32/64 |
-      | Interfaz | Texto, solo teclado | Gráfica, ratón, red |
-      | Esquema de particiones | MBR | GPT (y MBR) |
-      | Seguridad | Contraseñas | Contraseñas + **Secure Boot** |
-      | Dónde guarda el cargador | Sector 0 del disco (MBR) | Partición **EFI** (FAT32) |
+      | **Bits** | 16 | 32 o 64 |
+      | **Interfaz** | Texto y teclado | Gráfica, ratón y red |
+      | **Particiones** | MBR | GPT (y MBR en modo compatible) |
+      | **Dónde busca el arranque** | En el sector 0 del disco | En ficheros `.efi` de la **partición EFI** |
+      | **Seguridad** | Contraseñas | Contraseñas y **Secure Boot** |
+      | **Estado** | Obsoleta | La actual. Windows 11 la exige |
 
-      ### Esquemas de particiones: MBR vs GPT
-      - **MBR**: 512 bytes en el sector 0 (código de arranque 446 B aprox.,
-        tabla de particiones de **64 B** y firma de 2 B). Máximo **4 primarias**
-        (o 3 primarias + 1 extendida con lógicas dentro) y particiones de hasta
-        **2 TiB**. No está replicado: si se daña, se pierde la tabla.
-      - **GPT**: identifica particiones con **GUID**. Hasta **128 particiones**,
-        tamaños enormes, tabla **replicada al final del disco** y comprobación CRC.
-        Incluye un **MBR protector** para que herramientas antiguas no vean el
-        disco como vacío.
+      La diferencia de fondo: la BIOS **no entiende ficheros**. Solo sabe leer un sector y ejecutarlo a ciegas. La UEFI sí entiende particiones y el sistema FAT, así que abre un fichero concreto, y puede haber varios, uno por sistema operativo.
 
-      ### Gestor de arranque vs cargador
-      El **cargador** (*boot loader*) solo carga un SO en memoria. El **gestor de
-      arranque** (*boot manager*) ofrece un menú y opciones previas (elegir SO,
-      modo de recuperación…). GRUB hace las dos cosas. En Windows se configura con
-      `bcdedit`; en Linux, GRUB con `/etc/default/grub` y `update-grub`.
+      > **Aunque ponga «BIOS», seguramente es UEFI.** Todo el mundo sigue llamando BIOS a esa pantalla, y los fabricantes también lo escriben. Para saberlo de verdad: en Windows, `msinfo32` → «Modo de BIOS». En Linux, si existe la carpeta `/sys/firmware/efi`, has arrancado en UEFI.
 
-      ```mermaid
-      flowchart LR
-        A[Encendido] --> B[POST]
-        B --> C{Firmware}
-        C -- BIOS --> D[Lee MBR del sector 0]
-        C -- UEFI --> E[Lee la partición EFI]
-        D --> F[Gestor de arranque: GRUB / Bootmgr]
-        E --> F
-        F --> G[Carga el kernel del SO]
+      ### Arranque con BIOS y MBR
+
+      ![Cadena BIOS: firmware y POST, código del MBR, sector de arranque de la partición activa, gestor y núcleo](esquema:tema2/arranque-bios "Cada eslabón es un poco más listo que el anterior y carga al siguiente.")
+
+      1. La **BIOS** hace el POST y lee el sector 0 del primer disco.
+      2. Comprueba que acaba en la firma `0xAA55`. Si no, prueba con el siguiente dispositivo.
+      3. Ejecuta el **código del MBR**, que busca en la tabla la partición marcada como **activa**.
+      4. Carga el primer sector de esa partición, el **VBR** (*Volume Boot Record*), también llamado PBR.
+      5. Este carga el **gestor de arranque**, y el gestor, el **núcleo**.
+
+      Con GRUB hay un atajo: sustituye el código del MBR. Como en 440 bytes no cabe, se parte en **etapas**: la primera solo sabe cargar la siguiente.
+
+      ### Arranque con UEFI y GPT
+
+      ![Cadena UEFI: firmware y POST, partición EFI con ficheros .efi, comprobación de firma, gestor y núcleo](esquema:tema2/arranque-uefi "Desaparecen el código del MBR y la partición activa. UEFI abre directamente un fichero.")
+
+      1. La **UEFI** hace el POST y lee en su memoria la lista de entradas de arranque.
+      2. Abre la **partición de sistema EFI** (ESP), una partición pequeña en **FAT32**. Dentro hay una carpeta por sistema: `EFI/Microsoft`, `EFI/ubuntu`…
+      3. Si **Secure Boot** está activo, comprueba la firma del fichero `.efi`.
+      4. Lo ejecuta: es el gestor de arranque, que carga el **núcleo**.
+
+      En los dos casos el final es igual: el núcleo reconoce el hardware, carga los controladores y pone en marcha los servicios, hasta la pantalla de inicio de sesión.
+
+      ### Secure Boot
+
+      Un virus que se cuele *antes* que el sistema operativo es invisible para el antivirus, porque arranca primero. Es un *bootkit*. **Secure Boot** lo impide con firmas digitales:
+
+      ![Cadena de confianza: la UEFI verifica el cargador, este verifica el núcleo; un cargador sin firma se rechaza](esquema:tema2/secure-boot "Cada eslabón comprueba la firma del siguiente antes de cederle el control.")
+
+      Si un cargador no está firmado por alguien de confianza, no se ejecuta. Las distribuciones grandes de Linux, como Ubuntu, funcionan con Secure Boot activado. A veces hay que desactivarlo para distribuciones menores o controladores sin firmar.
+
+      El modo **Legacy** o **CSM** hace que la UEFI se comporte como una BIOS para arrancar sistemas antiguos. Es incompatible con Secure Boot y está desapareciendo.
+
+      ### Gestor de arranque y cargador
+
+      Se suelen usar como sinónimos, pero no son lo mismo:
+
+      - **Cargador** (*boot loader*): carga **un** sistema operativo en memoria. Nada más.
+      - **Gestor** (*boot manager*): te muestra un **menú**, permite elegir sistema, cambiar opciones o llamar a otro gestor.
+
+      ![El gestor muestra un menú y llama al cargador de Linux o al de Windows](esquema:tema2/gestor-cargador "El gestor es la recepción del hotel. El cargador te lleva a la habitación.")
+
+      **GRUB** hace los dos papeles con Linux. Para arrancar Windows no lo carga él: llama a su gestor, *Windows Boot Manager*. A eso se le llama **carga en cadena** (*chainloading*).
+
+      > **Orden de instalación en un equipo con los dos sistemas:** primero Windows y luego Linux. El instalador de Windows no tiene en cuenta otros sistemas y pone el suyo por delante. GRUB, en cambio, puede detectar Windows y añadirlo al menú.
+
+      ### Configurar GRUB en Linux
+
+      GRUB lee su menú de `/boot/grub/grub.cfg`, pero **ese fichero no se edita a mano**: se genera. Se cambia `/etc/default/grub` y luego se aplica.
+
+      | Variable | Para qué |
+      |---|---|
+      | `GRUB_TIMEOUT=10` | Segundos que espera el menú |
+      | `GRUB_TIMEOUT_STYLE=menu` | Mostrar siempre el menú (`hidden` lo oculta) |
+      | `GRUB_DEFAULT=0` | Entrada que arranca por defecto, **empezando en 0** |
+      | `GRUB_DISABLE_OS_PROBER=false` | Buscar otros sistemas, como Windows |
+
+      ### Configurar el arranque de Windows
+
+      Windows guarda su configuración en el **BCD** (*Boot Configuration Data*), que sustituyó a `boot.ini`. Se maneja con `bcdedit` en una consola de **administrador**, o con `msconfig` en modo gráfico.
+
+      | Orden | Qué hace |
+      |---|---|
+      | `bcdedit` | Muestra las entradas |
+      | `bcdedit /timeout 10` | Segundos de espera |
+      | `bcdedit /default {id}` | Sistema por defecto |
+      | `bcdedit /export C:\bcd.bak` | Copia de seguridad del BCD |
+      | `bcdedit /import C:\bcd.bak` | La restaura |
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>GRUB: esperar 20 segundos y arrancar Windows por defecto</summary>
+
+      **Paso 1. Averiguo la posición de Windows.** Listo las entradas del menú:
+
       ```
+      $ sudo grep -E "^(menuentry|submenu)" /boot/grub/grub.cfg | cut -d"'" -f2
+      Linux Mint 22 Cinnamon
+      Advanced options for Linux Mint 22 Cinnamon
+      UEFI Firmware Settings
+      Windows Boot Manager (on /dev/sda1)
+      ```
+
+      **Paso 2. Cuento desde 0:** Mint es la 0, el submenú la 1, el firmware la 2 y **Windows la 3**. Un submenú cuenta como una sola entrada.
+
+      **Paso 3. Copia de seguridad y edición:**
+
+      ```
+      $ sudo cp /etc/default/grub /etc/default/grub.bak
+      $ sudo nano /etc/default/grub
+      ```
+
+      Dejo estas líneas:
+
+      ```
+      GRUB_DEFAULT=3
+      GRUB_TIMEOUT_STYLE=menu
+      GRUB_TIMEOUT=20
+      ```
+
+      **Paso 4. Aplico los cambios.** Sin esto no pasa nada:
+
+      ```
+      $ sudo update-grub
+      ```
+
+      **Comprobación.** `grep "set timeout" /boot/grub/grub.cfg` tiene que mostrar 20. Al reiniciar, la cuenta atrás empieza en 20 y Windows aparece seleccionado. ✔
+
+      **Mejora.** Si se instala otro núcleo, las posiciones pueden cambiar. Es más seguro usar el nombre: `GRUB_DEFAULT="Windows Boot Manager (on /dev/sda1)"`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Windows: exportar la configuración de arranque a un fichero de texto</summary>
+
+      **Paso 1.** Abro `cmd` **como administrador**. Si no, sale «Acceso denegado».
+
+      **Paso 2.** `bcdedit` escribe en pantalla, así que redirijo la salida a un fichero:
+
+      ```
+      C:\> bcdedit /enum all > C:\bcdedit_conf.txt
+      ```
+
+      **Paso 3.** Lo compruebo: `type C:\bcdedit_conf.txt`
+
+      **Ojo con la diferencia.** Esto es un **texto para leer**. Para tener una copia que se pueda **restaurar** hay que usar `bcdedit /export C:\bcd.bak`, que genera un fichero binario. Haz siempre la segunda antes de cambiar nada.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Mirar tu propio equipo sin tocar nada</summary>
+
+      | Qué busco | Dónde | En Windows, sin reiniciar | En Linux |
+      |---|---|---|---|
+      | ¿BIOS o UEFI? | Pantalla principal del firmware | `msinfo32` | `ls /sys/firmware/efi` |
+      | Orden de arranque | Menú *Boot* | `bcdedit /enum firmware` | `efibootmgr` |
+      | Secure Boot | Menú *Security* o *Boot* | `msinfo32` → «Estado de arranque seguro» | `mokutil --sb-state` |
+      | Virtualización | *CPU* o *Advanced* (VT-x, AMD-V, SVM) | Administrador de tareas → Rendimiento → CPU | `lscpu` → *Virtualization* |
+
+      Para entrar en el firmware se pulsa una tecla nada más encender: suele ser **Supr**, **F2** o **F10**, según la marca.
+
+      **¿Se puede cambiar el orden sin entrar?** Solo para una vez, sí: con el **menú de arranque** (F8, F11, F12 o Esc, según el fabricante). Es lo cómodo para arrancar desde un pendrive.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Diagnóstico: ¿en qué eslabón se ha roto la cadena?</summary>
+
+      Busco **lo último que ha funcionado**. El fallo está en el eslabón siguiente.
+
+      | Síntoma | Último que funciona | Sospecha |
+      |---|---|---|
+      | Pitidos y pantalla negra | Ninguno: falla el POST | RAM, gráfica u otro hardware |
+      | «No bootable device» | Firmware | Orden de arranque, disco desconectado o tabla dañada |
+      | Aparece `grub rescue>` | Primera etapa de GRUB | GRUB no encuentra sus ficheros, por ejemplo si has borrado su partición |
+      | «Secure Boot violation» | Firmware | El cargador no está firmado |
+      | Sale el menú, eliges Linux y se queda parado | Gestor | Núcleo o controlador: prueba un núcleo anterior en *Opciones avanzadas* |
+      | Tras instalar Windows ya no sale GRUB | Firmware | Windows se ha puesto primero: cambia el orden en la UEFI |
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿En qué formato está la partición EFI? → **FAT32.**
+      2. Cambias `/etc/default/grub` y no ves cambios. ¿Qué falta? → **`sudo update-grub`.**
+      3. Si Windows es la quinta entrada del menú, ¿qué valor pones? → **`GRUB_DEFAULT=4`.**
+      4. ¿Qué comprueba la BIOS para saber si un sector 0 es arrancable? → **La firma `0xAA55`.**
+      5. ¿Qué diferencia hay entre gestor y cargador? → **El gestor deja elegir. El cargador carga.**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Cadena: firmware → gestor → núcleo → servicios.
+      - BIOS lee el sector 0 y no entiende ficheros. UEFI abre un `.efi` de la partición EFI.
+      - Secure Boot solo ejecuta cargadores firmados.
+      - GRUB: editar `/etc/default/grub` y `update-grub`. Windows: `bcdedit`.
+      </div>
 
   - slug: virtualizacion
-    titulo: Virtualización y cloud (XaaS)
+    titulo: "Virtualización y contenedores"
     contenido: |
-      **Virtualizar** es crear por software versiones virtuales de hardware, SO,
-      almacenamiento o red. El **hipervisor (VMM)** reparte CPU, memoria, disco y
-      red entre las máquinas virtuales (*guests*) que corren sobre la física (*host*).
+      **Virtualizar** es crear por software una versión simulada de algo físico: un ordenador, un disco, una red. Lo usas cada vez que abres VirtualBox en clase, y es también la tecnología que hace posible la nube.
 
-      ```mermaid
-      flowchart TB
-        subgraph T1[Tipo 1 · bare metal]
-          H1[Hardware] --> V1[Hipervisor: ESXi, Hyper-V, KVM, Xen] --> G1[VM 1] & G2[VM 2]
-        end
-        subgraph T2[Tipo 2 · hosted]
-          H2[Hardware] --> S2[SO anfitrión] --> V2[Hipervisor: VirtualBox, VMware Workstation] --> G3[VM]
-        end
-      ```
+      ### Por qué se inventó
 
-      **Ventajas**: mejor aprovechamiento del hardware, ahorro de energía y espacio,
-      aislamiento, clonado y *snapshots*, migración en caliente y alta disponibilidad.
+      Imagina una empresa con cuatro servidores: correo, web, base de datos y ficheros. Cada uno en su máquina, para que un problema en uno no afecte a los demás. Resultado: cuatro equipos usados al 10 o 15 %, cuatro facturas de luz y cuatro cosas que se rompen.
 
-      ### Modelos de servicio en la nube
-      | Modelo | Qué te dan | Tú gestionas | Ejemplo |
-      |---|---|---|---|
-      | **IaaS** | Infraestructura (VMs, red, disco) | SO, apps y datos | AWS EC2 |
-      | **PaaS** | Plataforma para desplegar código | Tu aplicación y datos | Heroku, Google App Engine |
-      | **SaaS** | La aplicación lista para usar | Solo tus datos | Gmail, Office 365 |
+      ![Antes cuatro servidores infrautilizados, después uno solo con cuatro máquinas virtuales](esquema:tema2/consolidacion "Los mismos servicios, igual de separados, en una sola máquina bien aprovechada.")
+
+      A esto se le llama **consolidación**. La idea no es nueva: IBM ya lo hacía a finales de los **años 60** con sus *mainframes*, para dar a cada usuario su propia máquina simulada.
+
+      ### Vocabulario básico
+
+      - **Anfitrión** (*host*): la máquina física.
+      - **Invitado** (*guest*): el sistema que se ejecuta dentro.
+      - **Máquina virtual (MV)**: un ordenador completo hecho por software, con su CPU, memoria, disco y red virtuales. Su sistema operativo no sabe que es virtual.
+      - **Hipervisor** o **VMM** (*Virtual Machine Monitor*): el programa que crea las máquinas virtuales y les **reparte** los recursos reales.
+
+      > **Un truco para verlo claro:** el disco de una máquina virtual es, desde fuera, **un simple fichero** (`.vdi` en VirtualBox, `.vmdk` en VMware). Copiar un servidor entero es copiar un fichero.
+
+      ### Dos tipos de hipervisor
+
+      ![Tipo 1: hardware, hipervisor y máquinas virtuales. Tipo 2: hardware, sistema anfitrión, hipervisor y máquinas virtuales](esquema:tema2/hipervisores "La diferencia es si hay o no un sistema operativo normal entre el hardware y el hipervisor.")
+
+      - **Tipo 1, nativo o *bare metal*.** Se instala directamente sobre el hardware. Rinde más y es más seguro, porque hay menos capas. Es el de los servidores. Ejemplos: VMware ESXi, Microsoft Hyper-V, Xen, KVM.
+      - **Tipo 2, alojado o *hosted*.** Es un programa más dentro de tu sistema operativo. Es cómodo y rinde algo menos. Es el de tu portátil. Ejemplos: VirtualBox, VMware Workstation.
+
+      > **Dos casos que confunden.** **KVM** forma parte del núcleo de Linux: convierte a Linux en hipervisor, y por eso se clasifica como tipo 1. **Hyper-V** en tu Windows 11 también es de tipo 1: al activarlo, se coloca debajo, y tu Windows pasa a ejecutarse sobre él.
+
+      Para que vaya bien, la CPU ayuda con instrucciones especiales: **VT-x** en Intel y **AMD-V** en AMD. Si están desactivadas en la UEFI, VirtualBox no podrá arrancar máquinas de 64 bits.
+
+      ### Qué ganamos
+
+      - **Aprovechar el hardware:** de usar un 10-15 % se pasa a un 60-80 %.
+      - **Gastar menos** luz, espacio y mantenimiento.
+      - **Aislamiento:** si una máquina se cuelga o se infecta, las demás siguen.
+      - **Rapidez:** un servidor nuevo en minutos, clonando una plantilla.
+      - **Instantáneas** (*snapshots*): guardas el estado, pruebas algo peligroso y, si sale mal, vuelves atrás.
+      - **Migración en caliente:** mover una máquina encendida a otro servidor sin cortar el servicio.
+      - **Alta disponibilidad:** si cae un servidor físico, sus máquinas arrancan en otro.
+
+      ![Línea de tiempo de una instantánea: se guarda el estado, algo falla y se vuelve al punto guardado](esquema:tema2/snapshot "Como guardar la partida antes del jefe final.")
+
+      **Lo que hay que vigilar:** si cae el servidor físico, caen **todas** sus máquinas, y por eso se montan al menos dos. Y una instantánea **no es una copia de seguridad**: depende del disco original y vive en el mismo sitio.
+
+      ### Contenedores
+
+      Una máquina virtual lleva un sistema operativo entero, y eso son gigabytes y un minuto de arranque para ejecutar, a veces, un programa pequeño. Un **contenedor** quita lo que sobra: empaqueta la aplicación con sus bibliotecas y su configuración, y **comparte el núcleo** del anfitrión.
+
+      ![Máquinas virtuales con un SO completo cada una, frente a contenedores que comparten el núcleo](esquema:tema2/mv-contenedor "Fíjate en lo que se repite a la izquierda y no a la derecha: el sistema operativo.")
+
+      **Analogía.** Las máquinas virtuales son **chalets**: cada una con sus cimientos y sus tuberías. Los contenedores son **pisos**: comparten la estructura, pero cada uno tiene su puerta y su llave.
+
+      | | Máquina virtual | Contenedor |
+      |---|---|---|
+      | **Incluye** | SO completo y aplicación | Aplicación y bibliotecas |
+      | **Tamaño** | Gigabytes | Megabytes |
+      | **Arranque** | Decenas de segundos | Un segundo o menos |
+      | **Aislamiento** | Muy fuerte | Bueno, pero comparten núcleo |
+      | **¿Otro sistema operativo?** | Sí, cualquiera | No: usa el núcleo del anfitrión |
+      | **Ideal para** | Servidores completos, otros SO | Desplegar aplicaciones |
+
+      El más conocido es **Docker**. Una **imagen** es la plantilla y un **contenedor** es una copia en marcha, igual que una clase y un objeto en programación.
+
+      > **Matiz a los apuntes.** Dicen que un contenedor funciona en cualquier equipo, sea cual sea su sistema operativo. Es así *si hay una capa que lo permita*. Un contenedor de Linux necesita un núcleo Linux. Docker Desktop en Windows y macOS lo consigue arrancando por debajo una pequeña máquina virtual con Linux.
+
+      ### «En mi ordenador funciona»
+
+      La frase más famosa del desarrollo web. Tu aplicación va con Python 3.12 y PostgreSQL 16, y el servidor tiene otras versiones. Para que todos trabajen con lo mismo hay tres niveles de solución:
+
+      - **Máquina virtual compartida:** funciona, pero pesa mucho.
+      - **Vagrant:** un fichero de texto describe la máquina y se crea sola. Se complementa con **gestores de configuración** (Ansible, Puppet, Chef), que instalan y configuran todo automáticamente.
+      - **Docker:** un `Dockerfile` describe el contenedor. Es lo más habitual hoy.
+
+      La idea común es importante: **el entorno se describe en un fichero de texto** que va en Git junto al código.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>¿Cuántas máquinas virtuales caben en tu portátil?</summary>
+
+      Tienes 16 GiB de RAM, 8 hilos de CPU y 120 GiB libres. Cada máquina pide 4 GiB de RAM, 2 CPU virtuales y 25 GiB de disco.
+
+      **Paso 1. Reservo para el anfitrión.** Tu Windows necesita trabajar: aparto 6 GiB. Quedan 10 GiB.
+
+      **Paso 2. RAM:** 10 ÷ 4 = 2,5 → **2 máquinas**.
+
+      **Paso 3. Disco:** 120 ÷ 25 = 4,8 → **4 máquinas**.
+
+      **Paso 4. CPU:** 8 ÷ 2 = **4 máquinas**. Aquí no es un límite duro, porque el hipervisor reparte tiempo y no todas trabajan a la vez.
+
+      **Paso 5.** Manda el recurso más escaso: **2 máquinas encendidas a la vez**, por la RAM. Creadas y apagadas caben 4.
+
+      **Comprobación.** 6 + 2 × 4 = 14 GiB, menos de 16. ✔ Con tres serían 18, y el equipo empezaría a usar el disco como memoria y se arrastraría.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Disco dinámico de 14 GiB: ¿cuánto ocupa de verdad?</summary>
+
+      Al crear un disco en VirtualBox eliges:
+
+      - **Reservado dinámicamente:** el fichero empieza ocupando unos pocos MiB y **crece** según guardas, hasta 14 GiB.
+      - **Tamaño fijo:** ocupa los 14 GiB desde el primer momento. Rinde un poco mejor.
+
+      **Dentro** de la máquina verás siempre un disco de 14 GiB. **Fuera**, el `.vdi` ocupa lo que se haya escrito.
+
+      **Dos trampas.** Si borras ficheros dentro, el `.vdi` **no encoge** solo. Y puedes crear más disco virtual del que tienes: si se llenan todos, el anfitrión se queda sin espacio y las máquinas se paran.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Máquina virtual o contenedor?</summary>
+
+      La pregunta clave: ¿necesito **otro sistema operativo** o solo **ejecutar una aplicación**?
+
+      | Caso | Elección | Por qué |
+      |---|---|---|
+      | Probar Windows Server desde Linux Mint | **MV** | Otro núcleo |
+      | Desplegar esta web Django con su base de datos | **Contenedor** | Es una aplicación con dependencias |
+      | Practicar particiones y GRUB | **MV** | Necesitas disco y arranque propios |
+      | Que cinco compañeros tengan la misma versión de MariaDB | **Contenedor** | Ligero, y se comparte con un fichero |
+      | Analizar un programa sospechoso | **MV** | Aislamiento más fuerte, y una instantánea para volver atrás |
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. VirtualBox sobre Linux Mint, ¿tipo 1 o 2? → **Tipo 2.**
+      2. ¿Quién es el *host* si ejecutas Ubuntu en VirtualBox sobre Windows? → **El equipo con Windows.**
+      3. ¿Por qué un contenedor arranca antes que una MV? → **No tiene que arrancar un sistema operativo.**
+      4. ¿Una instantánea sustituye a una copia de seguridad? → **No.**
+      5. VirtualBox dice que VT-x no está disponible. ¿Dónde lo miras? → **En la UEFI.** En Windows también puede estar usándolo Hyper-V.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - El hipervisor reparte el hardware real entre máquinas virtuales aisladas.
+      - Tipo 1: sobre el hardware, en servidores. Tipo 2: sobre un SO, en tu portátil.
+      - MV: lleva su SO. Contenedor: comparte el núcleo, más ligero.
+      - Ni RAID ni las instantáneas son copias de seguridad.
+      </div>
+
+  - slug: nube
+    titulo: "Computación en la nube (XaaS)"
+    contenido: |
+      Has terminado tu web. Funciona en tu portátil, pero nadie más puede verla. Hay que **alojarla** en un servidor encendido las 24 horas.
+
+      La opción clásica es comprar uno, y el precio de la máquina es lo de menos: luz, refrigeración, línea de datos, seguridad, actualizaciones, averías de madrugada… La alternativa es que se ocupe otro. Eso es la **nube**: recursos informáticos que se usan **a través de Internet**, como un servicio, y se pagan según el uso.
+
+      > **La comparación más clara es la electricidad.** Casi nadie tiene un generador en casa. Enchufas, consumes y pagas lo que marca el contador. No hay magia: la nube son ordenadores de otra empresa, normalmente con máquinas virtuales como las de la sección anterior.
+
+      ### XaaS: ¿cuánto quieres gestionar tú?
+
+      **XaaS** significa «X como servicio» (*as a Service*). Lo que cambia entre los modelos es **dónde se pone la raya** entre lo tuyo y lo del proveedor:
+
+      ![Nueve capas en cuatro modelos: propio, IaaS, PaaS y SaaS, con las que gestionas tú y las del proveedor](esquema:tema2/pila-xaas "En azul, lo que gestionas tú. En verde, lo del proveedor. La raya sube de izquierda a derecha.")
+
+      **Con pizza se entiende enseguida:**
+
+      - **En casa** (servidor propio): haces la masa, la salsa y la horneas.
+      - **Pizza congelada** (IaaS): alguien ha hecho la base, tú pones el horno y la mesa.
+      - **A domicilio** (PaaS): llega hecha, tú pones la mesa.
+      - **Restaurante** (SaaS): te sientas y comes.
+
+      **IaaS, infraestructura como servicio.** Te dan una máquina virtual con red y disco. Tú instalas y mantienes todo lo demás: el sistema operativo, el servidor web, la base de datos y tu aplicación. Es lo **más flexible y lo que más trabajo da**. Ejemplos: Amazon EC2, Azure Virtual Machines, Google Compute Engine. *En la práctica:* te dan un Linux pelado y montas tú un LAMP (Linux, Apache, MySQL o MariaDB, PHP).
+
+      **PaaS, plataforma como servicio.** Te dan el entorno preparado. Tú subes el **código** y ellos se encargan del sistema, el servidor web y las actualizaciones. Pierdes control a cambio de olvidarte del mantenimiento. Ejemplos: Heroku, Google App Engine, Azure App Service.
+
+      **SaaS, software como servicio.** Te dan la aplicación terminada. Tú solo **la usas** y pones tus datos. Ejemplos: Gmail, Microsoft 365, WordPress.com, Wix.
+
+      También oirás **ITaaS** (*IT como servicio*): además de la tecnología, contratas al **equipo de personas** que la gestiona y da soporte.
+
+      > **Lo que nunca se delega:** tus datos y quién tiene acceso a ellos. Si alguien entra con la contraseña `1234`, el proveedor no tiene la culpa.
+
+      ### Otras formas de alojar una web
+
+      | Opción | Qué es | Se parece a |
+      |---|---|---|
+      | **Hosting compartido** | Una carpeta en un servidor con cientos de webs | PaaS muy básico |
+      | **VPS** | Una máquina virtual para ti, con acceso `root` | IaaS sencillo y de precio fijo |
+      | **Servidor dedicado** | Una máquina física entera para ti | Alquilar hardware |
+      | **Housing** | Llevas *tu* servidor a su centro de datos | Alquilar el sitio |
+
+      Un **VPS** (*Virtual Private Server*) sale de partir un servidor físico en varios virtuales. Cada uno tiene su propio sistema operativo y se reinicia por separado. El límite está en que la CPU, la RAM y el disco contratados son los que son.
+
+      ### Nube pública, privada e híbrida
+
+      ![Pública: recursos compartidos entre clientes. Privada: exclusiva de una organización. Híbrida: las dos conectadas](esquema:tema2/tipos-nube "No es cuestión de estar o no en Internet, sino de con quién compartes la infraestructura.")
+
+      - **Pública.** El proveedor reparte sus servidores entre muchos clientes, aislados entre sí. Es la barata y la que mejor crece. Las tres grandes son **AWS**, **Microsoft Azure** y **Google Cloud**.
+      - **Privada.** De uso exclusivo de una organización, en sus instalaciones o en las de un tercero. Da más control, a mayor precio. Se usa con datos muy sensibles.
+      - **Híbrida.** Lo sensible en la privada y el resto en la pública, conectadas. Por ejemplo, historiales médicos dentro y la web de citas fuera.
+
+      ### Ventajas e inconvenientes
+
+      La gran ventaja es la **elasticidad**: la capacidad sigue a la demanda.
+
+      ![Demanda variable: con un servidor propio sobra o falta capacidad, en la nube la capacidad se ajusta](esquema:tema2/elasticidad "Comprar un servidor es adivinar el futuro. Si te quedas corto pierdes visitas; si te pasas, dinero.")
+
+      | A favor | En contra |
+      |---|---|
+      | Crece y mengua en minutos | El gasto puede dispararse en un pico |
+      | Pagas por uso, sin gran inversión inicial | A largo plazo y con carga estable puede salir más caro |
+      | Autoservicio, sin esperar a nadie | Dependes de Internet y del proveedor |
+      | Menos mantenimiento | Cambiar de proveedor cuesta (*vendor lock-in*) |
+      | Redundancia y copias profesionales | Hay que mirar dónde están los datos y qué ley se aplica |
+
+      > **Consejo que ahorra disgustos:** antes de crear nada en un proveedor grande, pon una **alerta de presupuesto**. Y apaga lo que no uses, porque un servidor olvidado también factura.
+
+      ### Ejercicio resuelto: seis clientes, seis soluciones
+
+      Has hecho la web de seis clientes y tienes que recomendarles alojamiento. Respondo siempre a tres preguntas en este orden:
+
+      ![Árbol: datos que no pueden salir, aplicación ya hecha, necesita un entorno especial](esquema:tema2/arbol-nube "Primero las restricciones legales, después cuánto quiere gestionar el cliente.")
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Cliente 1. Web sencilla con sus productos y precios</summary>
+
+      **Restricciones legales:** ninguna especial. **¿Existe ya una aplicación que lo haga?** Sí, cualquier gestor de contenidos. **¿Entorno especial?** No.
+
+      **Recomendación: SaaS**, como WordPress.com o Wix. Edita sus textos y no se preocupa de nada más.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Cliente 2. Datos internos muy sensibles que no pueden mezclarse con otros</summary>
+
+      **Restricciones legales:** sí, y deciden ellas. Los datos no pueden salir de la empresa o, si salen, tienen que estar en una zona **exclusiva**.
+
+      **Recomendación: nube privada**, en sus instalaciones o contratada en modalidad dedicada. Una nube pública normal queda descartada, porque comparte infraestructura.
+
+      **Además:** cifrado, acceso por VPN y copias de seguridad que cumplan la misma restricción.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Cliente 3. No quiere saber nada de informática, ni atender a sus clientes</summary>
+
+      Se parece al 1, pero hay una pista en el enunciado: tampoco quiere ocuparse de la **asistencia técnica**. Eso no lo da un SaaS.
+
+      **Recomendación: ITaaS**, con un SaaS por debajo y una empresa que lo gestione y dé soporte.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Cliente 4. Sistema operativo poco común y versiones especiales</summary>
+
+      **¿Entorno especial?** Sí. Un PaaS solo ofrece lo habitual, así que queda descartado.
+
+      **Recomendación: IaaS o VPS**, donde instalo lo que quiera. **Compruebo antes** que el proveedor permita subir una imagen propia del sistema: algunos solo ofrecen una lista cerrada.
+
+      **Precio que paga:** todo el mantenimiento y las actualizaciones de seguridad son nuestros.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Cliente 5. Aplicación propia con tecnologías estándar</summary>
+
+      **¿Aplicación hecha?** No, es nuestra: SaaS no. **¿Entorno especial?** No, todo es estándar.
+
+      **Recomendación: PaaS.** Subimos el código y la plataforma mantiene el sistema, el servidor web y la base de datos.
+
+      **Ojo:** en la práctica entregada se proponía IaaS o VPS. También funciona y puede salir más barato, pero obliga a administrar un servidor sin que haga falta. El enunciado insiste en que todo es estándar, y eso apunta a PaaS.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Cliente 6. Visitas que van de decenas a millones</summary>
+
+      **A favor de la nube.** Con servidor propio tendría que comprar para el pico y tenerlo parado el resto del año. En la nube la capacidad se ajusta sola y paga lo que usa.
+
+      **En contra.** Un pico puede traer una factura muy alta, depende del proveedor y mudarse después es complicado.
+
+      **Recomendación: nube pública con escalado automático**, un límite máximo de máquinas y alertas de gasto. Mejor en contenedores, que hacen más fácil cambiar de proveedor.
+
+      **Cuentas para convencerle.** Supongamos que un servidor cuesta 0,10 € la hora. Necesita 1 todo el mes y 20 durante 10 horas de pico:
+
+      - **Nube:** 720 h × 0,10 = 72 €, más 19 extra × 10 h × 0,10 = 19 €. Total: **91 €**
+      - **Tener 20 siempre encendidos:** 20 × 720 × 0,10 = **1.440 €**
+
+      Los precios son inventados. Lo que importa es la proporción.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Y esta misma web?</summary>
+
+      Es una aplicación Django, estándar, con pocas visitas.
+
+      - **PaaS** sería lo más cómodo: subir el código y listo.
+      - **VPS** da más trabajo: instalar Linux, Nginx, Gunicorn, el certificado y las actualizaciones.
+
+      Si el objetivo fuera solo publicarla, gana el PaaS. Si el objetivo es **aprender despliegue**, gana el VPS, porque pasas por todas las capas del esquema. La mejor opción depende de para qué la quieres.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿Quién actualiza el sistema operativo en IaaS? → **Tú.** ¿Y en PaaS? → **El proveedor.**
+      2. Google Docs es… → **SaaS.**
+      3. Un VPS se parece a… → **IaaS.**
+      4. ¿Qué diferencia una nube privada de una pública? → **Que la usa una sola organización.**
+      5. ¿De quién son los datos y los permisos en SaaS? → **Siempre tuyos.**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - IaaS: te dan la máquina. PaaS: subes el código. SaaS: solo la usas.
+      - Más control significa más trabajo.
+      - Pública (compartida), privada (exclusiva), híbrida (las dos).
+      - La gran ventaja es la elasticidad. El gran riesgo, el gasto y depender del proveedor.
+      </div>
 
 conceptos:
   - {termino: Licencia de software, seccion: licencias, definicion: "Contrato entre autor y usuario que define qué derechos tiene el usuario sobre el programa."}
@@ -213,8 +1867,8 @@ conceptos:
   - {termino: Freeware, seccion: licencias, definicion: "Software gratuito pero **no libre**: no tienes acceso al código ni permiso para modificarlo."}
   - {termino: Shareware, seccion: licencias, definicion: "Software que se distribuye gratis para probarlo con limitaciones de tiempo o funciones."}
   - {termino: Dominio público, seccion: licencias, definicion: "Obra sin derechos de autor: cualquiera puede usarla, modificarla y redistribuirla sin condiciones."}
-  - {termino: Creative Commons BY-SA, seccion: licencias, definicion: "Licencia CC que obliga a citar al autor (BY) y a compartir las obras derivadas con la misma licencia (SA)."}
-  - {termino: Journaling, seccion: sistemas-archivos, definicion: "Registro previo de cada cambio en un diario para recuperar la coherencia del sistema de archivos tras un fallo."}
+  - {termino: Creative Commons BY-SA, seccion: creative-commons, definicion: "Licencia CC que obliga a citar al autor (BY) y a compartir las obras derivadas con la misma licencia (SA)."}
+  - {termino: Journaling, seccion: journaling, definicion: "Registro previo de cada cambio en un diario para recuperar la coherencia del sistema de archivos tras un fallo."}
   - {termino: FAT32, seccion: sistemas-archivos, definicion: "Sistema de archivos simple y muy compatible. Limita los ficheros a **4 GB** y no tiene journaling."}
   - {termino: exFAT, seccion: sistemas-archivos, definicion: "Evolución de FAT para memorias extraíbles grandes. Sin límite práctico de 4 GB por fichero."}
   - {termino: NTFS, seccion: sistemas-archivos, definicion: "Sistema de archivos de Windows con journaling, permisos ACL, compresión y cifrado. Se basa en la MFT."}
@@ -233,27 +1887,58 @@ conceptos:
   - {termino: BIOS, seccion: arranque, definicion: "Firmware de 16 bits (1975) que hace el POST y arranca desde el MBR. Obsoleto."}
   - {termino: UEFI, seccion: arranque, definicion: "Firmware moderno de 32/64 bits con interfaz gráfica, soporte GPT y Secure Boot."}
   - {termino: POST, seccion: arranque, definicion: "*Power-On Self-Test*: comprobación del hardware que hace el firmware al encender."}
-  - {termino: MBR, seccion: arranque, definicion: "Sector 0 del disco (512 B) con código de arranque y tabla de particiones. Máx. 4 primarias y 2 TiB."}
-  - {termino: GPT, seccion: arranque, definicion: "Tabla de particiones GUID del estándar UEFI. Hasta 128 particiones y copia de seguridad al final del disco."}
+  - {termino: MBR, seccion: particiones, definicion: "Sector 0 del disco (512 B) con código de arranque y tabla de particiones. Máx. 4 primarias y 2 TiB."}
+  - {termino: GPT, seccion: particiones, definicion: "Tabla de particiones GUID del estándar UEFI. Hasta 128 particiones y copia de seguridad al final del disco."}
   - {termino: Secure Boot, seccion: arranque, definicion: "Función de UEFI que solo permite arrancar cargadores firmados, para evitar malware de arranque."}
   - {termino: Partición EFI, seccion: arranque, definicion: "Partición FAT32 donde UEFI busca los cargadores de arranque (`.efi`)."}
   - {termino: GRUB, seccion: arranque, definicion: "Gestor y cargador de arranque habitual en Linux. Permite elegir entre varios SO."}
   - {termino: Hipervisor tipo 1, seccion: virtualizacion, definicion: "Se ejecuta directamente sobre el hardware (*bare metal*). Ej.: VMware ESXi, Hyper-V, KVM, Xen."}
   - {termino: Hipervisor tipo 2, seccion: virtualizacion, definicion: "Se ejecuta sobre un SO anfitrión (*hosted*). Ej.: VirtualBox, VMware Workstation."}
-  - {termino: IaaS, seccion: virtualizacion, definicion: "Infraestructura como servicio: alquilas máquinas virtuales, red y almacenamiento."}
-  - {termino: PaaS, seccion: virtualizacion, definicion: "Plataforma como servicio: despliegas tu código sin gestionar servidores."}
-  - {termino: SaaS, seccion: virtualizacion, definicion: "Software como servicio: usas la aplicación final por Internet."}
+  - {termino: IaaS, seccion: nube, definicion: "Infraestructura como servicio: alquilas máquinas virtuales, red y almacenamiento."}
+  - {termino: PaaS, seccion: nube, definicion: "Plataforma como servicio: despliegas tu código sin gestionar servidores."}
+  - {termino: SaaS, seccion: nube, definicion: "Software como servicio: usas la aplicación final por Internet."}
+  - {termino: "Software de sistema", seccion: tipos-software, definicion: "El que hace funcionar el equipo y sirve de base al resto: SO, controladores, firmware."}
+  - {termino: "Multiusuario", seccion: tipos-software, definicion: "SO que atiende a **varios usuarios a la vez**. Tener varias cuentas no basta."}
+  - {termino: "Sistema operativo distribuido", seccion: tipos-software, definicion: "Varios equipos que se presentan al usuario como si fueran uno solo."}
+  - {termino: "Copyright", seccion: licencias, definicion: "Derechos que la ley da al autor desde que **crea** la obra, sin registro ni símbolo ©."}
+  - {termino: "Las 4 libertades", seccion: licencias, definicion: "Usar, estudiar y adaptar, distribuir, y mejorar publicando los cambios. Si falta una, no es software libre."}
+  - {termino: "Copyleft débil", seccion: licencias, definicion: "La obligación de compartir afecta solo a la **pieza** modificada. Ejemplos: LGPL, MPL, EPL."}
+  - {termino: "AGPL", seccion: licencias, definicion: "Como la GPL, pero ofrecer el programa **por red** también obliga a publicar el código."}
+  - {termino: "Licencia OEM", seccion: licencias, definicion: "Se vende con un equipo nuevo y va ligada a él."}
+  - {termino: "Condición ND", seccion: creative-commons, definicion: "Sin obra derivada: se puede difundir, pero sin modificar. Incompatible con SA."}
+  - {termino: "Condición NC", seccion: creative-commons, definicion: "Prohíbe el uso comercial a los demás, no al autor."}
+  - {termino: "CC0", seccion: creative-commons, definicion: "El autor renuncia a todos los derechos que la ley permite. Equivale a dominio público."}
+  - {termino: "Bloque o clúster", seccion: sistemas-archivos, definicion: "Unidad mínima que reparte el sistema de archivos. Pertenece a un solo fichero."}
+  - {termino: "Slack space", seccion: sistemas-archivos, definicion: "Espacio que se pierde al final del último bloque de un fichero."}
+  - {termino: "Copy-on-write", seccion: sistemas-archivos, definicion: "Escribir la versión nueva en otro sitio y cambiar el puntero al terminar. Lo usa APFS."}
+  - {termino: "Partición", seccion: particiones, definicion: "División lógica de un disco, con su propio sistema de archivos."}
+  - {termino: "Partición extendida", seccion: particiones, definicion: "En MBR, contenedor de particiones **lógicas**. Permite tener más de 4."}
+  - {termino: "MBR protector", seccion: particiones, definicion: "MBR falso al principio de un disco GPT, para que las herramientas antiguas no lo crean vacío."}
+  - {termino: "Montar", seccion: particiones, definicion: "Hacer accesible un sistema de archivos con una letra (Windows) o un directorio (Linux)."}
+  - {termino: "Disco dinámico", seccion: volumenes, definicion: "Disco de Windows que admite volúmenes repartidos entre varios discos. Está obsoleto; se recomiendan los Espacios de almacenamiento."}
+  - {termino: "Hot spare", seccion: raid, definicion: "Disco de reserva conectado y vacío que entra solo cuando falla otro."}
+  - {termino: "Regla 3-2-1", seccion: raid, definicion: "3 copias, en 2 soportes distintos y 1 fuera del edificio."}
+  - {termino: "VBR", seccion: arranque, definicion: "*Volume Boot Record*: primer sector de una partición, con el código que arranca su sistema."}
+  - {termino: "Gestor de arranque", seccion: arranque, definicion: "Programa que muestra un menú y deja elegir qué sistema cargar."}
+  - {termino: "Cargador de arranque", seccion: arranque, definicion: "Programa que carga en memoria **un** sistema operativo."}
+  - {termino: "BCD", seccion: arranque, definicion: "Almacén con la configuración de arranque de Windows. Se edita con `bcdedit`."}
+  - {termino: "Contenedor", seccion: virtualizacion, definicion: "Aplicación empaquetada con sus bibliotecas que **comparte el núcleo** del anfitrión."}
+  - {termino: "Instantánea (snapshot)", seccion: virtualizacion, definicion: "Estado guardado de una máquina virtual al que se puede volver. No es una copia de seguridad."}
+  - {termino: "Anfitrión e invitado", seccion: virtualizacion, definicion: "*Host* es la máquina física; *guest*, el sistema que corre dentro de la virtual."}
+  - {termino: "VPS", seccion: nube, definicion: "Servidor privado virtual: una máquina virtual alquilada con acceso root."}
+  - {termino: "Nube híbrida", seccion: nube, definicion: "Combina nube privada para lo sensible y pública para el resto."}
+  - {termino: "Elasticidad", seccion: nube, definicion: "Capacidad de aumentar y reducir recursos según la demanda."}
 
 comandos:
   - sistema: linux
-    seccion: sistemas-archivos
+    seccion: particiones
     nombre: lsblk
     descripcion: Lista los discos y particiones (dispositivos de bloque) en forma de árbol.
     sintaxis: lsblk [-f]
     ejemplo: |
       lsblk -f   # muestra también el sistema de archivos y la etiqueta
   - sistema: linux
-    seccion: sistemas-archivos
+    seccion: particiones
     nombre: fdisk
     descripcion: Crea, borra y lista particiones (MBR y GPT). `-l` solo lista.
     sintaxis: sudo fdisk [-l] /dev/sdX
@@ -261,7 +1946,7 @@ comandos:
       sudo fdisk -l
       sudo fdisk /dev/sdb   # n = nueva, p = ver, w = guardar y salir
   - sistema: linux
-    seccion: sistemas-archivos
+    seccion: particiones
     nombre: mkfs
     descripcion: Formatea una partición con un sistema de archivos.
     sintaxis: sudo mkfs.<tipo> [-L etiqueta] /dev/sdXN
@@ -269,7 +1954,7 @@ comandos:
       sudo mkfs.ext4 -L DATOS /dev/sdb1
       sudo mkfs.exfat /dev/sdc1
   - sistema: linux
-    seccion: sistemas-archivos
+    seccion: particiones
     nombre: mount / umount
     descripcion: Monta o desmonta un sistema de archivos en un directorio (punto de montaje).
     sintaxis: sudo mount /dev/sdXN /punto/montaje
@@ -388,6 +2073,75 @@ preguntas:
     correcta: 0
   - enunciado: Despliegas tu app Django en una plataforma que gestiona servidores y SO por ti. ¿Qué modelo es?
     opciones: [PaaS, IaaS, SaaS, On-premise]
+    correcta: 0
+  - enunciado: "¿Puedes usar en tu proyecto código de un repositorio público que no indica licencia?"
+    opciones: ["No sin permiso del autor", "Sí, porque es público", "Sí, si no cobras", "Sí, si citas al autor"]
+    correcta: 0
+    explicacion: "Sin licencia se aplica el copyright: todos los derechos son del autor."
+  - enunciado: "Entregas a un cliente un programa cerrado. ¿Qué licencia NO puede tener una biblioteca que incorpores?"
+    opciones: ["GPL", "MIT", "Apache 2.0", "BSD"]
+    correcta: 0
+    explicacion: "La GPL obliga a que todo el conjunto distribuido sea GPL."
+  - enunciado: "Un cliente te paga y necesitas recortar la foto. ¿Qué licencia sirve?"
+    opciones: ["CC BY", "CC BY-NC", "CC BY-ND", "CC BY-NC-SA"]
+    correcta: 0
+    explicacion: "Es comercial (fuera NC) y modificas (fuera ND)."
+  - enunciado: "¿Por qué no existe la licencia CC BY-ND-SA?"
+    opciones: ["ND prohíbe las obras derivadas y SA dice cómo compartirlas", "Porque BY es incompatible con SA", "Porque sería demasiado larga", "Porque ND ya incluye SA"]
+    correcta: 0
+  - enunciado: "Un fichero de 5 KiB en un disco con bloques de 4 KiB ocupa…"
+    opciones: ["8 KiB", "5 KiB", "4 KiB", "9 KiB"]
+    correcta: 0
+    explicacion: "Necesita 2 bloques completos."
+  - enunciado: "Un fichero tiene dos enlaces duros y borras uno. ¿Qué pasa con los datos?"
+    opciones: ["Siguen accesibles con el otro nombre", "Se pierden", "Pasan a la papelera", "Queda un enlace roto"]
+    correcta: 0
+    explicacion: "Los datos se borran cuando el inodo se queda sin nombres."
+  - enunciado: "Con journaling, ¿qué se escribe primero?"
+    opciones: ["La anotación en el diario", "El dato en su sitio definitivo", "El nombre en la carpeta", "La copia de seguridad"]
+    correcta: 0
+  - enunciado: "¿Qué formato eliges para un USB que lleva ficheros de 7 GiB entre Windows y Mac?"
+    opciones: ["exFAT", "FAT32", "ext4", "APFS"]
+    correcta: 0
+    explicacion: "FAT32 no admite más de 4 GiB por fichero, y Windows no lee ext4 ni APFS."
+  - enunciado: "Necesitas 7 particiones en un disco MBR. ¿Cómo las haces?"
+    opciones: ["3 primarias y 1 extendida con 4 lógicas", "7 primarias", "4 primarias y 3 extendidas", "No se puede"]
+    correcta: 0
+  - enunciado: "Compras un disco de 6 TiB. ¿Por qué eliges GPT?"
+    opciones: ["MBR solo direcciona 2 TiB", "GPT es más rápido", "MBR no admite NTFS", "GPT comprime los datos"]
+    correcta: 0
+    explicacion: "MBR cuenta sectores con 32 bits: 2³² × 512 bytes = 2 TiB."
+  - enunciado: "Discos de 6,5 y 7 GiB en un volumen seccionado. ¿Capacidad aproximada?"
+    opciones: ["13 GiB", "13,5 GiB", "6,5 GiB", "7 GiB"]
+    correcta: 0
+    explicacion: "Manda el menor: 2 × 6,5."
+  - enunciado: "Cuatro discos de 10, 10, 8 y 14 TiB en RAID 5. ¿Capacidad útil?"
+    opciones: ["24 TiB", "42 TiB", "32 TiB", "16 TiB"]
+    correcta: 0
+    explicacion: "(4 − 1) × 8 = 24."
+  - enunciado: "En un RAID 5, D1 = 1011 y la paridad es 1101. ¿Qué había en D2?"
+    opciones: ["0110", "1001", "1111", "0010"]
+    correcta: 0
+    explicacion: "1011 XOR 1101 = 0110."
+  - enunciado: "Quieres 20 TB útiles en RAID 6 con discos de 4 TB. ¿Cuántos discos compras?"
+    opciones: ["7", "5", "6", "10"]
+    correcta: 0
+    explicacion: "(N − 2) × 4 = 20, así que N = 7."
+  - enunciado: "Editas /etc/default/grub y al reiniciar no cambia nada. ¿Qué has olvidado?"
+    opciones: ["Ejecutar sudo update-grub", "Formatear la partición EFI", "Ejecutar bcdedit", "Reinstalar GRUB"]
+    correcta: 0
+  - enunciado: "¿Dónde busca UEFI el gestor de arranque?"
+    opciones: ["En un fichero .efi de la partición EFI", "En el código del sector 0", "En la RAM", "En la partición activa"]
+    correcta: 0
+  - enunciado: "¿Qué comparte un contenedor con su anfitrión y una máquina virtual no?"
+    opciones: ["El núcleo del sistema operativo", "El disco duro", "La tarjeta de red", "La licencia"]
+    correcta: 0
+  - enunciado: "¿Quién actualiza el sistema operativo en un servicio IaaS?"
+    opciones: ["Tú", "El proveedor", "Nadie", "El fabricante del hardware"]
+    correcta: 0
+    explicacion: "En IaaS te dan la máquina; en PaaS se ocupa el proveedor."
+  - enunciado: "Los datos de una empresa no pueden mezclarse con los de otras. ¿Qué nube encaja?"
+    opciones: ["Privada", "Pública", "Cualquiera", "Ninguna"]
     correcta: 0
 
 retos:

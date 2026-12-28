@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" text-anchor="middle">
+  <defs><marker id="p-senales" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="10" y="30" width="130" height="70" rx="8"/>
+  <text class="b" x="75" y="61">kill 4321</text>
+  <text class="s" x="75" y="79">SIGTERM (15)</text>
+  <line class="lin" x1="144" y1="65" x2="196" y2="65" marker-end="url(#p-senales)"/>
+  <rect class="am" x="200" y="30" width="150" height="70" rx="8"/>
+  <text class="b" x="275" y="61">Proceso</text>
+  <text class="s" x="275" y="79">recibe el aviso</text>
+  <line class="lin" x1="354" y1="65" x2="406" y2="65" marker-end="url(#p-senales)"/>
+  <rect class="ve" x="410" y="30" width="150" height="70" rx="8"/>
+  <text class="b" x="485" y="61">Cierra en orden</text>
+  <text class="s" x="485" y="79">guarda y limpia</text>
+  <line class="lin" x1="564" y1="65" x2="606" y2="65" marker-end="url(#p-senales)"/>
+  <rect class="gr" x="610" y="40" width="100" height="50" rx="8"/>
+  <text class="b" x="660" y="70">Termina</text>
+  <path class="lin" d="M275 104V122"/>
+  <text class="s" x="468" y="140">si lo ignora o está colgado, sigue vivo: entonces, el 9</text>
+  <rect class="ro" x="10" y="170" width="130" height="70" rx="8"/>
+  <text class="b" x="75" y="201">kill -9 4321</text>
+  <text class="s" x="75" y="219">SIGKILL (9)</text>
+  <line class="lin" x1="144" y1="205" x2="196" y2="205" marker-end="url(#p-senales)"/>
+  <rect class="ro" x="200" y="170" width="150" height="70" rx="8"/>
+  <text class="b" x="275" y="201">Kernel</text>
+  <text class="s" x="275" y="219">no avisa al proceso</text>
+  <line class="lin" x1="354" y1="205" x2="606" y2="205" marker-end="url(#p-senales)"/>
+  <rect class="gr" x="610" y="180" width="100" height="50" rx="8"/>
+  <text class="b" x="660" y="210">Eliminado</text>
+  <text class="s" x="480" y="196">al instante, sin guardar nada</text>
+</svg>

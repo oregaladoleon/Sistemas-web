@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" text-anchor="middle">
+  <rect class="marco" x="5" y="5" width="345" height="250" rx="12"/>
+  <rect class="marco" x="370" y="5" width="345" height="250" rx="12"/>
+  <text class="b" x="177" y="30">Cortafuegos (capas 3 y 4)</text>
+  <text class="b" x="542" y="30">Proxy (capa de aplicación)</text>
+  <rect class="am" x="60" y="55" width="235" height="120" rx="6"/>
+  <path class="lin" d="M60 55L177 118L295 55"/>
+  <rect class="fondo" x="80" y="122" width="195" height="42" rx="4"/>
+  <text class="xs" x="177" y="139">De: 10.0.0.5</text>
+  <text class="xs" x="177" y="156">A: 192.168.1.100 : 443</text>
+  <text class="b" x="177" y="205">¿Quién? ¿A qué puerto?</text>
+  <text class="s" x="177" y="227">El contenido no le importa</text>
+  <path class="am" d="M425 95L542 50L660 95V185H425Z"/>
+  <rect class="fondo" x="450" y="72" width="185" height="92" rx="4"/>
+  <text class="xs" x="542" y="96">GET /apuestas</text>
+  <text class="xs" x="542" y="120">www.ejemplo.com</text>
+  <text class="xs" x="542" y="144">descarga: juego.exe</text>
+  <text class="b" x="542" y="212">¿Qué dice dentro?</text>
+  <text class="s" x="542" y="234">Filtra webs y contenidos</text>
+</svg>

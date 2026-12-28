@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" text-anchor="middle">
+  <rect class="az" x="31.4" y="70" width="64" height="44" rx="5"/>
+  <line class="lin" x1="63.4" y1="116" x2="63.4" y2="134"/>
+  <text class="b" x="63.4" y="152">Protocolo</text>
+  <text class="m" x="63.4" y="98">https</text>
+  <text class="m" x="113.8" y="98">://</text>
+  <rect class="mo" x="132.2" y="70" width="40.8" height="44" rx="5"/>
+  <line class="lin" x1="152.6" y1="68" x2="152.6" y2="50"/>
+  <text class="b" x="152.6" y="42">Subdominio</text>
+  <text class="m" x="152.6" y="98">www</text>
+  <text class="m" x="179.8" y="98">.</text>
+  <rect class="ve" x="186.6" y="70" width="122" height="44" rx="5"/>
+  <line class="lin" x1="247.6" y1="116" x2="247.6" y2="134"/>
+  <text class="b" x="247.6" y="152">Dominio</text>
+  <text class="m" x="247.6" y="98">ejemplo.es</text>
+  <rect class="gr" x="310.6" y="70" width="52.4" height="44" rx="5"/>
+  <line class="lin" x1="336.8" y1="68" x2="336.8" y2="50"/>
+  <text class="b" x="336.8" y="42">Puerto</text>
+  <text class="m" x="336.8" y="98">:443</text>
+  <rect class="am" x="365" y="70" width="203.2" height="44" rx="5"/>
+  <line class="lin" x1="466.6" y1="116" x2="466.6" y2="134"/>
+  <text class="b" x="466.6" y="152">Ruta</text>
+  <text class="m" x="466.6" y="98">/temas/redes.html</text>
+  <rect class="ro" x="570.2" y="70" width="75.6" height="44" rx="5"/>
+  <line class="lin" x1="608" y1="68" x2="608" y2="50"/>
+  <text class="b" x="608" y="42">Parámetros</text>
+  <text class="m" x="608" y="98">?pag=2</text>
+  <rect class="mo" x="647.8" y="70" width="40.8" height="44" rx="5"/>
+  <line class="lin" x1="668.2" y1="116" x2="668.2" y2="134"/>
+  <text class="b" x="668.2" y="152">Ancla</text>
+  <text class="m" x="668.2" y="98">#ip</text>
+</svg>

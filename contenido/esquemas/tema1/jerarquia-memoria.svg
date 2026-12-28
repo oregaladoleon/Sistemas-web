@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-jerarquia-memoria" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="ro" d="M180 8H250L273.1 56H156.9Z"/>
+  <text class="s2" x="215" y="37">Registros</text>
+  <line class="lin tenue" x1="265.5" y1="32" x2="418" y2="32"/>
+  <text class="s" x="424" y="37" text-anchor="start">cientos de bytes, menos de 1 ns</text>
+  <path class="am" d="M155 60H275L298.1 108H131.9Z"/>
+  <text class="b" x="215" y="89">Caché</text>
+  <line class="lin tenue" x1="290.5" y1="84" x2="418" y2="84"/>
+  <text class="s" x="424" y="89" text-anchor="start">de KB a MB, de 1 a 20 ns</text>
+  <path class="ve" d="M130 112H300L323.1 160H106.9Z"/>
+  <text class="b" x="215" y="141">RAM</text>
+  <line class="lin tenue" x1="315.5" y1="136" x2="418" y2="136"/>
+  <text class="s" x="424" y="141" text-anchor="start">GB, unos 100 ns</text>
+  <path class="az" d="M105 164H325L348.1 212H81.9Z"/>
+  <text class="b" x="215" y="193">SSD</text>
+  <line class="lin tenue" x1="340.5" y1="188" x2="418" y2="188"/>
+  <text class="s" x="424" y="193" text-anchor="start">cientos de GB o TB, unos 100 µs</text>
+  <path class="mo" d="M80 216H350L373.1 264H56.9Z"/>
+  <text class="b" x="215" y="245">Disco duro (HDD)</text>
+  <line class="lin tenue" x1="365.5" y1="240" x2="418" y2="240"/>
+  <text class="s" x="424" y="245" text-anchor="start">TB, unos 10 ms</text>
+  <path class="gr" d="M55 268H375L398.1 316H31.9Z"/>
+  <text class="b" x="215" y="297">Cinta y nube</text>
+  <line class="lin tenue" x1="390.5" y1="292" x2="418" y2="292"/>
+  <text class="s" x="424" y="297" text-anchor="start">casi ilimitado, de décimas a minutos</text>
+  <line class="lin" x1="22" y1="300" x2="22" y2="24" marker-end="url(#p-jerarquia-memoria)"/>
+  <text class="s" x="16" y="160" transform="rotate(-90 16 160)">Más rápida y más cara</text>
+</svg>

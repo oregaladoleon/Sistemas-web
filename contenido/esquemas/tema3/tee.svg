@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" text-anchor="middle">
+  <defs><marker id="p-tee" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="20" y="60" width="160" height="64" rx="8"/>
+  <text class="b" x="100" y="88">ls -la</text>
+  <text class="s" x="100" y="106">produce la salida</text>
+  <line class="lin" x1="182" y1="92" x2="276" y2="92" marker-end="url(#p-tee)"/>
+  <rect class="mo" x="280" y="60" width="160" height="64" rx="8"/>
+  <text class="b" x="360" y="88">tee lista.txt</text>
+  <text class="s" x="360" y="106">la duplica</text>
+  <line class="lin" x1="442" y1="80" x2="526" y2="44" marker-end="url(#p-tee)"/>
+  <line class="lin" x1="442" y1="104" x2="526" y2="142" marker-end="url(#p-tee)"/>
+  <rect class="ve" x="530" y="12" width="170" height="60" rx="8"/>
+  <text class="b" x="615" y="38">Pantalla</text>
+  <text class="s" x="615" y="56">la ves ahora</text>
+  <rect class="am" x="530" y="116" width="170" height="60" rx="8"/>
+  <text class="b" x="615" y="142">lista.txt</text>
+  <text class="s" x="615" y="160">la guardas</text>
+</svg>

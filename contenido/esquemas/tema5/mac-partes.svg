@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" text-anchor="middle">
+  <rect class="az" x="60" y="30" width="92" height="60" rx="8"/>
+  <text class="m g" x="106" y="70">00</text>
+  <rect class="az" x="162" y="30" width="92" height="60" rx="8"/>
+  <text class="m g" x="208" y="70">1B</text>
+  <rect class="az" x="264" y="30" width="92" height="60" rx="8"/>
+  <text class="m g" x="310" y="70">44</text>
+  <rect class="ve" x="366" y="30" width="92" height="60" rx="8"/>
+  <text class="m g" x="412" y="70">11</text>
+  <rect class="ve" x="468" y="30" width="92" height="60" rx="8"/>
+  <text class="m g" x="514" y="70">3A</text>
+  <rect class="ve" x="570" y="30" width="92" height="60" rx="8"/>
+  <text class="m g" x="616" y="70">B7</text>
+  <path class="lin" d="M60 100V112H356V100"/>
+  <text class="b" x="208" y="138">OUI: identifica al fabricante</text>
+  <text class="s" x="208" y="158">lo asigna el IEEE · 24 bits</text>
+  <path class="lin" d="M366 100V112H662V100"/>
+  <text class="b" x="514" y="138">Número de la tarjeta</text>
+  <text class="s" x="514" y="158">lo pone el fabricante · 24 bits</text>
+  <text class="s" x="360" y="195">6 bytes = 48 bits, escritos en hexadecimal</text>
+</svg>

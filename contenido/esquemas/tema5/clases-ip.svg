@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <text class="g b" x="24" y="62">A</text>
+  <text class="s2" x="84" y="62">1 a 126</text>
+  <text class="b" x="690" y="62">/8</text>
+  <rect class="az" x="140" y="36" width="124" height="42" rx="5"/>
+  <text class="s2" x="202" y="63">red</text>
+  <rect class="hueco" x="270" y="36" width="124" height="42" rx="5"/>
+  <rect class="marco" x="270" y="36" width="124" height="42" rx="5"/>
+  <text class="s2" x="332" y="63">host</text>
+  <rect class="hueco" x="400" y="36" width="124" height="42" rx="5"/>
+  <rect class="marco" x="400" y="36" width="124" height="42" rx="5"/>
+  <text class="s2" x="462" y="63">host</text>
+  <rect class="hueco" x="530" y="36" width="124" height="42" rx="5"/>
+  <rect class="marco" x="530" y="36" width="124" height="42" rx="5"/>
+  <text class="s2" x="592" y="63">host</text>
+  <text class="m b" x="148" y="63" text-anchor="start">0</text>
+  <text class="g b" x="24" y="113">B</text>
+  <text class="s2" x="84" y="113">128 a 191</text>
+  <text class="b" x="690" y="113">/16</text>
+  <rect class="ve" x="140" y="87" width="124" height="42" rx="5"/>
+  <text class="s2" x="202" y="114">red</text>
+  <rect class="ve" x="270" y="87" width="124" height="42" rx="5"/>
+  <text class="s2" x="332" y="114">red</text>
+  <rect class="hueco" x="400" y="87" width="124" height="42" rx="5"/>
+  <rect class="marco" x="400" y="87" width="124" height="42" rx="5"/>
+  <text class="s2" x="462" y="114">host</text>
+  <rect class="hueco" x="530" y="87" width="124" height="42" rx="5"/>
+  <rect class="marco" x="530" y="87" width="124" height="42" rx="5"/>
+  <text class="s2" x="592" y="114">host</text>
+  <text class="m b" x="148" y="114" text-anchor="start">10</text>
+  <text class="g b" x="24" y="164">C</text>
+  <text class="s2" x="84" y="164">192 a 223</text>
+  <text class="b" x="690" y="164">/24</text>
+  <rect class="am" x="140" y="138" width="124" height="42" rx="5"/>
+  <text class="s2" x="202" y="165">red</text>
+  <rect class="am" x="270" y="138" width="124" height="42" rx="5"/>
+  <text class="s2" x="332" y="165">red</text>
+  <rect class="am" x="400" y="138" width="124" height="42" rx="5"/>
+  <text class="s2" x="462" y="165">red</text>
+  <rect class="hueco" x="530" y="138" width="124" height="42" rx="5"/>
+  <rect class="marco" x="530" y="138" width="124" height="42" rx="5"/>
+  <text class="s2" x="592" y="165">host</text>
+  <text class="m b" x="148" y="165" text-anchor="start">110</text>
+  <text class="g b" x="24" y="215">D</text>
+  <text class="s2" x="84" y="215">224 a 239</text>
+  <text class="b" x="0" y="215"></text>
+  <rect class="mo" x="140" y="189" width="514" height="42" rx="5"/>
+  <text class="s2" x="400" y="216">multidifusión</text>
+  <text class="m b" x="148" y="216" text-anchor="start">1110</text>
+  <text class="g b" x="24" y="266">E</text>
+  <text class="s2" x="84" y="266">240 a 255</text>
+  <text class="b" x="0" y="266"></text>
+  <rect class="gr" x="140" y="240" width="514" height="42" rx="5"/>
+  <text class="s2" x="400" y="267">experimental</text>
+  <text class="m b" x="148" y="267" text-anchor="start">1111</text>
+  <text class="s" x="84" y="20">Primer byte</text>
+  <text class="s" x="148" y="20" text-anchor="start">empieza por</text>
+  <text class="s" x="690" y="20">máscara</text>
+</svg>

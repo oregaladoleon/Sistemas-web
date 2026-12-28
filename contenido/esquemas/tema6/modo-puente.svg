@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" text-anchor="middle">
+  <defs><marker id="p-modo-puente" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="10" y="15" width="300" height="250" rx="14"/>
+  <text class="b" x="24" y="37" text-anchor="start">Tu equipo (anfitrión)</text>
+  <rect class="az" x="43" y="75" width="84" height="52" rx="6"/>
+  <rect class="gr" x="78" y="127" width="14" height="9" rx="0"/>
+  <rect class="gr" x="61" y="136" width="48" height="6" rx="3"/>
+  <text class="b" x="85" y="160">Anfitrión</text>
+  <text class="s" x="85" y="177">192.168.1.10</text>
+  <rect class="mo" x="188" y="75" width="84" height="52" rx="6"/>
+  <rect class="gr" x="223" y="127" width="14" height="9" rx="0"/>
+  <rect class="gr" x="206" y="136" width="48" height="6" rx="3"/>
+  <text class="b" x="230" y="160">VM</text>
+  <text class="s" x="230" y="177">192.168.1.57</text>
+  <rect class="gr" x="405" y="100" width="120" height="70" rx="8"/>
+  <text class="b" x="465" y="122">Router</text>
+  <text class="s" x="465" y="140">192.168.1.1</text>
+  <text class="s" x="465" y="158">reparte las IP</text>
+  <path class="gr" d="M602 82a20 20 0 0 1 2 -40a28 28 0 0 1 52 -10a23 23 0 0 1 40 12a19 19 0 0 1 0 38z"/>
+  <text class="b" x="650" y="66">Internet</text>
+  <line class="lin" x1="85" y1="185" x2="85" y2="215"/>
+  <line class="lin" x1="230" y1="185" x2="230" y2="215"/>
+  <path class="lin" d="M85 215H345V135H401" marker-end="url(#p-modo-puente)"/>
+  <text class="s" x="200" y="240">la misma tarjeta física</text>
+  <line class="lin" x1="529" y1="115" x2="582" y2="75" marker-start="url(#p-modo-puente)" marker-end="url(#p-modo-puente)"/>
+  <rect class="az" x="598" y="165" width="84" height="52" rx="6"/>
+  <rect class="gr" x="633" y="217" width="14" height="9" rx="0"/>
+  <rect class="gr" x="616" y="226" width="48" height="6" rx="3"/>
+  <text class="b" x="640" y="250">Compañero</text>
+  <text class="s" x="640" y="267">192.168.1.25</text>
+  <line class="lin" x1="529" y1="150" x2="592" y2="190" marker-start="url(#p-modo-puente)" marker-end="url(#p-modo-puente)"/>
+</svg>

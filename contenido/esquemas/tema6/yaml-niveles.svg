@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <rect class="gr suave" x="10" y="8" width="700" height="315" rx="12"/>
+  <text class="m b" x="28" y="34" text-anchor="start">network:</text>
+  <text class="s" x="692" y="34" text-anchor="end">nivel 0</text>
+  <rect class="az suave" x="40" y="46" width="655" height="267" rx="12"/>
+  <text class="m b" x="58" y="72" text-anchor="start">ethernets:</text>
+  <text class="s" x="680" y="72" text-anchor="end">2 espacios</text>
+  <rect class="am suave" x="70" y="84" width="612" height="219" rx="12"/>
+  <text class="m b" x="88" y="110" text-anchor="start">enp0s3:</text>
+  <text class="s" x="668" y="110" text-anchor="end">4 espacios</text>
+  <rect class="ro" x="100" y="122" width="568" height="37" rx="7"/>
+  <text class="m" x="116" y="146" text-anchor="start">dhcp4: false</text>
+  <text class="s2" x="400" y="146" text-anchor="start">sin DHCP</text>
+  <text class="s2" x="655" y="146" text-anchor="end">6 espacios</text>
+  <rect class="ve" x="100" y="166" width="568" height="37" rx="7"/>
+  <text class="m" x="116" y="190" text-anchor="start">addresses:</text>
+  <text class="s2" x="400" y="190" text-anchor="start">IP y máscara</text>
+  <text class="s2" x="655" y="190" text-anchor="end">6 espacios</text>
+  <rect class="ve" x="100" y="210" width="568" height="37" rx="7"/>
+  <text class="m" x="116" y="234" text-anchor="start">routes:</text>
+  <text class="s2" x="400" y="234" text-anchor="start">puerta de enlace</text>
+  <text class="s2" x="655" y="234" text-anchor="end">6 espacios</text>
+  <rect class="ve" x="100" y="254" width="568" height="37" rx="7"/>
+  <text class="m" x="116" y="278" text-anchor="start">nameservers:</text>
+  <text class="s2" x="400" y="278" text-anchor="start">DNS</text>
+  <text class="s2" x="655" y="278" text-anchor="end">6 espacios</text>
+</svg>

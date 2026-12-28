@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <text class="b" x="12" y="22" text-anchor="start">1. Al principio</text>
+  <rect class="az" x="10" y="34" width="416" height="58" rx="4"/>
+  <text class="b" x="218" y="59">C: Windows</text>
+  <text class="s" x="218" y="77">NTFS</text>
+  <rect class="am" x="430" y="34" width="276" height="58" rx="4"/>
+  <text class="b" x="568" y="59">D: DATOS</text>
+  <text class="s" x="568" y="77">NTFS</text>
+  <text class="b" x="12" y="120" text-anchor="start">2. Encoges una partición y queda un hueco</text>
+  <rect class="az" x="10" y="132" width="296" height="58" rx="4"/>
+  <text class="b" x="158" y="157">C: Windows</text>
+  <text class="s" x="158" y="175">NTFS</text>
+  <rect class="marco" x="310" y="132" width="116" height="58" rx="4"/>
+  <text class="b" x="368" y="157">Libre</text>
+  <text class="s" x="368" y="175">sin formato</text>
+  <rect class="am" x="430" y="132" width="276" height="58" rx="4"/>
+  <text class="b" x="568" y="157">D: DATOS</text>
+  <text class="s" x="568" y="175">NTFS</text>
+  <text class="b" x="12" y="218" text-anchor="start">3. El instalador crea las de Linux en ese hueco</text>
+  <rect class="az" x="10" y="230" width="296" height="58" rx="4"/>
+  <text class="b" x="158" y="255">C: Windows</text>
+  <text class="s" x="158" y="273">NTFS</text>
+  <rect class="ve" x="310" y="230" width="72" height="58" rx="4"/>
+  <text class="b" x="346" y="255">/</text>
+  <text class="s" x="346" y="273">ext4</text>
+  <rect class="mo" x="386" y="230" width="40" height="58" rx="4"/>
+  <text class="b" x="406" y="255">swap</text>
+  <text class="s" x="406" y="273"></text>
+  <rect class="am" x="430" y="230" width="276" height="58" rx="4"/>
+  <text class="b" x="568" y="255">D: DATOS</text>
+  <text class="s" x="568" y="273">montada en /media/DATOS</text>
+</svg>

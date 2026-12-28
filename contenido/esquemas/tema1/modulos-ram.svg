@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-modulos-ram" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="50" y="46">DDR2</text>
+  <rect class="az" x="100" y="8" width="460" height="66" rx="4"/>
+  <rect class="chip" x="114" y="18" width="44" height="28" rx="2"/>
+  <rect class="chip" x="169" y="18" width="44" height="28" rx="2"/>
+  <rect class="chip" x="224" y="18" width="44" height="28" rx="2"/>
+  <rect class="chip" x="279" y="18" width="44" height="28" rx="2"/>
+  <rect class="chip" x="334" y="18" width="44" height="28" rx="2"/>
+  <rect class="chip" x="389" y="18" width="44" height="28" rx="2"/>
+  <rect class="chip" x="444" y="18" width="44" height="28" rx="2"/>
+  <rect class="chip" x="499" y="18" width="44" height="28" rx="2"/>
+  <rect class="oro" x="104" y="62" width="237.3" height="12" rx="0"/>
+  <rect class="oro" x="350.3" y="62" width="205.7" height="12" rx="0"/>
+  <rect class="hueco" x="341.3" y="56" width="9" height="20"/>
+  <line class="lin" x1="345.3" y1="98" x2="345.3" y2="80" marker-end="url(#p-modulos-ram)"/>
+  <text class="s" x="580" y="46" text-anchor="start">240 contactos</text>
+  <text class="b" x="50" y="144">DDR3</text>
+  <rect class="ve" x="100" y="106" width="460" height="66" rx="4"/>
+  <rect class="chip" x="114" y="116" width="44" height="28" rx="2"/>
+  <rect class="chip" x="169" y="116" width="44" height="28" rx="2"/>
+  <rect class="chip" x="224" y="116" width="44" height="28" rx="2"/>
+  <rect class="chip" x="279" y="116" width="44" height="28" rx="2"/>
+  <rect class="chip" x="334" y="116" width="44" height="28" rx="2"/>
+  <rect class="chip" x="389" y="116" width="44" height="28" rx="2"/>
+  <rect class="chip" x="444" y="116" width="44" height="28" rx="2"/>
+  <rect class="chip" x="499" y="116" width="44" height="28" rx="2"/>
+  <rect class="oro" x="104" y="160" width="176" height="12" rx="0"/>
+  <rect class="oro" x="289" y="160" width="267" height="12" rx="0"/>
+  <rect class="hueco" x="280" y="154" width="9" height="20"/>
+  <line class="lin" x1="284" y1="196" x2="284" y2="178" marker-end="url(#p-modulos-ram)"/>
+  <text class="s" x="580" y="144" text-anchor="start">240 contactos</text>
+  <text class="b" x="50" y="242">DDR4</text>
+  <rect class="mo" x="100" y="204" width="460" height="66" rx="4"/>
+  <rect class="chip" x="114" y="214" width="44" height="28" rx="2"/>
+  <rect class="chip" x="169" y="214" width="44" height="28" rx="2"/>
+  <rect class="chip" x="224" y="214" width="44" height="28" rx="2"/>
+  <rect class="chip" x="279" y="214" width="44" height="28" rx="2"/>
+  <rect class="chip" x="334" y="214" width="44" height="28" rx="2"/>
+  <rect class="chip" x="389" y="214" width="44" height="28" rx="2"/>
+  <rect class="chip" x="444" y="214" width="44" height="28" rx="2"/>
+  <rect class="chip" x="499" y="214" width="44" height="28" rx="2"/>
+  <rect class="oro" x="104" y="258" width="238" height="12" rx="0"/>
+  <rect class="oro" x="351" y="258" width="205" height="12" rx="0"/>
+  <rect class="hueco" x="342" y="252" width="9" height="20"/>
+  <line class="lin" x1="346" y1="294" x2="346" y2="276" marker-end="url(#p-modulos-ram)"/>
+  <text class="s" x="580" y="242" text-anchor="start">288 contactos</text>
+</svg>

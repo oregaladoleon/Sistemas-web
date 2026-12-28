@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" text-anchor="middle">
+  <defs><marker id="p-ieee754" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="20" y="22" text-anchor="start">Simple precisión (32 bits)</text>
+  <text class="b" x="20" y="142" text-anchor="start">Doble precisión (64 bits)</text>
+  <rect class="ro" x="20" y="34" width="10.6" height="48" rx="3"/>
+  <rect class="am" x="30.6" y="34" width="85" height="48" rx="3"/>
+  <text class="s2" x="73.1" y="56">Exponente</text>
+  <text class="s" x="73.1" y="74">8 bits</text>
+  <rect class="az" x="115.6" y="34" width="244.4" height="48" rx="3"/>
+  <text class="b" x="237.8" y="56">Mantisa</text>
+  <text class="s" x="237.8" y="74">23 bits</text>
+  <rect class="ro" x="20" y="154" width="10.6" height="48" rx="3"/>
+  <rect class="am" x="30.6" y="154" width="116.9" height="48" rx="3"/>
+  <text class="b" x="89.1" y="176">Exponente</text>
+  <text class="s" x="89.1" y="194">11 bits</text>
+  <rect class="az" x="147.5" y="154" width="552.5" height="48" rx="3"/>
+  <text class="b" x="423.8" y="176">Mantisa</text>
+  <text class="s" x="423.8" y="194">52 bits</text>
+  <line class="lin" x1="25" y1="104" x2="25" y2="86" marker-end="url(#p-ieee754)"/>
+  <text class="s" x="34" y="108" text-anchor="start">Signo (1 bit)</text>
+  <line class="lin" x1="25" y1="224" x2="25" y2="206" marker-end="url(#p-ieee754)"/>
+  <text class="s" x="34" y="228" text-anchor="start">Signo (1 bit)</text>
+</svg>

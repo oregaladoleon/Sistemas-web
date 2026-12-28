@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <path class="gr" d="M360 5L715 285H5Z"/>
+  <text class="s" x="360" y="60">Dominio</text>
+  <text class="b" x="360" y="82">empresa.com</text>
+  <rect class="az" x="70" y="160" width="180" height="112" rx="12"/>
+  <text class="b" x="160" y="182">OU Ventas</text>
+  <circle class="gr" cx="126" cy="202" r="9"/>
+  <path class="gr" d="M111 232a15 17 0 0 1 30 0z"/>
+  <circle class="gr" cx="160" cy="202" r="9"/>
+  <path class="gr" d="M145 232a15 17 0 0 1 30 0z"/>
+  <circle class="gr" cx="194" cy="202" r="9"/>
+  <path class="gr" d="M179 232a15 17 0 0 1 30 0z"/>
+  <text class="s2" x="160" y="258">GPO: sin USB</text>
+  <rect class="mo" x="270" y="160" width="180" height="112" rx="12"/>
+  <text class="b" x="360" y="182">OU Informática</text>
+  <circle class="gr" cx="326" cy="202" r="9"/>
+  <path class="gr" d="M311 232a15 17 0 0 1 30 0z"/>
+  <circle class="gr" cx="360" cy="202" r="9"/>
+  <path class="gr" d="M345 232a15 17 0 0 1 30 0z"/>
+  <circle class="gr" cx="394" cy="202" r="9"/>
+  <path class="gr" d="M379 232a15 17 0 0 1 30 0z"/>
+  <text class="s2" x="360" y="258">GPO: con PowerShell</text>
+  <rect class="am" x="470" y="160" width="180" height="112" rx="12"/>
+  <text class="b" x="560" y="182">OU Dirección</text>
+  <circle class="gr" cx="526" cy="202" r="9"/>
+  <path class="gr" d="M511 232a15 17 0 0 1 30 0z"/>
+  <circle class="gr" cx="560" cy="202" r="9"/>
+  <path class="gr" d="M545 232a15 17 0 0 1 30 0z"/>
+  <circle class="gr" cx="594" cy="202" r="9"/>
+  <path class="gr" d="M579 232a15 17 0 0 1 30 0z"/>
+  <text class="s2" x="560" y="258">GPO: disco cifrado</text>
+</svg>

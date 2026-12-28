@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <defs><marker id="p-cliente-servidor-p2p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="5" y="5" width="345" height="275" rx="12"/>
+  <rect class="marco" x="370" y="5" width="345" height="275" rx="12"/>
+  <text class="b" x="177" y="28">Cliente-servidor</text>
+  <text class="b" x="542" y="28">Entre iguales (P2P)</text>
+  <line class="lin" x1="92" y1="90" x2="151" y2="136" marker-start="url(#p-cliente-servidor-p2p)" marker-end="url(#p-cliente-servidor-p2p)"/>
+  <line class="lin" x1="262" y1="90" x2="203" y2="136" marker-start="url(#p-cliente-servidor-p2p)" marker-end="url(#p-cliente-servidor-p2p)"/>
+  <line class="lin" x1="92" y1="215" x2="151" y2="164" marker-start="url(#p-cliente-servidor-p2p)" marker-end="url(#p-cliente-servidor-p2p)"/>
+  <line class="lin" x1="262" y1="215" x2="203" y2="164" marker-start="url(#p-cliente-servidor-p2p)" marker-end="url(#p-cliente-servidor-p2p)"/>
+  <rect class="ve" x="157" y="120" width="40" height="54" rx="4"/>
+  <path class="lin" d="M165 132H181"/>
+  <circle class="pin" cx="188" cy="132" r="2"/>
+  <path class="lin" d="M165 144H181"/>
+  <circle class="pin" cx="188" cy="144" r="2"/>
+  <path class="lin" d="M165 156H181"/>
+  <circle class="pin" cx="188" cy="156" r="2"/>
+  <text class="b" x="177" y="192">Servidor</text>
+  <rect class="az" x="32" y="68" width="56" height="34" rx="5"/>
+  <path class="lin" d="M60 102V110M46 110H74"/>
+  <text class="s" x="60" y="127">Cliente</text>
+  <rect class="az" x="266" y="68" width="56" height="34" rx="5"/>
+  <path class="lin" d="M294 102V110M280 110H308"/>
+  <text class="s" x="294" y="127">Cliente</text>
+  <rect class="az" x="32" y="193" width="56" height="34" rx="5"/>
+  <path class="lin" d="M60 227V235M46 235H74"/>
+  <text class="s" x="60" y="252">Cliente</text>
+  <rect class="az" x="266" y="193" width="56" height="34" rx="5"/>
+  <path class="lin" d="M294 227V235M280 235H308"/>
+  <text class="s" x="294" y="252">Cliente</text>
+  <line class="lin" x1="650" y1="100" x2="435" y2="100"/>
+  <line class="lin" x1="435" y1="215" x2="435" y2="100"/>
+  <line class="lin" x1="435" y1="215" x2="650" y2="100"/>
+  <line class="lin" x1="650" y1="215" x2="435" y2="100"/>
+  <line class="lin" x1="650" y1="215" x2="650" y2="100"/>
+  <line class="lin" x1="650" y1="215" x2="435" y2="215"/>
+  <rect class="mo" x="407" y="78" width="56" height="34" rx="5"/>
+  <path class="lin" d="M435 112V120M421 120H449"/>
+  <rect class="mo" x="622" y="78" width="56" height="34" rx="5"/>
+  <path class="lin" d="M650 112V120M636 120H664"/>
+  <rect class="mo" x="407" y="193" width="56" height="34" rx="5"/>
+  <path class="lin" d="M435 227V235M421 235H449"/>
+  <rect class="mo" x="622" y="193" width="56" height="34" rx="5"/>
+  <path class="lin" d="M650 227V235M636 235H664"/>
+  <text class="s" x="542" y="268">cada uno pide y ofrece a la vez</text>
+</svg>

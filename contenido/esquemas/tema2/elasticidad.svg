@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" text-anchor="middle">
+  <defs><marker id="p-elasticidad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="185" y="22">Servidor propio</text>
+  <rect class="gr" x="40" y="110" width="290" height="90" rx="0"/>
+  <path class="az" d="M40 190C70 185 90 170 120 165S160 60 190 60S230 170 260 175S300 185 330 188V200H40Z"/>
+  <line class="lin" x1="40" y1="200" x2="336" y2="200" marker-end="url(#p-elasticidad)"/>
+  <line class="lin" x1="40" y1="200" x2="40" y2="34" marker-end="url(#p-elasticidad)"/>
+  <text class="s" x="185" y="222">Meses del año</text>
+  <text class="b" x="545" y="22">Nube</text>
+  <path class="az" d="M400 190C430 185 450 170 480 165S520 60 550 60S590 170 620 175S660 185 690 188V200H400Z"/>
+  <line class="lin" x1="400" y1="200" x2="696" y2="200" marker-end="url(#p-elasticidad)"/>
+  <line class="lin" x1="400" y1="200" x2="400" y2="34" marker-end="url(#p-elasticidad)"/>
+  <text class="s" x="545" y="222">Meses del año</text>
+  <line class="corte" x1="40" y1="110" x2="330" y2="110"/>
+  <text class="s2" x="48" y="102" text-anchor="start">capacidad fija</text>
+  <text class="s2" x="256" y="132" text-anchor="start">sobra: es</text>
+  <text class="s2" x="256" y="150" text-anchor="start">dinero</text>
+  <text class="s2" x="256" y="168" text-anchor="start">parado</text>
+  <text class="s2" x="218" y="62" text-anchor="start">falta: visitas</text>
+  <text class="s2" x="218" y="80" text-anchor="start">perdidas</text>
+  <path class="lin corte" d="M400 178H470V150H500V90H530V48H570V90H596V150H620V166H690"/>
+  <text class="s2" x="612" y="72" text-anchor="start">la capacidad</text>
+  <text class="s2" x="612" y="90" text-anchor="start">sigue a la</text>
+  <text class="s2" x="612" y="108" text-anchor="start">demanda</text>
+  <rect class="az" x="230" y="238" width="16" height="16" rx="3"/>
+  <text class="s" x="254" y="251" text-anchor="start">Visitas</text>
+  <text class="s" x="340" y="251" text-anchor="start">- - -  Capacidad</text>
+</svg>

@@ -3,217 +3,2309 @@
 # Fuente: apuntes del módulo (SO en red, grupos de trabajo y dominios,
 # redes en VirtualBox, seguridad y malware, prácticas de configuración de
 # red, SSH y seguridad del servidor). Redactado con palabras propias.
+#
+# Imágenes: ![texto alternativo](esquema:tema6/nombre "Pie de figura")
+# inserta contenido/esquemas/tema6/nombre.svg. Las fotos usan foto:tema6/nombre.
 # =====================================================================
 tema:
   numero: 6
   slug: so-en-red
   titulo: Sistemas operativos en red
   resumen: |
-    Sistemas operativos de servidor, grupos de trabajo frente a dominios,
-    recursos compartidos, modos de red de las máquinas virtuales, IP
-    estática, acceso remoto con SSH y seguridad básica de un servidor.
+    Qué aporta un sistema operativo en red, grupos de trabajo y dominios de
+    Active Directory, redes de máquinas virtuales, IP estática, acceso remoto
+    y transferencia de ficheros, y cómo proteger un servidor paso a paso.
 
 secciones:
   - slug: so-red
     titulo: Sistemas operativos en red
     contenido: |
-      Un **sistema operativo en red** permite compartir recursos (ficheros,
-      impresoras, aplicaciones) y gestionar de forma centralizada usuarios y
-      equipos. Ejemplos: **Windows Server**, distribuciones **GNU/Linux de
-      servidor** (Ubuntu Server, Debian, RHEL), FreeBSD.
+      Un ordenador necesita un sistema operativo para funcionar. A una red le pasa algo parecido: puedes conectar diez equipos con cables y se verán entre ellos, pero alguien tiene que decidir quién entra, qué puede abrir y dónde están las cosas. De eso se encarga un **sistema operativo en red**.
 
-      | Escritorio | Servidor |
-      |---|---|
-      | Pensado para un usuario delante | Pensado para dar servicio a muchos clientes |
-      | Entorno gráfico | Normalmente **sin entorno gráfico** (menos consumo, menos superficie de ataque) |
-      | IP dinámica | **IP estática** |
-      | Se apaga a diario | Funciona 24/7 en un **CPD**, administrado en remoto |
+      Un sistema operativo en red (SOR) une dos o más equipos a través de un medio de comunicación, con cable o sin él, para **compartir recursos** (ficheros, impresoras, aplicaciones) y **gestionarlos desde un punto central**. Los más usados hoy son **Windows Server** y las distribuciones **GNU/Linux de servidor** (Ubuntu Server, Debian, Red Hat Enterprise Linux). En los apuntes verás también nombres históricos como Novell NetWare o LAN Manager: dominaron las redes de oficina en los años ochenta y noventa.
 
-      ### Servidores típicos
-      Ficheros (Samba/SMB, NFS), impresión, web (Apache, Nginx), bases de
-      datos, correo, DNS, DHCP, FTP/SFTP, directorio (Active Directory, LDAP).
+      Si ningún equipo de la red tiene un sistema de este tipo, no hay gestión central y cada ordenador va por su cuenta. A eso se le llama **grupo de trabajo**, y lo veremos dos secciones más abajo.
+
+      ### Clientes y servidores
+
+      ![Dos clientes piden recursos a un servidor, que los entrega desde sus discos, su impresora y sus aplicaciones](esquema:tema6/cliente-servidor "El cliente siempre empieza la conversación. El servidor espera, comprueba quién pregunta y responde.")
+
+      - **Cliente:** el equipo donde trabaja la persona. Tiene un sistema de escritorio, se identifica ante el servidor y le pide cosas.
+      - **Servidor:** el equipo que ofrece los recursos. Está encendido siempre, a la espera de peticiones.
+
+      > **Analogía:** en un restaurante, tú (cliente) pides y la cocina (servidor) prepara. La cocina atiende muchas mesas a la vez, no sale a buscar comensales y guarda los ingredientes en un solo sitio, así que no hace falta tener una despensa en cada mesa.
+
+      **Cliente y servidor son papeles, no tipos de máquina.** El mismo portátil puede ser cliente cuando navegas y servidor si instalas en él un servicio web. Cuando un equipo solo hace de servidor y nadie trabaja sentado delante se dice que es un **servidor dedicado**.
+
+      ### Qué software hace falta en cada lado
+
+      - **En el cliente**, casi nada: Windows, Linux y macOS ya saben conectarse a una red y abrir carpetas compartidas. A veces hay que añadir algún programa, como un cliente SSH para administrar un servidor Linux desde un Windows antiguo.
+      - **En el servidor**, el sistema trae los programas que atienden las peticiones. En Linux se llaman **demonios** y en Windows **servicios**. Son los mismos que viste en el Tema 4, solo que ahora escuchan a otros equipos.
+
+      ### Qué aporta un sistema operativo en red
+
+      | Característica | Qué significa | Ejemplo |
+      |---|---|---|
+      | **Compartir recursos** | Lo que está en un equipo lo usan los demás | Una impresora para toda la oficina |
+      | **Niveles de acceso** | Cada usuario tiene unos privilegios sobre cada recurso | Contabilidad edita la carpeta, Ventas solo la lee y los demás ni la ven |
+      | **Coordinar el acceso** | Dos personas no se pisan al usar lo mismo a la vez | El segundo que abre un documento lo recibe en solo lectura |
+      | **Gestión de usuarios y grupos** | Se crean, modifican y borran cuentas en un solo sitio | Entra alguien nuevo: una cuenta y listo |
+      | **Gestión de la red** | Herramientas para vigilar y detectar problemas | Un aviso cuando el disco llega al 90 % |
+
+      **¿Por qué usar grupos?** Imagina 30 personas en Ventas y 12 carpetas. Dar los permisos persona a persona son 360 asignaciones. Con un grupo `ventas` son 12, y cuando llega alguien nuevo basta con meterlo en el grupo para que tenga todo lo que necesita. Al irse, lo sacas y lo pierde todo de golpe. Además, una persona puede tener permisos propios cuando haga falta una excepción.
+
+      Al existir una gestión central aparece también una figura nueva: el **administrador de red**, que es quien crea las cuentas, reparte los permisos y responde cuando algo falla.
+
+      ### Multitarea y multiprocesador
+
+      Un servidor atiende a muchos usuarios a la vez, así que su sistema operativo tiene que ser **multitarea** y **multiusuario**. También debe aprovechar varios procesadores o núcleos, con una técnica llamada **SMP** (*Symmetric Multi-Processing*, multiproceso simétrico): todos los núcleos son iguales, comparten la memoria y cualquiera puede ejecutar cualquier tarea.
+
+      ![Con un núcleo las tareas A, B y C se turnan; con dos núcleos se ejecutan dos a la vez y terminan antes](esquema:tema6/smp "Mismo trabajo en los dos casos. Con dos núcleos se reparte y acaba en la mitad de tiempo.")
+
+      > **Corrección a los apuntes:** dicen que con un solo procesador es «como si trabajase en monotarea». No es así: con un núcleo el sistema **sigue siendo multitarea**, porque reparte el tiempo en turnos de milisegundos. Lo que no puede hacer es ejecutar dos tareas **en el mismo instante**. También hablan de un límite de dos procesadores, que era cosa de ediciones antiguas: los sistemas actuales manejan decenas o cientos de núcleos.
+
+      ### En qué se diferencia un servidor de un equipo de escritorio
+
+      | Escritorio | Servidor | ¿Por qué? |
+      |---|---|---|
+      | Un usuario delante | Muchos clientes a través de la red | Es su razón de ser |
+      | Con entorno gráfico | Normalmente **solo texto** | Gasta menos memoria y hay menos programas que atacar |
+      | IP dinámica (DHCP) | **IP estática** | Los clientes tienen que saber siempre dónde encontrarlo |
+      | Se apaga a diario | Funciona 24 horas, todos los días | Alguien puede necesitarlo a cualquier hora |
+      | Se usa sentado delante | Se administra **en remoto** | Suele estar en otra sala o en otro país |
+      | Cualquier versión | Versión **LTS** | Años de actualizaciones de seguridad sin cambiar de versión |
+
+      Los servidores se instalan en un **CPD** (Centro de Procesamiento de Datos), una sala preparada para ellos:
+
+      - **Refrigeración**, porque muchos equipos juntos generan muchísimo calor.
+      - **SAI** (Sistema de Alimentación Ininterrumpida) y generadores, para aguantar un corte de luz.
+      - **Elementos redundantes**: dos fuentes, dos conexiones, dos discos. Si uno falla, el otro sigue.
+      - **Seguridad física**: solo entra quien debe.
+
+      El CPD puede estar en tu empresa o a miles de kilómetros, como ocurre con la nube. Para ti da casi igual, porque en los dos casos te conectarás en remoto.
+
+      ### Los servidores más habituales
+
+      ![Tipos de servidor: ficheros, impresión, web, base de datos, correo, DNS, aplicaciones y directorio](esquema:tema6/tipos-servidor "Cada servicio puede tener su máquina o compartirla. Lo recomendable es separarlos.")
+
+      | Servidor | Qué ofrece | Programas típicos |
+      |---|---|---|
+      | **Ficheros** | Carpetas centralizadas, con permisos | Samba, NFS, Windows Server |
+      | **Impresión** | Una cola común para las impresoras | CUPS, Windows Server |
+      | **Aplicaciones** | Programas que se ejecutan en el servidor | Tomcat, Escritorio remoto |
+      | **Web** | Páginas para los navegadores | Apache, Nginx, IIS |
+      | **Base de datos** | Datos estructurados y consultas | MySQL, PostgreSQL |
+      | **Correo** | Envío y recepción de mensajes | Postfix, Exchange |
+      | **FTP / SFTP** | Subida y descarga de ficheros | vsftpd, OpenSSH |
+      | **DNS** | Traduce nombres a direcciones IP | BIND, Windows Server |
+      | **Directorio** | Base de datos de usuarios y equipos | Active Directory, OpenLDAP |
+
+      > **¿Por qué un servidor para cada servicio?** Si la web, el correo y los usuarios viven en la misma máquina y esta cae, cae todo. Y si alguien entra por un fallo de la web, llega también a lo demás. Con la virtualización separarlos sale barato: un solo equipo físico puede alojar varios servidores virtuales.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. **¿Puede un equipo ser cliente y servidor a la vez?** Sí. Son papeles: un servidor web es cliente cuando consulta a su base de datos en otra máquina.
+      2. **Dos desventajas de una red sin servidor.** Hay que crear cada usuario en cada equipo, y las copias de seguridad quedan repartidas y sin control.
+      3. **Dos desventajas de una red con servidor.** Cuesta más dinero y exige conocimientos. Además, si el servidor cae y no hay otro de respaldo, se para todo.
+      4. **¿Por qué no poner IP dinámica a un servidor?** Podría cambiar tras un reinicio, y los clientes seguirían buscándolo en la dirección antigua.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Un sistema operativo en red comparte recursos y centraliza usuarios, permisos y equipos.
+      - El cliente pide y el servidor responde. Son papeles, y un equipo puede tener los dos.
+      - Un servidor: solo texto, IP estática, siempre encendido, administrado en remoto y con versión LTS.
+      - Los permisos se dan a grupos, no a personas.
+      </div>
+
+  - slug: elegir-so
+    titulo: Elegir el sistema operativo en red
+    contenido: |
+      No existe «el mejor» sistema para un servidor. La elección sale de responder antes a otra pregunta: **¿qué tipo de red necesito?** Una vez decidido eso, el sistema operativo casi cae por su peso.
+
+      ### Primero, la arquitectura
+
+      ![Árbol de decisión: pocos equipos y poca seguridad llevan a grupo de trabajo; muchos equipos o datos sensibles llevan a cliente-servidor](esquema:tema6/decision-arquitectura "La respuesta más exigente manda: basta un «sí» para que compense tener un servidor.")
+
+      Los cuatro criterios que se miran son:
+
+      1. **Nivel de seguridad.** Con un servidor hay un control central: contraseñas con reglas, permisos y registros de quién hizo qué. En un grupo de trabajo cada equipo es tan seguro como quiera su dueño.
+      2. **Número de usuarios.** Con cinco personas, mantener sus cuentas a mano es asumible. Con cincuenta, no.
+      3. **Número de equipos.** El mismo razonamiento: el trabajo manual se multiplica por cada máquina.
+      4. **Interoperabilidad.** Es la capacidad de que se entiendan programas y equipos **de distintos fabricantes**. ¿Habrá Windows, Linux y Mac mezclados?
+
+      > **Haz la cuenta del trabajo.** En un grupo de trabajo, si 10 personas tienen que poder usar cualquiera de 10 equipos, hay que crear **10 × 10 = 100 cuentas**. En un dominio son **10**. Con 50 personas y 50 equipos serían 2.500 frente a 50. Por eso el grupo de trabajo deja de ser práctico tan pronto.
+
+      **¿Dónde se resuelve la interoperabilidad?** Hay dos opciones, y conviene pensarlo antes de comprar:
+
+      - **En el servidor:** se configura una sola vez y vale para todos. Es lo más fácil de mantener. Ejemplo: Samba en un servidor Linux para que los Windows vean sus carpetas.
+      - **En los clientes:** hay que instalar y configurar algo en cada equipo. Más trabajo y más cosas que se pueden romper.
+
+      ### Después, los servicios
+
+      Con el sistema elegido, se decide qué servicios hacen falta: compartir archivos, impresión, correo, web, seguridad… Un **servicio de red** es un programa que se ejecuta de forma permanente y que determina qué se puede hacer con ese servidor. La regla es instalar **solo los necesarios**: cada servicio de más es una puerta de más.
+
+      ### Windows Server
+
+      Microsoft separa sus sistemas en dos familias: los de **cliente** (Windows 10, Windows 11) y los de **servidor** (Windows Server 2019, 2022, 2025). Los apuntes citan XP, Vista y Server 2008, que ya no reciben actualizaciones y no deben usarse en una red real.
+
+      Windows Server trabaja sobre el concepto de **dominio**: un conjunto de equipos, con nombre propio, que comparten una política de seguridad y una base de datos común de usuarios. Ofrece:
+
+      - **Compartición de recursos:** archivos, carpetas e impresoras, con permisos.
+      - **Seguridad:** guarda las cuentas y comprueba dos cosas distintas: los **derechos** (qué acciones puedes hacer en el sistema, como apagarlo) y los **permisos** (qué puedes hacer con un recurso concreto, como leer una carpeta).
+      - **Impresión:** cualquier equipo puede compartir su impresora, pero lo normal es hacerlo desde el servidor, porque así el administrador controla la cola.
+      - **Servicios de red:** entre ellos, el servicio **Servidor** (ofrece los recursos de este equipo a los demás) y el servicio **Estación de trabajo** (se conecta a los recursos de otros). Son las dos caras de la misma moneda, y los tiene cualquier Windows.
+
+      ### UNIX y GNU/Linux
+
+      Linux es **multiusuario y multitarea** desde su origen, heredado de UNIX, que se diseñó para que muchas personas compartieran un ordenador central a través de terminales. Por eso se mueve con tanta naturalidad como servidor.
+
+      A diferencia de Windows, **la misma distribución sirve de cliente o de servidor**. Ubuntu publica una versión *Desktop* y otra *Server*, pero el núcleo y los paquetes son los mismos. Lo que cambia es lo que viene instalado: la de servidor no trae entorno gráfico y ofrece durante la instalación servicios como SSH.
+
+      | | Windows Server | GNU/Linux de servidor |
+      |---|---|---|
+      | **Licencia** | De pago, y se cobra también por usuarios o equipos que acceden (CAL) | Gratuita en la mayoría. Se puede pagar soporte |
+      | **Administración habitual** | Gráfica y con PowerShell | Terminal, por SSH |
+      | **Punto fuerte** | Active Directory y redes con muchos Windows | Web, nube, contenedores, equipos modestos |
+      | **Compartir archivos** | SMB | Samba (SMB) y NFS |
+
+      > **¿Qué es una LTS?** *Long Term Support*. Ubuntu publica una versión LTS cada dos años, en **abril de los años pares** (22.04, 24.04, 26.04), con cinco años de actualizaciones de seguridad. En un servidor interesa la estabilidad: nadie quiere reinstalarlo cada nueve meses, que es lo que duran las versiones intermedias.
+
+      ### Redes mixtas
+
+      En la práctica casi ninguna red es de un solo sistema. Se pueden combinar clientes y servidores de ambos mundos sin problema, siempre que hablen el mismo **protocolo**.
+
+      ![Clientes Windows y Linux conectados por un switch a un servidor Linux con Samba, un servidor Windows y una impresora en red](esquema:tema6/red-mixta "Lo que une a los equipos no es el sistema operativo, sino el protocolo común: SMB para carpetas, SSH para administrar.")
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>¿Qué red monto en un piso con tres portátiles?</summary>
+
+      **Situación.** Tres compañeros quieren compartir una impresora y una carpeta de películas.
+
+      **Paso 1. Seguridad.** Los datos compartidos no son sensibles. No hace falta control central.
+
+      **Paso 2. Usuarios y equipos.** Tres y tres: como mucho 3 × 3 = 9 cuentas, y con una carpeta pública ni siquiera eso.
+
+      **Paso 3. Interoperabilidad.** Da igual el sistema: Windows, macOS y Linux (con Samba) hablan SMB.
+
+      **Decisión: grupo de trabajo.** Un servidor costaría dinero y horas para resolver un problema que no existe.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Y en una clínica con 25 puestos?</summary>
+
+      **Situación.** 25 equipos con Windows, 40 trabajadores que cambian de puesto según el turno e historiales médicos.
+
+      **Paso 1. Seguridad.** Los datos de salud están especialmente protegidos por la ley. Hay que controlar quién accede y poder demostrarlo. **Ya con esto hace falta un servidor.**
+
+      **Paso 2. Cuentas.** En un grupo de trabajo serían 40 × 25 = **1.000 cuentas**. En un dominio, **40**.
+
+      **Paso 3. Movilidad.** La gente cambia de equipo. Con cuentas de dominio entran con el mismo usuario en cualquiera.
+
+      **Paso 4. Interoperabilidad.** Todos los clientes son Windows, así que Active Directory encaja de forma natural.
+
+      **Decisión: dominio con Windows Server**, y **dos** controladores de dominio para que una avería no deje a nadie sin poder entrar. Un Linux con Samba como controlador de dominio también es posible y ahorra licencias, si hay quien sepa mantenerlo.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Primero se decide la arquitectura (grupo de trabajo o cliente-servidor) y después el sistema.
+      - Criterios: seguridad, número de usuarios, número de equipos e interoperabilidad.
+      - Windows Server brilla con Active Directory; Linux, en web y nube.
+      - En una red mixta lo importante es compartir protocolo.
+      - En servidores, siempre una versión LTS.
+      </div>
 
   - slug: grupo-dominio
-    titulo: Grupo de trabajo frente a dominio
+    titulo: Grupos de trabajo y recursos compartidos
     contenido: |
+      Hay dos maneras de organizar los equipos de una red para que compartan cosas. La diferencia está en una sola pregunta: **¿dónde se guarda la lista de usuarios?**
+
+      ![A la izquierda, tres equipos iguales con su propia lista de usuarios; a la derecha, un controlador de dominio con la única lista y tres equipos que le consultan](esquema:tema6/grupo-vs-dominio "En el grupo de trabajo hay una lista por equipo. En el dominio, una para todos.")
+
       | | **Grupo de trabajo** | **Dominio** |
       |---|---|---|
-      | Modelo | P2P: todos los equipos son iguales | Cliente-servidor |
-      | Cuentas | **Locales** en cada equipo | **Centralizadas** en el controlador de dominio |
-      | Administración | Equipo por equipo | Desde un único punto (políticas de grupo, GPO) |
-      | Tamaño | Pocos equipos (hasta ~20) | De decenas a miles |
-      | Ejemplo | `WORKGROUP` en una casa | Instituto, empresa |
+      | Modelo | Entre iguales (*peer to peer*, P2P) | Cliente-servidor |
+      | Cuentas | **Locales**, en cada equipo | **Centralizadas**, en el controlador de dominio |
+      | Administración | Equipo por equipo | Desde un único punto |
+      | Tamaño razonable | Hasta unos 10 o 20 equipos | De decenas a miles |
+      | Los equipos… | Están en la misma red local | Pueden estar en sedes distintas |
+      | Ejemplo | Una casa, una oficina pequeña | Un instituto, una empresa |
 
-      **Active Directory (AD)** es el servicio de directorio de Windows Server:
-      guarda usuarios, grupos, equipos y políticas en una base de datos
-      jerárquica (dominios, **unidades organizativas** —OU—, objetos). El
-      servidor que lo aloja es el **controlador de dominio (DC)**. Usa
-      **LDAP** para las consultas, **Kerberos** para la autenticación y
-      **DNS** para localizar los servicios.
+      ### El grupo de trabajo
 
-      En Linux, **Samba** permite compartir carpetas con Windows (protocolo
-      **SMB/CIFS**) e incluso actuar como controlador de dominio compatible
-      con AD; **OpenLDAP** ofrece un directorio LDAP.
+      Es un conjunto de equipos en red que comparten recursos **sin que ninguno mande sobre los demás**. Windows viene configurado así de fábrica, con un grupo llamado `WORKGROUP`. En una misma red puede haber varios grupos de trabajo.
 
-      ### Permisos de recursos compartidos (Windows)
-      Un recurso compartido tiene **dos capas** de permisos: los del
-      **recurso compartido** (red) y los **NTFS** (disco). Se aplica el
-      **más restrictivo** de los dos.
+      Cada equipo guarda su propia lista de usuarios autorizados y sus propios recursos. Eso tiene una consecuencia que hay que entender bien:
 
-  - slug: redes-virtuales
-    titulo: Modos de red en VirtualBox
-    contenido: |
-      | Modo | La VM ve… | Desde el anfitrión llego a la VM | Entre VMs | Uso típico |
-      |---|---|---|---|---|
-      | **NAT** | Internet a través del anfitrión | No (salvo redirección de puertos) | No | Navegar, actualizar |
-      | **Red NAT** | Internet + otras VMs de esa red | No (salvo redirección) | Sí | Laboratorio con salida a Internet |
-      | **Adaptador puente** | La red física real, con IP propia | Sí | Sí | La VM como un equipo más de la LAN |
-      | **Red interna** | Solo otras VMs de la misma red interna | No | Sí | Laboratorios aislados |
-      | **Solo anfitrión** | El anfitrión y otras VMs de esa red | Sí | Sí | Pruebas de servidor sin exponerlo |
+      > **Para usar una carpeta de otro equipo tienes que existir en ese otro equipo.** Ana tiene cuenta en su portátil. Si quiere abrir una carpeta del PC de Luis, en el PC de Luis tiene que haber una cuenta para ella. Si el usuario y la contraseña **coinciden** en los dos, Windows no pregunta nada; si no coinciden, aparece la ventana que los pide.
 
-      ```mermaid
-      flowchart LR
-        subgraph Anfitrion[Equipo anfitrión]
-          VM1[VM en NAT] -->|10.0.2.15| NAT((NAT de VirtualBox))
-          VM2[VM en puente]
-        end
-        NAT --> R[Router de casa]
-        VM2 -->|192.168.1.50| R
-        R --> I((Internet))
+      Existe además la cuenta **Invitado**, pensada para entrar sin identificarse. Viene **desactivada** por seguridad, y así debe seguir.
+
+      **Cambiar el grupo de trabajo en Windows:** busca «Configuración avanzada del sistema», pestaña *Nombre de equipo*, botón *Cambiar*. Ahí se cambian el nombre del equipo y el grupo, y es también donde se une el equipo a un dominio. Hay que reiniciar.
+
+      > **Ojo con los apuntes:** mencionan el **Grupo Hogar** y el **Mapa de red** de Windows 7 y 8.1. El Grupo Hogar se eliminó de Windows 10 en 2018. Hoy se comparte directamente, como vas a ver.
+
+      ### Los protocolos para compartir
+
+      | Protocolo | Entre quiénes | Detalles |
+      |---|---|---|
+      | **SMB** (también llamado CIFS) | Windows con Windows, y Windows con Linux | El de las carpetas compartidas de Windows. Puerto 445 |
+      | **NFS** | Linux con Linux | Monta un directorio remoto como si fuera local. Puerto 2049 |
+
+      **Samba** es el programa que enseña a Linux a hablar SMB. Gracias a él, un servidor Linux aparece en la red como si fuera un Windows más. Por eso, en una red mixta se usa SMB.
+
+      ### Cómo se nombra un recurso: la ruta UNC
+
+      ![Anatomía de la ruta UNC: dos barras, nombre o IP del equipo, nombre del recurso compartido y ruta interior](esquema:tema6/ruta-unc "El nombre del recurso es el que se eligió al compartir. No tiene por qué coincidir con el de la carpeta del disco.")
+
+      - En **Windows** se escribe en la barra de direcciones del explorador, con barras invertidas: `\\192.168.1.20\Datos`.
+      - En **Linux** se usan barras normales, y en el gestor de archivos se pone delante el protocolo: `smb://192.168.1.20/Datos`.
+
+      Si usas un recurso a menudo, puedes **conectarlo como unidad de red**: le asignas una letra y aparece junto a tus discos. Es lo que hace `net use Z: \\SRV01\Datos /persistent:yes`.
+
+      > **Un error que desconcierta:** Windows no permite conectarse al mismo servidor **con dos usuarios distintos a la vez**. Si ya entraste como `ana` y pruebas con `admin`, dará error aunque la contraseña sea buena. Cierra antes las conexiones con `net use * /delete` y vuelve a intentarlo.
+
+      ### Dos capas de permisos en Windows
+
+      Cuando entras en una carpeta compartida **por la red**, atraviesas dos controles seguidos:
+
+      1. **Permisos del recurso compartido.** Solo cuentan si vienes por la red. Son tres: Leer, Cambiar y Control total.
+      2. **Permisos NTFS.** Están en el disco y cuentan siempre, también si estás sentado delante del equipo.
+
+      ![Dos puertas seguidas: permiso del recurso compartido y permiso NTFS; pasa solo lo que permiten las dos](esquema:tema6/permisos-capas "Se aplica el más restrictivo, porque hay que pasar por las dos puertas.")
+
+      En la práctica se suele dejar el permiso del recurso abierto a los usuarios autorizados y afinar con NTFS, para tener un solo sitio donde mirar.
+
+      En Linux con Samba ocurre lo mismo: hay que tener permiso en `smb.conf` **y** en los permisos del sistema de ficheros (`rwx`).
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Calcula el permiso efectivo de tres usuarios</summary>
+
+      **Enunciado.** La carpeta `Notas` está compartida. ¿Qué puede hacer cada usuario?
+
+      | Usuario | Recurso compartido | NTFS | Accede… |
+      |---|---|---|---|
+      | Ana | Control total | Leer | por la red |
+      | Luis | Leer | Control total | por la red |
+      | Marta | Leer | Modificar | sentada en el servidor |
+
+      **Paso 1. ¿Por dónde entra?** Si es por la red, cuentan las dos columnas. Si es en local, solo NTFS.
+
+      **Paso 2. Ana, por red.** Control total y Leer: me quedo con lo más restrictivo → **Leer**.
+
+      **Paso 3. Luis, por red.** Leer y Control total: de nuevo lo más restrictivo → **Leer**. Da igual en qué capa esté el límite.
+
+      **Paso 4. Marta, en local.** El permiso del recurso no interviene → **Modificar**.
+
+      **Comprobación.** Si Marta se va a otro equipo y entra por la red, pasará a tener solo lectura.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Compartir una carpeta de Linux con equipos Windows (Samba)</summary>
+
+      **Objetivo.** El grupo `ventas` debe poder leer y escribir en `/srv/ventas` desde Windows.
+
+      **Paso 1.** Instalo Samba:
+
+      ```bash
+      sudo apt update && sudo apt install samba
       ```
 
-      Para que otros equipos de la clase lleguen a tu servidor virtual,
-      necesitas **adaptador puente** (o NAT con redirección de puertos).
+      **Paso 2.** Creo el grupo, el directorio y los permisos **de Linux**. El 2 de `2770` es el bit *setgid*: hace que lo que se cree dentro pertenezca al grupo `ventas`, para que todos puedan usarlo:
+
+      ```bash
+      sudo groupadd ventas
+      sudo usermod -aG ventas ana
+      sudo mkdir -p /srv/ventas
+      sudo chown root:ventas /srv/ventas
+      sudo chmod 2770 /srv/ventas
+      ```
+
+      **Paso 3.** Copio la configuración original y añado el recurso al final de `/etc/samba/smb.conf`:
+
+      ```ini
+      [Ventas]
+         comment = Documentos de Ventas
+         path = /srv/ventas
+         valid users = @ventas
+         read only = no
+         create mask = 0660
+         directory mask = 2770
+      ```
+
+      La arroba significa «el grupo». Lo que hay entre corchetes es el nombre que se verá en la red.
+
+      **Paso 4.** Doy de alta a Ana en Samba. **Samba guarda sus propias contraseñas**, aparte de las de Linux, así que este paso no se puede saltar:
+
+      ```bash
+      sudo smbpasswd -a ana
+      ```
+
+      **Paso 5.** Compruebo la sintaxis y reinicio el servicio:
+
+      ```bash
+      testparm
+      sudo systemctl restart smbd
+      ```
+
+      **Paso 6.** Si hay cortafuegos, abro el servicio solo a mi red: `sudo ufw allow from 192.168.1.0/24 to any app Samba`.
+
+      **Comprobación.** Desde el propio servidor, `smbclient -L localhost -U ana` debe listar `Ventas`. Desde Windows, `\\192.168.1.20\Ventas` pedirá usuario y contraseña. Crea un fichero y mira con `ls -l /srv/ventas` que su grupo es `ventas`. ✔
+
+      **Si no funciona:** «acceso denegado» al entrar suele ser el paso 4. Si entra pero no deja escribir, revisa los permisos del paso 2.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Compartir un directorio entre dos Linux con NFS</summary>
+
+      **Paso 1. En el servidor** (192.168.1.20) instalo el servicio: `sudo apt install nfs-kernel-server`.
+
+      **Paso 2.** Indico en `/etc/exports` qué directorio comparto, con quién y cómo. **No dejes espacio** antes del paréntesis, porque cambiaría el significado:
+
+      ```
+      /srv/apuntes  192.168.1.0/24(ro,sync,no_subtree_check)
+      ```
+
+      `ro` es solo lectura (`rw` permitiría escribir) y `sync` confirma cada escritura cuando ya está en el disco.
+
+      **Paso 3.** Aplico los cambios: `sudo exportfs -ra`.
+
+      **Paso 4. En el cliente** instalo la parte cliente y monto el directorio remoto:
+
+      ```bash
+      sudo apt install nfs-common
+      sudo mkdir -p /mnt/apuntes
+      sudo mount -t nfs 192.168.1.20:/srv/apuntes /mnt/apuntes
+      ```
+
+      **Comprobación.** `df -h /mnt/apuntes` muestra el servidor como origen. Si intento `touch /mnt/apuntes/x`, responde que el sistema de ficheros es de solo lectura. ✔
+
+      Fíjate en la diferencia con Samba: aquí se autoriza **a equipos** (por IP), no a usuarios con contraseña. Por eso NFS se usa en redes de confianza.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Grupo de trabajo: una lista de usuarios en cada equipo. Dominio: una sola para todos.
+      - Para abrir un recurso de otro equipo del grupo tienes que tener cuenta en ese equipo.
+      - SMB (Samba en Linux) para redes con Windows; NFS entre equipos Linux.
+      - Ruta UNC: `\\equipo\recurso`.
+      - Por red se aplica el permiso más restrictivo entre el del recurso y el NTFS.
+      </div>
+
+  - slug: active-directory
+    titulo: Dominios y Active Directory
+    contenido: |
+      Ya sabemos que un dominio guarda los usuarios en un solo sitio. En esta sección vemos cómo se organiza por dentro y cómo crece cuando la empresa tiene varias sedes o compra otra empresa.
+
+      ### Qué es un dominio
+
+      Un **dominio** es un grupo de equipos, usuarios y recursos con un nombre (por ejemplo `empresa.com`) administrados por uno o varios servidores llamados **controladores de dominio** (**DC**, *Domain Controller*). En Windows Server, el dominio nace en el momento en que instalas los *Servicios de dominio de Active Directory* en un servidor y lo promocionas a controlador.
+
+      **Active Directory (AD)**, o Directorio Activo, es la base de datos que guarda ese DC. Es un **servicio de directorio**: como una guía de teléfonos, está pensado para buscar mucho y modificar poco. Todo lo que contiene son **objetos** (usuarios, grupos, equipos, impresoras), y cada objeto tiene **atributos** (nombre, correo, departamento…).
+
+      AD se apoya en tres protocolos que conviene no confundir:
+
+      | Protocolo | Papel | Pregunta que responde | Puerto |
+      |---|---|---|---|
+      | **DNS** | Localizar | ¿Dónde está el controlador de dominio? | 53 |
+      | **Kerberos** | Autenticar | ¿Eres quien dices ser? | 88 |
+      | **LDAP** | Consultar el directorio | ¿Qué grupos tiene Ana? ¿Cuál es su correo? | 389 |
+
+      ### Qué pasa cuando inicias sesión
+
+      ![Inicio de sesión: el equipo pregunta al DNS por el controlador, se identifica con Kerberos, recibe un tique y lo presenta al servidor de ficheros](esquema:tema6/inicio-sesion-dominio "Escribes la contraseña una vez. A partir de ahí el equipo enseña tiques, no contraseñas.")
+
+      1. El equipo pregunta al **DNS** dónde hay un controlador de dominio. Por eso los equipos de un dominio deben usar como DNS **el del propio dominio** y no `8.8.8.8`: es la causa más típica de «no se puede encontrar el dominio».
+      2. El DC comprueba tu identidad y te da un **tique** de Kerberos.
+      3. Con ese tique pides otros para cada servicio: la carpeta de Ventas, la impresora…
+      4. El servidor de ficheros acepta el tique sin volver a pedirte la contraseña.
+
+      Es como la pulsera de un festival: enseñas el DNI una vez en la entrada y luego basta con la muñeca. Los tiques caducan y dependen de la hora, así que si el reloj de un equipo se desvía **más de cinco minutos**, no podrá iniciar sesión.
+
+      La gran ventaja: con una **cuenta de dominio** puedes entrar en **cualquier equipo del dominio**, salvo que el administrador lo haya restringido.
+
+      ### Dominios, árboles y bosques
+
+      ![Un bosque con dos árboles: empresa.com con madrid y tenerife, y otra.com con ventas, unidos por una relación de confianza](esquema:tema6/bosque "Los triángulos representan dominios. Es la forma habitual de dibujarlos.")
+
+      - **Dominio.** La unidad básica. Tiene al menos un DC.
+      - **Árbol.** Un dominio raíz y sus subdominios, que **comparten la terminación del nombre**: `madrid.empresa.com` y `tenerife.empresa.com` cuelgan de `empresa.com`. Todos tienen un padre menos la raíz.
+      - **Bosque.** Uno o más árboles que confían entre sí. `empresa.com` y `otra.com` no comparten nombre, así que son dos árboles, pero pueden formar un solo bosque.
+
+      > **Un truco para no liarse:** mira el nombre. Si termina igual que el padre, es del mismo árbol. Si el nombre es distinto pero comparten bosque, es otro árbol.
+
+      Incluso una empresa con un único dominio tiene un árbol y un bosque: son de tamaño uno.
+
+      **Varios controladores.** Lo recomendable es tener **al menos dos DC** por dominio. Cada uno guarda una copia del directorio y se van sincronizando (**replicación**). Así se reparten los inicios de sesión y, si uno se avería, se sigue trabajando. Además existe el **catálogo global**, un índice resumido de los objetos de todo el bosque que permite encontrar algo sin preguntar dominio por dominio.
+
+      ### Las unidades organizativas
+
+      ![Dominio empresa.com dividido en las unidades organizativas Ventas, Informática y Dirección, cada una con sus usuarios y directivas](esquema:tema6/unidades-organizativas "Una OU es como una carpeta para ordenar objetos y aplicarles normas.")
+
+      Una **unidad organizativa** (**OU**) es un contenedor dentro del dominio. Sirve para dos cosas:
+
+      - **Aplicar directivas de grupo (GPO):** normas que se imponen solas a los usuarios y equipos de esa OU. Por ejemplo, «los equipos del aula bloquean la pantalla a los 5 minutos y no pueden abrir el panel de control».
+      - **Delegar:** permitir que el responsable de Ventas cambie las contraseñas de su gente, y solo las de su gente.
+
+      **OU no es lo mismo que grupo.** La OU **ordena** y recibe directivas; el grupo **da permisos** sobre recursos. Un usuario está en una única OU, pero puede pertenecer a muchos grupos.
+
+      Todas estas divisiones son **lógicas**, es decir, no dependen de dónde esté cada equipo. Dos despachos contiguos pueden pertenecer a dominios distintos, y dos ciudades, a la misma OU.
+
+      ### Relación con DNS
+
+      Los dominios de AD usan nombres DNS, y por eso al montar uno se monta o se amplía también el otro.
+
+      ![El árbol de nombres DNS y el árbol de dominios de Active Directory tienen la misma forma](esquema:tema6/dns-y-ad "Misma jerarquía, usos distintos: el DNS traduce nombres a direcciones y AD guarda los objetos.")
+
+      ### Cómo se llama cada objeto
+
+      Un mismo objeto se puede nombrar de varias maneras. Tomemos la impresora `Laser1`, guardada en la OU `Ventas` del dominio `empresa.com`:
+
+      ![El nombre distintivo CN=Laser1, OU=Ventas, DC=empresa, DC=com descompuesto en sus partes](esquema:tema6/nombre-distintivo "Se lee de lo más concreto a lo más general, como la dirección de una carta.")
+
+      | Forma | Ejemplo | Para qué |
+      |---|---|---|
+      | **DN** (nombre distintivo) | `CN=Laser1,OU=Ventas,DC=empresa,DC=com` | Ubicación completa. Es único |
+      | **RDN** (nombre relativo) | `CN=Laser1` | Solo el nombre dentro de su contenedor |
+      | **Canónico** | `empresa.com/Ventas/Laser1` | El mismo dato, de general a concreto |
+      | **UPN** | `ana@empresa.com` | Iniciar sesión. Solo para usuarios |
+      | **GUID** | Un número de 128 bits | Identificador interno. **No cambia** aunque muevas o renombres el objeto |
+
+      `CN` es *Common Name*, `OU` es *Organizational Unit* y `DC` es **Domain Component**, cada trozo del nombre del dominio separado por puntos.
+
+      > **Dos cuidados.** Los apuntes traducen DC como «clase de objeto de dominio», pero lo correcto es **componente de dominio**. Y no lo confundas con el otro DC, el controlador de dominio: son las mismas siglas para dos cosas distintas.
+
+      ### Relaciones de confianza
+
+      Una **relación de confianza** (*trust*) permite que los usuarios de un dominio accedan a recursos de otro. Tiene una dirección que casi todo el mundo confunde la primera vez:
+
+      ![El dominio A confía en el dominio B, así que los usuarios de B pueden acceder a los recursos de A](esquema:tema6/confianza "La confianza y el acceso van en sentidos opuestos.")
+
+      > **Piensa en unas llaves.** Si yo **confío en ti**, te doy las llaves de **mi** casa. Eres tú quien puede entrar en la mía, no al revés. Por tanto, si A confía en B, los usuarios de B entran en los recursos de A.
+
+      Confiar tampoco es dar permiso: solo hace **posible** el acceso. Después, el administrador de A tiene que conceder permisos sobre cada recurso.
+
+      Se describen con dos propiedades:
+
+      - **Dirección:** unidireccional (una vía) o bidireccional (dos vías).
+      - **Transitividad:** si A confía en B y B en C, una confianza transitiva hace que A confíe en C.
+
+      | Tipo | Entre qué | Transitiva | Vías |
+      |---|---|---|---|
+      | **Automática** (padre-hijo y entre árboles) | Dominios del mismo bosque | Sí | Dos |
+      | **Acceso directo** | Dos dominios lejanos del mismo bosque, para acortar la autenticación | Sí | Una o dos |
+      | **Bosque** | Dos bosques | Sí | Una o dos |
+      | **Externa** | Un dominio concreto de otro bosque | No | Una o dos |
+      | **Dominio Kerberos** (*realm*) | Un sistema Kerberos que no es Windows | Se elige | Una o dos |
+
+      Las automáticas aparecen solas al crear los dominios. Todas las demás se crean a mano y por eso se llaman **explícitas**.
+
+      ### ¿Y en Linux?
+
+      **Samba** no solo comparte carpetas: desde la versión 4 puede actuar como **controlador de dominio compatible con Active Directory**. Y si solo necesitas un directorio de usuarios, **OpenLDAP** ofrece el servicio LDAP sin el resto.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Escribir el nombre de un usuario en todas sus formas</summary>
+
+      **Enunciado.** Luis Pérez está en la OU `Soporte`, que está dentro de la OU `Informatica`, en el dominio `tenerife.empresa.com`. Su usuario es `lperez`.
+
+      **Paso 1. Empiezo por lo más concreto**, el nombre común: `CN=Luis Pérez`.
+
+      **Paso 2. Subo por las OU, de dentro hacia fuera:** primero `OU=Soporte` y después `OU=Informatica`.
+
+      **Paso 3. Parto el dominio por los puntos.** Tiene tres trozos, así que son tres DC: `DC=tenerife,DC=empresa,DC=com`.
+
+      **Paso 4. Lo uno con comas:**
+
+      ```
+      CN=Luis Pérez,OU=Soporte,OU=Informatica,DC=tenerife,DC=empresa,DC=com
+      ```
+
+      **Paso 5. Las demás formas:**
+
+      - RDN: `CN=Luis Pérez`
+      - UPN: `lperez@tenerife.empresa.com`
+      - Canónico, al revés y con barras:
+
+      ```
+      tenerife.empresa.com/Informatica/Soporte/Luis Pérez
+      ```
+
+      **Comprobación.** El DN y el canónico tienen que contener las mismas piezas en orden inverso. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Hacia dónde pongo la confianza?</summary>
+
+      **Enunciado.** Los profesores (dominio `profes.es`) deben poder abrir carpetas del dominio `alumnos.es`. Los alumnos no deben poder abrir nada de los profesores.
+
+      **Paso 1. ¿Quién tiene el recurso?** `alumnos.es`.
+
+      **Paso 2. ¿Quién quiere entrar?** Los usuarios de `profes.es`.
+
+      **Paso 3. Aplico la regla de las llaves:** el dueño del recurso confía en quien va a entrar. Por tanto **`alumnos.es` confía en `profes.es`**.
+
+      **Paso 4. ¿Una o dos vías?** Una. Con dos, los alumnos también podrían llegar a los recursos de los profesores.
+
+      **Paso 5.** Falta dar permisos a los profesores en las carpetas concretas. La confianza sola no abre nada.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Dominios, árboles y bosques en este caso?</summary>
+
+      **Enunciado.** Una empresa tiene `canarias.es`, `tfe.canarias.es`, `lpa.canarias.es`, `sur.tfe.canarias.es` y ha comprado otra compañía con `teide.com`, que se integra en el mismo bosque.
+
+      **Paso 1. Dominios:** cada nombre es uno. Hay **5**.
+
+      **Paso 2. Árboles:** agrupo por terminación. Cuatro acaban en `canarias.es` y uno es `teide.com`. Hay **2**.
+
+      **Paso 3. Bosques:** todos confían entre sí. Hay **1**.
+
+      **Paso 4. Jerarquía:** el padre de `sur.tfe.canarias.es` es `tfe.canarias.es`, y el abuelo, `canarias.es`.
+
+      **Paso 5. Controladores:** como mínimo uno por dominio, 5. Con respaldo, **10**. Este número explica por qué muchas empresas prefieren un solo dominio con varias OU.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - El controlador de dominio guarda Active Directory. Conviene tener dos.
+      - DNS localiza, Kerberos autentica y LDAP consulta.
+      - Dominio → árbol (mismo final de nombre) → bosque (árboles que confían).
+      - Las OU ordenan y reciben directivas; los grupos dan permisos.
+      - Si A confía en B, los usuarios de B pueden entrar en A.
+      </div>
+
+  - slug: redes-virtuales
+    titulo: Modos de red de las máquinas virtuales
+    contenido: |
+      Una máquina virtual (VM) tiene una tarjeta de red simulada. El programa de virtualización (VirtualBox, VMware…) te deja elegir **a qué se enchufa el otro extremo de ese cable imaginario**. De esa elección depende quién puede hablar con quién, y es la causa de la mitad de los «no me va la red» en las prácticas.
+
+      Para entender cada modo hazte siempre las mismas cuatro preguntas:
+
+      1. ¿Sale la VM a Internet?
+      2. ¿Puedo llegar a la VM desde el **anfitrión** (el equipo real)?
+      3. ¿Y desde **otros equipos** de la red?
+      4. ¿Se ven las VM entre sí?
+
+      ### NAT: salir sí, entrar no
+
+      ![Modo NAT: la VM con IP 10.0.2.15 sale a través del anfitrión, y las conexiones que llegan desde la red se bloquean](esquema:tema6/modo-nat "El anfitrión hace de router. Hacia fuera, todo parece venir de él.")
+
+      Es el modo **por defecto en VirtualBox**. El programa crea un pequeño router virtual: la VM recibe por DHCP una dirección privada, normalmente `10.0.2.15`, y cuando sale a la red lo hace **con la IP del anfitrión**.
+
+      Es exactamente lo mismo que hace el router de tu casa: todos tus dispositivos salen a Internet con una sola IP pública. Y tiene la misma consecuencia: **desde fuera nadie puede iniciar una conexión hacia la VM**, porque solo ve al anfitrión.
+
+      - **Sirve para:** navegar, instalar paquetes y actualizar.
+      - **No sirve para:** montar un servidor al que lleguen los demás, salvo con redirección de puertos.
+      - Cada VM en NAT está sola: dos VM en este modo **no se ven entre sí**, aunque las dos tengan la 10.0.2.15.
+
+      **Redirección de puertos** (*port forwarding*): es una regla que dice «lo que llegue al puerto 2222 del anfitrión, pásalo al 22 de la VM».
+
+      ![Redirección: la conexión al puerto 2222 del anfitrión pasa al puerto 22 de la VM](esquema:tema6/redireccion-puertos "Te conectas al anfitrión, pero responde la máquina virtual.")
+
+      ### Red NAT: como NAT, pero en grupo
+
+      Varias VM comparten el mismo router virtual. Salen a Internet y además **se ven entre ellas**. Hay que crear antes la red en las herramientas de red de VirtualBox. Es muy cómoda para laboratorios con varias máquinas que necesitan instalar cosas.
+
+      > **No confundas «NAT» y «Red NAT».** Son dos opciones distintas del mismo desplegable. En la primera cada VM está aislada; en la segunda forman una red.
+
+      ### Adaptador puente: un equipo más
+
+      ![Modo puente: la VM recibe IP del router de casa y se comunica en igualdad con los demás equipos](esquema:tema6/modo-puente "Para el router, la VM es un ordenador más, con su propia MAC y su propia IP.")
+
+      La VM se conecta directamente a la red física usando la tarjeta del anfitrión. Recibe la IP **del mismo router** que tu ordenador, y todos la ven como un equipo independiente.
+
+      - **Sirve para:** servidores de prácticas a los que tienen que llegar los compañeros.
+      - **Cuidado:** está tan expuesta como cualquier equipo de la red. Además, si cambias de red (de casa a clase), cambian las direcciones.
+      - Si el anfitrión tiene varias tarjetas (cable y wifi), hay que elegir **la que estés usando**. Algunas redes wifi, sobre todo las de empresas y centros, no admiten el modo puente.
+
+      ### Red interna: solo entre máquinas virtuales
+
+      ![Red interna: dos VM se comunican entre sí, sin acceso al anfitrión ni a Internet](esquema:tema6/modo-interna "Un switch imaginario al que solo están enchufadas las VM con el mismo nombre de red.")
+
+      Un cable privado entre VM. Ni el anfitrión ni Internet existen para ellas. Se le pone un **nombre** a la red, y solo se ven las que tengan exactamente el mismo, así que puedes tener varias redes internas separadas.
+
+      Como **no hay DHCP**, tienes que poner las IP a mano y dentro de la misma red.
+
+      - **Sirve para:** simular una empresa aislada, practicar con dominios o analizar algo peligroso.
+
+      ### Solo anfitrión: tú y tus máquinas virtuales
+
+      ![Solo anfitrión: el equipo real y las VM forman una red privada sin salida a Internet](esquema:tema6/modo-anfitrion "El anfitrión recibe una segunda tarjeta, virtual, para entrar en esa red.")
+
+      En el anfitrión aparece una tarjeta de red virtual, normalmente con la IP `192.168.56.1`. Las VM se ven entre sí y con el anfitrión, pero no con el resto de la red ni con Internet.
+
+      - **Sirve para:** probar un servidor desde tu propio navegador sin exponerlo a nadie.
+
+      ### No conectado
+
+      La VM tiene tarjeta, pero es como si el cable estuviera desenchufado. Se conserva la configuración, así que vale para aislar una máquina un momento o para comprobar cómo reacciona un programa sin red.
+
+      ### Tabla para decidir
+
+      | Modo | VM → Internet | Anfitrión → VM | Otros equipos → VM | VM ↔ VM |
+      |---|---|---|---|---|
+      | **NAT** | ✔ | Solo con redirección | Solo con redirección | ✘ |
+      | **Red NAT** | ✔ | Solo con redirección | Solo con redirección | ✔ |
+      | **Adaptador puente** | ✔ | ✔ | ✔ | ✔ |
+      | **Red interna** | ✘ | ✘ | ✘ | ✔ |
+      | **Solo anfitrión** | ✘ | ✔ | ✘ | ✔ |
+      | **No conectado** | ✘ | ✘ | ✘ | ✘ |
+
+      > **¿Y si necesito dos cosas a la vez?** Una VM puede tener **hasta cuatro adaptadores** desde la ventana de VirtualBox. La combinación clásica es **NAT + solo anfitrión**: por uno se actualiza y por el otro te conectas tú por SSH, sin que nadie más la vea.
+
+      **En VMware** los nombres son parecidos: *Bridged* (puente), *NAT* y *Host-only* (solo anfitrión). La diferencia más útil es que en su NAT el anfitrión sí puede llegar a las VM, y ellas se ven entre sí.
+
+      > **Sobre los apuntes.** Dicen que el puente es el modo por defecto, pero en VirtualBox lo es **NAT**. También proponen **desactivar el cortafuegos** de Windows para que funcione el `ping`. No hace falta desprotegerse: basta con permitir la regla «Compartir archivos e impresoras (petición eco: ICMPv4 de entrada)» en el cortafuegos de Windows.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Elige el modo adecuado para cuatro situaciones</summary>
+
+      **a) «Quiero que mis compañeros vean mi web, alojada en una VM».**
+      Otros equipos → VM: solo lo permite de forma directa el **adaptador puente**.
+
+      **b) «Voy a abrir un programa sospechoso con dos máquinas para ver cómo se comunica».**
+      VM ↔ VM sí; anfitrión, red e Internet no. Es la **red interna**.
+
+      **c) «Solo necesito instalar un paquete».**
+      Basta con salir a Internet: **NAT**.
+
+      **d) «Tengo un servidor web, uno de base de datos y otro de correo. Tienen que hablar entre ellos e instalar paquetes, pero nadie de fuera debe llegar».**
+      Internet y VM ↔ VM, sin entradas: **Red NAT**.
+
+      **Método.** Escribe qué flechas necesitas, táchalas en la tabla y quédate con el modo que las cumpla **sin permitir de más**.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Dos máquinas en una red interna, desde cero</summary>
+
+      **Objetivo.** `cliente1` y `cliente2` deben hacerse `ping`, sin acceso a nada más.
+
+      **Paso 1.** Con las VM apagadas o encendidas, en *Configuración → Red* de **las dos** elijo **Red interna** y escribo el mismo nombre, por ejemplo `laboratorio`. Si en una pongo `laboratorio` y en otra `Laboratorio2`, no se verán.
+
+      **Paso 2.** Elijo una red que no use mi casa, para no confundirme: `192.168.50.0/24`. Reparto: `cliente1` = `.1` y `cliente2` = `.2`.
+
+      **Paso 3.** En `cliente1` pongo la IP. Para una prueba rápida vale con hacerlo de forma temporal:
+
+      ```bash
+      sudo ip addr add 192.168.50.1/24 dev enp0s3
+      sudo ip link set enp0s3 up
+      ```
+
+      En `cliente2`, lo mismo con `192.168.50.2/24`.
+
+      **Paso 4.** Compruebo desde `cliente1`:
+
+      ```bash
+      ping -c 3 192.168.50.2   # responde
+      ping -c 3 192.168.1.10   # el anfitrión: «La red es inaccesible»
+      ```
+
+      **Por qué falla el segundo:** `cliente1` no tiene puerta de enlace, así que solo conoce el camino a su propia red. Es justo lo que queríamos. ✔
+
+      **Si no responde el primero**, repasa en orden: nombre de la red interna, interfaz correcta (`ip a`), misma red y máscara, y cortafuegos.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Entrar por SSH en una VM que está en NAT</summary>
+
+      **Paso 1.** *Configuración → Red → Avanzado → Reenvío de puertos* y añado una regla:
+
+      | Nombre | Protocolo | IP anfitrión | Puerto anfitrión | IP invitado | Puerto invitado |
+      |---|---|---|---|---|---|
+      | ssh | TCP | 127.0.0.1 | 2222 | *(vacío)* | 22 |
+
+      Al poner `127.0.0.1` solo podré conectarme **desde mi propio equipo**. Si lo dejo vacío, también podrán los demás equipos de mi red.
+
+      **Paso 2.** También se puede por comandos, con la VM apagada:
+
+      ```bash
+      VBoxManage modifyvm "servidor" --nat-pf1 "ssh,tcp,127.0.0.1,2222,,22"
+      ```
+
+      **Paso 3.** Me conecto **al anfitrión**, no a la 10.0.2.15:
+
+      ```bash
+      ssh -p 2222 ana@127.0.0.1
+      ```
+
+      **¿Por qué 2222 y no 22?** Porque el 22 del anfitrión puede estar ocupado por su propio SSH, y en Linux los puertos por debajo de 1024 están reservados al administrador.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Diagnóstico: «Mi compañero no llega a mi servidor virtual»</summary>
+
+      **Dato.** En la VM, `ip a` muestra `inet 10.0.2.15/24`. El anfitrión tiene `192.168.1.10/24`.
+
+      **Paso 1. Comparo las redes.** 10.0.2.0 y 192.168.1.0 son distintas.
+
+      **Paso 2. Reconozco la pista.** `10.0.2.x` es la red típica del NAT de VirtualBox.
+
+      **Paso 3. Solución.** Cambio el adaptador a **puente**. No hace falta apagar la VM.
+
+      **Paso 4.** Pido una IP nueva reiniciando la red (`sudo netplan apply`) y compruebo que ahora empieza por `192.168.1.`.
+
+      **Paso 5.** Mi compañero prueba `ping` y después el servicio. Si el `ping` va y el servicio no, el problema ya no es el modo de red: hay que mirar si el servicio está activo y el cortafuegos.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - NAT: la VM sale, pero nadie entra. Es el modo por defecto de VirtualBox.
+      - Puente: la VM es un equipo más de la red real.
+      - Red interna: solo VM. Solo anfitrión: VM y tu equipo.
+      - Red NAT no es NAT: en ella las VM se ven entre sí.
+      - Una IP `10.0.2.15` significa «estoy en NAT».
+      </div>
 
   - slug: ip-estatica
-    titulo: Configurar una IP estática
+    titulo: Configurar la red de un servidor
     contenido: |
-      Un servidor necesita una **IP fija** para que los clientes sepan
-      dónde encontrarlo. En Ubuntu se configura con **Netplan**, en ficheros
-      YAML de `/etc/netplan/`:
+      Un servidor con IP dinámica es como una tienda que cambia de calle cada semana. Los clientes necesitan encontrarlo siempre en el mismo sitio, así que se le pone una **IP estática**, es decir, escrita a mano y fija.
+
+      ### Los datos que necesitas
+
+      Para que un equipo funcione en red hacen falta tres datos, más uno que en la práctica es imprescindible:
+
+      | Dato | Para qué sirve | Si está mal… |
+      |---|---|---|
+      | **IP** | Identifica al equipo | Conflicto, o nadie te encuentra |
+      | **Máscara** (o CIDR) | Dice qué parte de la IP es la red, y así sabe quién es vecino | Llegas a unos equipos y a otros no |
+      | **Puerta de enlace** (*gateway*) | A quién entregar lo que va fuera de la red | Ves la red local, pero no Internet |
+      | **DNS** | Traduce nombres a IP | `ping 1.1.1.1` va, pero `ping google.com` no |
+
+      La columna de la derecha es un buen método de diagnóstico: según el síntoma, ya sabes qué dato mirar.
+
+      **Cómo elegir la IP.** Tiene que cumplir tres condiciones:
+
+      1. Pertenecer a **la misma red** que los demás equipos.
+      2. **No estar en uso.** Haz `ping` antes: si alguien contesta, está ocupada. Que no conteste no lo garantiza del todo, porque puede estar apagado o ignorar los `ping`.
+      3. Estar **fuera del rango del DHCP** del router. Si no, un día el router se la dará a un móvil y habrá dos equipos con la misma dirección.
+
+      **Cómo obtener los datos de tu red** desde un equipo que ya funcione:
+
+      ```bash
+      ip a                  # interfaz, IP y máscara en formato CIDR
+      ip route              # la línea «default via …» es la puerta de enlace
+      resolvectl status     # servidores DNS
+      ```
+
+      En Windows, `ipconfig /all` lo muestra todo junto.
+
+      ### Netplan: describir en lugar de ordenar
+
+      Antes, cada distribución configuraba la red a su manera. Ubuntu lo unificó con **Netplan**: tú escribes **cómo quieres que quede la red** en un fichero YAML, y él genera la configuración para el programa que la aplica de verdad.
+
+      ![Netplan lee los ficheros YAML y genera la configuración para systemd-networkd en servidores o NetworkManager en escritorio](esquema:tema6/netplan-flujo "El mismo fichero sirve en los dos casos. Solo cambia el «renderer».")
+
+      Ese programa se llama ***renderer***: en servidores es `networkd` (la *d* final viene de *daemon*, demonio) y en escritorio, `NetworkManager`.
+
+      Este es un fichero completo:
 
       ```yaml
       network:
         version: 2
+        renderer: networkd
         ethernets:
           enp0s3:
             dhcp4: false
-            addresses: [192.168.1.50/24]
+            addresses:
+              - 192.168.1.100/24
             routes:
               - to: default
                 via: 192.168.1.1
             nameservers:
-              addresses: [1.1.1.1, 8.8.8.8]
+              addresses: [192.168.1.1, 1.1.1.1]
       ```
 
-      `sudo netplan try` (prueba y deshace si pierdes la conexión) y
-      `sudo netplan apply`. ⚠️ En YAML la **indentación** es obligatoria y con
-      espacios, nunca tabuladores.
+      Línea a línea:
 
-      Otros ficheros útiles: `/etc/hostname` (nombre del equipo, o
-      `hostnamectl set-hostname`), `/etc/hosts` (resolución local de nombres).
+      - `ethernets:` agrupa las tarjetas de cable. Las inalámbricas irían en `wifis:`.
+      - `enp0s3:` es el nombre de la interfaz. **Todo lo que cuelga de ella es su configuración**, porque un equipo puede tener varias tarjetas con datos distintos.
+      - `dhcp4: false` significa que no pida una IP por DHCP. Si lo dejas activado tendrá **dos**: la tuya y la del router.
+      - `addresses:` lleva la IP **con la máscara en CIDR**. Por eso no aparece la máscara por separado: `/24` equivale a `255.255.255.0`.
+      - `routes:` con `to: default` es la puerta de enlace: «para llegar a cualquier otro sitio, pasa por…».
+      - `nameservers:` son los DNS, por orden de preferencia.
 
-      En Windows: Panel de control → Centro de redes → Propiedades del
-      adaptador → IPv4, o
-      `netsh interface ip set address "Ethernet" static 192.168.1.50 255.255.255.0 192.168.1.1`.
+      ![El fichero YAML dibujado como cajas dentro de cajas: network, ethernets, enp0s3 y sus bloques](esquema:tema6/yaml-niveles "En YAML los espacios del principio son las cajas: más a la derecha significa «dentro de».")
+
+      > **En YAML los espacios mandan.** Usa siempre dos espacios por nivel y **nunca tabuladores**. Los elementos del mismo nivel empiezan en la misma columna. Los apuntes dicen en un punto que lo que está dentro de un bloque va «a la izquierda»: es una errata, va **a la derecha**.
+
+      ### El orden de los ficheros
+
+      En `/etc/netplan/` puede haber varios ficheros, y su nombre suele empezar por un número: `50-cloud-init.yaml`, `99-config.yaml`. Netplan los lee **en orden alfabético y los combina**.
+
+      ![Dos ficheros de Netplan combinados: el valor único lo decide el último y las listas se suman](esquema:tema6/netplan-orden "Un valor suelto lo decide el último fichero. Las listas se suman.")
+
+      - Los **valores sueltos** (`dhcp4`) los decide el **último** fichero leído. Por eso tu configuración va en el `99`: tiene la última palabra sin tocar el original.
+      - Las **listas** (`addresses`) **se suman**. Si el fichero `50` ya tenía una IP estática, acabarás con las dos. En ese caso hay que quitarla de allí.
+
+      Puedes ver el resultado final de la mezcla con `sudo netplan get`.
+
+      ### Aplicar los cambios con seguridad
+
+      | Orden | Qué hace |
+      |---|---|
+      | `sudo netplan generate` | Comprueba la sintaxis y genera los ficheros, sin aplicarlos |
+      | `sudo netplan try` | Aplica y **deshace a los 120 segundos** si no pulsas Intro |
+      | `sudo netplan apply` | Aplica directamente |
+
+      Guardar el fichero no cambia nada por sí solo: el demonio de red leyó la configuración al arrancar y no vigila el disco. Hay que avisarle.
+
+      > **Usa `try` cuando estés conectado en remoto.** Si te equivocas con `apply`, pierdes la conexión y no puedes arreglarlo sin ir hasta el servidor. Con `try` solo tienes que esperar dos minutos.
+
+      **Buenas costumbres al tocar `/etc`:**
+
+      1. Haz una **copia de seguridad**, pero **fuera** de `/etc/netplan/` (o con otra extensión): Netplan lee todos los `.yaml` que encuentre.
+      2. **Comenta** qué cambiaste, quién, cuándo y por qué. Deja la línea original comentada en vez de borrarla.
+      3. Compara con `diff copia nuevo` antes de aplicar.
+      4. **Protege el fichero** con `sudo chmod 600`. Puede contener datos sensibles, como la clave de una wifi, y si lo dejas abierto Netplan avisará de que los permisos son «too open».
+
+      ### El nombre del equipo
+
+      El **hostname** identifica al equipo en la red. Se consulta con `hostname`, y se cambia de dos formas:
+
+      | Orden | Duración |
+      |---|---|
+      | `sudo hostname srv-web01` | **Temporal**: se pierde al reiniciar |
+      | `sudo hostnamectl set-hostname srv-web01` | **Permanente**: escribe en `/etc/hostname` |
+
+      Es un patrón que se repite en Linux: el comando suelto cambia **lo que está en marcha**, y el fichero de `/etc` cambia **lo que habrá al arrancar**. Lo mismo pasa con `ip addr add` (temporal) y Netplan (permanente).
+
+      Usa solo letras sin tilde, números y guiones. Después, actualiza también la línea de tu equipo en `/etc/hosts` (suele ser la que empieza por `127.0.1.1`). Si no, `sudo` puede quejarse de que no puede resolver el nombre.
+
+      ### En Windows
+
+      Se puede hacer con ventanas (*Configuración → Red e Internet → Ethernet → Asignación de IP → Editar*), con `netsh` o con **PowerShell**, que es la forma actual y se puede automatizar. Lo vemos resuelto más abajo.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>IP estática en Ubuntu Server de principio a fin</summary>
+
+      **Enunciado.** Mi equipo real tiene `192.168.1.34/24`, puerta de enlace `192.168.1.1`. El servidor (VM en modo puente) debe tener la `.100`.
+
+      **Paso 1. Compruebo que estoy en la red buena.** En la VM:
+
+      ```bash
+      ip a
+      ```
+
+      Veo `enp0s3` con `192.168.1.57/24`. Es la misma red que mi equipo, así que el modo puente funciona. Si viera `10.0.2.15`, tendría que cambiarlo antes de seguir.
+
+      **Paso 2. Compruebo que la IP está libre.** Desde mi equipo, `ping -c 3 192.168.1.100` no recibe respuesta. ✔
+
+      **Paso 3. Miro qué hay ya configurado y lo copio a mi carpeta:**
+
+      ```bash
+      ls /etc/netplan/
+      sudo cp /etc/netplan/50-cloud-init.yaml ~/
+      ```
+
+      **Paso 4. Creo mi fichero** con `sudo nano /etc/netplan/99-config.yaml`:
+
+      ```yaml
+      # IP estática del servidor web - Ana, 10/03
+      network:
+        version: 2
+        renderer: networkd
+        ethernets:
+          enp0s3:
+            dhcp4: false
+            addresses:
+              - 192.168.1.100/24
+            routes:
+              - to: default
+                via: 192.168.1.1
+            nameservers:
+              addresses: [192.168.1.1, 1.1.1.1]
+      ```
+
+      **Paso 5. Lo protejo y lo pruebo:**
+
+      ```bash
+      sudo chmod 600 /etc/netplan/99-config.yaml
+      sudo netplan try
+      ```
+
+      **Paso 6. Compruebo de dentro hacia fuera.** Cada prueba descarta una causa:
+
+      | Prueba | Si falla, el problema está en… |
+      |---|---|
+      | `ip a` muestra solo la `.100` | El YAML, o un `dhcp4: true` que sigue activo |
+      | `ping 192.168.1.1` | La IP, la máscara o el modo de red de la VM |
+      | `ping 1.1.1.1` | La puerta de enlace (`ip route`) |
+      | `ping www.google.com` | El DNS |
+
+      **Paso 7.** Reinicio **una vez** para asegurarme de que es permanente. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Lo mismo en una red con otra máscara (10.20.0.0/16)</summary>
+
+      **Enunciado.** En el centro, mi equipo tiene `10.20.3.45/16` y la puerta de enlace es `10.20.0.1`. ¿Qué cambia si quiero la IP acabada en `.100`?
+
+      **Paso 1. La red.** Con `/16` los dos primeros números son la red (`10.20`) y los otros dos, el equipo.
+
+      **Paso 2. La IP.** Mantengo todo menos el último número: `10.20.3.100`. Sigue siendo vecina de la puerta de enlace, aunque el tercer número sea distinto, porque ese ya pertenece a la parte del equipo.
+
+      **Paso 3. Las líneas que cambian:**
+
+      ```yaml
+            addresses:
+              - 10.20.3.100/16
+            routes:
+              - to: default
+                via: 10.20.0.1
+      ```
+
+      **Error típico.** Copiar el `/24` de casa. El servidor creería que su red es solo `10.20.3.0` y que `10.20.0.1` está fuera de ella: no podría llegar a su propia puerta de enlace.
+
+      **Truco.** Guarda los dos ficheros en tu carpeta (`casa.yaml` y `clase.yaml`) y copia el que toque sobre `99-config.yaml`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Cambiar el nombre de la interfaz a eth0</summary>
+
+      Los nombres como `enp0s3` indican dónde está la tarjeta: `en` es Ethernet, `p0` el bus PCI 0 y `s3` la ranura 3. Son feos, pero **no cambian** aunque añadas otra tarjeta, mientras que con `eth0` y `eth1` podían intercambiarse. En un servidor real se dejan como están. Aquí lo hacemos para practicar.
+
+      **El problema.** Netplan identifica la tarjeta por su nombre, y es justo el nombre lo que quiero cambiar. Necesito otra seña de identidad que sea fija: la **dirección MAC**.
+
+      **Paso 1.** Busco la MAC en la línea `link/ether` de `ip link show enp0s3`: `08:00:27:4e:66:a1`.
+
+      **Paso 2.** Edito `99-config.yaml`: localizo la tarjeta con `match` y le pongo nombre con `set-name`:
+
+      ```yaml
+      network:
+        version: 2
+        renderer: networkd
+        ethernets:
+          eth0:
+            match:
+              macaddress: "08:00:27:4e:66:a1"
+            set-name: eth0
+            dhcp4: false
+            addresses:
+              - 192.168.1.100/24
+            # routes y nameservers, igual que antes
+      ```
+
+      **Paso 3.** Reviso **los demás ficheros** de `/etc/netplan/`. Si el `50` todavía habla de `enp0s3`, el sistema esperará en cada arranque a una tarjeta que ya no existe, y tardará un par de minutos con un aviso de `systemd-networkd-wait-online`. Comento ese bloque.
+
+      **Paso 4.** `sudo netplan apply` e `ip a`. Debe aparecer `eth0` con la IP. ✔
+
+      **Si clonas la VM**, VirtualBox puede generar otra MAC y dejará de coincidir. Tendrás que cambiarla en el fichero.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Añadir una ruta a mano</summary>
+
+      **Enunciado.** Lo que vaya a la red `192.168.100.0/24` debe salir por la interfaz de *loopback* (`lo`).
+
+      **Paso 1.** Miro las rutas actuales con `ip route`:
+
+      ```
+      default via 192.168.1.1 dev enp0s3 proto static
+      192.168.1.0/24 dev enp0s3 proto kernel scope link src 192.168.1.100
+      ```
+
+      Se lee: «lo de mi red va directo; el resto, por la puerta de enlace».
+
+      **Paso 2.** Añado la nueva: `sudo ip route add 192.168.100.0/24 dev lo`
+
+      **Paso 3.** Compruebo qué camino elige: `ip route get 192.168.100.5` debe responder `dev lo`. ✔
+
+      **¿Y si dos rutas encajan?** Gana la **más específica**. `192.168.100.0/24` es más concreta que `default`, así que tiene prioridad.
+
+      **Paso 4.** Para quitarla, `sudo ip route del 192.168.100.0/24`. En cualquier caso desaparece al reiniciar, porque no está en Netplan.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>IP estática en Windows con PowerShell</summary>
+
+      **Enunciado.** Poner a un Windows la `192.168.1.150/24`. Hay que abrir PowerShell **como administrador**.
+
+      **Paso 1.** Busco el nombre de la tarjeta: `Get-NetAdapter`. En este caso, `Ethernet`.
+
+      **Paso 2.** Desactivo el DHCP y pongo la IP. `PrefixLength` es la máscara en CIDR, sin la barra:
+
+      ```powershell
+      Set-NetIPInterface -InterfaceAlias "Ethernet" -Dhcp Disabled
+      New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.1.150 -PrefixLength 24 -DefaultGateway 192.168.1.1
+      ```
+
+      **Paso 3.** El DNS se configura aparte:
+
+      ```powershell
+      Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.1.1,1.1.1.1
+      ```
+
+      **Paso 4.** Compruebo con `Get-NetIPConfiguration` y `Test-Connection 1.1.1.1` (el `ping` de PowerShell). ✔
+
+      **Para volver a DHCP:**
+
+      ```powershell
+      Remove-NetRoute -InterfaceAlias "Ethernet" -DestinationPrefix 0.0.0.0/0 -Confirm:$false
+      Set-NetIPInterface -InterfaceAlias "Ethernet" -Dhcp Enabled
+      Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ResetServerAddresses
+      ```
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - IP, máscara, puerta de enlace y DNS. Cada uno que falla tiene su síntoma.
+      - Netplan: describes la red en YAML y él la configura. Dos espacios por nivel, sin tabuladores.
+      - Los ficheros se leen por orden: el último decide los valores sueltos y las listas se suman.
+      - En remoto, `netplan try` antes que `apply`.
+      - El comando suelto es temporal; el fichero de `/etc` es permanente.
+      </div>
 
   - slug: acceso-remoto
-    titulo: Acceso remoto con SSH
+    titulo: Acceso remoto
     contenido: |
-      **SSH** (puerto 22) abre una terminal **cifrada** en un equipo remoto.
-      Sustituye a Telnet, que enviaba todo (incluidas las contraseñas) en
-      texto plano. En el servidor se instala `openssh-server`; en Windows 10/11
-      el cliente `ssh` ya viene incluido.
+      Los servidores están en un CPD, sin pantalla ni teclado, quizá en otro país. El **acceso remoto** consiste en seguir sentado ante tu equipo, pero que las órdenes que escribes **se ejecuten en el otro**.
 
-      | Acción | Comando |
-      |---|---|
-      | Conectar | `ssh usuario@192.168.1.50` (`-p 2222` si cambia el puerto) |
-      | Ejecutar un comando y salir | `ssh usuario@host 'df -h'` |
-      | Copiar ficheros | `scp fichero usuario@host:/ruta/`, `scp -r` directorios |
-      | Transferencia interactiva | `sftp usuario@host` |
-      | Generar claves | `ssh-keygen -t ed25519` |
-      | Instalar la clave pública en el servidor | `ssh-copy-id usuario@host` |
+      ### SSH, el estándar
 
-      ### Autenticación con clave pública
-      ```mermaid
-      sequenceDiagram
-        participant C as Cliente (clave privada)
-        participant S as Servidor (~/.ssh/authorized_keys)
-        C->>S: Quiero entrar como ana
-        S->>C: Reto cifrado con tu clave pública
-        C->>S: Respuesta firmada con la clave privada
-        S-->>C: Acceso concedido (sin contraseña)
+      **SSH** (*Secure Shell*) abre una terminal en un equipo remoto a través de una conexión **cifrada**. Usa el puerto **22/TCP**. Sustituyó a **Telnet** (puerto 23), que hacía lo mismo pero enviando todo en claro, incluida la contraseña.
+
+      ![Con Telnet el espía lee la contraseña; con SSH solo ve datos cifrados](esquema:tema6/telnet-ssh "Los dos permiten trabajar en remoto. Solo uno lo hace sin que te lean.")
+
+      Sigue el modelo cliente-servidor, y son **dos paquetes distintos**:
+
+      | Quiero… | Necesito | Programa |
+      |---|---|---|
+      | Conectarme **a** otros equipos | `openssh-client` | `ssh` |
+      | Que se conecten **al mío** | `openssh-server` | `sshd` (la *d* es de demonio) |
+
+      La orden básica es:
+
+      ```bash
+      ssh ana@192.168.1.100
       ```
-      La **clave privada** (`~/.ssh/id_ed25519`) **nunca sale de tu equipo**;
-      la **pública** (`.pub`) se copia a `~/.ssh/authorized_keys` del servidor.
 
-      Configuración del servidor en `/etc/ssh/sshd_config`. Medidas típicas:
-      `PermitRootLogin no`, `PasswordAuthentication no` (solo claves),
-      cambiar el puerto, `AllowUsers ana luis`. Tras cambiarla:
-      `sudo systemctl restart ssh`.
+      La arroba se lee «en» (*at*): entro como `ana` **en** la máquina 192.168.1.100. **El usuario tiene que existir en el equipo remoto**, y la contraseña es la de allí. Si no indicas usuario, se usa el mismo nombre que tienes en tu equipo.
 
-      Otros: **RDP** (escritorio remoto de Windows, puerto 3389), **VNC**,
-      herramientas como AnyDesk o RustDesk.
+      | Variante | Para qué |
+      |---|---|
+      | `ssh -p 7270 ana@servidor` | El servidor escucha en otro puerto |
+      | `ssh ana@servidor 'df -h'` | Ejecutar una sola orden y volver |
+      | `ssh -X ana@servidor` | Ver en tu pantalla aplicaciones gráficas del servidor (**X11 forwarding**) |
+      | `ssh -L 8080:localhost:80 ana@servidor` | Crear un **túnel**: tu puerto 8080 llega al 80 del servidor, cifrado |
+
+      Ya dentro, fíjate siempre en el *prompt* (`ana@srv-web01`) antes de escribir algo peligroso: más de un servidor se ha apagado por creer que se estaba en el equipo propio. Con `w` o `who` ves quién está conectado y desde dónde, y con `last`, quién entró antes. Se sale con `exit`.
+
+      ### La pregunta de la primera vez
+
+      La primera vez que te conectas a un equipo, SSH te avisa:
+
+      ```
+      The authenticity of host '192.168.1.100' can't be established.
+      ED25519 key fingerprint is SHA256:Kp3v…
+      Are you sure you want to continue connecting (yes/no/[fingerprint])?
+      ```
+
+      Casi todo el mundo escribe `yes` sin leer, pero es una defensa importante. El peligro es el ataque ***Man-in-the-Middle*** (**MitM**, «hombre en medio»): alguien se coloca entre los dos, se hace pasar por el servidor y lo ve todo.
+
+      ![Un atacante en medio finge ser el servidor; el cliente detecta que la huella no coincide con la guardada y corta](esquema:tema6/huella-mitm "La huella funciona como el DNI del servidor. Se guarda la primera vez y se compara siempre.")
+
+      Cada servidor tiene su propia clave, y la **huella** es su resumen. Al aceptar, se guarda en `~/.ssh/known_hosts`. Desde ese momento se comprueba en cada conexión, y si cambia aparece un aviso enorme: `REMOTE HOST IDENTIFICATION HAS CHANGED!`.
+
+      ¿Significa siempre un ataque? No. Lo habitual es que hayas **reinstalado el servidor** o que otra VM tenga ahora esa IP. Si sabes el motivo, borra la huella antigua con `ssh-keygen -R 192.168.1.100`. Si no lo sabes, **no te conectes**.
+
+      ### Entrar con claves en lugar de contraseña
+
+      Una contraseña se puede adivinar, y los servidores expuestos a Internet reciben miles de intentos al día. Con **autenticación por clave pública** no hay nada que adivinar.
+
+      Se genera una pareja de ficheros:
+
+      - **Clave privada** (`~/.ssh/id_ed25519`): **no sale nunca de tu equipo**. Es la llave.
+      - **Clave pública** (`~/.ssh/id_ed25519.pub`): se copia a los servidores. Es la cerradura: puedes repartirla sin miedo, porque con ella nadie puede fabricar la llave.
+
+      ![Autenticación por clave: el cliente firma con la clave privada y el servidor verifica la firma con la pública](esquema:tema6/claves-ssh "La clave privada no viaja. Solo viaja la firma, que además vale para una única sesión.")
+
+      El servidor guarda las claves públicas autorizadas en `~/.ssh/authorized_keys` **de cada usuario**. Al generarlas conviene poner una **frase de paso** (*passphrase*): cifra la clave privada, así que quien te robe el portátil tampoco podrá usarla.
+
+      Los propios servidores tienen parejas de claves. Si miras en `/etc/ssh` verás ficheros como `ssh_host_ed25519_key`, que solo puede leer root, y `ssh_host_ed25519_key.pub`, que puede leer cualquiera. Son las que identifican al servidor, es decir, el origen de la huella.
+
+      ### Nombres en vez de números: /etc/hosts
+
+      Recordar IP es incómodo. Sin un servidor DNS propio, puedes crear tu lista de nombres en `/etc/hosts`:
+
+      ```
+      127.0.0.1       localhost
+      192.168.1.1     router
+      192.168.1.100   srv-web01  web
+      192.168.1.25    pc-luis
+      ```
+
+      Primero la IP y después el nombre, o los nombres. Desde ese momento funcionan `ping pc-luis` y `ssh ana@srv-web01`.
+
+      ![Al resolver un nombre se mira primero /etc/hosts y, si no está, se pregunta al DNS](esquema:tema6/hosts-dns "Lo que diga /etc/hosts gana al DNS. Por eso es tan cómodo y tan peligroso.")
+
+      - Solo vale **en tu equipo**. Los demás no se enteran.
+      - Las IP deben ser **estáticas**, o la lista se quedará vieja.
+      - `localhost` apunta siempre a `127.0.0.1`, la dirección de ***loopback***: el equipo hablando consigo mismo, sin salir a la red.
+      - En Windows el fichero equivalente se llama `hosts` y está en `C:\Windows\System32\drivers\etc`.
+
+      > **Un objetivo del malware.** Si alguien añade ahí el nombre de tu banco con la IP de un servidor suyo, escribirás la dirección correcta y acabarás en una copia falsa. También puede usarse para bloquear las actualizaciones del antivirus. Échale un vistazo de vez en cuando.
+
+      ### SSH en Windows
+
+      Windows 10 y 11 incluyen el **cliente**: `ssh` funciona en `cmd` y en PowerShell. En versiones antiguas se usaba **PuTTY**. El **servidor** es una característica opcional que se añade en *Configuración → Sistema → Características opcionales → Servidor OpenSSH*, y se arranca desde PowerShell como administrador:
+
+      ```powershell
+      Get-Service *ssh*
+      Start-Service sshd
+      Set-Service sshd -StartupType Automatic
+      ```
+
+      **¿Qué *shell* aparece?** La del equipo **al que entras**, no la del tuyo. De Windows a Linux obtienes `bash`; de Linux a Windows, `cmd` por defecto.
+
+      ### Escritorio remoto
+
+      A veces necesitas ver el escritorio completo:
+
+      | | **RDP** | **VNC** |
+      |---|---|---|
+      | Origen | Microsoft, propietario | Libre, para cualquier sistema |
+      | Puerto | 3389 | 5900 en adelante |
+      | Qué envía | Órdenes de dibujo: va fluido | La imagen de la pantalla: consume más |
+      | Sesión | Cierra o bloquea la sesión local | Los dos ven la misma pantalla |
+      | Programas | «Conexión a Escritorio remoto». En Linux, `xrdp` y Remmina | TigerVNC, RealVNC, UltraVNC… |
+
+      Para **recibir** conexiones RDP hace falta Windows Pro, Enterprise o Server. La edición **Home** solo puede conectarse a otros. En los Windows de escritorio, además, **solo trabaja una persona a la vez**: si entras en remoto, quien esté delante pierde la sesión. En Windows Server sí caben varias.
+
+      No es lo mismo que la **asistencia remota**, en la que la persona sigue viendo su pantalla mientras la ayudas.
+
+      > **No publiques RDP ni VNC en Internet.** RDP es una de las entradas favoritas del *ransomware*, y VNC no siempre cifra. Úsalos dentro de la red, por VPN o a través de un túnel SSH. Y si no los necesitas, desactívalos.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Preparar un servidor para recibir conexiones SSH</summary>
+
+      **Paso 1. ¿Está instalado?** `dpkg -l openssh-server`. Si no aparece con `ii`, lo instalo: `sudo apt install openssh-server`.
+
+      **Paso 2. ¿Está escuchando?** Es la prueba decisiva:
+
+      ```bash
+      sudo ss -tlnp | grep ':22'
+      ```
+
+      Debe salir una línea con `LISTEN`. En las versiones recientes de Ubuntu quien escucha es `systemd` (la unidad `ssh.socket`), que arranca el demonio cuando llega la primera conexión. Por eso `systemctl status ssh` puede decir *inactive* aunque todo esté bien.
+
+      **Paso 3. Pruebo de cerca a lejos:**
+
+      1. Desde el propio servidor: `ssh ana@localhost`. Si falla, el problema es del servicio.
+      2. Desde mi equipo real: `ssh ana@192.168.1.100`. Si falla aquí y antes no, es la red o el cortafuegos.
+      3. Desde el equipo de un compañero. Si solo falla este, revisa el modo de red de la VM.
+
+      **Paso 4.** Desde otra sesión compruebo quién está conectado con `w`. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Entrar sin contraseña, con un par de claves</summary>
+
+      **Paso 1. En mi equipo** (no en el servidor) genero la pareja:
+
+      ```bash
+      ssh-keygen -t ed25519 -C "ana@portatil"
+      ```
+
+      Acepto la ruta que propone y escribo una frase de paso.
+
+      **Paso 2.** Copio la clave **pública** al servidor. Me pedirá la contraseña por última vez:
+
+      ```bash
+      ssh-copy-id ana@192.168.1.100
+      ```
+
+      Lo que hace es añadir mi `.pub` al final de `~/.ssh/authorized_keys` con los permisos correctos.
+
+      **Paso 3.** Pruebo: `ssh ana@192.168.1.100`. Ahora pide la **frase de paso de mi clave**, que es local, y no la contraseña del servidor. ✔
+
+      **Paso 4.** Solo cuando funcione, prohíbo las contraseñas. Creo `/etc/ssh/sshd_config.d/10-seguridad.conf` con:
+
+      ```
+      PasswordAuthentication no
+      PermitRootLogin no
+      ```
+
+      **Paso 5.** Valido y aplico: `sudo sshd -t && sudo systemctl restart ssh`.
+
+      **Paso 6. Sin cerrar la sesión actual**, abro otra terminal y compruebo que puedo entrar. Si algo va mal, la primera sesión sigue viva para arreglarlo.
+
+      **Si sigue pidiendo contraseña,** casi siempre son los permisos en el servidor. SSH ignora la clave si otros pueden escribir en tus ficheros: `chmod 700 ~/.ssh` y `chmod 600 ~/.ssh/authorized_keys`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Interpretar los errores de conexión</summary>
+
+      El mensaje de error ya te dice dónde mirar:
+
+      | Mensaje | Qué ha pasado | Qué revisar |
+      |---|---|---|
+      | `Connection refused` | El equipo contesta, pero **no hay nadie en ese puerto** | ¿Servicio parado? ¿Puerto cambiado? ¿Regla `reject`? |
+      | `Connection timed out` | **Nadie contesta** | ¿IP equivocada? ¿Equipo apagado? ¿Cortafuegos con `deny`? |
+      | `No route to host` | No se encuentra al equipo en la red | Modo de red de la VM, máscara, equipo apagado |
+      | `Could not resolve hostname` | No sabe qué IP tiene ese nombre | `/etc/hosts` o DNS |
+      | `Permission denied` | Llegas al servicio, pero **no te deja entrar** | Usuario, contraseña, clave, `AllowUsers` |
+
+      **Ejemplo.** `ssh ana@srv-web01` responde `Connection refused`, y `ping srv-web01` funciona.
+
+      **Paso 1.** El nombre se resuelve y el equipo está encendido: descarto DNS y red.
+
+      **Paso 2.** El rechazo es inmediato: en el puerto 22 no escucha nadie.
+
+      **Paso 3.** Entro por la consola de la VM y ejecuto `sudo ss -tlnp`. Veo que SSH está en el **7270**.
+
+      **Solución:** `ssh -p 7270 ana@srv-web01`.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - SSH cifra; Telnet no. Telnet solo sirve para comprobar si un puerto responde.
+      - La huella identifica al servidor. Si cambia sin motivo, no entres.
+      - La clave privada se queda en tu equipo; la pública va al servidor.
+      - `/etc/hosts` se consulta antes que el DNS y solo afecta a tu equipo.
+      - RDP para Windows, VNC para cualquiera. Nunca abiertos a Internet.
+      </div>
+
+  - slug: transferencia
+    titulo: Transferir ficheros con seguridad
+    contenido: |
+      Administrar un servidor implica subir y bajar ficheros continuamente: una web, una copia de seguridad, una configuración. La regla es una sola: **siempre por un canal cifrado**.
+
+      | No cifran: evítalos | Usa en su lugar |
+      |---|---|
+      | `ftp` | `sftp` |
+      | `rcp` | `scp` o `rsync` |
+      | `telnet`, `rlogin`, `rsh` | `ssh` |
+
+      La única excepción razonable son los ficheros **públicos**: si quieres que se los descargue todo el mundo, no hay secreto que proteger. Aun así, hoy se publican por HTTPS, que además garantiza que nadie los ha modificado por el camino.
+
+      Las tres herramientas que vas a ver **funcionan sobre SSH**. Si puedes entrar por SSH, puedes usarlas: mismo usuario, misma clave, mismo puerto.
+
+      ![Tres herramientas sobre SSH: scp para copiar algo suelto, rsync para mantener carpetas iguales y sftp para explorar](esquema:tema6/elegir-transferencia "Las tres viajan por el mismo túnel cifrado. Se elige según la tarea.")
+
+      ### scp: como cp, pero entre equipos
+
+      Funciona como el `cp` de siempre: **primero el origen y después el destino**. Lo único nuevo es que el lado remoto se escribe `usuario@equipo:ruta`.
+
+      ![scp en los dos sentidos: subir pone el remoto en segundo lugar y bajar lo pone en primero](esquema:tema6/scp-sentido "El lado que lleva dos puntos es el remoto.")
+
+      ```bash
+      # Subir: de mi equipo al servidor
+      scp informe.pdf ana@srv-web01:/home/ana/
+
+      # Bajar: del servidor a mi equipo (el punto es «aquí»)
+      scp ana@srv-web01:/var/log/syslog .
+
+      # Un directorio completo, por otro puerto
+      scp -r -P 7270 web/ ana@srv-web01:/home/ana/
+      ```
+
+      > **Tres tropiezos habituales**
+      >
+      > - **Olvidar los dos puntos.** `scp a.txt ana@srv-web01` no da error: crea en tu equipo un fichero llamado `ana@srv-web01`.
+      > - **La P.** En `scp` el puerto es `-P` **mayúscula**, porque la `-p` minúscula ya significaba «conservar fechas y permisos». En `ssh` es minúscula.
+      > - **La ruta remota.** Usa rutas absolutas para no dudar. Una ruta relativa parte del directorio personal del usuario remoto.
+
+      ### rsync: copiar solo lo que cambia
+
+      `scp` copia todo cada vez. **`rsync` compara y transfiere solo las diferencias.** La primera copia de 10 GB tarda lo mismo, pero la segunda, en la que solo han cambiado 20 MB, termina en segundos. Muchos programas de copias de seguridad lo usan por debajo.
+
+      ```bash
+      rsync -av ~/datos/ ana@srv-web01:/home/ana/backup/
+      ```
+
+      | Opción | Qué hace |
+      |---|---|
+      | `-a` | Modo archivo: recursivo, y conserva permisos, fechas y enlaces |
+      | `-v` | Muestra lo que va copiando |
+      | `-u` | No pisa un fichero del destino si es más nuevo |
+      | `-x` | No salta a otros sistemas de ficheros montados |
+      | `-P` | Muestra el progreso y permite continuar si se corta |
+      | `-n` | **Simulacro**: enseña lo que haría sin tocar nada |
+      | `--delete` | Borra del destino lo que ya no está en el origen |
+      | `-e 'ssh -p 7270'` | Usar otro puerto |
+
+      **La barra final importa mucho:**
+
+      ![Sin barra se copia la carpeta dentro del destino; con barra se copia solo su contenido](esquema:tema6/rsync-barra "Una barra de diferencia: «la carpeta» o «lo que hay dentro de la carpeta».")
+
+      > **Cuidado con `--delete`.** Si te equivocas de origen y está vacío, vaciará el destino. Prueba siempre antes con `-n`.
+
+      ### sftp: una sesión interactiva
+
+      `sftp` abre una consola para moverte por el servidor e ir subiendo y bajando ficheros. Lo que confunde al principio es saber **en qué lado se ejecuta cada orden**.
+
+      ![En sftp, ls, cd y pwd actúan en el remoto, y lls, lcd y lpwd en el local; put sube y get baja](esquema:tema6/sftp-lados "La «l» delante significa local.")
+
+      ```
+      $ sftp ana@srv-web01
+      sftp> cd /var/www          ← me muevo en el servidor
+      sftp> lcd ~/proyecto       ← me muevo en mi equipo
+      sftp> put index.html       ← subo
+      sftp> get config.php       ← bajo
+      sftp> get -r fotos         ← bajo un directorio
+      sftp> exit
+      ```
+
+      Con `help` ves todas las órdenes. Si es otro puerto, `sftp -P 7270 …`, también en mayúscula.
+
+      Si prefieres arrastrar y soltar, **FileZilla** y **WinSCP** usan el mismo protocolo. Elige siempre «SFTP» y no «FTP» al configurar la conexión.
+
+      > **SFTP no es FTPS.** SFTP es una transferencia sobre SSH (puerto 22). FTPS es el FTP clásico con cifrado TLS. Son protocolos distintos e incompatibles.
+
+      ### Descargar desde una web
+
+      Para traer al servidor algo que está publicado en Internet no hace falta nada de lo anterior:
+
+      ```bash
+      wget https://ejemplo.com/programa.tar.gz       # lo guarda en un fichero
+      curl -LO https://ejemplo.com/programa.tar.gz   # lo mismo con curl
+      ```
+
+      `curl` muestra el resultado por pantalla si no le dices otra cosa. `-O` guarda con el nombre original y `-L` sigue las redirecciones.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Escribe la orden scp en cuatro casos</summary>
+
+      Datos: servidor `srv-web01`, usuario `ana`, puerto normal salvo que se indique.
+
+      **Método:** 1) ¿dónde está el original?, 2) ¿dónde va la copia?, 3) el que sea remoto lleva `ana@srv-web01:`, 4) ¿es un directorio? añado `-r`.
+
+      **a) `datos.txt`, de mi directorio personal a las Descargas del servidor.**
+      Origen local, destino remoto:
+      `scp ~/datos.txt ana@srv-web01:/home/ana/Descargas/`
+
+      **b) `/etc/hosts` del servidor, a mi escritorio.**
+      Origen remoto, destino local:
+      `scp ana@srv-web01:/etc/hosts ~/Escritorio/`
+
+      **c) La carpeta `web`, al servidor, por el puerto 2222.**
+      Directorio y puerto distinto:
+      `scp -r -P 2222 web ana@srv-web01:/home/ana/`
+
+      **d) Todos los `.log` de `/var/log/nginx` del servidor, aquí.**
+      El asterisco tiene que interpretarlo el servidor, así que va **entre comillas**:
+      `scp 'ana@srv-web01:/var/log/nginx/*.log' .`
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Copia de seguridad diaria con rsync</summary>
+
+      **Objetivo.** Mantener en `srv-backup` una copia de `/var/www`, que funcione sola cada noche.
+
+      **Paso 1. Simulacro.** Origen **con barra**, porque quiero el contenido:
+
+      ```bash
+      rsync -avn /var/www/ ana@srv-backup:/copias/www/
+      ```
+
+      Reviso la lista. La `n` evita cualquier cambio.
+
+      **Paso 2. De verdad:** repito la orden sin la `n`.
+
+      **Paso 3. Compruebo el ahorro.** La lanzo otra vez sin haber tocado nada: termina al momento y no lista ningún fichero. ✔
+
+      **Paso 4. La automatizo** con `crontab -e` (Tema 4), a las 3:30:
+
+      ```
+      30 3 * * * rsync -a /var/www/ ana@srv-backup:/copias/www/ >> $HOME/copia.log 2>&1
+      ```
+
+      **Requisito.** De madrugada nadie va a teclear la contraseña, así que el usuario necesita **una clave SSH** que funcione sin preguntar.
+
+      **Límite de este sistema.** Es una copia **espejo**: si hoy se estropea un fichero, esta noche se copiará estropeado. Para volver atrás hacen falta copias con fecha, como viste en el Tema 4.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Empaquetar una carpeta con la IP en el nombre y enviarla</summary>
+
+      **Objetivo.** Crear la carpeta `mydata` con tres ficheros vacíos, llamados como el sistema, el usuario y el equipo; comprimirla en `mydata.<IP>.tar.gz` y subirla.
+
+      **Paso 1. Los ficheros.** `$(orden)` se sustituye por lo que esa orden escribe:
+
+      ```bash
+      mkdir mydata
+      touch "mydata/$(uname)" "mydata/$(whoami)" "mydata/$(hostname)"
+      ls mydata      # Linux  ana  srv-web01
+      ```
+
+      **Paso 2. La IP en una variable.** `hostname -I` muestra todas; me quedo con la primera:
+
+      ```bash
+      ip=$(hostname -I | cut -d' ' -f1)
+      echo "$ip"     # 192.168.1.100
+      ```
+
+      **Paso 3. Empaqueto y comprimo.** `c` crea, `z` comprime con gzip y `f` da el nombre:
+
+      ```bash
+      tar -czf "mydata.$ip.tar.gz" mydata
+      ```
+
+      **Paso 4. Reviso antes de enviar:** `tar -tzf "mydata.$ip.tar.gz"` lista el contenido sin extraerlo.
+
+      **Paso 5. Envío:** `scp "mydata.$ip.tar.gz" ana@192.168.1.20:/home/ana/` ✔
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - `scp` para algo puntual, `rsync` para mantener carpetas iguales y `sftp` para explorar.
+      - Lo que lleva dos puntos es remoto. Origen primero, destino después.
+      - Puerto: `ssh -p`, `scp -P`, `sftp -P`, `rsync -e 'ssh -p N'`.
+      - En `rsync`, la barra final significa «el contenido».
+      - FTP, rcp, rlogin y Telnet no cifran.
+      </div>
 
   - slug: seguridad
-    titulo: Seguridad básica y malware
+    titulo: "Seguridad: menos es más"
     contenido: |
-      ### Principios
-      - **Menos es más**: quitar paquetes, servicios, usuarios y puertos que
-        no se usan (menos superficie de ataque).
-      - **Mínimo privilegio**: cada usuario o servicio, solo los permisos
-        que necesita. Nada de trabajar como root.
-      - **Actualizar** siempre (`sudo apt update && sudo apt upgrade`,
-        actualizaciones desatendidas con `unattended-upgrades`).
-      - **Contraseñas** largas y únicas; mejor aún, **claves SSH** y **2FA**.
-      - **Copias de seguridad** (regla 3-2-1) y **registros** revisados.
+      Un servidor recién publicado en Internet empieza a recibir ataques **a los pocos minutos**. No es nada personal: hay programas que recorren todas las direcciones del mundo probando puertas. La seguridad no consiste en ser invulnerable, sino en poner tantas dificultades que no compense seguir.
 
-      ### Cortafuegos en Ubuntu: UFW
+      ### La defensa en profundidad
+
+      ![Capas concéntricas como murallas: físico, red, equipo, acceso, aplicación y, en el centro, los datos](esquema:tema6/murallas "Si una muralla cae, detrás hay otra. Ninguna capa sobra porque exista la anterior.")
+
+      La seguridad se organiza como un **castillo con varias murallas**. Un cortafuegos en el router no hace inútil el del servidor: si alguien consigue entrar en la red (un portátil infectado, por ejemplo), el segundo sigue ahí.
+
+      ### Menos es más
+
+      Es el principio más importante del tema: **lo que no existe no se puede atacar**. Cada programa, usuario o puerto de más es una posible entrada. El conjunto de todas ellas se llama **superficie de ataque**.
+
+      Hay que **eliminar**, o al menos desactivar, todo lo que no haga falta:
+
+      | Qué sobra | Cómo se comprueba | Cómo se quita |
+      |---|---|---|
+      | Programas | `apt list --installed` | `sudo apt purge paquete` |
+      | Servicios | `systemctl list-units --type=service` | `sudo systemctl disable --now servicio` |
+      | Usuarios | `getent passwd` | `sudo userdel -r usuario` |
+      | Puertos | `sudo ss -tulnp` | Parar el servicio que lo abre |
+      | Permisos | `ls -l`, `sudo -l -U usuario` | `chmod`, quitarlo del grupo `sudo` |
+
+      También por eso los servidores no llevan entorno gráfico y se elige la versión *Server*, no la *Desktop*.
+
+      > **La excepción: los servidores.** Aquí más es mejor: **una máquina, normalmente virtual, para cada servicio de red**. Si cae el correo, la web sigue en pie, y cada una se protege según lo que ofrece.
+
+      ### Actualizar
+
+      La mayoría de los ataques aprovecha fallos **ya conocidos y corregidos**, en equipos cuyo dueño no actualizó. Al publicarse la corrección, los atacantes también se enteran de dónde estaba el agujero, y empieza una carrera.
+
+      ```bash
+      sudo apt update && sudo apt upgrade
+      ```
+
+      En un servidor conviene activar las **actualizaciones desatendidas**, que instalan solas los parches de seguridad. En Ubuntu Server el paquete `unattended-upgrades` suele venir ya instalado, y se comprueba con `systemctl status unattended-upgrades`.
+
+      ### El resto de medidas
+
+      **Seguridad física.** De nada sirve la mejor contraseña si alguien puede llevarse el disco.
+
+      - Control de acceso a la sala: tarjeta, código o biometría.
+      - Contraseña en la BIOS/UEFI y arranque desde USB desactivado, para que nadie inicie el equipo con otro sistema.
+      - Lejos de tuberías, polvo y líquidos de limpieza.
+
+      **Proteger los datos.**
+
+      - **Cifrar** las comunicaciones (SSH, HTTPS) y los discos de lo que se pueda robar, como los portátiles.
+      - **Copias de seguridad**, con la regla **3-2-1**: tres copias, en dos soportes distintos y una fuera del edificio. Es lo único que salva de verdad ante un *ransomware*.
+      - **RAID** contra la avería de un disco y **SAI** contra los cortes de luz. Recuerda del Tema 2 que un RAID **no es una copia de seguridad**.
+
+      **Limitar lo que puede hacer cada uno.**
+
+      - **Mínimo privilegio:** cada usuario o servicio tiene solo los permisos imprescindibles. Nada de trabajar como root.
+      - **Cuotas de disco**, para que un usuario no pueda llenarlo y tumbar el servidor.
+      - **SELinux** o **AppArmor**: limitan lo que puede tocar cada programa aunque lo ejecute root. Ubuntu usa AppArmor.
+
+      **Vigilar.**
+
+      - **Registros** (*logs*): guardan qué ha pasado. En Linux, `journalctl` y `/var/log`. Solo sirven si alguien los mira.
+      - **IDS** (*Intrusion Detection System*): **detecta** y avisa, como una alarma. **IPS** (*Intrusion Prevention System*): además **bloquea**, como un vigilante.
+      - ***Honeypot*** (tarro de miel): un equipo trampa sin datos reales. Como nadie tiene motivos para entrar en él, cualquier visita es sospechosa.
+      - **Antivirus**, y ***sandbox*** o máquina virtual para abrir lo dudoso. En `virustotal.com` puedes analizar un fichero con decenas de antivirus, pero **no subas nada confidencial**, porque lo comparten con otras empresas.
+
+      ### Cortafuegos y proxy
+
+      Los dos se colocan en medio del tráfico, pero miran cosas distintas:
+
+      ![El cortafuegos mira direcciones y puertos del sobre; el proxy abre el sobre y mira el contenido](esquema:tema6/firewall-proxy "El cortafuegos lee el sobre. El proxy lee la carta.")
+
+      - **Cortafuegos (*firewall*).** Trabaja en las capas 3 y 4: decide por IP, puerto y protocolo. Es rápido.
+      - **Proxy.** Trabaja en la capa de aplicación: hace la petición en tu nombre, así que puede filtrar **por contenido** («nada de páginas de apuestas»). También guarda copias para ahorrar tráfico (**caché**).
+
+      ### La zona desmilitarizada (DMZ)
+
+      Una web pública tiene que ser accesible desde Internet, pero la base de datos de nóminas no. Si estuvieran en la misma red, quien rompiera la web llegaría a las nóminas. La solución es separar:
+
+      ![Internet llega solo a la DMZ, donde está la web; la red interna puede ir a la DMZ, pero la DMZ no puede iniciar conexiones hacia dentro](esquema:tema6/dmz "Lo que se expone vive aparte. Desde la DMZ no se puede iniciar una conexión hacia la red interna.")
+
+      | Desde ↓ hacia → | Internet | DMZ | Red interna |
+      |---|---|---|---|
+      | **Internet** | – | Solo web y correo | ✘ |
+      | **DMZ** | Lo justo | – | ✘ |
+      | **Red interna** | ✔ | ✔ | – |
+
+      La fila de la DMZ es la importante. Se parte de la base de que **algún día la atacarán con éxito**, y se prepara todo para que el atacante quede encerrado en ella.
+
+      > **¿Y si la web necesita datos de dentro?** Lo ideal es que sea la red interna quien los envíe a la DMZ. Cuando no hay más remedio, se abre una única excepción: una IP de origen, una de destino y un puerto.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Caso resuelto: revisar un servidor web heredado</summary>
+
+      **Situación.** Te dan un servidor que solo debe servir una web. `sudo ss -tulnp` muestra:
+
+      ```
+      tcp LISTEN 0.0.0.0:22     sshd
+      tcp LISTEN 0.0.0.0:80     nginx
+      tcp LISTEN 0.0.0.0:443    nginx
+      tcp LISTEN 0.0.0.0:21     vsftpd
+      tcp LISTEN 0.0.0.0:3306   mysqld
+      tcp LISTEN 127.0.0.1:631  cupsd
+      ```
+
+      **Paso 1. Aprendo a leer la dirección.** `0.0.0.0` significa «escucha en todas las tarjetas», es decir, accesible desde fuera. `127.0.0.1` significa «solo desde este mismo equipo».
+
+      **Paso 2. Decido uno por uno:**
+
+      | Puerto | ¿Hace falta? | Qué hago |
+      |---|---|---|
+      | 22 SSH | Sí, para administrar | Lo dejo, solo con claves y limitado por IP |
+      | 80 y 443 | Sí, es su trabajo | Los dejo |
+      | 21 FTP | No, y no cifra | `sudo apt purge vsftpd`. Para subir ficheros ya hay `sftp` |
+      | 3306 MySQL | Solo lo usa la propia web | `bind-address = 127.0.0.1` y reiniciar |
+      | 631 impresión | No, aunque no está expuesto | `sudo apt purge cups` |
+
+      **Paso 3. Actualizo** el sistema y compruebo las actualizaciones desatendidas.
+
+      **Paso 4. Repaso los usuarios** y borro los de prueba.
+
+      **Paso 5. Activo el cortafuegos** como segunda muralla.
+
+      **Comprobación.** Al repetir `ss -tulnp` solo quedan accesibles desde fuera 22, 80 y 443. ✔
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Defensa en profundidad: varias murallas, ninguna sobra.
+      - Menos es más: quita programas, servicios, usuarios, puertos y permisos.
+      - Actualizar es la medida con mejor relación entre esfuerzo y resultado.
+      - El cortafuegos mira direcciones y puertos; el proxy, el contenido.
+      - En la DMZ va lo público, y desde ella no se entra a la red interna.
+      </div>
+
+  - slug: seguridad-local
+    titulo: Asegurar usuarios, contraseñas y SSH
+    contenido: |
+      Pasamos de los principios a la práctica. Partimos de un servidor Ubuntu recién instalado y lo vamos cerrando.
+
+      ### Las cuentas de usuario
+
+      **¿Cómo distingo un usuario normal de uno del sistema?** Por su **UID**. Los normales van de **1000** en adelante, root es el **0** y los que están entre medias son cuentas de servicios (`www-data`, `sshd`…), que **no se deben borrar**.
+
+      ```bash
+      awk -F: '$3 >= 1000 && $3 < 60000 {print $1, $3}' /etc/passwd
+      ```
+
+      El límite superior está para dejar fuera a `nobody` (65534), que también es del sistema.
+
+      **El directorio personal** solo debería abrirlo su dueño: `chmod 700 /home/ana`. Ubuntu los crea con `750`, que deja mirar a los miembros de su grupo.
+
+      **La *shell* de quien no la necesita.** Hay usuarios que solo usan una aplicación. Si les cambias la *shell*, no pueden abrir una terminal:
+
+      | *Shell* | Qué ocurre al entrar |
+      |---|---|
+      | `/bin/bash` | Terminal normal |
+      | `/usr/sbin/nologin` | Muestra «This account is currently not available.» y cierra |
+      | `/bin/false` | Cierra **sin decir nada** |
+
+      Se cambia con `sudo usermod -s /bin/false usuario`.
+
+      ### La vida de una contraseña
+
+      Con `chage` (*change age*) se controla cuánto dura:
+
+      ![Línea de tiempo con chage -M 7 -W 2 -I 3: aviso el día 5, caducidad el 7 y bloqueo el 10](esquema:tema6/vida-contrasena "Ejemplo con sudo chage -M 7 -W 2 -I 3 usuario.")
+
+      | Opción | Significado |
+      |---|---|
+      | `-M 7` | Vale como máximo 7 días |
+      | `-W 2` | Avisa 2 días antes de caducar |
+      | `-I 3` | Tras caducar, 3 días de margen para cambiarla. Después, bloqueo |
+      | `-m 1` | Hay que esperar 1 día entre cambios |
+      | `-d 0` | Obliga a cambiarla en el próximo inicio de sesión |
+      | `-E fecha` | Caduca **la cuenta**, no la contraseña |
+      | `-l` | Muestra la configuración actual |
+
+      > **¿Es bueno cambiarla cada poco?** Hoy se discute. Organismos como el NIST estadounidense desaconsejan obligar a cambiarla de forma periódica sin motivo, porque la gente acaba usando `Verano2026`, `Otoño2026`… Es mejor una larga y única, con segundo factor (**2FA**). Tienes que saber usar `chage` porque muchas empresas lo exigen, pero conociendo su límite.
+
+      ### Exigir contraseñas de calidad
+
+      En Linux la autenticación pasa por **PAM** (*Pluggable Authentication Modules*): una serie de módulos que se van encadenando. Cada programa que necesita comprobar una identidad (`login`, `sudo`, `ssh`, `passwd`) le pregunta a PAM, y así las normas se cambian en un único sitio.
+
+      ![Los programas login, sudo, ssh y passwd consultan a PAM, que usa módulos como pwquality](esquema:tema6/pam "Añadir una norma en PAM afecta a todos los programas a la vez.")
+
+      El módulo que mide la calidad es **pwquality**, y se configura en `/etc/security/pwquality.conf`:
+
+      ```ini
+      minlen = 10      # longitud mínima
+      dcredit = -1     # al menos 1 dígito
+      lcredit = -1     # al menos 1 minúscula
+      ucredit = -1     # al menos 1 mayúscula
+      ocredit = -1     # al menos 1 símbolo (other)
+      ```
+
+      **¿Por qué números negativos?** Es la parte menos intuitiva. El módulo funciona con «créditos»:
+
+      - **Positivo** (`dcredit = 1`): los dígitos **dan puntos** que descuentan longitud. Con uno, la contraseña puede ser un poco más corta.
+      - **Negativo** (`dcredit = -1`): es una **obligación**. Hace falta al menos uno.
+      - **Cero**: ni suma ni obliga.
+
+      Aparte de esas reglas, compara con un **diccionario**. La herramienta `pwscore` puntúa de 0 a 100. Estas son pruebas reales:
+
+      | Contraseña | Resultado de `pwscore` |
+      |---|---|
+      | `aaa` | Rechazada: tiene menos de 8 caracteres |
+      | `Admin1234` | Rechazada: se basa en una palabra del diccionario |
+      | `Tenerife2026` | 68 |
+      | `guagua-Teide7-plátano` | 100 |
+
+      Fíjate en `Tenerife2026`: aprueba, y sin embargo es bastante previsible. Ninguna herramienta sustituye al sentido común. La última es larga y se recuerda bien, y por eso las **frases** ganan a las palabras retorcidas.
+
+      > **root se salta las normas.** Si cambias la contraseña de otro con `sudo passwd ana`, solo verás un aviso. Para comprobar tus reglas, entra como ese usuario con `su - ana` y ejecuta `passwd`.
+
+      ### Endurecer SSH
+
+      En `/etc/ssh` hay **dos ficheros que se parecen mucho**:
+
+      | Fichero | Configura | Se usa cuando… |
+      |---|---|---|
+      | `ssh_config` | El **cliente** | Te conectas tú a otros |
+      | **`sshd_config`** | El **servidor** (*d* de demonio) | Otros se conectan a ti |
+
+      Para proteger las conexiones entrantes se toca el segundo. Pero en lugar de editarlo, conviene crear un fichero propio en `/etc/ssh/sshd_config.d/`, con extensión `.conf`. Así tus cambios están juntos, se quitan borrando un fichero y no chocan con las actualizaciones.
+
+      Las opciones más importantes:
+
+      | Opción | Efecto |
+      |---|---|
+      | `PermitRootLogin no` | root no puede entrar directamente. Se entra con tu usuario y se usa `sudo` |
+      | `PasswordAuthentication no` | Solo claves |
+      | `Port 7270` | Cambia el puerto |
+      | `AllowUsers ana luis` | **Lista blanca:** solo ellos |
+      | `DenyUsers pepe` | **Lista negra:** todos menos él |
+
+      También existen `AllowGroups` y `DenyGroups`. Elige **o lista blanca o lista negra**. SSH admite las dos a la vez, y en ese caso `DenyUsers` se mira primero, pero mezclarlas es buscar confusiones. En un servidor, mejor la blanca.
+
+      > **En SSH manda la primera, no la última.** Si una opción aparece repetida, `sshd` se queda con **el primer valor que lee**, justo al revés que Netplan. Como el `Include` está al principio de `sshd_config`, lo que pongas en `sshd_config.d/` gana. Dentro de esa carpeta se leen por orden alfabético: si ya hay un `50-cloud-init.conf` que dice `PasswordAuthentication yes`, tu fichero tiene que ir antes, por ejemplo `10-seguridad.conf`.
+
+      **¿Sirve de algo cambiar el puerto?** Evita casi todo el ruido de los robots que solo prueban el 22, así que los registros quedan limpios. Pero **no es una protección real**: un escaneo completo lo encuentra. Es un complemento, nunca la única medida. A cambio, tendrás que avisar a todo el que se conecte.
+
+      **fail2ban** añade otra capa: lee los registros y **bloquea durante un tiempo las IP** que fallan varias veces seguidas.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Configurar dos usuarios según las normas de la empresa</summary>
+
+      **Enunciado.**
+
+      - `sistemas` debe cambiar la contraseña cada semana, con aviso 2 días antes y 3 días de margen.
+      - `becario` trabaja hasta el **30 de junio de 2027 incluido**, y no debe poder usar la terminal, sin mostrarle ningún mensaje.
+
+      **Paso 1. La contraseña de `sistemas`.** Traduzco cada frase a una opción: semana → `-M 7`, aviso → `-W 2`, margen → `-I 3`.
+
+      ```bash
+      sudo chage -M 7 -W 2 -I 3 sistemas
+      ```
+
+      **Paso 2. Compruebo** con `sudo chage -l sistemas`. Cambiada el 27 de diciembre, muestra:
+
+      ```
+      Last password change        : Dec 27, 2026
+      Password expires            : Jan 03, 2027     ← 7 días después
+      Password inactive           : Jan 06, 2027     ← y 3 más
+      Number of days of warning   : 2
+      ```
+
+      **Paso 3. La fecha de `becario`.** La trampa está en la palabra «incluido». La fecha que se indica es **el día en que la cuenta deja de funcionar**. Si pongo el 30, ese día ya no entra. Tengo que poner **el siguiente**:
+
+      ```bash
+      sudo usermod -e 2027-07-01 becario
+      ```
+
+      **Paso 4. Su *shell*.** «Sin mensaje» descarta `nologin`, que sí avisa:
+
+      ```bash
+      sudo usermod -s /bin/false becario
+      ```
+
+      **Paso 5. Compruebo:** `sudo su - becario` vuelve al instante, sin texto, y `getent passwd becario` termina en `/bin/false`. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Exigir contraseñas de 10 caracteres con de todo</summary>
+
+      **Paso 1.** Compruebo que está instalado: `sudo apt install libpam-pwquality libpwquality-tools`.
+
+      **Paso 2.** Copia de seguridad: `sudo cp /etc/security/pwquality.conf ~/`.
+
+      **Paso 3.** Quito la almohadilla y cambio estos valores:
+
+      ```ini
+      minlen = 10
+      dcredit = -1
+      lcredit = -1
+      ucredit = -1
+      ocredit = -1
+      ```
+
+      No hay que reiniciar nada: el fichero se lee cada vez que alguien cambia su contraseña.
+
+      **Paso 4.** Pruebo **como el propio usuario**: `su - sistemas` y luego `passwd`.
+
+      | Intento | ¿Pasa? | Motivo |
+      |---|---|---|
+      | `1234` | ✘ | Corta y solo tiene dígitos |
+      | `barrancoseco` | ✘ | Sin mayúscula, dígito ni símbolo |
+      | `Barranco7seco` | ✘ | Le falta un símbolo |
+      | `Barranco-7-seco` | ✔ | Cumple todo: 15 caracteres |
+
+      **Conclusión.** Cumplir las reglas es lo mínimo. Lo que de verdad cuesta romper es la **longitud**.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Cambiar el puerto de SSH y limitar quién entra</summary>
+
+      **Objetivo.** SSH en el puerto **7270**, y solo para `ana` y `sistemas`.
+
+      **Paso 1. ¿Está libre el puerto?** `sudo ss -tlnp | grep 7270` no devuelve nada. ✔
+
+      **Paso 2. Si hay cortafuegos, abro el puerto nuevo antes de cambiarlo:** `sudo ufw allow 7270/tcp`.
+
+      **Paso 3. Creo** `/etc/ssh/sshd_config.d/10-seguridad.conf`:
+
+      ```
+      # Ana, 10/03: puerto propio y lista blanca de usuarios
+      Port 7270
+      PermitRootLogin no
+      AllowUsers ana sistemas
+      ```
+
+      **Paso 4. Valido.** Un error de sintaxis dejaría el servicio sin arrancar:
+
+      ```bash
+      sudo sshd -t                                   # si no dice nada, está bien
+      sudo sshd -T | grep -Ei '^(port|allowusers)'   # valores que se aplicarán
+      ```
+
+      **Paso 5. Aplico.** En las versiones actuales de Ubuntu (24.04 y 26.04) quien abre el puerto es `ssh.socket`, así que `systemctl restart ssh` **no basta** para cambiarlo:
+
+      ```bash
+      sudo systemctl daemon-reload
+      sudo systemctl restart ssh.socket
+      sudo systemctl restart ssh
+      ```
+
+      En Debian y en versiones más antiguas es suficiente con la última línea.
+
+      **Paso 6. Sin cerrar esta sesión**, abro otra terminal y pruebo:
+
+      | Prueba | Resultado esperado |
+      |---|---|
+      | `ssh -p 7270 ana@srv-web01` | Entra |
+      | `ssh ana@srv-web01` | `Connection refused`: en el 22 ya no hay nadie |
+      | `ssh -p 7270 luis@srv-web01` | `Permission denied`, aunque la contraseña sea correcta |
+
+      **Paso 7.** Cuando todo funciona, cierro el puerto antiguo en el cortafuegos.
+
+      **Si no hace caso al cambio,** mira con `sudo ss -tlnp | grep ssh` qué puerto está abierto de verdad. Si sigue el 22, falta el paso 5.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Que un servicio no arranque solo, pero otros puedan iniciarlo</summary>
+
+      **Enunciado.** Detener `apport` (el que recoge informes de errores en Ubuntu) y que no se cargue al arrancar, **pero** que otro servicio pueda iniciarlo.
+
+      **Paso 1. Las tres opciones que hay:**
+
+      | Orden | ¿Se para ahora? | ¿Arranca solo? | ¿Se puede iniciar? |
+      |---|---|---|---|
+      | `stop` | Sí | Sí, si estaba habilitado | Sí |
+      | `disable` | No | **No** | **Sí** |
+      | `mask` | No | No | **No**, ni a mano |
+
+      **Paso 2.** Necesito parar y no arrancar, pero que se pueda iniciar: `stop` + `disable`. `mask` se pasa de estricto.
+
+      **Paso 3.** Las dos en una sola orden: `sudo systemctl disable --now apport`
+
+      **Comprobación.** `systemctl is-enabled apport` responde `disabled` y `systemctl is-active apport`, `inactive`. ✔
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - UID desde 1000: usuarios normales. No borres los demás.
+      - `chage` controla la contraseña; `usermod -e`, la cuenta. La fecha es el primer día **sin** acceso.
+      - En `pwquality`, los valores negativos son obligaciones.
+      - El servidor SSH se configura en `sshd_config` (con *d*), mejor en un fichero propio.
+      - Valida con `sshd -t` y no cierres tu sesión hasta probar otra.
+      </div>
+
+  - slug: cortafuegos
+    titulo: Puertos, nmap y cortafuegos
+    contenido: |
+      Ya hemos cerrado el equipo por dentro. Ahora lo miramos **desde fuera**, como lo haría un atacante, y ponemos una barrera en la entrada.
+
+      ### Qué es un puerto abierto
+
+      Un equipo tiene 65.536 puertos por protocolo (del 0 al 65535). Un puerto está **abierto** cuando **hay un programa escuchando** detrás. Si no hay nadie, está **cerrado**. Y si un cortafuegos se traga la pregunta, aparece como **filtrado**.
+
+      ![Tres respuestas a un escaneo: abierto contesta, cerrado rechaza y filtrado guarda silencio](esquema:tema6/estados-puerto "nmap deduce el estado del puerto por la respuesta, o por la falta de ella.")
+
+      Los puertos de tu propio equipo se ven con `ss`:
+
+      ```bash
+      sudo ss -tulnp
+      ```
+
+      `t` = TCP, `u` = UDP, `l` = *listening* (en escucha), `n` = números en vez de nombres, `p` = programa. En sistemas antiguos se usaba `netstat` con las mismas letras.
+
+      ### nmap: mirar desde fuera
+
+      **nmap** (*Network Mapper*) prueba los puertos de otro equipo y dice cuáles responden. Es la herramienta clásica de auditoría, y la usan tanto los defensores como los atacantes.
+
+      > **Solo en equipos tuyos o con permiso.** Escanear sistemas ajenos puede traerte problemas legales. Para practicar, los autores de nmap ofrecen `scanme.nmap.org`.
+
+      | Orden | Qué escanea |
+      |---|---|
+      | `nmap 192.168.1.100` | Los **1.000 puertos TCP más habituales** |
+      | `nmap 192.168.1.15-55` | Un rango de equipos |
+      | `nmap 192.168.1.0/24` | Toda la red |
+      | `nmap -sn 192.168.1.0/24` | Qué equipos hay, sin mirar puertos |
+      | `nmap -F …` | Rápido: solo 100 puertos |
+      | `nmap -p 22,80 …` | Esos puertos |
+      | `nmap -p 7000-7300 …` | Un rango |
+      | `nmap -p- …` | **Todos**. Tarda más |
+      | `nmap -sV …` | Averigua qué programa y versión hay detrás |
+      | `sudo nmap -O …` | Intenta adivinar el sistema operativo |
+      | `--reason`, `-v` | Explica por qué llega a cada conclusión |
+
+      La primera fila esconde una lección. Si mueves SSH al 7270, un `nmap` normal **no lo ve**, porque ese puerto no está entre los 1.000 habituales. Con `-p-` aparece en un momento, y con `-sV` se identifica solo:
+
+      ```
+      $ nmap -p 7270 -sV localhost
+      PORT     STATE SERVICE VERSION
+      7270/tcp open  ssh     OpenSSH 9.6p1 Ubuntu (Ubuntu Linux; protocol 2.0)
+      ```
+
+      Por eso cambiar el puerto oculta, pero no protege.
+
+      ### El cortafuegos
+
+      Un **cortafuegos** examina cada conexión y decide si pasa según las direcciones IP, los puertos y el protocolo. Hay dos políticas posibles:
+
+      - **Lista blanca:** se prohíbe todo y se permite lo que esté en la lista. Es la recomendada para el tráfico **entrante** (*incoming*).
+      - **Lista negra:** se permite todo salvo lo indicado. Es la habitual para el **saliente** (*outgoing*).
+
+      **¿Por qué distintas?** Lo que entra lo decide gente que no conoces; lo que sale lo inicias tú. Además, las **respuestas** a lo que pides siempre pueden volver, aunque lo entrante esté prohibido: el cortafuegos recuerda quién empezó la conversación.
+
+      Con cada conexión se puede hacer una de estas tres cosas:
+
+      ![Allow deja pasar, deny ignora en silencio y el cliente espera, reject responde que no al momento](esquema:tema6/allow-deny-reject "Deny deja esperando. Reject contesta que no, y con eso confirma que hay alguien.")
+
+      | Acción | Qué ve quien se conecta | Cuándo |
+      |---|---|---|
+      | **allow** | Entra | Lo permitido |
+      | **deny** | Espera hasta agotarse el tiempo | Hacia Internet: no da ninguna pista |
+      | **reject** | Error inmediato | Redes internas: ahorra esperas a los tuyos |
+
+      ### ufw, el cortafuegos sencillo
+
+      El filtrado lo hace el propio núcleo de Linux, y tradicionalmente se configuraba con `iptables`, muy potente y poco amable. **ufw** (*Uncomplicated Firewall*) es un envoltorio: escribes órdenes simples y él las traduce.
+
+      ```bash
+      sudo ufw default deny incoming     # lista blanca para lo que entra
+      sudo ufw default allow outgoing    # libre lo que sale
+      sudo ufw allow OpenSSH             # antes de activarlo
+      sudo ufw enable
+      sudo ufw status verbose
+      ```
+
+      > **Permite SSH antes de `ufw enable`.** Si estás conectado en remoto y lo activas sin esa regla, te quedas fuera. Y si cambiaste el puerto, **`ufw allow ssh` no te sirve**: abre el 22, porque «ssh» es solo un nombre para ese número. Tendrás que indicar el tuyo.
+
+      La forma completa de una regla es:
+
+      ```
+      sudo ufw ACCIÓN from ORIGEN to DESTINO port PUERTO proto PROTOCOLO
+      ```
+
+      Por ejemplo, «permite a mi red local entrar por SSH en el 7270»:
+
+      ```bash
+      sudo ufw allow from 192.168.1.0/24 to any port 7270 proto tcp
+      ```
+
+      El destino suele ser `any`. Si no indicas protocolo, vale para TCP y UDP.
+
+      ### El orden de las reglas
+
+      **Se aplica la primera regla que encaja, y las demás ya no se miran.** Es la fuente de casi todos los errores.
+
+      ![El mismo equipo 192.168.1.32 pasa o no según si la regla general está antes o después de la específica](esquema:tema6/orden-reglas "Las mismas dos reglas, en distinto orden, dan resultados opuestos.")
+
+      De ahí la norma: **primero lo específico y después lo general**.
+
+      | Orden | Dónde coloca la regla |
+      |---|---|
+      | `ufw allow …` | Al final |
+      | `ufw insert 2 deny …` | En la posición 2 |
+      | `ufw prepend deny …` | La primera |
+      | `ufw status numbered` | Muestra los números |
+      | `ufw delete 3` | Borra la 3. **Las siguientes se renumeran** |
+
+      > **Al borrar varias, empieza por la última.** Si borras la 2 y luego la 5, la que era 5 ahora es la 4, y te llevarás otra por delante. Mejor la 5 y después la 2.
+
+      ### TCP Wrappers: otra muralla
+
+      Los **TCP Wrappers** filtran en la capa de aplicación: es el propio servicio el que consulta dos ficheros antes de aceptar a alguien.
+
+      ![Se mira hosts.allow; si coincide, entra; si no, hosts.deny; si coincide, se rechaza; si no aparece en ninguno, entra](esquema:tema6/tcp-wrappers "Allow se mira primero. Si no aparece en ninguno de los dos ficheros, se permite.")
+
+      La sintaxis es `demonio: quién`:
+
+      ```
+      # /etc/hosts.deny   → cierro SSH a todos
+      sshd: ALL
+
+      # /etc/hosts.allow  → excepciones
+      sshd: 192.168.1. EXCEPT 192.168.1.32
+      ```
+
+      `192.168.1.` termina en punto a propósito: significa «cualquier IP que empiece así».
+
+      > **Errata en los apuntes.** En un punto dicen que la red `192.168.1.0/24` se escribe `192.168.0.`; debe ser `192.168.1.`, como en su propio ejemplo.
+
+      **Solo funciona con los programas compilados con la biblioteca `libwrap`.** Se comprueba así:
+
+      ```bash
+      ldd /usr/sbin/sshd | grep libwrap
+      ```
+
+      Si no devuelve nada, el servicio no hará caso a esos ficheros. En Debian y Ubuntu, SSH todavía la incluye. El proyecto OpenSSH la retiró en 2014, y distribuciones como Red Hat ya no la tienen. Es una técnica antigua: conócela, pero apóyate en el cortafuegos.
+
+      ### El cortafuegos de Windows
+
+      Se abre con `wf.msc` (*Windows Defender Firewall con seguridad avanzada*). Tiene reglas de entrada y de salida, y **tres perfiles** según la red: **dominio**, **privada** y **pública**. Al conectarte a una wifi nueva, elegir «pública» aplica el más estricto.
+
+      > **Una diferencia con ufw:** en Windows el orden de las reglas no decide. Si una bloquea y otra permite lo mismo, **gana la que bloquea**.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Reglas de ufw para un aula, en el orden correcto</summary>
+
+      **Enunciado.** SSH está en el puerto 7270 y la red es `192.168.1.0/24`. Se pide:
+
+      1. Denegar lo entrante y permitir lo saliente.
+      2. SSH solo desde la red del aula.
+      3. Al equipo `.32`, **denegar**; al `.66`, **rechazar**.
+      4. Ninguna otra regla de SSH.
+
+      **Paso 1. Las políticas:**
+
       ```bash
       sudo ufw default deny incoming
       sudo ufw default allow outgoing
-      sudo ufw allow 22/tcp          # o: sudo ufw allow OpenSSH
-      sudo ufw allow 80,443/tcp
-      sudo ufw enable
-      sudo ufw status numbered
       ```
-      ⚠️ Permite SSH **antes** de activar el cortafuegos si estás conectado en
-      remoto, o te quedarás fuera.
 
-      **fail2ban** bloquea las IP que fallan muchas veces al iniciar sesión.
-      **nmap** audita qué puertos tiene abiertos un equipo (`nmap 192.168.1.50`,
-      `nmap -sV` detecta versiones). Usa nmap **solo en equipos propios o con
-      permiso**.
+      **Paso 2. Pienso el orden antes de escribir.** Los equipos .32 y .66 pertenecen a la red del aula. Si la regla general va primero, entrarán. Por tanto: `.32`, `.66` y, al final, la red.
 
-      ### Tipos de malware
+      **Paso 3. Escribo las reglas en ese orden:**
+
+      ```bash
+      sudo ufw deny   from 192.168.1.32   to any port 7270 proto tcp
+      sudo ufw reject from 192.168.1.66   to any port 7270 proto tcp
+      sudo ufw allow  from 192.168.1.0/24 to any port 7270 proto tcp
+      ```
+
+      **Paso 4. Activo y reviso:**
+
+      ```
+      $ sudo ufw enable
+      $ sudo ufw status numbered
+           To                         Action      From
+           --                         ------      ----
+      [ 1] 7270/tcp                   DENY IN     192.168.1.32
+      [ 2] 7270/tcp                   REJECT IN   192.168.1.66
+      [ 3] 7270/tcp                   ALLOW IN    192.168.1.0/24
+      ```
+
+      **Paso 5.** Si aparece alguna regla antigua para el 22, la borro por su número.
+
+      **Comprobación.** Sigo el recorrido de cuatro equipos:
+
+      | Origen | Regla que encaja | Resultado |
+      |---|---|---|
+      | 192.168.1.32 | 1 | Espera y agota el tiempo |
+      | 192.168.1.66 | 2 | `Connection refused` al instante |
+      | 192.168.1.40 | 3 | Entra |
+      | 10.0.0.5 | Ninguna → política por defecto | Espera y agota el tiempo |
+
+      ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>«He bloqueado una IP y sigue entrando»</summary>
+
+      ```
+      [ 1] 7270/tcp    ALLOW IN    192.168.1.0/24
+      [ 2] 80/tcp      ALLOW IN    Anywhere
+      [ 3] 7270/tcp    DENY IN     192.168.1.40
+      ```
+
+      **Paso 1. Hago de cortafuegos.** Llega `192.168.1.40` al puerto 7270.
+
+      **Paso 2. Regla 1:** ¿está en `192.168.1.0/24`? Sí. ¿Puerto 7270? Sí. **Encaja: pasa.** Aquí se acaba.
+
+      **Paso 3.** La regla 3 no llega a leerse nunca.
+
+      **Solución.** La quito de donde está y la pongo la primera:
+
+      ```bash
+      sudo ufw delete 3
+      sudo ufw prepend deny from 192.168.1.40 to any port 7270 proto tcp
+      ```
+
+      Si ya estaba conectado, la sesión abierta puede seguir viva: la regla se aplica a las conexiones nuevas.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Encontrar un puerto escondido (práctica por parejas)</summary>
+
+      Sirve para entender que un puerto abierto es un programa escuchando.
+
+      **Quien esconde:**
+
+      **Paso 1.** Elige un número mayor que 1024 que no esté en uso (`ss -tuln`). Por ejemplo, 5000.
+
+      **Paso 2.** Simula un servicio con `nc` (*netcat*). `-l` es escuchar y `-p` indica el puerto:
+
+      ```bash
+      echo "Diamante" | nc -l -p 5000
+      ```
+
+      **Quien busca:**
+
+      **Paso 3.** Prueba con `nmap 192.168.1.100`. Si no aparece, acota un rango: `nmap -p 4800-5200 192.168.1.100`.
+
+      ```
+      PORT     STATE SERVICE
+      5000/tcp open  upnp
+      ```
+
+      nmap pone «upnp» porque es lo que suele haber en ese puerto. **No lo ha comprobado**: para eso está `-sV`.
+
+      **Paso 4.** Se conecta para leer el mensaje: `telnet 192.168.1.100 5000`. Aparece `Diamante`. Se sale con `Ctrl` + `]` y después `quit`.
+
+      **Observa.** El escaneo también es una conexión, así que puede consumir el mensaje y cerrar el `nc`. Con `-k` sigue escuchando, aunque el texto solo se envía una vez. Vuelve a lanzarlo para cada prueba.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Por qué nmap dice que el equipo está apagado?</summary>
+
+      **Situación.** Un compañero activa ufw y tu escaneo responde `Host seems down`, pero lo tienes delante, encendido.
+
+      **Paso 1. Qué hace nmap primero.** Antes de mirar los puertos comprueba si el equipo existe. Sin permisos de administrador, prueba a conectarse a los puertos 80 y 443.
+
+      **Paso 2. Qué responde ufw.** Con `deny`, nada. Ni un «no».
+
+      **Paso 3. La conclusión de nmap.** Si nadie contesta, supone que no hay nadie y no sigue.
+
+      **Paso 4. Cómo comprobarlo:**
+
+      - `nmap -Pn 192.168.1.100`: da por hecho que está encendido y escanea igualmente. Los puertos salen como `filtered`.
+      - `sudo nmap 192.168.1.100`: en la misma red local usa ARP, y a eso el cortafuegos no se opone.
+
+      **Moraleja.** Con `reject`, el equipo habría contestado y se sabría que está ahí. Esa es la información que `deny` no regala.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Un puerto abierto es un programa escuchando. `ss` lo ve desde dentro y `nmap`, desde fuera.
+      - `nmap` sin opciones solo mira los 1.000 puertos más habituales.
+      - Entrante: denegar por defecto. Saliente: permitir.
+      - `deny` calla; `reject` contesta.
+      - Gana la primera regla que encaja: lo específico va antes que lo general.
+      </div>
+
+  - slug: malware
+    titulo: Malware e ingeniería social
+    contenido: |
+      ***Malware*** viene de *malicious software*: cualquier programa hecho para perjudicar. «Virus» es solo **uno** de sus tipos, aunque en la calle se use para todos.
+
+      Para no memorizar una lista larga, clasifícalos respondiendo a tres preguntas: **¿cómo llega?**, **¿qué busca?** y **¿cómo se esconde?** Un mismo programa puede estar en varias casillas: por ejemplo, un troyano que instala un *ransomware*.
+
+      ![Mapa del malware en tres grupos: cómo llega, qué busca y cómo se esconde](esquema:tema6/mapa-malware "Son respuestas a preguntas distintas, no cajones excluyentes.")
+
+      ### Cómo llega y se propaga
+
+      | Tipo | Cómo funciona | Para recordarlo |
+      |---|---|---|
+      | **Virus** | Se pega a un fichero o programa y actúa cuando alguien lo **ejecuta**. Suele buscar hacer daño | Necesita un huésped, como los biológicos |
+      | **Gusano** (*worm*) | Se copia **solo** de un equipo a otro por la red, aprovechando fallos | Se arrastra sin ayuda |
+      | **Troyano** | Parece un programa útil, pero trae una sorpresa dentro | El caballo de Troya |
+      | **Exploit** | Código que aprovecha una **vulnerabilidad** concreta de otro programa | La ganzúa para una cerradura con defecto |
+
+      La diferencia entre virus y gusano es la pregunta más repetida: **el virus necesita que alguien lo ejecute y el gusano no necesita a nadie**.
+
+      ### Qué busca
+
       | Tipo | Qué hace |
       |---|---|
-      | **Virus** | Se adjunta a ficheros y se propaga al ejecutarlos |
-      | **Gusano** | Se propaga solo por la red, sin intervención |
-      | **Troyano** | Parece legítimo pero abre una puerta trasera |
-      | **Ransomware** | Cifra los datos y pide un rescate |
-      | **Spyware / keylogger** | Espía la actividad o captura lo que tecleas |
-      | **Adware** | Muestra publicidad no deseada |
-      | **Rootkit** | Se oculta en el sistema con privilegios máximos |
-      | **Botnet** | Red de equipos infectados controlados a distancia (para DDoS, spam) |
+      | **Ransomware** | Cifra tus ficheros y pide un rescate. A menudo también los roba y amenaza con publicarlos |
+      | **Spyware** | Espía lo que haces: páginas, cuentas, documentos |
+      | **Keylogger** | Registra lo que tecleas para robar contraseñas |
+      | **Adware** | Muestra publicidad que no has pedido |
+      | **Cryptojacking** | Usa tu procesador para minar criptomonedas. Síntoma: equipo lento y ventilador a tope sin motivo |
+      | **Botnet** | Une tu equipo a una red de «zombis» controlada a distancia, para ataques **DDoS** o envío de spam |
+      | **Secuestrador** (*hijacker*) | Cambia la página de inicio o el buscador del navegador |
+      | **Jokeware** | Bromas molestas, sin daño real |
 
-      Ataques de ingeniería social: **phishing** (correo falso), *smishing*
-      (SMS), *vishing* (llamada). La mejor defensa: desconfiar, comprobar el
-      remitente y no introducir credenciales desde enlaces.
+      ### Cómo se esconde o se mantiene
+
+      | Tipo | Qué hace |
+      |---|---|
+      | **Rootkit** | Se mete en el propio sistema operativo, con privilegios máximos, y **falsea lo que ves**: no aparece en la lista de procesos. Muy difícil de limpiar; lo más seguro es reinstalar |
+      | **Backdoor** | Una puerta trasera para volver a entrar sin pasar por el inicio de sesión |
+      | **Bomba lógica** | Permanece dormida hasta una fecha o una señal |
+
+      ### Los que juegan con el miedo
+
+      - **Scareware:** asusta para que hagas clic. «Tu equipo tiene 3 problemas, pulsa aquí».
+      - **Rogueware:** un falso antivirus que «encuentra» virus inventados y cobra por quitarlos, o que trae el malware de verdad.
+
+      El ***riskware*** es un caso especial: programas **legítimos** que resultan peligrosos en malas manos, como los de control remoto.
+
+      ### La ingeniería social
+
+      La mayoría de los ataques no rompe el sistema: **convence a una persona**. Es más fácil pedir una contraseña que descifrarla. Por eso la **ingeniería social** está detrás de casi todos los incidentes.
+
+      El ***phishing*** es su forma más conocida: hacerse pasar por alguien de confianza para que entregues tus datos.
+
+      ![Correo falso de ejemplo con cinco señales marcadas: remitente, urgencia, saludo genérico, enlace y petición de datos](esquema:tema6/phishing "Una sola señal ya es motivo para parar. Aquí hay cinco.")
+
+      | Variante | Canal |
+      |---|---|
+      | **Phishing** | Correos masivos |
+      | **Spear phishing** | Correo preparado **para una persona concreta**, con datos reales sobre ella |
+      | **Smishing** | SMS o mensajería |
+      | **Vishing** | Llamada de voz |
+      | **Pharming** | Te llevan a una web falsa **aunque escribas bien la dirección**, manipulando el DNS o el fichero *hosts* |
+
+      Otras amenazas relacionadas:
+
+      - **Typosquatting:** registran nombres con erratas frecuentes (`gogle.com`) y esperan. También ocurre con paquetes de `pip` y `npm`, algo que como desarrollador te toca de cerca.
+      - **XSS** (*Cross-Site Scripting*): una web que muestra sin filtrar lo que escriben los usuarios permite que alguien cuele código JavaScript, que se ejecutará en el navegador de los demás. **Se evita al programar**: todo lo que venga de fuera se trata como texto, nunca como código. Las plantillas de Django ya lo hacen por ti.
+      - **Sextorsión:** chantaje con imágenes íntimas, reales o inventadas. No pagues, guarda las pruebas y denuncia.
+
+      > **La regla de oro:** si un mensaje te mete prisa, para. No uses el enlace: entra tú en la web escribiendo la dirección, o llama al número de siempre. Ningún banco pide la contraseña por correo, SMS o teléfono.
+
+      ### Qué hacer si ya ha ocurrido
+
+      1. **Desconecta el equipo de la red** (cable y wifi), para que no se extienda.
+      2. **No pagues** ningún rescate: no garantiza nada y financia el siguiente ataque.
+      3. **Cambia las contraseñas desde otro equipo limpio**, empezando por la del correo, porque con ella se recuperan todas las demás.
+      4. **Avisa** al responsable de sistemas. Esconderlo siempre lo empeora.
+      5. **Limpia o reinstala**, y restaura desde una copia **anterior** a la infección.
+      6. Pide ayuda en **INCIBE**, el Instituto Nacional de Ciberseguridad: su teléfono **017** es gratuito y confidencial.
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Identifica la amenaza por sus síntomas</summary>
+
+      **a) «Todos mis documentos terminan en `.locked` y hay una nota pidiendo dinero».**
+      Ficheros cifrados y rescate: ***ransomware***.
+
+      **b) «Abrimos un equipo y en una hora estaban infectados los otros treinta, sin que nadie tocara nada».**
+      Se propaga solo por la red: **gusano**.
+
+      **c) «Bajé un juego gratis. Funciona, pero alguien mueve mi ratón».**
+      Programa que parece legítimo (**troyano**) y ha instalado una puerta trasera (***backdoor***). Son dos respuestas: una dice cómo llegó y la otra, qué dejó.
+
+      **d) «El portátil va lentísimo y se calienta aunque no haga nada».**
+      Consumo de CPU sin causa: posible ***cryptojacking***. Se confirma mirando los procesos con `top`.
+
+      **e) «Me llamaron de Microsoft diciendo que tenía un virus».**
+      Suplantación por voz: ***vishing***.
+
+      **f) «Escribí bien la dirección del banco y la web era falsa».**
+      ***Pharming***. Lo primero que hay que revisar es el fichero *hosts* y el DNS configurado.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué medida habría evitado cada incidente?</summary>
+
+      | Incidente | Medida que falló |
+      |---|---|
+      | Un gusano entró por un fallo corregido hace tres meses | **Actualizar** |
+      | El *ransomware* cifró también las copias, que estaban en un disco conectado | Copia **desconectada** o fuera de línea (3-2-1) |
+      | Con la cuenta de un becario borraron la base de datos | **Mínimo privilegio** |
+      | Adivinaron la contraseña de root por SSH | `PermitRootLogin no`, claves y fail2ban |
+      | Entraron por la web y llegaron a las nóminas | **DMZ** y separar los servidores |
+      | Un ex empleado seguía teniendo acceso | Fecha de caducidad de la cuenta y borrado de usuarios |
+
+      **Conclusión.** Ninguna de estas medidas es cara ni compleja. Casi todos los incidentes graves empiezan por saltarse una de las básicas.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Malware es la familia; virus, uno de sus miembros.
+      - El virus necesita que alguien lo ejecute. El gusano se propaga solo. El troyano engaña.
+      - Contra el *ransomware*, copias desconectadas.
+      - La mayoría de los ataques empieza engañando a una persona. Si te meten prisa, para.
+      - Teléfono de ayuda en España: 017.
+      </div>
 
 conceptos:
   - {termino: SO en red, seccion: so-red, definicion: "Sistema operativo que permite compartir recursos y gestionar usuarios y equipos de forma centralizada."}
   - {termino: CPD, seccion: so-red, definicion: "Centro de Procesamiento de Datos: sala acondicionada (refrigeración, SAI, seguridad) donde están los servidores."}
-  - {termino: Samba, seccion: so-red, definicion: "Software libre que implementa SMB/CIFS para compartir ficheros e impresoras con Windows desde Linux."}
-  - {termino: NFS, seccion: so-red, definicion: "Protocolo para compartir directorios por red entre sistemas Unix/Linux."}
+  - {termino: Samba, seccion: grupo-dominio, definicion: "Software libre que implementa SMB/CIFS para compartir ficheros e impresoras con Windows desde Linux."}
+  - {termino: NFS, seccion: grupo-dominio, definicion: "Protocolo para compartir directorios por red entre sistemas Unix/Linux."}
   - {termino: Grupo de trabajo, seccion: grupo-dominio, definicion: "Red P2P en la que cada equipo gestiona sus propias cuentas locales. Para pocas máquinas."}
-  - {termino: Dominio, seccion: grupo-dominio, definicion: "Red cliente-servidor con cuentas y políticas centralizadas en un controlador de dominio."}
-  - {termino: Active Directory, seccion: grupo-dominio, definicion: "Servicio de directorio de Windows Server: usuarios, grupos, equipos y políticas en una estructura jerárquica."}
-  - {termino: Controlador de dominio, seccion: grupo-dominio, definicion: "Servidor que aloja Active Directory y autentica a los usuarios del dominio."}
-  - {termino: LDAP, seccion: grupo-dominio, definicion: "Protocolo para consultar y modificar servicios de directorio (AD, OpenLDAP). Puerto 389."}
-  - {termino: GPO, seccion: grupo-dominio, definicion: "Directiva de grupo: configuración que se aplica automáticamente a usuarios y equipos del dominio."}
-  - {termino: Unidad organizativa (OU), seccion: grupo-dominio, definicion: "Contenedor de AD para organizar objetos (por departamentos) y aplicarles directivas."}
-  - {termino: Red NAT (VirtualBox), seccion: redes-virtuales, definicion: "La VM sale a Internet a través del anfitrión, pero desde fuera no se llega a ella sin redirigir puertos."}
+  - {termino: Dominio, seccion: active-directory, definicion: "Red cliente-servidor con cuentas y políticas centralizadas en un controlador de dominio."}
+  - {termino: Active Directory, seccion: active-directory, definicion: "Servicio de directorio de Windows Server: usuarios, grupos, equipos y políticas en una estructura jerárquica."}
+  - {termino: Controlador de dominio, seccion: active-directory, definicion: "Servidor que aloja Active Directory y autentica a los usuarios del dominio."}
+  - {termino: LDAP, seccion: active-directory, definicion: "Protocolo para consultar y modificar servicios de directorio (AD, OpenLDAP). Puerto 389."}
+  - {termino: GPO, seccion: active-directory, definicion: "Directiva de grupo: configuración que se aplica automáticamente a usuarios y equipos del dominio."}
+  - {termino: Unidad organizativa (OU), seccion: active-directory, definicion: "Contenedor de AD para organizar objetos (por departamentos) y aplicarles directivas."}
+  - {termino: Red NAT (VirtualBox), seccion: redes-virtuales, definicion: "Varias VM comparten un router virtual: salen a Internet y se ven entre sí, pero desde fuera no se llega a ellas sin redirigir puertos."}
   - {termino: Adaptador puente, seccion: redes-virtuales, definicion: "La VM se conecta a la red física como un equipo más, con su propia IP del router."}
   - {termino: Red interna (VirtualBox), seccion: redes-virtuales, definicion: "Red aislada solo entre las VMs que comparten el mismo nombre de red interna."}
   - {termino: Solo anfitrión, seccion: redes-virtuales, definicion: "Red privada entre el anfitrión y las VMs, sin salida a Internet."}
@@ -222,29 +2314,73 @@ conceptos:
   - {termino: SSH, seccion: acceso-remoto, definicion: "Protocolo de acceso remoto cifrado (puerto 22). Sustituye a Telnet."}
   - {termino: Clave pública / privada, seccion: acceso-remoto, definicion: "Par de claves: la pública se instala en el servidor (authorized_keys); la privada no sale nunca de tu equipo."}
   - {termino: authorized_keys, seccion: acceso-remoto, definicion: "Fichero ~/.ssh/authorized_keys del servidor con las claves públicas autorizadas para entrar."}
-  - {termino: sshd_config, seccion: acceso-remoto, definicion: "Fichero de configuración del servidor SSH (/etc/ssh/sshd_config)."}
-  - {termino: scp, seccion: acceso-remoto, definicion: "Copia ficheros por SSH: scp origen usuario@host:destino."}
+  - {termino: sshd_config, seccion: seguridad-local, definicion: "Fichero de configuración del servidor SSH (/etc/ssh/sshd_config)."}
+  - {termino: scp, seccion: transferencia, definicion: "Copia ficheros por SSH: scp origen usuario@host:destino."}
   - {termino: RDP, seccion: acceso-remoto, definicion: "Protocolo de escritorio remoto de Windows, puerto 3389."}
   - {termino: Mínimo privilegio, seccion: seguridad, definicion: "Cada usuario o proceso debe tener solo los permisos imprescindibles."}
-  - {termino: UFW, seccion: seguridad, definicion: "Uncomplicated Firewall: interfaz sencilla del cortafuegos de Ubuntu."}
-  - {termino: fail2ban, seccion: seguridad, definicion: "Bloquea temporalmente las IP con demasiados intentos de acceso fallidos."}
-  - {termino: nmap, seccion: seguridad, definicion: "Escáner de red para descubrir equipos, puertos abiertos y servicios. Solo en redes propias o con permiso."}
-  - {termino: Ransomware, seccion: seguridad, definicion: "Malware que cifra los datos y pide un rescate. Defensa: copias de seguridad desconectadas."}
-  - {termino: Troyano, seccion: seguridad, definicion: "Programa aparentemente legítimo que instala una puerta trasera."}
-  - {termino: Gusano, seccion: seguridad, definicion: "Malware que se propaga solo por la red aprovechando vulnerabilidades."}
-  - {termino: Phishing, seccion: seguridad, definicion: "Engaño (normalmente por correo) para robar credenciales haciéndose pasar por una entidad de confianza."}
+  - {termino: UFW, seccion: cortafuegos, definicion: "Uncomplicated Firewall: interfaz sencilla del cortafuegos de Ubuntu."}
+  - {termino: fail2ban, seccion: seguridad-local, definicion: "Bloquea temporalmente las IP con demasiados intentos de acceso fallidos."}
+  - {termino: nmap, seccion: cortafuegos, definicion: "Escáner de red para descubrir equipos, puertos abiertos y servicios. Solo en redes propias o con permiso."}
+  - {termino: Ransomware, seccion: malware, definicion: "Malware que cifra los datos y pide un rescate. Defensa: copias de seguridad desconectadas."}
+  - {termino: Troyano, seccion: malware, definicion: "Programa aparentemente legítimo que instala una puerta trasera."}
+  - {termino: Gusano, seccion: malware, definicion: "Malware que se propaga solo por la red aprovechando vulnerabilidades."}
+  - {termino: Phishing, seccion: malware, definicion: "Engaño (normalmente por correo) para robar credenciales haciéndose pasar por una entidad de confianza."}
+  - {termino: "Cliente y servidor", seccion: so-red, definicion: "Papeles en una red: el cliente pide y el servidor responde. Un mismo equipo puede tener los dos."}
+  - {termino: "SMP", seccion: so-red, definicion: "Multiproceso simétrico: varios núcleos iguales comparten la memoria y cualquiera puede ejecutar cualquier tarea."}
+  - {termino: "SAI", seccion: so-red, definicion: "Sistema de Alimentación Ininterrumpida: baterías que mantienen los equipos encendidos durante un corte de luz."}
+  - {termino: "Interoperabilidad", seccion: elegir-so, definicion: "Capacidad de que se entiendan programas y equipos de distintos fabricantes. Se consigue usando protocolos comunes."}
+  - {termino: "LTS", seccion: elegir-so, definicion: "Long Term Support: versión con soporte largo. En Ubuntu sale en abril de los años pares y dura cinco años."}
+  - {termino: "Ruta UNC", seccion: grupo-dominio, definicion: "Forma de nombrar un recurso de red en Windows: dos barras invertidas, el equipo, otra barra y el recurso compartido."}
+  - {termino: "Kerberos", seccion: active-directory, definicion: "Protocolo de autenticación de Active Directory. Te identificas una vez y recibes tiques para cada servicio. Exige relojes sincronizados."}
+  - {termino: "Árbol y bosque", seccion: active-directory, definicion: "Árbol: dominios que comparten la terminación del nombre. Bosque: uno o más árboles que confían entre sí."}
+  - {termino: "Relación de confianza", seccion: active-directory, definicion: "Si A confía en B, los usuarios de B pueden acceder a los recursos de A. La confianza y el acceso van en sentidos opuestos."}
+  - {termino: "Nombre distintivo (DN)", seccion: active-directory, definicion: "Ubicación completa de un objeto en el directorio: CN=Laser1,OU=Ventas,DC=empresa,DC=com."}
+  - {termino: "NAT (VirtualBox)", seccion: redes-virtuales, definicion: "Modo por defecto. La VM sale con la IP del anfitrión, nadie la alcanza desde fuera y no ve a otras VM. Suele tener la 10.0.2.15."}
+  - {termino: "Redirección de puertos", seccion: redes-virtuales, definicion: "Regla que envía lo que llega a un puerto del anfitrión (o del router) a un puerto de otro equipo."}
+  - {termino: "Puerta de enlace", seccion: ip-estatica, definicion: "Equipo al que se entrega todo lo que va fuera de la red local. Normalmente, el router."}
+  - {termino: "Hostname", seccion: ip-estatica, definicion: "Nombre del equipo en la red. Se cambia de forma permanente con hostnamectl set-hostname."}
+  - {termino: "known_hosts", seccion: acceso-remoto, definicion: "Fichero ~/.ssh/known_hosts del cliente con las huellas de los servidores conocidos. Permite detectar una suplantación."}
+  - {termino: "Man-in-the-Middle", seccion: acceso-remoto, definicion: "Ataque en el que alguien se coloca entre dos equipos y se hace pasar por el otro para leer o alterar lo que envían."}
+  - {termino: "VNC", seccion: acceso-remoto, definicion: "Sistema de escritorio remoto libre y multiplataforma. Envía la imagen de la pantalla."}
+  - {termino: "rsync", seccion: transferencia, definicion: "Sincroniza directorios transfiriendo solo las diferencias. La barra final del origen significa «el contenido»."}
+  - {termino: "sftp", seccion: transferencia, definicion: "Transferencia interactiva sobre SSH. put sube, get baja, y las órdenes con l delante actúan en el equipo local."}
+  - {termino: "Superficie de ataque", seccion: seguridad, definicion: "Conjunto de puntos por los que se puede atacar un sistema: programas, servicios, usuarios, puertos y permisos."}
+  - {termino: "Defensa en profundidad", seccion: seguridad, definicion: "Varias capas de protección, para que al caer una siga habiendo otra detrás."}
+  - {termino: "Proxy", seccion: seguridad, definicion: "Intermediario de la capa de aplicación. Hace las peticiones en tu nombre y puede filtrar por contenido y guardar copias."}
+  - {termino: "DMZ", seccion: seguridad, definicion: "Red separada para los servidores públicos. Desde ella no se pueden iniciar conexiones hacia la red interna."}
+  - {termino: "IDS e IPS", seccion: seguridad, definicion: "IDS: detecta intrusiones y avisa. IPS: además las bloquea."}
+  - {termino: "Honeypot", seccion: seguridad, definicion: "Equipo trampa sin datos reales. Cualquier acceso a él es sospechoso."}
+  - {termino: "PAM", seccion: seguridad-local, definicion: "Módulos de autenticación de Linux que comparten todos los programas: login, sudo, ssh, passwd."}
+  - {termino: "pwquality", seccion: seguridad-local, definicion: "Módulo de PAM que exige calidad en las contraseñas. En sus créditos, un valor negativo es una obligación."}
+  - {termino: "Allow, deny y reject", seccion: cortafuegos, definicion: "allow deja pasar, deny ignora en silencio y reject contesta que no."}
+  - {termino: "TCP Wrappers", seccion: cortafuegos, definicion: "Filtro por servicio con /etc/hosts.allow (se mira primero) y /etc/hosts.deny. Solo para programas enlazados con libwrap."}
+  - {termino: "Puerto abierto", seccion: cortafuegos, definicion: "Puerto en el que hay un programa escuchando. Cerrado: no hay ninguno. Filtrado: un cortafuegos no deja saberlo."}
+  - {termino: "Virus", seccion: malware, definicion: "Malware que se adjunta a un fichero y necesita que alguien lo ejecute."}
+  - {termino: "Rootkit", seccion: malware, definicion: "Malware que se mete en el sistema operativo con privilegios máximos y falsea lo que ves para ocultarse."}
+  - {termino: "Botnet", seccion: malware, definicion: "Red de equipos infectados y controlados a distancia, usada para ataques DDoS o spam."}
+  - {termino: "Ingeniería social", seccion: malware, definicion: "Engañar a una persona para que entregue datos o ejecute algo. Está detrás de la mayoría de los ataques."}
+  - {termino: "Pharming", seccion: malware, definicion: "Llevarte a una web falsa aunque escribas bien la dirección, manipulando el DNS o el fichero hosts."}
+  - {termino: "XSS", seccion: malware, definicion: "Cross-Site Scripting: colar código en una web que muestra sin filtrar lo que escriben los usuarios."}
 
 comandos:
   - {sistema: linux, seccion: ip-estatica, nombre: netplan, descripcion: "Aplica la configuración de red de /etc/netplan/*.yaml. `try` la prueba con vuelta atrás automática.", sintaxis: "sudo netplan try | apply", ejemplo: "sudo nano /etc/netplan/50-cloud-init.yaml\nsudo netplan try\nsudo netplan apply"}
   - {sistema: linux, seccion: ip-estatica, nombre: hostnamectl, descripcion: "Muestra o cambia el nombre del equipo.", sintaxis: "sudo hostnamectl set-hostname nombre", ejemplo: "sudo hostnamectl set-hostname srv-web01"}
   - {sistema: linux, seccion: acceso-remoto, nombre: ssh, descripcion: "Conexión remota cifrada.", sintaxis: "ssh [-p puerto] usuario@host [comando]", ejemplo: "ssh ana@192.168.1.50\nssh -p 2222 ana@srv.ejemplo.es 'uptime'"}
   - {sistema: linux, seccion: acceso-remoto, nombre: ssh-keygen / ssh-copy-id, descripcion: "Generan un par de claves y copian la pública al servidor.", sintaxis: "ssh-keygen -t ed25519 | ssh-copy-id usuario@host", ejemplo: "ssh-keygen -t ed25519 -C \"ana@portatil\"\nssh-copy-id ana@192.168.1.50"}
-  - {sistema: linux, seccion: acceso-remoto, nombre: scp / sftp, descripcion: "Copian ficheros por SSH.", sintaxis: "scp [-r] origen usuario@host:destino", ejemplo: "scp informe.pdf ana@srv:/home/ana/\nscp -r ana@srv:/var/www/html ./copia_web"}
-  - {sistema: linux, seccion: seguridad, nombre: ufw, descripcion: "Cortafuegos sencillo de Ubuntu.", sintaxis: "sudo ufw allow|deny|delete|enable|disable|status", ejemplo: "sudo ufw allow OpenSSH\nsudo ufw allow 80,443/tcp\nsudo ufw enable\nsudo ufw status numbered\nsudo ufw delete 3"}
-  - {sistema: linux, seccion: seguridad, nombre: nmap, descripcion: "Escanea puertos y servicios. `-F` rápido, `-p` puertos, `-sV` versiones. Solo en equipos propios o autorizados.", sintaxis: "nmap [-F] [-p puertos] [-sV] destino", ejemplo: "nmap 192.168.1.50\nnmap -p 22,80,443 -sV 192.168.1.50"}
-  - {sistema: linux, seccion: so-red, nombre: smbclient / mount -t cifs, descripcion: "Acceden a carpetas compartidas de Windows o Samba.", sintaxis: "smbclient //servidor/recurso -U usuario", ejemplo: "smbclient -L //192.168.1.20 -U ana\nsudo mount -t cifs //192.168.1.20/datos /mnt/datos -o username=ana"}
-  - {sistema: cmd, seccion: so-red, nombre: net share / net use, descripcion: "Comparten carpetas y conectan unidades de red en Windows.", sintaxis: "net share nombre=ruta | net use Z: \\\\servidor\\recurso", ejemplo: "net share Datos=C:\\Datos /grant:Todos,READ\nnet use Z: \\\\SRV01\\Datos /persistent:yes"}
+  - {sistema: linux, seccion: transferencia, nombre: scp / sftp, descripcion: "Copian ficheros por SSH.", sintaxis: "scp [-r] origen usuario@host:destino", ejemplo: "scp informe.pdf ana@srv:/home/ana/\nscp -r ana@srv:/var/www/html ./copia_web"}
+  - {sistema: linux, seccion: cortafuegos, nombre: ufw, descripcion: "Cortafuegos sencillo de Ubuntu.", sintaxis: "sudo ufw allow | deny | delete | enable | disable | status", ejemplo: "sudo ufw allow OpenSSH\nsudo ufw allow 80,443/tcp\nsudo ufw enable\nsudo ufw status numbered\nsudo ufw delete 3"}
+  - {sistema: linux, seccion: cortafuegos, nombre: nmap, descripcion: "Escanea puertos y servicios. `-F` rápido, `-p` puertos, `-sV` versiones. Solo en equipos propios o autorizados.", sintaxis: "nmap [-F] [-p puertos] [-sV] destino", ejemplo: "nmap 192.168.1.50\nnmap -p 22,80,443 -sV 192.168.1.50"}
+  - {sistema: linux, seccion: grupo-dominio, nombre: smbclient / mount -t cifs, descripcion: "Acceden a carpetas compartidas de Windows o Samba.", sintaxis: "smbclient //servidor/recurso -U usuario", ejemplo: "smbclient -L //192.168.1.20 -U ana\nsudo mount -t cifs //192.168.1.20/datos /mnt/datos -o username=ana"}
+  - {sistema: cmd, seccion: grupo-dominio, nombre: net share / net use, descripcion: "Comparten carpetas y conectan unidades de red en Windows.", sintaxis: "net share nombre=ruta | net use Z: \\\\servidor\\recurso", ejemplo: "net share Datos=C:\\Datos /grant:Todos,READ\nnet use Z: \\\\SRV01\\Datos /persistent:yes"}
   - {sistema: cmd, seccion: ip-estatica, nombre: netsh, descripcion: "Configura la red desde cmd (IP estática, DNS, cortafuegos).", sintaxis: "netsh interface ip set address \"Ethernet\" static IP MÁSCARA GATEWAY", ejemplo: "netsh interface ip set address \"Ethernet\" static 192.168.1.50 255.255.255.0 192.168.1.1\nnetsh interface ip set dns \"Ethernet\" static 1.1.1.1\nnetsh interface ip set address \"Ethernet\" dhcp"}
+  - {sistema: linux, seccion: acceso-remoto, nombre: "ss", descripcion: "Muestra los puertos del equipo. -t TCP, -u UDP, -l en escucha, -n números, -p programa.", sintaxis: "ss [-tulnp]", ejemplo: "sudo ss -tulnp\nsudo ss -tlnp | grep ssh"}
+  - {sistema: linux, seccion: ip-estatica, nombre: "ip", descripcion: "Consulta y cambia direcciones, enlaces y rutas. Los cambios son temporales.", sintaxis: "ip a | ip route | ip link", ejemplo: "ip a\nip route\nsudo ip route add 192.168.100.0/24 dev lo"}
+  - {sistema: linux, seccion: transferencia, nombre: "rsync", descripcion: "Sincroniza directorios copiando solo las diferencias. -n simula; --delete borra en destino lo que falta en origen.", sintaxis: "rsync -av origen/ usuario@host:destino/", ejemplo: "rsync -avn ~/datos/ ana@srv:/copias/datos/\nrsync -av -e 'ssh -p 7270' ~/datos/ ana@srv:/copias/datos/"}
+  - {sistema: linux, seccion: seguridad-local, nombre: "chage", descripcion: "Controla la caducidad de la contraseña de un usuario.", sintaxis: "sudo chage [-M días] [-W días] [-I días] [-E fecha] [-l] usuario", ejemplo: "sudo chage -M 7 -W 2 -I 3 sistemas\nsudo chage -l sistemas"}
+  - {sistema: linux, seccion: seguridad-local, nombre: "sshd -t / -T", descripcion: "Comprueba la configuración del servidor SSH (-t) o muestra los valores que se aplicarán (-T).", sintaxis: "sudo sshd -t | sudo sshd -T", ejemplo: "sudo sshd -t\nsudo sshd -T | grep -i port"}
+  - {sistema: linux, seccion: seguridad-local, nombre: "pwscore", descripcion: "Puntúa de 0 a 100 la calidad de una contraseña (paquete libpwquality-tools).", sintaxis: "pwscore", ejemplo: "pwscore"}
+  - {sistema: linux, seccion: cortafuegos, nombre: "nc", descripcion: "Abre o prueba conexiones. Con -l escucha en un puerto.", sintaxis: "nc -l -p puerto | nc host puerto", ejemplo: "echo \"Hola\" | nc -l -p 5000\nnc 192.168.1.100 5000"}
+  - {sistema: powershell, seccion: ip-estatica, nombre: "New-NetIPAddress", descripcion: "Asigna una IP estática a un adaptador en Windows.", sintaxis: "New-NetIPAddress -InterfaceAlias nombre -IPAddress IP -PrefixLength n -DefaultGateway IP", ejemplo: "Get-NetAdapter\nNew-NetIPAddress -InterfaceAlias \"Ethernet\" -IPAddress 192.168.1.150 -PrefixLength 24 -DefaultGateway 192.168.1.1\nSet-DnsClientServerAddress -InterfaceAlias \"Ethernet\" -ServerAddresses 1.1.1.1"}
 
 preguntas:
   - enunciado: ¿Por qué un servidor suele instalarse sin entorno gráfico?
@@ -295,6 +2431,80 @@ preguntas:
   - enunciado: ¿Qué herramienta bloquea las IP que fallan muchas veces al iniciar sesión por SSH?
     opciones: [fail2ban, nmap, ufw status, scp]
     correcta: 0
+  - enunciado: "Diez personas deben poder usar cualquiera de diez equipos en un grupo de trabajo. ¿Cuántas cuentas hay que crear?"
+    opciones: ["100", "10", "20", "1"]
+    correcta: 0
+    explicacion: "Una por persona en cada equipo: 10 × 10. En un dominio bastarían 10."
+  - enunciado: "¿Qué protocolo permite a un equipo encontrar el controlador de dominio?"
+    opciones: ["DNS", "Kerberos", "SMB", "DHCP"]
+    correcta: 0
+    explicacion: "DNS localiza, Kerberos autentica y LDAP consulta el directorio."
+  - enunciado: "El dominio A confía en el dominio B. ¿Qué es posible ahora?"
+    opciones: ["Que los usuarios de B accedan a recursos de A", "Que los usuarios de A accedan a recursos de B", "Que A y B compartan contraseñas", "Que B administre el dominio A"]
+    correcta: 0
+    explicacion: "Quien confía entrega las llaves de su casa. Después hay que dar permisos concretos."
+  - enunciado: "¿Qué diferencia hay entre una OU y un grupo?"
+    opciones: ["La OU ordena y recibe directivas; el grupo da permisos", "Son lo mismo", "La OU da permisos y el grupo recibe directivas", "El grupo solo existe en Linux"]
+    correcta: 0
+  - enunciado: "Tu VM tiene la IP 10.0.2.15. ¿En qué modo de red está, casi seguro?"
+    opciones: ["NAT", "Adaptador puente", "Red interna", "Solo anfitrión"]
+    correcta: 0
+    explicacion: "10.0.2.0/24 es la red del NAT de VirtualBox."
+  - enunciado: "ping 1.1.1.1 funciona, pero ping www.google.com no. ¿Qué falla?"
+    opciones: ["El DNS", "La puerta de enlace", "La máscara", "El cable"]
+    correcta: 0
+    explicacion: "Si se llega a una IP de Internet, la red y la puerta de enlace están bien."
+  - enunciado: "El fichero 50 de Netplan dice dhcp4: true y el 99 dice dhcp4: false. ¿Qué se aplica?"
+    opciones: ["false, porque decide el último", "true, porque decide el primero", "Los dos", "Da error"]
+    correcta: 0
+    explicacion: "Los valores sueltos los decide el último fichero. Las listas, en cambio, se suman."
+  - enunciado: "En la configuración de sshd, PermitRootLogin aparece dos veces. ¿Cuál vale?"
+    opciones: ["La primera que se lee", "La última que se lee", "La más restrictiva", "Ninguna"]
+    correcta: 0
+    explicacion: "Al revés que en Netplan. Por eso conviene que tu fichero sea el primero por orden alfabético."
+  - enunciado: "ssh responde al instante «Connection refused». ¿Qué significa?"
+    opciones: ["El equipo contesta, pero nadie escucha en ese puerto", "El equipo está apagado", "La contraseña es incorrecta", "El DNS no funciona"]
+    correcta: 0
+    explicacion: "Si estuviera apagado, o con un cortafuegos en deny, se agotaría el tiempo de espera."
+  - enunciado: "SSH avisa de que la huella del servidor ha cambiado y no sabes por qué. ¿Qué haces?"
+    opciones: ["No conectar hasta averiguar el motivo", "Escribir yes", "Borrar known_hosts entero", "Usar Telnet"]
+    correcta: 0
+    explicacion: "Puede ser una reinstalación, pero también alguien suplantando al servidor."
+  - enunciado: "¿Qué orden sube la carpeta web por el puerto 7270?"
+    opciones: ["scp -r -P 7270 web ana@srv:/home/ana/", "scp -r -p 7270 web ana@srv:/home/ana/", "scp -P 7270 web ana@srv:/home/ana/", "scp -r -P 7270 ana@srv:/home/ana/ web"]
+    correcta: 0
+    explicacion: "En scp el puerto es -P mayúscula, y para directorios hace falta -r."
+  - enunciado: "¿Qué hace rsync -a datos/ copia?"
+    opciones: ["Copia el contenido de datos dentro de copia", "Copia la carpeta datos dentro de copia", "Borra copia", "Da error por la barra"]
+    correcta: 0
+    explicacion: "Con la barra final se refiere al contenido."
+  - enunciado: "Una cuenta debe funcionar hasta el 30 de junio incluido. ¿Qué fecha pones en usermod -e?"
+    opciones: ["1 de julio", "30 de junio", "29 de junio", "31 de julio"]
+    correcta: 0
+    explicacion: "La fecha indica el primer día en el que la cuenta ya no funciona."
+  - enunciado: "En pwquality.conf, ¿qué significa dcredit = -1?"
+    opciones: ["Al menos un dígito obligatorio", "Prohibido usar dígitos", "Un dígito como máximo", "Resta un punto por dígito"]
+    correcta: 0
+    explicacion: "Los valores negativos son obligaciones."
+  - enunciado: "Regla 1: permitir 192.168.1.0/24. Regla 2: denegar 192.168.1.32. ¿Qué pasa con el equipo .32?"
+    opciones: ["Entra", "Se bloquea", "Recibe un rechazo", "ufw da error"]
+    correcta: 0
+    explicacion: "Se aplica la primera regla que encaja. La específica tiene que ir antes."
+  - enunciado: "Has movido SSH al puerto 7270 y nmap sin opciones no lo muestra. ¿Por qué?"
+    opciones: ["Solo mira los 1.000 puertos más habituales", "El puerto está cerrado", "nmap no detecta SSH", "Hace falta ser root"]
+    correcta: 0
+    explicacion: "Con -p- o -p 7270 aparece. Cambiar el puerto oculta, pero no protege."
+  - enunciado: "¿Qué diferencia hay entre deny y reject?"
+    opciones: ["deny no contesta y reject responde que no", "deny responde que no y reject no contesta", "Ninguna", "reject solo vale para UDP"]
+    correcta: 0
+  - enunciado: "¿Qué conexión no se debe permitir nunca como norma general?"
+    opciones: ["De la DMZ a la red interna", "De la red interna a la DMZ", "De Internet al servidor web de la DMZ", "De la red interna a Internet"]
+    correcta: 0
+    explicacion: "Si atacan un servidor de la DMZ, el atacante tiene que quedarse encerrado ahí."
+  - enunciado: "Escribes bien la dirección del banco y llegas a una web falsa. ¿Qué ataque es?"
+    opciones: ["Pharming", "Vishing", "Smishing", "Adware"]
+    correcta: 0
+    explicacion: "Se ha manipulado el DNS o el fichero hosts."
 
 retos:
   - slug: servidor-ip-estatica

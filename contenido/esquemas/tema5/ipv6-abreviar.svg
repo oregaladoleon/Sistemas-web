@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" text-anchor="middle">
+  <defs><marker id="p-ipv6-abreviar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="360" y="18">Completa</text>
+  <rect class="gr" x="130" y="26" width="460" height="46" rx="8"/>
+  <text class="m b" x="360" y="55">2001:0db8:0000:0000:0000:ff00:0042:8329</text>
+  <line class="lin" x1="360" y1="74" x2="360" y2="88" marker-end="url(#p-ipv6-abreviar)"/>
+  <text class="b" x="360" y="106">Sin ceros a la izquierda</text>
+  <rect class="am" x="130" y="114" width="460" height="46" rx="8"/>
+  <text class="m b" x="360" y="143">2001:db8:0:0:0:ff00:42:8329</text>
+  <line class="lin" x1="360" y1="162" x2="360" y2="176" marker-end="url(#p-ipv6-abreviar)"/>
+  <text class="b" x="360" y="194">Una serie de ceros pasa a ::</text>
+  <rect class="ve" x="130" y="202" width="460" height="46" rx="8"/>
+  <text class="m b" x="360" y="231">2001:db8::ff00:42:8329</text>
+</svg>

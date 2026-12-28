@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-raid-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="250" y="8" width="220" height="44" rx="8"/>
+  <text class="b" x="360" y="26">RAID 0</text>
+  <text class="s" x="360" y="44">divide entre las dos parejas</text>
+  <line class="lin" x1="300" y1="56" x2="190" y2="82" marker-end="url(#p-raid-10)"/>
+  <line class="lin" x1="420" y1="56" x2="530" y2="82" marker-end="url(#p-raid-10)"/>
+  <rect class="gr" x="60" y="86" width="260" height="170" rx="8"/>
+  <text class="b" x="190" y="108">RAID 1: pareja 1</text>
+  <rect class="marco" x="96" y="118" width="92" height="82" rx="8"/>
+  <rect class="az" x="100" y="122" width="84" height="34" rx="4"/>
+  <text class="b" x="142" y="144">A</text>
+  <rect class="az" x="100" y="160" width="84" height="34" rx="4"/>
+  <text class="b" x="142" y="182">C</text>
+  <text class="s" x="142" y="220">Disco 1</text>
+  <rect class="marco" x="192" y="118" width="92" height="82" rx="8"/>
+  <rect class="az" x="196" y="122" width="84" height="34" rx="4"/>
+  <text class="b" x="238" y="144">A</text>
+  <rect class="az" x="196" y="160" width="84" height="34" rx="4"/>
+  <text class="b" x="238" y="182">C</text>
+  <text class="s" x="238" y="220">Disco 2</text>
+  <rect class="gr" x="400" y="86" width="260" height="170" rx="8"/>
+  <text class="b" x="530" y="108">RAID 1: pareja 2</text>
+  <rect class="marco" x="436" y="118" width="92" height="82" rx="8"/>
+  <rect class="ve" x="440" y="122" width="84" height="34" rx="4"/>
+  <text class="b" x="482" y="144">B</text>
+  <rect class="ve" x="440" y="160" width="84" height="34" rx="4"/>
+  <text class="b" x="482" y="182">D</text>
+  <text class="s" x="482" y="220">Disco 3</text>
+  <rect class="marco" x="532" y="118" width="92" height="82" rx="8"/>
+  <rect class="ve" x="536" y="122" width="84" height="34" rx="4"/>
+  <text class="b" x="578" y="144">B</text>
+  <rect class="ve" x="536" y="160" width="84" height="34" rx="4"/>
+  <text class="b" x="578" y="182">D</text>
+  <text class="s" x="578" y="220">Disco 4</text>
+  <text class="s" x="190" y="282">Discos 1 y 2: iguales</text>
+  <text class="s" x="530" y="282">Discos 3 y 4: iguales</text>
+</svg>

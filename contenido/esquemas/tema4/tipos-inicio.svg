@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" text-anchor="middle">
+  <defs><marker id="p-tipos-inicio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="190" y="22">Windows</text>
+  <text class="b" x="600" y="22">Parecido en Linux</text>
+  <rect class="ve" x="20" y="36" width="400" height="50" rx="8"/>
+  <text class="b" x="220" y="57">Automático</text>
+  <text class="s" x="220" y="75">arranca con Windows</text>
+  <line class="lin" x1="424" y1="61" x2="496" y2="61" marker-end="url(#p-tipos-inicio)"/>
+  <rect class="gr" x="500" y="36" width="200" height="50" rx="8"/>
+  <text class="m" x="600" y="66">enable</text>
+  <rect class="az" x="20" y="94" width="400" height="50" rx="8"/>
+  <text class="b" x="220" y="115">Automático (inicio retrasado)</text>
+  <text class="s" x="220" y="133">arranca un poco después</text>
+  <line class="lin" x1="424" y1="119" x2="496" y2="119" marker-end="url(#p-tipos-inicio)"/>
+  <rect class="gr" x="500" y="94" width="200" height="50" rx="8"/>
+  <text class="m" x="600" y="124">enable, con retardo</text>
+  <rect class="am" x="20" y="152" width="400" height="50" rx="8"/>
+  <text class="b" x="220" y="173">Manual</text>
+  <text class="s" x="220" y="191">solo si alguien lo pide</text>
+  <line class="lin" x1="424" y1="177" x2="496" y2="177" marker-end="url(#p-tipos-inicio)"/>
+  <rect class="gr" x="500" y="152" width="200" height="50" rx="8"/>
+  <text class="m" x="600" y="182">disable</text>
+  <rect class="ro" x="20" y="210" width="400" height="50" rx="8"/>
+  <text class="b" x="220" y="231">Deshabilitado</text>
+  <text class="s" x="220" y="249">no arranca nunca</text>
+  <line class="lin" x1="424" y1="235" x2="496" y2="235" marker-end="url(#p-tipos-inicio)"/>
+  <rect class="gr" x="500" y="210" width="200" height="50" rx="8"/>
+  <text class="m" x="600" y="240">mask</text>
+</svg>

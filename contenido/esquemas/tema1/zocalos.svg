@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" text-anchor="middle">
+  <text class="b" x="180" y="24">LGA</text>
+  <text class="s" x="180" y="44">pines en la placa</text>
+  <rect class="metal" x="70" y="62" width="220" height="40" rx="4"/>
+  <text class="b" x="180" y="88">Procesador</text>
+  <rect class="mo" x="40" y="168" width="280" height="34" rx="4"/>
+  <text class="b" x="180" y="198">Zócalo</text>
+  <rect class="placa" x="30" y="204" width="300" height="16" rx="3"/>
+  <text class="b" x="540" y="24">PGA</text>
+  <text class="s" x="540" y="44">pines en el procesador</text>
+  <rect class="metal" x="430" y="62" width="220" height="40" rx="4"/>
+  <text class="b" x="540" y="88">Procesador</text>
+  <rect class="mo" x="400" y="168" width="280" height="34" rx="4"/>
+  <text class="b" x="540" y="198">Zócalo</text>
+  <rect class="placa" x="390" y="204" width="300" height="16" rx="3"/>
+  <rect class="oro" x="85" y="102" width="12" height="5" rx="1"/>
+  <path class="lin" d="M91 168V152l5 -8"/>
+  <line class="lin gorda" x1="451" y1="102" x2="451" y2="126"/>
+  <rect class="agujero" x="447" y="168" width="8" height="12" rx="1"/>
+  <rect class="oro" x="106" y="102" width="12" height="5" rx="1"/>
+  <path class="lin" d="M112 168V152l5 -8"/>
+  <line class="lin gorda" x1="472" y1="102" x2="472" y2="126"/>
+  <rect class="agujero" x="468" y="168" width="8" height="12" rx="1"/>
+  <rect class="oro" x="127" y="102" width="12" height="5" rx="1"/>
+  <path class="lin" d="M133 168V152l5 -8"/>
+  <line class="lin gorda" x1="493" y1="102" x2="493" y2="126"/>
+  <rect class="agujero" x="489" y="168" width="8" height="12" rx="1"/>
+  <rect class="oro" x="148" y="102" width="12" height="5" rx="1"/>
+  <path class="lin" d="M154 168V152l5 -8"/>
+  <line class="lin gorda" x1="514" y1="102" x2="514" y2="126"/>
+  <rect class="agujero" x="510" y="168" width="8" height="12" rx="1"/>
+  <rect class="oro" x="169" y="102" width="12" height="5" rx="1"/>
+  <path class="lin" d="M175 168V152l5 -8"/>
+  <line class="lin gorda" x1="535" y1="102" x2="535" y2="126"/>
+  <rect class="agujero" x="531" y="168" width="8" height="12" rx="1"/>
+  <rect class="oro" x="190" y="102" width="12" height="5" rx="1"/>
+  <path class="lin" d="M196 168V152l5 -8"/>
+  <line class="lin gorda" x1="556" y1="102" x2="556" y2="126"/>
+  <rect class="agujero" x="552" y="168" width="8" height="12" rx="1"/>
+  <rect class="oro" x="211" y="102" width="12" height="5" rx="1"/>
+  <path class="lin" d="M217 168V152l5 -8"/>
+  <line class="lin gorda" x1="577" y1="102" x2="577" y2="126"/>
+  <rect class="agujero" x="573" y="168" width="8" height="12" rx="1"/>
+  <rect class="oro" x="232" y="102" width="12" height="5" rx="1"/>
+  <path class="lin" d="M238 168V152l5 -8"/>
+  <line class="lin gorda" x1="598" y1="102" x2="598" y2="126"/>
+  <rect class="agujero" x="594" y="168" width="8" height="12" rx="1"/>
+  <rect class="oro" x="253" y="102" width="12" height="5" rx="1"/>
+  <path class="lin" d="M259 168V152l5 -8"/>
+  <line class="lin gorda" x1="619" y1="102" x2="619" y2="126"/>
+  <rect class="agujero" x="615" y="168" width="8" height="12" rx="1"/>
+  <rect class="oro" x="274" y="102" width="12" height="5" rx="1"/>
+  <path class="lin" d="M280 168V152l5 -8"/>
+  <line class="lin gorda" x1="640" y1="102" x2="640" y2="126"/>
+  <rect class="agujero" x="636" y="168" width="8" height="12" rx="1"/>
+  <text class="s" x="180" y="240">Si se doblan, se estropea la placa</text>
+  <text class="s" x="540" y="240">Si se doblan, se estropea el procesador</text>
+</svg>

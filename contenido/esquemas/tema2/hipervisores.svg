@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <text class="b" x="175" y="22">Tipo 1: nativo</text>
+  <text class="b" x="545" y="22">Tipo 2: alojado</text>
+  <line class="lin tenue" x1="360" y1="12" x2="360" y2="290"/>
+  <rect class="ve" x="20" y="34" width="98" height="38" rx="8"/>
+  <text class="b" x="69" y="58">Programas</text>
+  <rect class="az" x="20" y="76" width="98" height="38" rx="8"/>
+  <text class="b" x="69" y="100">SO invitado</text>
+  <rect class="ve" x="126" y="34" width="98" height="38" rx="8"/>
+  <text class="b" x="175" y="58">Programas</text>
+  <rect class="az" x="126" y="76" width="98" height="38" rx="8"/>
+  <text class="b" x="175" y="100">SO invitado</text>
+  <rect class="ve" x="232" y="34" width="98" height="38" rx="8"/>
+  <text class="b" x="281" y="58">Programas</text>
+  <rect class="az" x="232" y="76" width="98" height="38" rx="8"/>
+  <text class="b" x="281" y="100">SO invitado</text>
+  <rect class="ve" x="390" y="34" width="98" height="38" rx="8"/>
+  <text class="b" x="439" y="58">Programas</text>
+  <rect class="az" x="390" y="76" width="98" height="38" rx="8"/>
+  <text class="b" x="439" y="100">SO invitado</text>
+  <rect class="ve" x="496" y="34" width="98" height="38" rx="8"/>
+  <text class="b" x="545" y="58">Programas</text>
+  <rect class="az" x="496" y="76" width="98" height="38" rx="8"/>
+  <text class="b" x="545" y="100">SO invitado</text>
+  <rect class="gr" x="602" y="34" width="98" height="170" rx="8"/>
+  <text class="s2" x="651" y="112">Tus otros</text>
+  <text class="s2" x="651" y="130">programas</text>
+  <rect class="ro" x="20" y="120" width="310" height="84" rx="8"/>
+  <text class="b" x="175" y="158">Hipervisor</text>
+  <text class="s" x="175" y="176">ESXi, Hyper-V, Xen, KVM</text>
+  <rect class="ro" x="390" y="120" width="204" height="84" rx="8"/>
+  <text class="b" x="492" y="158">Hipervisor</text>
+  <text class="s" x="492" y="176">VirtualBox, VMware W.</text>
+  <rect class="metal" x="20" y="210" width="310" height="70" rx="8"/>
+  <text class="b" x="175" y="250">Hardware</text>
+  <rect class="am" x="390" y="210" width="310" height="32" rx="8"/>
+  <text class="b" x="545" y="231">SO anfitrión</text>
+  <rect class="metal" x="390" y="248" width="310" height="32" rx="8"/>
+  <text class="b" x="545" y="269">Hardware</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" text-anchor="middle">
+  <defs><marker id="p-hosts-dns" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="5" y="60" width="140" height="64" rx="8"/>
+  <text class="b" x="75" y="88">ssh ana@web</text>
+  <text class="s" x="75" y="106">¿qué IP tiene web?</text>
+  <line class="lin" x1="149" y1="92" x2="196" y2="92" marker-end="url(#p-hosts-dns)"/>
+  <rect class="am" x="200" y="55" width="150" height="74" rx="8"/>
+  <text class="b" x="275" y="88">1. /etc/hosts</text>
+  <text class="s" x="275" y="106">en tu equipo</text>
+  <line class="lin" x1="354" y1="92" x2="441" y2="92" marker-end="url(#p-hosts-dns)"/>
+  <text class="s" x="397" y="82">no está</text>
+  <rect class="mo" x="445" y="55" width="120" height="74" rx="8"/>
+  <text class="b" x="505" y="88">2. DNS</text>
+  <text class="s" x="505" y="106">en la red</text>
+  <line class="lin" x1="569" y1="92" x2="611" y2="92" marker-end="url(#p-hosts-dns)"/>
+  <rect class="ve" x="615" y="60" width="100" height="64" rx="8"/>
+  <text class="b" x="665" y="88">IP</text>
+  <text class="s" x="665" y="106">y conecto</text>
+  <path class="lin" d="M275 132V175H665V128" marker-end="url(#p-hosts-dns)"/>
+  <rect class="fondo" x="335" y="165" width="250" height="20" rx="5"/>
+  <text class="s" x="460" y="180">si está, se usa y no se pregunta más</text>
+</svg>

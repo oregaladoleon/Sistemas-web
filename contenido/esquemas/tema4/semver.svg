@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" text-anchor="middle">
+  <defs><marker id="p-semver" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="ro" x="60" y="14" width="160" height="66" rx="8"/>
+  <text class="g b" x="140" y="56">3</text>
+  <text class="b" x="140" y="104">Mayor (major)</text>
+  <text class="s" x="140" y="124">Cambios grandes:</text>
+  <text class="s" x="140" y="142">puede romper cosas</text>
+  <rect class="am" x="280" y="14" width="160" height="66" rx="8"/>
+  <text class="g b" x="360" y="56">5</text>
+  <text class="b" x="360" y="104">Menor (minor)</text>
+  <text class="s" x="360" y="124">Novedades</text>
+  <text class="s" x="360" y="142">compatibles</text>
+  <rect class="ve" x="500" y="14" width="160" height="66" rx="8"/>
+  <text class="g b" x="580" y="56">7</text>
+  <text class="b" x="580" y="104">Parche (patch)</text>
+  <text class="s" x="580" y="124">Solo corrige</text>
+  <text class="s" x="580" y="142">errores</text>
+  <text class="g b" x="250" y="60">.</text>
+  <text class="g b" x="470" y="60">.</text>
+  <line class="lin" x1="140" y1="154" x2="140" y2="186" marker-end="url(#p-semver)"/>
+  <line class="lin" x1="360" y1="154" x2="360" y2="186" marker-end="url(#p-semver)"/>
+  <line class="lin" x1="580" y1="154" x2="580" y2="186" marker-end="url(#p-semver)"/>
+  <rect class="ro" x="80" y="190" width="120" height="40" rx="5"/>
+  <text class="m b" x="140" y="216">4.0.0</text>
+  <rect class="am" x="300" y="190" width="120" height="40" rx="5"/>
+  <text class="m b" x="360" y="216">3.6.0</text>
+  <rect class="ve" x="520" y="190" width="120" height="40" rx="5"/>
+  <text class="m b" x="580" y="216">3.5.8</text>
+  <text class="s" x="360" y="258">Desde la 3.5.7, la siguiente versión según qué número suba</text>
+</svg>

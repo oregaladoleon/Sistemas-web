@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 225" text-anchor="middle">
+  <text class="b" x="20" y="22" text-anchor="start">Sector 0: 512 bytes</text>
+  <rect class="az" x="20" y="34" width="380" height="62" rx="4"/>
+  <text class="b" x="210" y="60">Código de arranque</text>
+  <text class="s2" x="210" y="80">440 bytes</text>
+  <rect class="gr" x="404" y="34" width="66" height="62" rx="4"/>
+  <text class="xs" x="437" y="60">Firma y</text>
+  <text class="xs" x="437" y="77">relleno: 6</text>
+  <rect class="ve" x="474" y="34" width="160" height="62" rx="4"/>
+  <text class="b" x="554" y="60">Tabla de particiones</text>
+  <text class="s2" x="554" y="80">64 bytes</text>
+  <rect class="ro" x="638" y="34" width="64" height="62" rx="4"/>
+  <text class="xs" x="670" y="60">0xAA55</text>
+  <text class="xs" x="670" y="77">2 bytes</text>
+  <line class="lin" x1="474" y1="98" x2="300" y2="134"/>
+  <line class="lin" x1="634" y1="98" x2="702" y2="134"/>
+  <rect class="ve" x="300" y="138" width="97" height="56" rx="8"/>
+  <text class="b" x="348.5" y="162">Entrada 1</text>
+  <text class="s" x="348.5" y="180">16 bytes</text>
+  <rect class="ve" x="401" y="138" width="97" height="56" rx="8"/>
+  <text class="b" x="449.5" y="162">Entrada 2</text>
+  <text class="s" x="449.5" y="180">16 bytes</text>
+  <rect class="ve" x="502" y="138" width="97" height="56" rx="8"/>
+  <text class="b" x="550.5" y="162">Entrada 3</text>
+  <text class="s" x="550.5" y="180">16 bytes</text>
+  <rect class="ve" x="603" y="138" width="97" height="56" rx="8"/>
+  <text class="b" x="651.5" y="162">Entrada 4</text>
+  <text class="s" x="651.5" y="180">16 bytes</text>
+  <text class="s" x="501" y="216">4 × 16 = 64: por eso caben cuatro particiones</text>
+  <text class="s" x="20" y="170" text-anchor="start">La escala no es real: el código</text>
+  <text class="s" x="20" y="188" text-anchor="start">ocupa el 86 % del sector.</text>
+</svg>

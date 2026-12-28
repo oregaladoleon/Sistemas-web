@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 215" text-anchor="middle">
+  <defs><marker id="p-snapshot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <line class="lin gorda" x1="20" y1="90" x2="690" y2="90" marker-end="url(#p-snapshot)"/>
+  <circle class="ve" cx="90" cy="90" r="11"/>
+  <text class="b" x="90" y="46">Instantánea</text>
+  <text class="s" x="90" y="65">todo funciona</text>
+  <circle class="am" cx="270" cy="90" r="11"/>
+  <text class="b" x="270" y="46">Pruebas</text>
+  <text class="s" x="270" y="65">instalas algo raro</text>
+  <circle class="ro" cx="450" cy="90" r="11"/>
+  <text class="b" x="450" y="46">Se rompe</text>
+  <text class="s" x="450" y="65">no arranca</text>
+  <path class="lin gorda" d="M450 106Q270 190 98 108" marker-end="url(#p-snapshot)"/>
+  <text class="s2" x="270" y="176">Restaurar: vuelves al punto guardado en segundos</text>
+  <text class="s" x="270" y="196">(se pierde lo hecho después)</text>
+  <text class="s" x="690" y="75" text-anchor="end">tiempo</text>
+</svg>

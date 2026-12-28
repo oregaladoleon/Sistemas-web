@@ -3,14 +3,19 @@
 # Fuente: apuntes del módulo (introducción a redes, normalización de
 # redes locales, capas OSI, IP/máscara/CIDR, protocolos, puertos,
 # firewall, NAT, DMZ). Redactado con palabras propias.
+# El ejercicio completo de diseño (sección encaminamiento) sale de las
+# hojas escritas a mano por Óscar.
+#
+# Imágenes: ![texto alternativo](esquema:tema5/nombre "Pie de figura")
+# inserta contenido/esquemas/tema5/nombre.svg
 # =====================================================================
 tema:
   numero: 5
   slug: redes
   titulo: Redes
   resumen: |
-    Tipos de redes, medios y cableado, los modelos OSI y TCP/IP, direcciones
-    MAC e IP, máscaras y subredes, TCP/UDP y puertos, servicios de red (DNS,
+    Tipos de redes y topologías, medios, cableado y Wi-Fi, los modelos OSI y TCP/IP, direcciones
+    MAC e IP, máscaras, subredes y rutas, TCP/UDP y puertos, servicios de red (DNS,
     DHCP…), NAT, cortafuegos y los comandos para diagnosticar problemas de
     conexión.
 
@@ -19,238 +24,2421 @@ tema:
 
 secciones:
   - slug: conceptos-red
-    titulo: Conceptos y tipos de redes
+    titulo: Qué es una red y tipos de redes
     contenido: |
-      Una **red** conecta dispositivos (**hosts**) para compartir recursos e
-      información.
+      ### Para qué sirve conectar ordenadores
 
-      | Por tamaño | Alcance | Ejemplo |
-      |---|---|---|
-      | **PAN** | Personal, unos metros | Bluetooth del móvil |
-      | **LAN** | Un edificio | La red del instituto |
-      | **MAN** | Una ciudad | Red municipal |
-      | **WAN** | Países, el mundo | Internet |
+      Una **red de ordenadores** es un conjunto de equipos conectados entre sí para **compartir información, recursos y servicios**. A cada equipo que inicia o recibe comunicaciones se le llama **host**: un PC, un móvil, una impresora de red, un servidor o una cámara. Si tiene dirección IP, es un host.
 
-      Otras clasificaciones: **cliente-servidor** frente a **P2P** (todos son
-      iguales); **pública** frente a **privada**; **cableada** frente a
-      **inalámbrica** (WLAN, Wi-Fi).
+      Lo que se gana con una red se ve bien pensando en el instituto sin ella:
 
-      ### Topologías
-      | Topología | Cómo es | Pros y contras |
-      |---|---|---|
-      | **Bus** | Un cable común | Barata; si se corta el cable, cae todo |
-      | **Anillo** | Cada nodo conecta con dos vecinos | Un fallo puede romper el anillo |
-      | **Estrella** | Todos a un switch central | La más usada en LAN; si cae el centro, cae la red |
-      | **Malla** | Muchos enlaces entre nodos | Muy tolerante a fallos; cara |
-      | **Árbol** | Estrellas jerárquicas | Típica de edificios con varias plantas |
+      - **Compartir información:** en lugar de llevar un documento en un pendrive, todos abren la misma copia del servidor.
+      - **Compartir recursos:** una sola impresora sirve para treinta equipos.
+      - **Trabajar en grupo:** varias personas usan los mismos datos a la vez, desde sitios distintos.
+      - **Comunicarse:** correo, chat, videollamadas.
+      - **Administrar mejor:** las copias de seguridad, las cuentas y las actualizaciones se gestionan desde un punto.
 
-      ### Dispositivos de red
-      | Dispositivo | Capa OSI | Qué hace |
-      |---|---|---|
-      | **Hub** (obsoleto) | 1 | Repite la señal a todos los puertos |
-      | **Switch** | 2 | Envía cada trama solo al puerto del destino (usa las MAC) |
-      | **Router** | 3 | Conecta redes distintas y elige la ruta (usa las IP) |
-      | **Punto de acceso** | 2 | Conecta clientes Wi-Fi a la red cableada |
-      | **Firewall** | 3–7 | Filtra el tráfico según reglas |
+      El precio es que lo que está conectado también está **expuesto**: aparecen problemas de **privacidad** (quién ve mis datos) y de **seguridad** (quién puede entrar sin permiso). Media asignatura de redes consiste en conectar cosas, y la otra media, en decidir quién no debe conectarse.
 
-  - slug: medios-cableado
-    titulo: Medios de transmisión y cableado estructurado
+      ### Los elementos de cualquier comunicación
+
+      Una llamada de teléfono, una carta y una página web funcionan con las mismas piezas:
+
+      ![Emisor, transductor, canal con ruido, transductor y receptor](esquema:tema5/comunicacion "El mensaje se convierte en señal para viajar y se reconstruye al llegar.")
+
+      - **Emisor y receptor:** quien envía y quien recibe. En una red suelen ir cambiando de papel.
+      - **Mensaje:** la información.
+      - **Canal o medio:** por donde viaja la señal (cable, fibra, aire).
+      - **Transductor:** convierte el mensaje en una señal que el medio pueda llevar, y al revés. El micrófono convierte voz en electricidad; la tarjeta de red convierte bits en pulsos eléctricos, luz u ondas.
+      - **Ruido:** todo lo que deforma la señal por el camino.
+      - **Protocolo:** las reglas que ambos respetan para entenderse.
+
+      > **¿Qué es un protocolo?** Un acuerdo sobre *cómo* se habla. Cuando llamas por teléfono dices «¿sí?», esperas, te identificas y te despides antes de colgar. Nadie te obliga, pero si uno de los dos se salta las reglas, la conversación falla. Un protocolo de red fija lo mismo con precisión: qué se envía primero, en qué formato, qué se responde y qué se hace si algo se pierde.
+
+      No confundas **servicio** y **protocolo**. El servicio es *lo que se ofrece* (navegar por la web, resolver nombres). El protocolo es *la forma de pedirlo y darlo* (HTTP, DNS).
+
+      ### Clasificación por alcance
+
+      ![Círculos que crecen de PAN a LAN, MAN y WAN](esquema:tema5/alcance "Cada tipo suele contener varias redes del anterior.")
+
+      | Tipo | Nombre | Alcance | Ejemplo |
+      |---|---|---|---|
+      | **BAN** | *Body Area Network* | El cuerpo | Un reloj inteligente, un sensor médico |
+      | **PAN** | *Personal Area Network* | Unos 10 m | El móvil y los auriculares por Bluetooth |
+      | **LAN** | *Local Area Network* | Una casa, un edificio | La red de un aula |
+      | **CAN** | *Campus Area Network* | Varios edificios cercanos | Una universidad |
+      | **MAN** | *Metropolitan Area Network* | Una ciudad | La fibra que une las oficinas de un ayuntamiento |
+      | **WAN** | *Wide Area Network* | Países, el mundo | Internet, o la red que une las sedes de una empresa |
+
+      Dentro de esta lista hay variantes que solo cambian el medio o el uso:
+
+      - **WLAN, WMAN y WWAN** son las versiones **inalámbricas** (la W es de *wireless*). El Wi-Fi de casa es una WLAN; la red 4G/5G, una WWAN.
+      - **HAN** es una LAN doméstica.
+      - **SAN** (*Storage Area Network*) es una red dedicada solo a unir servidores con sus discos. No confundas SAN con LAN por el parecido del nombre.
+      - **VPN** (*Virtual Private Network*) no depende de la distancia: es una red privada que viaja cifrada por encima de otra pública.
+      - **NAN** (*Near-me Network*) es una red improvisada entre dispositivos próximos, como al compartir un archivo entre dos móviles.
+
+      La diferencia práctica entre LAN y WAN no es solo la distancia. En una **LAN** el cableado es tuyo, va muy rápido y apenas hay retardo. En una **WAN** los enlaces pertenecen a una operadora, pagas por usarlos y la distancia añade retardo: un *ping* dentro de casa tarda alrededor de 1 ms y a otro continente, más de 100 ms.
+
+      ### Clasificación por la relación entre equipos
+
+      ![A la izquierda, clientes alrededor de un servidor; a la derecha, equipos iguales conectados entre sí](esquema:tema5/cliente-servidor-p2p "En cliente-servidor los papeles son fijos. En P2P todos hacen de todo.")
+
+      - **Cliente-servidor:** un equipo (o varios) ofrece los servicios y los demás los piden. Todo está centralizado, así que es fácil hacer copias, controlar permisos y actualizar. El punto débil es que, si cae el servidor, se paran todos.
+      - **P2P** (*peer-to-peer*, entre iguales): cada equipo es cliente y servidor a la vez. Es barato, resiste la caída de un nodo y aumenta su capacidad al sumarse gente. A cambio, es difícil de administrar y de proteger. Un ejemplo es BitTorrent.
+
+      > **Cliente y servidor son papeles, no máquinas.** Tu portátil es cliente cuando navegas, pero si arrancas `python manage.py runserver` también es servidor. Lo que convierte a un equipo en servidor es tener un programa **escuchando** peticiones.
+
+      ### Otras clasificaciones
+
+      - **Por el medio:** **cableada** (par trenzado, coaxial, fibra) o **inalámbrica** (radio, microondas, infrarrojos).
+      - **Por el acceso:** **pública**, si sus equipos usan direcciones visibles en Internet, o **privada**, si usan direcciones reservadas y necesitan un router que las traduzca para salir.
+
+      ### Internet, intranet y extranet
+
+      - **Internet:** la red pública mundial, formada por miles de redes unidas por routers.
+      - **Intranet:** una red privada de una organización que usa la misma tecnología (web, correo, TCP/IP), pero solo para su gente.
+      - **Extranet:** la parte de esa intranet que se abre a personas concretas de fuera, como proveedores o familias.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. Unes por radio el portátil y el ratón. ¿Qué tipo de red es? → **PAN**
+      2. Una empresa une su sede de Tenerife con la de Madrid por una operadora. → **WAN**
+      3. Los servidores de un centro de datos acceden a sus discos por una red solo para eso. → **SAN**
+      4. Un juego en línea en el que la partida la aloja uno de los jugadores. ¿Quién es el servidor? → **El equipo de ese jugador**, que a la vez es cliente. Es un ejemplo de que son papeles.
+      5. La web de notas a la que entran las familias, pero no el público. → **Extranet**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Una red une hosts para compartir información, recursos y servicios.
+      - Un protocolo es el conjunto de reglas que emisor y receptor respetan.
+      - Por alcance: PAN, LAN, CAN, MAN, WAN. La W delante indica inalámbrica.
+      - Cliente-servidor centraliza; P2P reparte. Son papeles, no máquinas.
+      - Internet es pública, la intranet es interna y la extranet abre una parte a terceros.
+      </div>
+
+  - slug: topologias
+    titulo: Topologías y dispositivos de red
     contenido: |
-      | Medio | Velocidad / distancia típica | Uso |
-      |---|---|---|
-      | **Par trenzado UTP/FTP** | Cat 5e: 1 Gbps; Cat 6: 1 Gbps (10 Gbps hasta 55 m); Cat 6A: 10 Gbps. Máx. **100 m** | LAN |
-      | **Fibra multimodo** | 10–100 Gbps, cientos de metros | Dentro de edificios, CPD |
-      | **Fibra monomodo** | Kilómetros | Enlaces entre edificios, operadoras |
-      | **Inalámbrico** | Wi-Fi 6 (802.11ax), Wi-Fi 7 (802.11be) | Movilidad |
+      ### Topología física y topología lógica
 
-      **Conector RJ45** con dos normas de colores: **T568A** y **T568B**.
-      - **Cable directo**: misma norma en los dos extremos (PC ↔ switch).
-      - **Cable cruzado**: T568A en un extremo y T568B en el otro (antiguo
-        PC ↔ PC; hoy los equipos lo detectan solos con Auto-MDIX).
+      La **topología** es la forma que tiene la red. Hay que distinguir dos cosas:
 
-      | Pin | T568A | T568B |
-      |---|---|---|
-      | 1 | Blanco-verde | Blanco-naranja |
-      | 2 | Verde | Naranja |
-      | 3 | Blanco-naranja | Blanco-verde |
-      | 4 | Azul | Azul |
-      | 5 | Blanco-azul | Blanco-azul |
-      | 6 | Naranja | Verde |
-      | 7 | Blanco-marrón | Blanco-marrón |
-      | 8 | Marrón | Marrón |
+      - **Física:** cómo están puestos los cables.
+      - **Lógica:** cómo viajan los datos por ellos.
 
-      El **cableado estructurado** (norma ISO/IEC 11801, TIA-568) organiza un
-      edificio en: acometida, **armario/rack** principal, cableado
-      **vertical** (troncal entre plantas), cableado **horizontal** (del
-      armario de planta a la roseta, máx. 90 m + 10 m de latiguillos) y
-      **área de trabajo**.
+      Pueden no coincidir. Si conectas diez PC a un **hub**, los cables forman una estrella, pero el hub repite todo lo que recibe por todas las bocas: los datos viajan como si hubiera un único cable compartido, es decir, en **bus**. Con un **switch**, en cambio, cada mensaje va solo a su destino.
+
+      ### Topologías físicas
+
+      ![Dibujos de las topologías en bus, anillo, estrella, árbol, malla y mixta](esquema:tema5/topologias "Los cuadrados son equipos y los círculos, dispositivos centrales.")
+
+      | Topología | Ventaja | Inconveniente | Dónde se ve |
+      |---|---|---|---|
+      | **Bus** | Muy poco cable | Si se corta el cable principal, cae toda la red. Todos comparten el canal | Ethernet antigua con coaxial |
+      | **Anillo** | Sin choques: habla quien tiene el turno | Un corte rompe el círculo. Se mejora con **doble anillo** | Token Ring, FDDI, redes de operadora |
+      | **Estrella** | Si falla un cable, solo cae ese equipo. Es fácil ampliar y localizar averías | Si falla el centro, cae todo | **Casi todas las LAN actuales** |
+      | **Árbol** | Ordenada y ampliable: son estrellas unidas entre sí | Si cae un nodo intermedio, cae su rama | Edificios con varias plantas |
+      | **Malla** | Hay varios caminos: muy tolerante a fallos | Cara y compleja | Núcleo de Internet, Wi-Fi *mesh* |
+      | **Mixta** | Combina lo mejor de cada una | Más difícil de documentar | La mayoría de las redes grandes |
+
+      **Ejemplo paso a paso: ¿cuántos cables necesita una malla completa?**
+
+      1. Cada equipo se conecta con todos los demás. Si hay *n* equipos, de cada uno salen *n − 1* cables.
+      2. Eso daría *n × (n − 1)* cables, pero así cuentas cada cable dos veces, una por extremo.
+      3. La fórmula es **n × (n − 1) ÷ 2**.
+      4. Con 6 equipos: 6 × 5 ÷ 2 = **15 cables**. Con 30 equipos: 30 × 29 ÷ 2 = **435 cables**.
+
+      Por eso la malla completa se reserva para unir unos pocos routers importantes. En estrella, 30 equipos necesitan 30 cables.
+
+      ### Topologías lógicas
+
+      - **Difusión (*broadcast*):** quien tiene algo que decir lo envía, y le llega a todos los del medio. Cada equipo mira si es para él. Es como hablar en una sala. Así nació Ethernet.
+      - **Paso de testigo (*token passing*):** una pequeña trama, el **testigo**, va pasando de equipo en equipo. Solo puede transmitir quien lo tiene. Es como pedir el micrófono para hablar: no hay interrupciones, pero tienes que esperar tu turno aunque los demás no tengan nada que decir. Lo usaba Token Ring.
+
+      ### Los dispositivos que unen la red
+
+      La diferencia entre ellos está en **cuánto entienden** de lo que reciben. Un hub solo ve electricidad, un switch lee direcciones MAC y un router lee direcciones IP.
+
+      ![Un hub repite a todos, un switch entrega solo al destino y un router une dos redes](esquema:tema5/hub-switch-router "El mismo mensaje de A para C en un hub, en un switch y a través de un router.")
+
+      | Dispositivo | Capa OSI | Qué mira | Qué hace |
+      |---|---|---|---|
+      | **Repetidor** | 1 | Nada, solo la señal | La regenera para que llegue más lejos |
+      | **Hub** (concentrador) | 1 | Nada | Repite lo que entra por una boca en todas las demás. Obsoleto |
+      | **Puente** (*bridge*) | 2 | MAC | Une dos segmentos, aunque sean de medios distintos |
+      | **Switch** (conmutador) | 2 | MAC | Entrega cada trama solo por la boca de su destinatario |
+      | **Punto de acceso** (AP) | 2 | MAC | Une los clientes Wi-Fi con la red cableada |
+      | **Router** (encaminador) | 3 | IP | Une redes distintas y elige el camino |
+      | **Cortafuegos** | 3 a 7 | IP, puertos, contenido | Decide qué tráfico pasa |
+      | **Pasarela** (*gateway*) | Hasta 7 | Todo | Traduce entre sistemas o protocolos distintos |
+
+      > **Dos significados de *gateway*.** En sentido estricto es un traductor entre protocolos de capas altas. Pero en la configuración de red de tu PC, «puerta de enlace» o *gateway* significa simplemente **el router por el que sales a otras redes**. En los ejercicios casi siempre es este segundo.
+
+      El **router de casa** es en realidad varios aparatos en una caja: router (une tu red con la de la operadora), switch (las cuatro bocas de atrás), punto de acceso Wi-Fi, servidor DHCP, cortafuegos y, a menudo, también el equipo que termina la fibra (ONT).
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. En un aula con switch se desconecta el cable de un PC. ¿Qué pasa con los demás? → **Nada**: es una estrella, solo cae ese equipo.
+      2. ¿Cuántos enlaces tiene una malla completa de 5 routers? → 5 × 4 ÷ 2 = **10**
+      3. Diez PC conectados a un hub: ¿qué topología física y lógica hay? → Física en **estrella** y lógica en **bus** (difusión).
+      4. Quieres unir la red 192.168.1.0/24 con la 192.168.2.0/24. ¿Switch o router? → **Router**: son redes IP distintas.
+      5. El Wi-Fi no llega al fondo del pasillo, pero sí hay una roseta. ¿Qué pones? → Un **punto de acceso**.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Topología física: los cables. Topología lógica: el recorrido de los datos.
+      - La estrella con switch es la opción normal en una LAN; el árbol une varias estrellas.
+      - Enlaces de una malla completa: n × (n − 1) ÷ 2.
+      - Hub = capa 1, switch = capa 2 (MAC), router = capa 3 (IP).
+      </div>
 
   - slug: modelos-osi-tcpip
-    titulo: Modelos OSI y TCP/IP
+    titulo: "Normas y modelos: OSI y TCP/IP"
     contenido: |
-      | # | Capa OSI | TCP/IP | Unidad | Direcciones / ejemplos |
+      ### Por qué hacen falta normas
+
+      Tu móvil, el router de la operadora y el servidor de una web son de fabricantes distintos que nunca se han reunido, y aun así se entienden. Es posible gracias a los **estándares**: documentos públicos que dicen cómo debe comportarse cada pieza.
+
+      - **Estándar de facto:** se impone por el uso, sin que nadie lo decrete. TCP/IP empezó así.
+      - **Estándar de iure:** lo aprueba un organismo oficial. El modelo OSI es de este tipo.
+
+      | Organismo | De qué se ocupa | Ejemplo |
+      |---|---|---|
+      | **ISO** | Normas internacionales de todo tipo | Modelo OSI, ISO/IEC 11801 (cableado) |
+      | **IEEE** | Electrónica y redes locales | 802.3 (Ethernet), 802.11 (Wi-Fi) |
+      | **ITU** | Telecomunicaciones (Naciones Unidas) | Reparto del espectro de radio |
+      | **IETF** | Protocolos de Internet, en documentos **RFC** | IP, TCP, HTTP |
+      | **IANA** | Reparte números únicos | Bloques de IP, puertos |
+      | **ANSI/TIA** | Normas de Estados Unidos | TIA-568 (cables y conectores) |
+      | **CEN, CENELEC, ETSI** | Normas europeas | EN 50173 (cableado) |
+      | **UNE** (antes AENOR) | Normas españolas | UNE-EN 50173 |
+
+      ### La idea de dividir en capas
+
+      Comunicar dos ordenadores es un problema enorme: hay que decidir desde el voltaje del cable hasta el formato de una página web. La solución es **dividirlo en capas**, y que cada una resuelva una sola parte.
+
+      Piensa en una carta. Tú escribes el texto. El sobre lleva la dirección. Correos decide la ruta. El camión circula por la carretera. Al camionero no le importa lo que pone la carta y a ti no te importa por qué carretera va. Si mañana cambian el camión por un avión, tú sigues escribiendo igual.
+
+      Las ventajas son las mismas en las redes:
+
+      - **Independencia:** puedes cambiar el cable por Wi-Fi sin tocar el navegador.
+      - **Compatibilidad:** cada fabricante se ocupa de su capa y encaja con las demás.
+      - **Diagnóstico:** si algo falla, compruebas capa por capa.
+
+      Cada capa **da servicio a la de arriba** y **usa la de abajo**.
+
+      ### Las siete capas de OSI
+
+      ![Las siete capas de OSI, con su función, junto a las cuatro de TCP/IP](esquema:tema5/osi-tcpip "Las tres capas superiores de OSI son una sola en TCP/IP, y las dos inferiores también.")
+
+      De abajo arriba:
+
+      1. **Física.** Convierte bits en señales y las lleva por el medio. Define cables, conectores, voltajes y frecuencias. No sabe qué significan los bits.
+      2. **Enlace de datos.** Lleva los datos **entre dos equipos del mismo medio**. Agrupa los bits en **tramas**, añade las direcciones **MAC**, detecta errores y ordena quién habla en cada momento.
+      3. **Red.** Lleva los datos **entre redes distintas**. Usa direcciones **IP** y elige la ruta.
+      4. **Transporte.** Lleva los datos **entre dos programas**. Trocea, ordena, comprueba que llega todo y usa **puertos** para saber a qué aplicación va cada cosa.
+      5. **Sesión.** Abre, mantiene y cierra el diálogo. Permite retomarlo si se corta.
+      6. **Presentación.** Se ocupa del formato: codificación de caracteres, compresión y cifrado.
+      7. **Aplicación.** Los protocolos que usan los programas: HTTP, SMTP, DNS, SSH.
+
+      > **Para recordarlas** de abajo arriba: **F**ernando **E**ncontró **R**edes **T**an **S**eguras **P**ara **A**prender (Física, Enlace, Red, Transporte, Sesión, Presentación, Aplicación).
+
+      > **Tres preguntas que ordenan las capas 2, 3 y 4.** Enlace: ¿a qué *aparato de aquí al lado* se lo doy? Red: ¿a qué *equipo del mundo* va? Transporte: ¿a qué *programa* de ese equipo?
+
+      ### El modelo TCP/IP
+
+      OSI se publicó en 1984 y se diseñó sobre el papel, con mucho detalle. **TCP/IP** nació antes, en los años setenta, para que funcionara ARPANET, la red de investigación del Departamento de Defensa de Estados Unidos. Era más sencillo y ya estaba en marcha, así que ganó. Hoy **Internet funciona con TCP/IP**, y OSI se usa como **mapa** para explicar y diagnosticar: por eso decimos «un switch de capa 2» aunque la red sea TCP/IP.
+
+      | Capa TCP/IP | Equivale en OSI a | Protocolos |
+      |---|---|---|
+      | **Aplicación** | 5, 6 y 7 | HTTP, DNS, DHCP, SMTP, SSH, FTP |
+      | **Transporte** | 4 | TCP, UDP |
+      | **Internet** | 3 | IP, ICMP |
+      | **Acceso a la red** | 1 y 2 | Ethernet, Wi-Fi, PPP |
+
+      Algunos libros separan física y enlace y hablan de cinco capas. El fondo es el mismo.
+
+      ### Encapsulación: sobres dentro de sobres
+
+      Al enviar, cada capa mete lo que recibe de la de arriba en su propio «sobre», con una **cabecera** que solo leerá la misma capa del otro equipo. Eso es la **encapsulación**. Al recibir se hace al revés: cada capa abre su sobre y entrega el contenido a la de arriba (**desencapsulación**).
+
+      ![Los datos reciben la cabecera TCP, después la IP y por último la de Ethernet](esquema:tema5/encapsulacion "La capa de enlace es la única que añade también una cola: el FCS, para detectar errores.")
+
+      El bloque de datos de cada capa se llama **PDU** (*Protocol Data Unit*) y cambia de nombre:
+
+      | Capa | PDU | Lo que añade |
+      |---|---|---|
+      | Aplicación | **Datos** (mensaje) | |
+      | Transporte | **Segmento** (TCP) o **datagrama** (UDP) | Puertos de origen y destino |
+      | Red | **Paquete** | IP de origen y destino |
+      | Enlace | **Trama** | MAC de origen y destino, y FCS |
+      | Física | **Bits** | |
+
+      **Ejemplo paso a paso: ¿cuánto ocupa de verdad un mensaje pequeño?** El navegador envía una petición HTTP de 100 bytes por Ethernet.
+
+      1. Transporte añade la cabecera TCP, de 20 bytes: 100 + 20 = 120.
+      2. Red añade la cabecera IP, de 20 bytes: 120 + 20 = 140.
+      3. Enlace añade 14 bytes de cabecera y 4 de FCS: 140 + 18 = **158 bytes**.
+      4. De esos 158, solo 100 son datos útiles: 100 ÷ 158 ≈ **63 %**.
+
+      Con un segmento lleno (1.460 bytes de datos) la trama ocupa 1.518 y el aprovechamiento sube a 1.460 ÷ 1.518 ≈ **96 %**. Por eso conviene enviar bloques grandes, y por eso una descarga nunca alcanza la velocidad exacta del cable.
+
+      ### El viaje completo de un mensaje
+
+      No todos los aparatos del camino llegan hasta la capa 7. Cada uno abre solo los sobres que necesita:
+
+      ![El PC usa todas las capas, el switch llega a la 2, el router a la 3 y el servidor otra vez a todas](esquema:tema5/viaje-capas "Comunicación entre un PC y un servidor de otra red.")
+
+      - El **switch** mira la capa 2 (la MAC) y reenvía la trama tal cual.
+      - El **router** abre la trama, mira la IP, decide el camino y mete el paquete en una **trama nueva**.
+      - Solo el **servidor** llega a los datos.
+
+      Entre capas iguales de los dos extremos hay una comunicación **virtual**: el TCP del PC «habla» con el TCP del servidor, aunque los bits en realidad bajen, crucen el cable y vuelvan a subir.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿En qué capa OSI está cada cosa: un cable, una dirección IP, un puerto, una MAC, HTTP? → **1, 3, 4, 2 y 7**
+      2. ¿Qué organismo publica 802.11? → **IEEE**
+      3. ¿Cómo se llama la PDU de la capa de red? → **Paquete**
+      4. Un mensaje de 500 bytes viaja sobre UDP (cabecera de 8 bytes), IP y Ethernet. ¿Cuánto ocupa la trama? → 500 + 8 + 20 + 18 = **546 bytes**
+      5. Cambias el cable de red por Wi-Fi y el navegador sigue igual. ¿Qué ventaja del modelo ves? → La **independencia** entre capas: solo han cambiado la 1 y la 2.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Un estándar permite que equipos de fabricantes distintos se entiendan. De facto: por uso. De iure: por un organismo.
+      - OSI: Física, Enlace, Red, Transporte, Sesión, Presentación, Aplicación.
+      - TCP/IP: Acceso a la red, Internet, Transporte, Aplicación. Es el que se usa de verdad.
+      - PDU: datos, segmento, paquete, trama, bits.
+      - Encapsular es añadir la cabecera de cada capa; el receptor las quita en orden inverso.
+      </div>
+
+  - slug: medios-cableado
+    titulo: "Capa física: cables y cableado estructurado"
+    contenido: |
+      La **capa física** se ocupa de que los bits lleguen de un punto a otro convertidos en señal. No entiende direcciones ni mensajes: solo ceros y unos.
+
+      ### Qué hace bueno a un medio
+
+      - **Velocidad (ancho de banda):** cuántos bits por segundo admite.
+      - **Alcance:** la señal se debilita con la distancia. A esa pérdida se la llama **atenuación**.
+      - **Inmunidad al ruido:** la corriente que pasa por un cable crea un campo magnético que induce ruido en los vecinos. Es la **interferencia electromagnética**. Cuando un par molesta a otro del mismo cable se llama **diafonía**.
+
+      Los medios **guiados** llevan la señal por un cable (par trenzado, coaxial, fibra). Los **no guiados** la envían por el aire, y se ven en la sección siguiente.
+
+      ### El sentido de la transmisión
+
+      | Modo | Qué significa | Ejemplo |
+      |---|---|---|
+      | **Símplex** | Solo en un sentido | La radio FM |
+      | **Semidúplex** (*half-duplex*) | En los dos, pero por turnos | Un walkie-talkie, el Wi-Fi |
+      | **Dúplex** (*full-duplex*) | En los dos a la vez | El teléfono, Ethernet con switch |
+
+      ### Par trenzado
+
+      Es el cable de red habitual: **ocho hilos de cobre en cuatro pares**, cada par trenzado sobre sí mismo.
+
+      **¿Por qué se trenza?** Dos hilos paralelos actúan como una antena: emiten y captan ruido. Al trenzarlos, cada hilo queda más cerca de la fuente de ruido en una vuelta y más lejos en la siguiente, así que el ruido entra casi igual en los dos. Como el receptor mira la **diferencia** entre ambos hilos, el ruido común se cancela. Cada par lleva un trenzado con un paso distinto para que tampoco se molesten entre sí.
+
+      ![Sección de un cable UTP, un FTP y un STP con sus cuatro pares](esquema:tema5/par-trenzado "La pantalla metálica protege del ruido, pero hace el cable más rígido y caro.")
+
+      - **UTP** (sin pantalla): barato y flexible. Es el más usado.
+      - **FTP** (pantalla global): una lámina rodea los cuatro pares.
+      - **STP** (pares apantallados): cada par tiene su lámina y además hay una pantalla general. Es el más protegido y el más rígido.
+
+      Un cable apantallado solo sirve si la pantalla se **conecta a tierra**. Sin tierra puede captar más ruido que un UTP.
+
+      **Categorías.** Cuanto mayor es el número, más frecuencia admite el cable y, por tanto, más velocidad:
+
+      | Categoría | Frecuencia | Velocidad habitual | Distancia |
+      |---|---|---|---|
+      | Cat 3 | 16 MHz | 10 Mb/s | 100 m. Telefonía, obsoleta en redes |
+      | Cat 5 | 100 MHz | 100 Mb/s | 100 m. Ya no se instala |
+      | **Cat 5e** | 100 MHz | 1 Gb/s | 100 m |
+      | **Cat 6** | 250 MHz | 1 Gb/s (10 Gb/s en tramos de hasta 55 m) | 100 m |
+      | **Cat 6A** | 500 MHz | 10 Gb/s | 100 m |
+      | Cat 7 | 600 MHz | 10 Gb/s | 100 m. Siempre apantallado |
+      | Cat 8 | 2.000 MHz | 25 y 40 Gb/s | 30 m. Centros de datos |
+
+      > **La cadena vale lo que su eslabón más débil.** Con cable Cat 6A y rosetas Cat 5e tienes una instalación Cat 5e.
+
+      **El grosor (AWG).** Va al revés de lo que parece: **a mayor número AWG, hilo más fino**. Un hilo de 22 AWG es más grueso que uno de 26 AWG. El cable fijo de pared suele ser de 23 o 24 AWG, con hilo rígido. El latiguillo suele ser más fino y de hebras flexibles.
+
+      ### El conector RJ45 y sus colores
+
+      El orden de los hilos está normalizado. Hay dos normas, **T568A** y **T568B**, que solo se diferencian en que intercambian el par verde y el naranja:
+
+      ![Orden de colores de los ocho pines en T568A y T568B](esquema:tema5/rj45-colores "Conector visto con la pestaña por detrás y los contactos arriba: el pin 1 queda a la izquierda.")
+
+      | Pin | T568A | T568B | Uso en 10/100 Mb/s |
+      |---|---|---|---|
+      | 1 | Blanco-verde | Blanco-naranja | Transmitir + |
+      | 2 | Verde | Naranja | Transmitir − |
+      | 3 | Blanco-naranja | Blanco-verde | Recibir + |
+      | 4 | Azul | Azul | |
+      | 5 | Blanco-azul | Blanco-azul | |
+      | 6 | Naranja | Verde | Recibir − |
+      | 7 | Blanco-marrón | Blanco-marrón | |
+      | 8 | Marrón | Marrón | |
+
+      A 10 y 100 Mb/s se usan solo dos pares (pines 1, 2, 3 y 6). A partir de **1 Gb/s se usan los cuatro**. Por eso un cable con un hilo mal crimpado puede «funcionar», pero quedarse en 100 Mb/s: es una avería muy típica.
+
+      **Tipos de cable según los extremos:**
+
+      - **Directo:** la misma norma en los dos lados. Une equipos de tipo distinto (PC con switch).
+      - **Cruzado:** T568A en un lado y T568B en el otro, para que lo que uno transmite entre por donde el otro recibe. Se usaba entre equipos iguales (PC con PC). Hoy los puertos lo detectan y corrigen solos (**Auto-MDIX**).
+      - **Consola (*rollover*):** los ocho hilos en orden inverso. Sirve para configurar routers y switches, no para red.
+
+      **Crimpar un cable paso a paso:**
+
+      1. Pela unos 2 o 3 cm de la cubierta sin marcar los hilos.
+      2. Destrenza solo lo imprescindible. La norma permite **13 mm** como máximo en categorías 5e y 6, porque sin trenzar vuelve la diafonía.
+      3. Ordena los hilos según T568B, alísalos y córtalos todos a la misma altura.
+      4. Mételos en el conector hasta que veas el cobre al fondo. La cubierta tiene que entrar también, para que la presilla la sujete.
+      5. Aprieta con la crimpadora.
+      6. Repite en el otro extremo y pasa el **comprobador**: los ocho LED deben encenderse en orden.
+
+      ### Cable coaxial
+
+      Tiene un hilo central de cobre, un aislante, una malla metálica y una cubierta. El hilo y la malla comparten eje, y de ahí el nombre.
+
+      ![Capas de un cable coaxial y de una fibra óptica](esquema:tema5/coaxial-fibra "La malla del coaxial hace de segundo conductor y de pantalla a la vez.")
+
+      Aguanta mejor el ruido que el UTP y llega más lejos, pero es grueso, caro de instalar y obliga a compartir. En las primeras redes Ethernet se usó el grueso (**10BASE5**, 500 m) y el fino (**10BASE2**, 185 m, con conectores **BNC** en T y una resistencia de 50 Ω en cada extremo para que la señal no rebotara). Hoy lo verás en antenas, televisión por cable y videovigilancia.
+
+      ### Fibra óptica
+
+      No transporta electricidad, sino **luz**. Un pulso es un 1 y su ausencia es un 0. Necesita una fuente de luz (LED o láser), la fibra y un detector que la convierta de nuevo en electricidad.
+
+      La luz no se escapa porque el **núcleo** de vidrio tiene un índice de refracción algo mayor que el **revestimiento** que lo rodea. Si el rayo llega a la frontera muy inclinado, rebota por completo hacia dentro: es la **reflexión total interna**. Es el mismo efecto por el que, buceando, la superficie del agua parece un espejo si miras en diagonal.
+
+      ![Trayectoria de la luz en fibra multimodo, de índice gradual y monomodo](esquema:tema5/fibra-modos "Cuantos más caminos distintos sigue la luz, más se ensancha el pulso y menos distancia alcanza.")
+
+      | | **Multimodo** | **Monomodo** |
+      |---|---|---|
+      | Diámetro del núcleo | 50 o 62,5 µm | 8 a 10 µm |
+      | Caminos de la luz | Muchos | Uno |
+      | Fuente habitual | LED o láser VCSEL | Láser |
+      | Alcance | Cientos de metros | Decenas de kilómetros |
+      | Coste de los equipos | Menor | Mayor |
+      | Uso | Dentro de edificios, centros de datos | Operadoras, enlaces entre edificios |
+
+      En ambas el revestimiento mide 125 µm. En las multimodo el problema es la **dispersión modal**: los rayos que rebotan más recorren más camino y llegan tarde, de modo que los pulsos se ensanchan y acaban mezclándose. La de **índice gradual** lo reduce: el índice es máximo en el centro y va bajando hacia fuera, así que los rayos que se alejan van más rápido y compensan el camino extra.
+
+      **Ventajas:** enorme velocidad y alcance, inmune a interferencias, difícil de pinchar y sin riesgo eléctrico entre edificios. **Inconvenientes:** hay que limpiar, pulir y alinear los extremos, empalmar requiere equipo caro y no admite curvas cerradas.
+
+      **Conectores:** **SC** (cuadrado, se encaja a presión), **LC** (como un SC pequeño, el más usado en switches) y **ST** (redondo, se gira como un BNC).
+
+      > **Nunca mires el extremo de una fibra conectada.** La luz es infrarroja: no la ves, pero puede dañar la retina.
+
+      ### Leer el nombre de un Ethernet
+
+      `1000BASE-T` se lee por partes:
+
+      - **1000:** megabits por segundo.
+      - **BASE:** banda base, es decir, el cable lleva una única señal digital.
+      - **T:** el medio. T es par trenzado; **S** y **L**, fibra con onda corta y larga; un número antiguo (el 5 de 10BASE5) son centenares de metros.
+
+      | Nombre | Velocidad | Medio | Distancia |
+      |---|---|---|---|
+      | 10BASE-T | 10 Mb/s | 2 pares, Cat 3 | 100 m |
+      | 100BASE-TX | 100 Mb/s (*Fast Ethernet*) | 2 pares, Cat 5 | 100 m |
+      | **1000BASE-T** | 1 Gb/s (*Gigabit*) | 4 pares, Cat 5e | 100 m |
+      | 1000BASE-SX | 1 Gb/s | Fibra multimodo | hasta 550 m |
+      | 1000BASE-LX | 1 Gb/s | Fibra monomodo | 5 km o más |
+      | **10GBASE-T** | 10 Gb/s | 4 pares, Cat 6A | 100 m |
+      | 10GBASE-SR | 10 Gb/s | Fibra multimodo | hasta 400 m |
+      | 10GBASE-LR | 10 Gb/s | Fibra monomodo | 10 km |
+
+      ### Cableado estructurado
+
+      Es la forma normalizada de cablear un edificio (**ISO/IEC 11801**, **TIA-568**). La idea es cablear **una vez y para todo**: se ponen rosetas de sobra, todas van a un armario, y allí se decide con un latiguillo si cada una es red, teléfono o cámara.
+
+      ![Edificio de tres plantas con armarios, cableado vertical y horizontal](esquema:tema5/cableado-estructurado "Los armarios de planta se unen por la vertical, y cada roseta, a su armario.")
+
+      - **Acometida:** por donde entra la conexión de la operadora.
+      - **Distribuidor de edificio:** el armario principal, con el router y los servidores.
+      - **Cableado vertical** o troncal (*backbone*): une los armarios de las plantas. Suele ser fibra.
+      - **Distribuidor de planta:** el armario (*rack*) con el switch y el **panel de parcheo** (*patch panel*), donde terminan los cables de las rosetas.
+      - **Cableado horizontal:** del panel a la roseta. **90 m como máximo.**
+      - **Área de trabajo:** de la roseta al equipo.
+
+      **Ejemplo paso a paso: ¿vale esta instalación?** Una roseta está a 85 m de cable del armario. El latiguillo del armario mide 2 m y el del PC, 5 m.
+
+      1. Tramo fijo: 85 m, menor que 90. ✔
+      2. Latiguillos: 2 + 5 = 7 m, menor que 10. ✔
+      3. Total: 85 + 7 = 92 m, menor que 100. ✔ **Es válida.**
+
+      Si el tramo fijo midiera 95 m no valdría, aunque el total siguiera por debajo de 100. La solución sería poner otro armario más cerca o llegar con fibra.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. Un extremo empieza por blanco-verde y el otro por blanco-naranja. ¿Qué cable es? → **Cruzado**
+      2. Un PC con tarjeta Gigabit solo negocia a 100 Mb/s. ¿Qué sospechas? → Un **hilo de los pines 4, 5, 7 u 8** roto o mal crimpado, o un cable antiguo.
+      3. Hay que unir dos edificios separados 800 m. → **Fibra monomodo**: el cobre no pasa de 100 m y, además, la fibra no conduce una descarga eléctrica entre edificios.
+      4. ¿Qué hilo es más grueso, 24 AWG o 26 AWG? → **24 AWG**
+      5. ¿Qué indica 100BASE-TX? → **100 Mb/s**, banda base, par trenzado.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - El trenzado hace que el ruido se cancele. UTP sin pantalla, FTP con pantalla global, STP con pantalla por par.
+      - Cobre: 100 m como máximo (90 fijos + 10 de latiguillos).
+      - T568B: blanco-naranja, naranja, blanco-verde, azul, blanco-azul, verde, blanco-marrón, marrón.
+      - A partir de 1 Gb/s se usan los cuatro pares.
+      - Fibra multimodo para distancias cortas y monomodo para kilómetros.
+      </div>
+
+  - slug: inalambricas
+    titulo: Señales y redes inalámbricas
+    contenido: |
+      ### Qué es una onda
+
+      Una **antena** convierte la electricidad que llega por un cable en una **onda electromagnética** que se propaga por el espacio, y otra antena hace lo contrario. Las ondas de radio tienen forma de **sinusoide**, y se describen con unos pocos valores:
+
+      ![Onda senoidal con la amplitud y el periodo señalados](esquema:tema5/onda "La amplitud es la altura y el periodo, lo que tarda en repetirse.")
+
+      - **Amplitud (A):** la fuerza de la señal.
+      - **Frecuencia (f):** cuántas veces se repite por segundo, en hercios (Hz).
+      - **Periodo (T):** lo que dura un ciclo. Es la inversa: **T = 1 ÷ f**.
+      - **Fase:** en qué punto del ciclo empieza la onda, en grados.
+      - **Longitud de onda (λ):** la distancia que recorre en un ciclo: **λ = c ÷ f**, donde c es la velocidad de la luz, 300.000 km/s.
+
+      **Ejemplo paso a paso: la onda de un Wi-Fi de 2,4 GHz.**
+
+      1. Paso la frecuencia a hercios: 2,4 GHz = 2.400.000.000 Hz.
+      2. Periodo: 1 ÷ 2.400.000.000 ≈ 0,42 × 10⁻⁹ s, es decir, **0,42 nanosegundos**.
+      3. Longitud de onda: 300.000.000 m/s ÷ 2.400.000.000 Hz = 0,125 m = **12,5 cm**.
+
+      La antena suele medir una fracción de la longitud de onda (la mitad o la cuarta parte), así que las del router tienen pocos centímetros. A 100 MHz, la frecuencia de la radio FM, la onda mide 3 m, y por eso sus antenas son mucho más largas.
+
+      ### El equilibrio entre alcance y velocidad
+
+      ![Espectro de radio de MF a EHF con un ejemplo de uso en cada banda](esquema:tema5/espectro "Cada banda multiplica por 10 la frecuencia de la anterior.")
+
+      Esta es la regla que explica casi todo en redes inalámbricas:
+
+      - **Frecuencia baja:** llega lejos y atraviesa obstáculos, pero transporta poca información. Una sola antena de radio AM cubre una isla.
+      - **Frecuencia alta:** transporta muchísima información, pero se debilita antes y las paredes la frenan. Hacen falta más antenas y más cerca.
+
+      Por eso el Wi-Fi de **2,4 GHz** llega a la habitación del fondo y el de **5 GHz** va más rápido, pero solo cerca del router. Lo mismo pasa con el 5G: en 700 MHz cubre un pueblo y en 26 GHz, una plaza.
+
+      El espectro es un recurso limitado y compartido, así que está **regulado**. La mayoría de las bandas necesitan licencia. Las que usan Wi-Fi y Bluetooth son de uso libre, y a cambio están llenas de vecinos: otras redes, ratones inalámbricos y hasta el horno microondas, que trabaja a unos 2,45 GHz.
+
+      Por encima de 300 GHz están los **infrarrojos** (el mando de la tele, la fibra óptica) y la **luz visible**. Necesitan línea directa y no atraviesan paredes.
+
+      ### Antenas
+
+      - **Omnidireccionales:** emiten en todas las direcciones alrededor, como una bombilla. Es la del router doméstico.
+      - **Direccionales:** concentran la energía hacia un lado, como una linterna. Con la misma potencia llegan mucho más lejos. La **Yagi** es la clásica de televisión en el tejado, y la **parabólica** sirve para satélites y radioenlaces.
+
+      En distancias largas hace falta **visión directa** entre antenas. Un edificio puede anular la señal y, a partir de decenas de kilómetros, estorba la propia curvatura de la Tierra. Por eso los repetidores se ponen en montañas o se usan **satélites**.
+
+      ### Modulación: meter bits en una onda
+
+      Una onda siempre igual no dice nada. Para que transporte información hay que **cambiar algo en ella** siguiendo los datos. La onda de base se llama **portadora**, y el proceso, **modulación**. El receptor detecta los cambios y recupera los datos (**demodulación**). *Módem* viene de **mo**dulador-**dem**odulador.
+
+      ![Los bits 1 0 1 1 0 modulados en amplitud, en frecuencia y en fase](esquema:tema5/modulacion "Los mismos bits con las tres modulaciones digitales básicas.")
+
+      | Lo que cambia | Señal analógica | Señal digital | Nota |
+      |---|---|---|---|
+      | **Amplitud** | AM | **ASK** | Sencilla, pero el ruido altera precisamente la amplitud |
+      | **Frecuencia** | FM | **FSK** | Más resistente al ruido: por eso la FM suena mejor que la AM |
+      | **Fase** | PM | **PSK** | Muy resistente, con electrónica más compleja |
+
+      Para ir más rápido se combinan. **QAM** cambia **amplitud y fase a la vez**, y cada combinación es un **símbolo** que representa varios bits:
+
+      ![Constelación de 16 puntos, cada uno con sus cuatro bits](esquema:tema5/qam16 "En 16-QAM cada símbolo vale por 4 bits.")
+
+      **Ejemplo paso a paso: ¿cuántos bits lleva cada símbolo?**
+
+      1. Con *n* bits se pueden formar 2ⁿ combinaciones distintas.
+      2. En 16-QAM hay 16 puntos. Como 2⁴ = 16, cada símbolo lleva **4 bits**.
+      3. En 256-QAM: 2⁸ = 256, así que son **8 bits**: el doble de datos con los mismos símbolos.
+
+      El precio es que los puntos quedan más juntos y un poco de ruido basta para confundir uno con otro. Por eso, cuando te alejas del router, el equipo baja a una modulación más sencilla y la velocidad cae.
+
+      ### Las generaciones de Wi-Fi
+
+      | Nombre | Norma | Bandas | Modulación máxima | Velocidad teórica máxima |
       |---|---|---|---|---|
-      | 7 | Aplicación | Aplicación | Datos | HTTP, DNS, SSH, FTP, SMTP |
-      | 6 | Presentación | Aplicación | Datos | Cifrado TLS, codificación |
-      | 5 | Sesión | Aplicación | Datos | Mantener la conversación |
-      | 4 | Transporte | Transporte | Segmento | **Puertos**, TCP, UDP |
-      | 3 | Red | Internet | Paquete | **IP**, ICMP, routers |
-      | 2 | Enlace de datos | Acceso a red | Trama | **MAC**, Ethernet, switches |
-      | 1 | Física | Acceso a red | Bits | Cables, señales, hubs |
+      | Wi-Fi 4 | 802.11n | 2,4 y 5 GHz | 64-QAM (6 bits) | 600 Mb/s |
+      | Wi-Fi 5 | 802.11ac | 5 GHz | 256-QAM (8 bits) | 6,9 Gb/s |
+      | Wi-Fi 6 y 6E | 802.11ax | 2,4 y 5 GHz (6E añade 6 GHz) | 1024-QAM (10 bits) | 9,6 Gb/s |
+      | Wi-Fi 7 | 802.11be | 2,4, 5 y 6 GHz | 4096-QAM (12 bits) | unos 46 Gb/s |
 
-      Regla para recordarlas de abajo arriba: **F**ísica, **E**nlace,
-      **R**ed, **T**ransporte, **S**esión, **P**resentación, **A**plicación.
+      Esas velocidades suponen el máximo de antenas y de ancho de canal, y ningún equipo doméstico las alcanza. Además, el aire se **comparte** entre todos los clientes y solo habla uno cada vez en cada canal.
 
-      **Encapsulación**: al enviar, cada capa añade su cabecera a lo que le
-      pasa la de arriba; al recibir, cada capa quita la suya.
+      ### Canales y conceptos de una red Wi-Fi
 
-      ```mermaid
-      flowchart TB
-        A["Datos (HTTP)"] --> T["Cabecera TCP + datos = segmento"]
-        T --> R["Cabecera IP + segmento = paquete"]
-        R --> E["Cabecera Ethernet + paquete + FCS = trama"]
-        E --> F["Bits por el cable"]
+      La banda de 2,4 GHz tiene en Europa **13 canales**, pero están separados 5 MHz y cada red ocupa unos 20. Los vecinos se pisan:
+
+      ![Canales de 2,4 GHz: el 1, el 6 y el 11 no se solapan](esquema:tema5/canales-wifi "Usando 1, 6 y 11, tres redes conviven sin molestarse.")
+
+      Si tu Wi-Fi va mal en un bloque de pisos, elegir el canal menos ocupado (de entre 1, 6 y 11) o pasar a 5 GHz suele ser la solución más barata.
+
+      - **SSID:** el nombre de la red.
+      - **BSSID:** la MAC del punto de acceso. Sirve para distinguir dos AP con el mismo SSID.
+      - **Infraestructura:** todos hablan a través del AP. Es lo normal.
+      - **Ad hoc:** los equipos hablan entre sí, sin AP.
+      - **Itinerancia (*roaming*):** pasar de un AP a otro del mismo SSID sin cortar la conexión.
+      - **Cifrado:** WEP y WPA están rotos. Usa **WPA2** como mínimo y, si se puede, **WPA3**.
+
+      > **Ocultar el SSID no protege la red.** El nombre viaja en claro cuando un cliente se conecta y cualquier analizador lo ve. Lo que protege es un buen cifrado con una contraseña larga.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿Qué periodo tiene la corriente eléctrica de 50 Hz? → 1 ÷ 50 = 0,02 s = **20 ms**
+      2. ¿Qué longitud de onda tiene una señal de 6 GHz? → 300.000.000 ÷ 6.000.000.000 = 0,05 m = **5 cm**
+      3. ¿Cuántos bits lleva cada símbolo de 1024-QAM? → 2¹⁰ = 1024: **10 bits**
+      4. ¿Por qué el Wi-Fi de 5 GHz pierde más señal con una pared? → Porque es de **mayor frecuencia**.
+      5. Un vecino usa el canal 6. ¿Cuáles eliges? → El **1 o el 11**. El 4 o el 8 se solaparían con él.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - T = 1 ÷ f y λ = c ÷ f.
+      - Baja frecuencia: más alcance. Alta frecuencia: más velocidad.
+      - Modular es cambiar la amplitud, la frecuencia o la fase de una portadora. QAM combina amplitud y fase.
+      - En 2,4 GHz, canales 1, 6 y 11.
+      - WPA2 o WPA3. Nunca WEP.
+      </div>
+
+  - slug: enlace
+    titulo: "Capa de enlace: Ethernet, MAC y switches"
+    contenido: |
+      La capa física entrega bits. La **capa de enlace** los convierte en algo útil: mensajes delimitados, con remitente y destinatario, comprobados, y sin que dos equipos hablen a la vez. Su alcance es **un solo tramo**, entre equipos que comparten el medio.
+
+      ### Sus tareas
+
+      - **Entramado:** agrupar los bits en **tramas** con principio y final.
+      - **Direccionamiento físico:** decir para quién es, con la **MAC**.
+      - **Acceso al medio:** decidir quién habla.
+      - **Control de errores:** detectar las tramas dañadas.
+      - **Control de flujo:** no enviar más rápido de lo que el otro puede leer.
+
+      Se divide en dos subcapas: **MAC** (*Media Access Control*), pegada al hardware, que se ocupa de las direcciones y de los turnos, y **LLC** (*Logical Link Control*), que se entiende con la capa de red e indica qué protocolo viaja dentro.
+
+      ### La dirección MAC
+
+      Cada tarjeta de red tiene una **dirección MAC**: **48 bits** (6 bytes) escritos en hexadecimal, como `3C:52:82:1A:2B:3F`. En Windows verás guiones en lugar de dos puntos.
+
+      ![Una MAC dividida en los tres bytes del fabricante y los tres del dispositivo](esquema:tema5/mac-partes "El IEEE reparte los OUI y cada fabricante numera sus tarjetas.")
+
+      - Los **3 primeros bytes** son el **OUI**, que identifica al fabricante.
+      - Los **3 últimos** los asigna el fabricante a cada tarjeta.
+
+      La MAC no dice nada de *dónde* está el equipo. Es como el número de bastidor de un coche: lo identifica, pero no sirve para encontrarlo. La IP, en cambio, se parece a la dirección postal: cambia si te mudas y permite llegar a ti. Por eso hacen falta las dos.
+
+      **Tipos de dirección de destino:**
+
+      - **Unicast:** para un solo equipo.
+      - **Broadcast:** `FF:FF:FF:FF:FF:FF`, todos los bits a 1. La leen todos los equipos de la LAN.
+      - **Multicast:** para un grupo. Se reconoce porque el **último bit del primer byte es 1**.
+
+      **Ejemplo paso a paso: ¿qué tipo de MAC es `02:A1:B2:C3:D4:E5`?**
+
+      1. Me fijo solo en el primer byte: `02`.
+      2. Lo paso a binario: `0000 0010`.
+      3. El **último** bit es 0, así que es unicast (con un 1 sería multicast).
+      4. El **penúltimo** bit es 1, lo que significa que está **administrada localmente**: la ha puesto alguien a mano o el sistema, no el fabricante.
+
+      Los móviles actuales usan MAC de este tipo, distintas en cada Wi-Fi, para que no se pueda seguir a la persona de un sitio a otro.
+
+      Normalmente la tarjeta descarta las tramas que no son para ella. En **modo promiscuo** las acepta todas, que es lo que necesita un analizador como Wireshark.
+
+      **Cambiar la MAC en Linux** (dura hasta reiniciar):
+
+      ```bash
+      # La interfaz tiene que estar apagada para cambiarla
+      sudo ip link set dev enp0s3 down
+      sudo ip link set dev enp0s3 address 02:A1:B2:C3:D4:E5
+      sudo ip link set dev enp0s3 up
+      # Compruebo el resultado
+      ip link show enp0s3
       ```
 
+      ### La trama Ethernet
+
+      **Ethernet** (IEEE 802.3) es la tecnología de casi todas las redes cableadas. Su trama tiene siempre los mismos campos:
+
+      ![Campos de la trama Ethernet con su tamaño en bytes](esquema:tema5/trama-ethernet "El preámbulo no se cuenta como parte de la trama: la mínima son 64 bytes y la máxima, 1.518.")
+
+      - **Preámbulo e inicio (8 bytes):** una secuencia de unos y ceros alternos para que el receptor sincronice su reloj, como el «tres, dos, uno» antes de empezar.
+      - **MAC de destino y de origen (6 + 6):** el destino va primero para que la tarjeta pueda descartar cuanto antes lo que no es suyo.
+      - **Tipo (2):** qué protocolo va dentro. `0x0800` es IPv4, `0x0806` ARP y `0x86DD` IPv6.
+      - **Datos (46 a 1.500):** el paquete de la capa de red. Si no llega a 46 se rellena. El máximo, 1.500, es la **MTU** (*Maximum Transmission Unit*).
+      - **FCS (4):** un código calculado a partir de todo lo anterior para detectar errores.
+
+      En la norma 802.3 original, el campo *Tipo* contenía la **longitud** de los datos. Conviven porque los valores hasta 1.500 se leen como longitud y los tipos empiezan en 1.536.
+
+      ### Detectar errores
+
+      El emisor calcula un valor a partir de los datos y lo envía con ellos. El receptor repite la cuenta: si no coincide, algo ha cambiado por el camino.
+
+      - **Bit de paridad:** se añade un bit para que el total de unos sea par (paridad par). Detecta **un** bit cambiado, pero no dos.
+      - **Paridad bidimensional:** paridad por filas y por columnas. Permite localizar el bit erróneo y **corregirlo**.
+      - **Suma de comprobación (*checksum*):** se suman los datos en bloques. La usan IP, TCP y UDP.
+      - **CRC:** una división polinómica que detecta casi todos los errores reales. La calcula el hardware de la tarjeta, y es lo que va en el FCS.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1">
+      <summary>Bit de paridad par para <code>1011001</code></summary>
+
+      **Paso 1.** Cuento los unos: 4.
+
+      **Paso 2.** El total, contando el bit añadido, tiene que ser par. Ya lo es, así que añado un **0**: `10110010`.
+
+      **Paso 3.** Si llega `10100010`, hay 3 unos: es impar, así que **hay un error**. Pero no sé en qué bit.
+
+      **El límite.** Si cambian dos bits, el total vuelve a ser par y el error pasa desapercibido.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Encontrar el bit erróneo con paridad bidimensional</summary>
+
+      El emisor envía tres filas de 4 bits con paridad par en cada fila y en cada columna:
+
+      | | C1 | C2 | C3 | C4 | Paridad |
+      |---|---|---|---|---|---|
+      | F1 | 1 | 0 | 1 | 1 | **1** |
+      | F2 | 0 | 1 | 1 | 0 | **0** |
+      | F3 | 1 | 1 | 0 | 0 | **0** |
+      | **Paridad** | **0** | **0** | **0** | **1** | |
+
+      Por el camino, el bit de la F2 y la C3 pasa de 1 a 0.
+
+      **Paso 1.** El receptor recalcula las filas. F1 y F3 están bien. En F2 hay ahora un solo uno, así que la paridad debería ser 1 y ha llegado un 0: **fallo en F2**.
+
+      **Paso 2.** Recalcula las columnas. En C3 queda un uno, debería ser 1 y ha llegado un 0: **fallo en C3**.
+
+      **Paso 3.** El error está donde se cruzan: **F2, C3**. Lo invierte y queda corregido, sin pedir que se repita.
+      </details>
+
+      Cuando una trama Ethernet llega mal, **se descarta y ya está**: ni se corrige ni se pide otra vez. Si hace falta, lo hará TCP más arriba. El Wi-Fi, que tiene muchos más errores, sí confirma y reenvía en esta capa.
+
+      ### Quién habla: acceso al medio
+
+      Si dos equipos emiten a la vez por el mismo cable, las señales se mezclan y no se entiende ninguna: es una **colisión**. Hay tres familias de soluciones:
+
+      | Familia | Idea | Ejemplos |
+      |---|---|---|
+      | **Repartir el canal** | A cada uno, un trozo de tiempo (**TDM**), de frecuencia (**FDM**) o un código (**CDMA**) | Telefonía, ADSL |
+      | **Por turnos** | Habla quien tiene permiso: por sondeo (*polling*) o con **testigo** | Token Ring, Bluetooth |
+      | **Acceso aleatorio** | Cada uno habla cuando quiere, con reglas para las colisiones | ALOHA, Ethernet, Wi-Fi |
+
+      **CSMA/CD** es el método de la Ethernet clásica. Las siglas describen el proceso: escuchar la portadora (*Carrier Sense*), acceso múltiple (*Multiple Access*) y detección de colisiones (*Collision Detection*).
+
+      ![Diagrama de CSMA/CD: escuchar, transmitir, detectar la colisión y esperar un tiempo aleatorio](esquema:tema5/csma-cd "Como en una conversación educada: escucho, hablo y, si coincidimos, nos callamos los dos.")
+
+      La espera es **aleatoria** a propósito. Si los dos esperaran lo mismo, volverían a chocar siempre.
+
+      **CSMA/CA** es la versión del Wi-Fi (*Collision Avoidance*, evitar colisiones). Una radio no puede escuchar mientras emite, porque su propia señal lo tapa todo, así que no detecta el choque. En su lugar espera un tiempo aleatorio **antes** de hablar y exige una confirmación (**ACK**) de cada trama.
+
+      > **Con switch y dúplex ya no hay colisiones.** Cada equipo tiene su cable, con un camino para enviar y otro para recibir. CSMA/CD sigue en la norma, pero en una LAN actual no se llega a usar.
+
+      ### Cómo aprende un switch
+
+      Un switch no se configura para saber dónde está cada equipo: lo **aprende mirando** quién le habla. Guarda una **tabla MAC** que relaciona cada dirección con una boca.
+
+      ![Cuatro equipos conectados a un switch y su tabla de direcciones MAC](esquema:tema5/switch-tabla "La tabla empieza vacía y se llena con las direcciones de origen.")
+
+      Cuando llega una trama:
+
+      1. Comprueba el FCS. Si está mal, la descarta.
+      2. Mira la MAC de **origen** y apunta: «este equipo está en esta boca». Así aprende.
+      3. Mira la MAC de **destino**:
+          - Si está en la tabla, envía la trama **solo por esa boca**.
+          - Si no está, la envía **por todas menos por la que entró** (inundación).
+          - Si es broadcast, también por todas menos por la que entró.
+
+      **Ejemplo paso a paso.** La tabla está vacía. A (boca 1) escribe a C (boca 3) y C le responde.
+
+      | Paso | Llega | Aprende | Busca | Hace |
+      |---|---|---|---|---|
+      | 1 | De A para C, por la boca 1 | A está en la 1 | C no está | Inunda por la 2, la 3 y la 4. Solo C la acepta |
+      | 2 | De C para A, por la boca 3 | C está en la 3 | A está en la 1 | Envía solo por la 1 |
+      | 3 | De A para C, por la boca 1 | Ya lo sabía | C está en la 3 | Envía solo por la 3 |
+
+      Las entradas caducan a los pocos minutos, por si alguien cambia de sitio.
+
+      ### Dominios de colisión y de difusión
+
+      - **Dominio de colisión:** la zona en la que dos tramas pueden chocar.
+      - **Dominio de difusión:** la zona a la que llega un broadcast.
+
+      ![Con un hub hay un solo dominio de colisión, con un switch hay uno por boca y el router separa los de difusión](esquema:tema5/dominios "En rojo, los dominios de colisión. En azul, los de difusión.")
+
+      | Dispositivo | Dominios de colisión | Dominios de difusión |
+      |---|---|---|
+      | **Hub** | Uno para todos | Uno |
+      | **Switch** | Uno **por boca** | Uno para todos |
+      | **Router** | Uno por interfaz | Uno **por interfaz** |
+
+      **Para contarlos:** cada boca usada de un switch o de un router es un dominio de colisión (si de ella cuelga un hub, todo lo del hub cuenta como uno). Cada interfaz de router es un dominio de difusión.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1">
+      <summary>Contar los dominios de un router con un switch y un hub</summary>
+
+      Un router tiene dos interfaces. En una hay un switch con 4 PC. En la otra, un hub con 3 PC.
+
+      **Paso 1. Difusión.** Uno por interfaz de router: **2 dominios de difusión**.
+
+      **Paso 2. Colisión en el lado del switch.** Una por cada boca usada: 4 de los PC y 1 del cable hacia el router: **5**.
+
+      **Paso 3. Colisión en el lado del hub.** Todo lo que cuelga del hub, incluido el cable al router, es **1**.
+
+      **Resultado:** 5 + 1 = **6 dominios de colisión** y **2 de difusión**.
+      </details>
+
+      ### VLAN: varias redes en el mismo switch
+
+      Con un switch normal, el broadcast de un PC llega a todos. Una **VLAN** (*Virtual LAN*, IEEE **802.1Q**) divide un switch en varios switches lógicos: los equipos de una VLAN no ven a los de otra, aunque estén en el mismo aparato.
+
+      ![Un switch con dos VLAN y un enlace troncal hacia otro switch](esquema:tema5/vlan "La separación la hace la configuración, no los cables.")
+
+      - **Puerto de acceso:** pertenece a una sola VLAN. Ahí se conectan los PC.
+      - **Puerto troncal (*trunk*):** lleva varias VLAN entre switches. A cada trama se le añade una **etiqueta** de 4 bytes con el número de VLAN.
+
+      Para que dos VLAN se comuniquen hace falta un **router** (o un switch de capa 3), igual que entre dos redes físicas. En un instituto se usan para separar al alumnado, al profesorado y la administración sin duplicar el cableado.
+
+      ### Tecnologías que ya casi no se ven
+
+      - **Token Ring (802.5):** paso de testigo. Los cables forman una estrella hacia un aparato central (**MAU**), pero por dentro es un anillo. Lo creó IBM.
+      - **FDDI:** doble anillo de fibra con paso de testigo.
+      - **PPP:** no es de LAN. Une dos extremos en un enlace punto a punto y se sigue usando sobre Ethernet (PPPoE) en conexiones de operadora.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿Es multicast `01:00:5E:00:00:FB`? → `01` = `0000 0001`: el último bit es 1, así que **sí**.
+      2. ¿Qué hace un switch con una trama cuyo destino no conoce? → **Inunda**: la envía por todas las bocas menos por la de entrada.
+      3. ¿Qué direcciones usa para aprender? → Las de **origen**.
+      4. ¿Cuánto mide la trama más pequeña con sus 46 bytes de datos? → 14 + 46 + 4 = **64 bytes**
+      5. Dos PC del mismo switch, en VLAN distintas, no se ven. ¿Es una avería? → **No**: necesitan un router.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - MAC: 48 bits, 3 bytes de fabricante y 3 de tarjeta. `FF:FF:FF:FF:FF:FF` es broadcast.
+      - Trama: MAC de destino, MAC de origen, tipo, datos (46 a 1.500) y FCS.
+      - Ethernet detecta los errores y descarta la trama, pero no la reenvía.
+      - CSMA/CD detecta colisiones (Ethernet antigua). CSMA/CA las evita (Wi-Fi).
+      - El switch aprende con la MAC de origen y decide con la de destino. No frena los broadcast: eso lo hacen el router y las VLAN.
+      </div>
+
   - slug: mac-ip
-    titulo: Direcciones MAC e IP
+    titulo: "Capa de red: direcciones IP"
     contenido: |
-      ### MAC (capa 2)
-      48 bits en hexadecimal (`3C:52:82:1A:2B:3F`). Los 3 primeros bytes
-      identifican al fabricante (**OUI**). Va grabada en la tarjeta de red,
-      aunque se puede cambiar por software. Solo tiene sentido dentro de la
-      red local. **ARP** traduce IP → MAC.
+      La capa de enlace solo llega hasta el equipo de al lado. Para cruzar de una red a otra hace falta una dirección que diga **en qué red está** el destino. De eso se ocupa el protocolo **IP** (*Internet Protocol*).
 
-      ### IPv4 (capa 3)
-      32 bits en 4 bytes decimales (`192.168.1.10`). Tiene una parte de
-      **red** y otra de **host**, separadas por la **máscara**
-      (`255.255.255.0` = `/24`: 24 bits a 1).
+      ### Cómo trabaja IP
 
-      | Clase | Primer byte | Máscara por defecto | Rango privado (RFC 1918) |
+      - **No está orientado a conexión:** envía cada paquete sin avisar antes. Dos paquetes del mismo archivo pueden ir por caminos distintos.
+      - **No es fiable:** hace lo que puede (*best effort*). Un paquete puede perderse, duplicarse o llegar desordenado, e IP no lo arregla.
+
+      Parece un defecto, pero es lo que permite que los routers sean rápidos. La fiabilidad la pone TCP en los extremos, y solo cuando hace falta.
+
+      ### La dirección IPv4
+
+      Son **32 bits**, que se escriben como cuatro números de 0 a 255 separados por puntos. Cada número es un byte:
+
+      | `192` | `168` | `1` | `10` |
       |---|---|---|---|
-      | A | 1–126 | /8 | `10.0.0.0/8` |
-      | B | 128–191 | /16 | `172.16.0.0/12` |
-      | C | 192–223 | /24 | `192.168.0.0/16` |
-      | D | 224–239 | — | Multicast |
-      | E | 240–255 | — | Experimental |
+      | `11000000` | `10101000` | `00000001` | `00001010` |
 
-      Direcciones especiales: `127.0.0.1` (**localhost**), `0.0.0.0` (todas /
-      ninguna), `169.254.x.x` (**APIPA**: el equipo no consiguió IP por DHCP),
-      `255.255.255.255` (broadcast local).
+      La clave está en que contiene **dos datos**: una parte que identifica la **red** y otra que identifica el **host** dentro de ella. Como en un teléfono fijo, 922 indica la zona y el resto, el abonado.
 
-      **Públicas** (únicas en Internet) frente a **privadas** (repetibles en
-      cada LAN, salen a Internet con NAT). **Estáticas** (fijas, para
-      servidores) frente a **dinámicas** (las da un servidor DHCP).
+      ![La IP 192.168.1.10 dividida en red y host por la máscara 255.255.255.0](esquema:tema5/ip-partes "Todos los equipos de la misma red comparten la parte azul. La verde es distinta en cada uno.")
+
+      La **máscara** dice dónde está la frontera: tiene **unos en la parte de red y ceros en la de host**. `255.255.255.0` son 24 unos, y se abrevia **/24**. La sección siguiente la trabaja a fondo.
+
+      ### Las clases de direcciones
+
+      Al principio, la frontera la fijaba el primer byte. Hoy se usan máscaras de cualquier longitud (CIDR), pero las clases siguen apareciendo en los exámenes y como valor por defecto:
+
+      ![Los primeros bits determinan la clase A, B, C, D o E](esquema:tema5/clases-ip "Basta con mirar los primeros bits, o el primer número.")
+
+      | Clase | Primer byte | Máscara por defecto | Redes | Hosts por red |
+      |---|---|---|---|---|
+      | **A** | 1 a 126 | `/8` 255.0.0.0 | 126 | 16.777.214 |
+      | **B** | 128 a 191 | `/16` 255.255.0.0 | 16.384 | 65.534 |
+      | **C** | 192 a 223 | `/24` 255.255.255.0 | 2.097.152 | 254 |
+      | **D** | 224 a 239 | | Multicast | |
+      | **E** | 240 a 255 | | Reservada | |
+
+      Falta el **127**: toda esa red está reservada para el propio equipo.
+
+      **¿Por qué se abandonaron?** Porque no había término medio. Una empresa con 1.000 equipos no cabía en una clase C y tenía que pedir una B de 65.534, con lo que desperdiciaba 64.000 direcciones.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>¿De qué clase es cada dirección?</summary>
+
+      **Paso 1.** Solo importa el primer byte. Lo comparo con los límites: 126, 191, 223 y 239.
+
+      **Paso 2.** Si dudo de un límite, lo paso a binario y miro cómo empieza: `0` es A, `10` es B, `110` es C, `1110` es D y `1111` es E.
+
+      | IP | Primer byte | En binario | Empieza por | Clase |
+      |---|---|---|---|---|
+      | `185.60.12.4` | 185 | `10111001` | `10` | **B** |
+      | `9.200.1.17` | 9 | `00001001` | `0` | **A** |
+      | `201.14.88.3` | 201 | `11001001` | `110` | **C** |
+      | `230.1.1.9` | 230 | `11100110` | `1110` | **D** |
+      | `245.7.0.1` | 245 | `11110101` | `1111` | **E** |
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Parte de red y de host de <code>157.33.90.8</code>, sin máscara</summary>
+
+      **Paso 1. Clase.** 157 está entre 128 y 191: es de clase **B**.
+
+      **Paso 2. Máscara.** Como no me dan ninguna, uso la de su clase: `255.255.0.0` (/16).
+
+      **Paso 3. Separo.** Los dos primeros bytes son de red y los otros dos, de host:
+
+      | Red | Host |
+      |---|---|
+      | `157.33` | `90.8` |
+
+      **Paso 4. Red.** Host a 0: **`157.33.0.0`**.
+
+      **Paso 5. Broadcast.** Host a 1: **`157.33.255.255`**.
+
+      **Paso 6. Router.** Por convenio, la primera IP útil: **`157.33.0.1`**.
+      </details>
+
+      ### Direcciones especiales
+
+      | Dirección | Significado |
+      |---|---|
+      | Parte de host **a 0** (`192.168.1.0/24`) | La **red** en sí |
+      | Parte de host **a 1** (`192.168.1.255/24`) | **Broadcast** de esa red |
+      | `255.255.255.255` | Broadcast de mi propia red, sea cual sea |
+      | `127.0.0.0/8` (`127.0.0.1`) | **Loopback** o *localhost*: yo mismo |
+      | `0.0.0.0` | «Todavía no tengo IP» o, en un servidor, «todas mis direcciones» |
+      | `169.254.0.0/16` | **APIPA**: el equipo se la pone solo cuando el DHCP no responde |
+      | `100.64.0.0/10` | CG-NAT de las operadoras |
+
+      > **`127.0.0.1` y `0.0.0.0` al programar.** Si arrancas Django en `127.0.0.1:8000`, solo puede entrar tu propio equipo. En `0.0.0.0:8000` escucha por todas las interfaces y pueden entrar otros equipos de la red.
+
+      ### Públicas y privadas
+
+      - **Pública:** única en todo Internet. La asigna la operadora.
+      - **Privada:** de uso libre en cualquier red interna. Se repite en millones de casas y los routers de Internet la descartan. Para salir se traduce con NAT.
+
+      | Clase | Rango privado | En CIDR |
+      |---|---|---|
+      | A | 10.0.0.0 a 10.255.255.255 | `10.0.0.0/8` |
+      | B | 172.**16**.0.0 a 172.**31**.255.255 | `172.16.0.0/12` |
+      | C | 192.168.0.0 a 192.168.255.255 | `192.168.0.0/16` |
+
+      La trampa habitual está en la clase B: `172.20.1.1` es privada, pero `172.32.1.1` es pública.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>¿Se puede poner esta IP a un equipo? ¿Es pública o privada?</summary>
+
+      No me dan máscara, así que uso la de la clase. Para cada IP compruebo en este orden:
+
+      **Paso 1.** ¿Todos los números están entre 0 y 255?
+
+      **Paso 2.** ¿Está reservada? (empieza por 0, por 127 o por 224 o más)
+
+      **Paso 3.** ¿La parte de host es todo ceros (red) o todo unos (broadcast)?
+
+      **Paso 4.** Si ha pasado las tres, miro si cae en un rango privado.
+
+      | IP | Resultado | Por qué |
+      |---|---|---|
+      | `10.44.200.3` | ✔ Útil, **privada** | Está en `10.0.0.0/8` |
+      | `172.31.0.9` | ✔ Útil, **privada** | Entre 172.16 y 172.31 |
+      | `172.32.0.9` | ✔ Útil, **pública** | Se sale del rango: 32 > 31 |
+      | `192.168.8.255` | ✘ No útil | Clase C con el host a 255: es **broadcast** |
+      | `83.40.0.0` | ✔ Útil, **pública** | Clase A: el host es `40.0.0`, que no es todo ceros |
+      | `190.7.0.0` | ✘ No útil | Clase B con el host a 0: es una **red** |
+      | `192.300.1.5` | ✘ No válida | 300 no cabe en un byte |
+      | `127.0.0.8` | ✘ No útil | Reservada para **loopback** |
+
+      La quinta es la que más engaña: acabar en `.0` no significa ser una red. Depende de dónde esté la frontera entre red y host.
+      </details>
+
+      ### Estáticas y dinámicas
+
+      - **Estática:** se configura a mano y no cambia. Es la adecuada para servidores, impresoras y routers, que tienen que estar siempre en el mismo sitio.
+      - **Dinámica:** la presta un servidor DHCP durante un tiempo. Es la normal en PC y móviles.
+
+      Son dos clasificaciones independientes: hay públicas dinámicas (la de casi todas las casas) y privadas estáticas (la de tu impresora).
+
+      ### El paquete IP por dentro
+
+      ![Campos de la cabecera IPv4 en filas de 32 bits](esquema:tema5/cabecera-ip "La cabecera mide 20 bytes si no lleva opciones. En color, los campos que más se usan.")
+
+      - **Versión:** 4 o 6. **IHL:** longitud de la cabecera.
+      - **Longitud total:** hasta 65.535 bytes.
+      - **Identificación, indicadores y desplazamiento:** sirven para la fragmentación.
+      - **TTL** (*Time To Live*): número de saltos que le quedan. Cada router resta 1 y, si llega a 0, descarta el paquete. Evita que un paquete dé vueltas para siempre.
+      - **Protocolo:** qué lleva dentro: 1 es ICMP, 6 es TCP y 17 es UDP.
+      - **Suma de comprobación:** solo de la cabecera, no de los datos.
+      - **IP de origen y de destino.**
+
+      ### Fragmentación
+
+      Si un paquete es mayor que la **MTU** del siguiente tramo, el router lo parte. Cada trozo es un paquete completo, con su propia cabecera, y **solo el destino** los vuelve a unir.
+
+      ![Un paquete de 3.020 bytes dividido en tres fragmentos para una MTU de 1.500](esquema:tema5/fragmentacion "Todos llevan la misma identificación. El último es el único con MF = 0.")
+
+      <details class="ejercicio" markdown="1">
+      <summary>Fragmentar un paquete con 3.000 bytes de datos para una MTU de 1.500</summary>
+
+      **Paso 1. Cuánto cabe.** Cada fragmento necesita su cabecera de 20 bytes: 1.500 − 20 = **1.480** bytes de datos.
+
+      **Paso 2. Múltiplo de 8.** El desplazamiento se mide en bloques de 8 bytes, así que los datos de todos los fragmentos menos el último tienen que ser múltiplo de 8. 1.480 ÷ 8 = 185, exacto. ✔ (Si no lo fuera, bajaría al múltiplo anterior.)
+
+      **Paso 3. Reparto.** 3.000 = 1.480 + 1.480 + 40: tres fragmentos.
+
+      **Paso 4. Desplazamiento.** Los bytes que van delante, divididos entre 8: 0, 1.480 ÷ 8 = 185 y 2.960 ÷ 8 = 370.
+
+      **Paso 5. Indicador MF** (*More Fragments*). 1 si vienen más y 0 en el último.
+
+      | Fragmento | Datos | Longitud total | Desplazamiento | MF |
+      |---|---|---|---|---|
+      | 1 | 1480 | 1500 | 0 | 1 |
+      | 2 | 1480 | 1500 | 185 | 1 |
+      | 3 | 40 | 60 | 370 | 0 |
+
+      **Comprobación.** 1.480 + 1.480 + 40 = 3.000. ✔ Se han enviado 40 bytes más que sin fragmentar: las dos cabeceras de más.
+      </details>
+
+      Si el paquete lleva activado el indicador **DF** (*Don't Fragment*), el router no lo parte: lo descarta y avisa al origen. Fragmentar es lento, así que los sistemas actuales averiguan la MTU del camino y ya envían los paquetes a la medida.
 
       ### IPv6
-      128 bits en hexadecimal, en 8 grupos (`2001:0db8:0000:0000:0000:0000:0000:0001`
-      se abrevia `2001:db8::1`). `::1` es localhost; `fe80::/10` son de enlace
-      local. No necesita NAT.
+
+      IPv4 solo da para unos 4.300 millones de direcciones, y ya están repartidas. **IPv6** usa **128 bits**, unas 3,4 × 10³⁸ direcciones. Se escribe en **8 grupos de 4 cifras hexadecimales** separados por dos puntos.
+
+      Para abreviarla hay dos reglas:
+
+      1. Se quitan los **ceros a la izquierda** de cada grupo.
+      2. **Una sola vez**, una serie de grupos a cero se sustituye por `::`.
+
+      ![Los pasos para abreviar una dirección IPv6](esquema:tema5/ipv6-abreviar "Solo puede haber un «::»: con dos no se sabría cuántos ceros corresponden a cada uno.")
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1">
+      <summary>Abreviar <code>2001:0db8:0000:0000:0a10:0000:0000:00c5</code></summary>
+
+      **Paso 1.** Quito los ceros de la izquierda de cada grupo. Un grupo entero de ceros se queda en un `0`:
+
+      `2001:db8:0:0:a10:0:0:c5`
+
+      **Paso 2.** Busco la serie más larga de grupos a cero. Hay dos de la misma longitud (dos grupos), y solo puedo sustituir una. La norma manda elegir **la primera**:
+
+      **`2001:db8::a10:0:0:c5`**
+
+      **Error típico:** `2001:db8::a10::c5`. Con dos `::` no se sabría cuántos ceros van en cada hueco.
+
+      **Otro error típico:** quitar ceros por la **derecha**. `a10` no es lo mismo que `a1`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Desarrollar <code>fd00:12::7f</code></summary>
+
+      **Paso 1.** Cuento los grupos que se ven: `fd00`, `12` y `7f`. Son 3.
+
+      **Paso 2.** Tiene que haber 8, así que `::` vale por 8 − 3 = **5 grupos de ceros**.
+
+      **Paso 3.** Completo cada grupo hasta 4 cifras, con ceros **a la izquierda**:
+
+      ```text
+      fd00:0012:0000:0000:0000:0000:0000:007f
+      ```
+
+      Empieza por `fd`, así que es una dirección **privada**.
+      </details>
+
+      | Dirección | Significado | Equivale en IPv4 a |
+      |---|---|---|
+      | `::1` | El propio equipo | `127.0.0.1` |
+      | `fe80::/10` | Enlace local: la tiene siempre toda interfaz | `169.254.0.0/16` |
+      | `fc00::/7` | Privadas (en la práctica empiezan por `fd`) | `10.0.0.0/8` y similares |
+      | `2000::/3` | Públicas | Públicas |
+      | `ff00::/8` | Multicast. **En IPv6 no hay broadcast** | Clase D |
+
+      En IPv6 lo normal es que cada LAN sea un **/64** y que cada equipo tenga una dirección pública. No necesita NAT, pero sí cortafuegos. IPv4 e IPv6 conviven en el mismo equipo (**doble pila**).
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿De qué clase es `172.40.3.1`? ¿Es privada? → Clase **B** y **pública** (el rango privado acaba en 172.31).
+      2. Un PC tiene `169.254.10.4`. ¿Qué pasa? → No ha recibido respuesta del **DHCP**.
+      3. ¿Qué TTL tendrá un paquete que sale con 64 después de cruzar 9 routers? → 64 − 9 = **55**
+      4. Abrevia `fe80:0:0:0:0a00:27ff:fe5a:112c` → `fe80::a00:27ff:fe5a:112c`
+      5. ¿Es válida `2001::25de::cade`? → **No**: tiene dos `::`.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - IP no garantiza la entrega: hace lo que puede.
+      - IPv4: 32 bits, con parte de red y parte de host. La máscara marca la frontera.
+      - Clases por el primer byte: A 1-126, B 128-191, C 192-223.
+      - Privadas: 10/8, 172.16/12 y 192.168/16.
+      - El TTL cuenta saltos. La MTU de Ethernet son 1.500 bytes.
+      - IPv6: 128 bits en hexadecimal, un solo `::` y sin broadcast.
+      </div>
 
   - slug: subredes
     titulo: Máscaras, CIDR y subredes
     contenido: |
-      Con una IP y su máscara se calcula todo haciendo operaciones bit a bit:
+      Esta es la parte del tema que más se practica, y la que más se olvida. Todo sale de una sola idea: **la máscara separa los bits de red de los bits de host**. Si dominas eso, el resto son cuentas.
 
-      | Dato | Cómo se obtiene | Ejemplo `192.168.10.77/26` |
-      |---|---|---|
-      | Máscara | /26 = 26 unos | `255.255.255.192` |
-      | **Dirección de red** | IP **AND** máscara (bits de host a 0) | `192.168.10.64` |
-      | **Broadcast** | Bits de host a 1 | `192.168.10.127` |
-      | Primer host | Red + 1 | `192.168.10.65` |
-      | Último host | Broadcast − 1 | `192.168.10.126` |
-      | **Hosts útiles** | 2^(bits de host) − 2 | 2⁶ − 2 = **62** |
+      ### La máscara en binario
 
-      | CIDR | Máscara | Bloque (IPs) | Hosts útiles |
+      La máscara tiene 32 bits, como la IP. Los **unos** van siempre juntos a la izquierda y marcan la **red**; los **ceros**, a la derecha, marcan el **host**. La notación **CIDR** `/n` dice simplemente cuántos unos hay.
+
+      Como los unos van seguidos, un byte de máscara solo puede tener **nueve valores**. Apréndetelos, porque salen en todos los ejercicios:
+
+      | Unos en el byte | Binario | Decimal | Cómo se obtiene |
       |---|---|---|---|
-      | /24 | 255.255.255.0 | 256 | 254 |
-      | /25 | 255.255.255.128 | 128 | 126 |
-      | /26 | 255.255.255.192 | 64 | 62 |
-      | /27 | 255.255.255.224 | 32 | 30 |
-      | /28 | 255.255.255.240 | 16 | 14 |
-      | /29 | 255.255.255.248 | 8 | 6 |
-      | /30 | 255.255.255.252 | 4 | 2 |
-      | /16 | 255.255.0.0 | 65.536 | 65.534 |
+      | 0 | `00000000` | **0** | |
+      | 1 | `10000000` | **128** | 128 |
+      | 2 | `11000000` | **192** | 128 + 64 |
+      | 3 | `11100000` | **224** | 192 + 32 |
+      | 4 | `11110000` | **240** | 224 + 16 |
+      | 5 | `11111000` | **248** | 240 + 8 |
+      | 6 | `11111100` | **252** | 248 + 4 |
+      | 7 | `11111110` | **254** | 252 + 2 |
+      | 8 | `11111111` | **255** | 254 + 1 |
 
-      **Truco del bloque**: 256 − último byte de la máscara = tamaño de cada
-      subred. Con /26 (192): 256 − 192 = 64 → las subredes empiezan en .0,
-      .64, .128, .192. La IP .77 cae en la que empieza en .64.
+      Una máscara como `255.0.255.0` o `255.255.255.100` **no existe**: los unos no serían consecutivos.
 
-      **Subnetting**: tomar bits de host para crear subredes. Cada bit que se
-      toma **duplica** el número de subredes y **divide entre dos** los hosts.
-      Para 50 hosts necesitas 6 bits de host (62 ≥ 50) → /26.
+      <details class="ejercicio" markdown="1" open>
+      <summary>De máscara a CIDR: <code>255.255.240.0</code></summary>
 
-      **¿Están en la misma red?** Dos equipos se comunican directamente solo si
-      su dirección de red coincide. Si no, necesitan pasar por el **router**
-      (puerta de enlace / *gateway*).
+      **Paso 1.** Paso cada byte a binario y cuento los unos:
 
-  - slug: transporte
-    titulo: TCP, UDP y puertos
-    contenido: |
-      | | **TCP** | **UDP** |
+      | Byte | Binario | Unos |
       |---|---|---|
-      | Conexión | Sí (*three-way handshake*: SYN, SYN-ACK, ACK) | No |
-      | Fiabilidad | Garantiza entrega y orden; reenvía lo perdido | No garantiza nada |
-      | Velocidad | Más lento (más cabecera y control) | Más rápido |
-      | Usos | Web, correo, SSH, transferencia de ficheros | Streaming, VoIP, juegos, DNS, DHCP |
+      | 255 | `11111111` | 8 |
+      | 255 | `11111111` | 8 |
+      | 240 | `11110000` | 4 |
+      | 0 | `00000000` | 0 |
 
-      Un **puerto** (0–65535) identifica la aplicación dentro del equipo. Un
-      **socket** es IP + puerto (`192.168.1.10:443`).
+      **Paso 2.** Los sumo: 8 + 8 + 4 + 0 = 20. Resultado: **/20**.
 
-      | Puerto | Servicio | | Puerto | Servicio |
+      **Comprobación.** Los unos están todos seguidos, así que es una máscara válida. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>De máscara a CIDR: <code>255.255.255.248</code></summary>
+
+      **Paso 1.** Paso cada byte a binario y cuento los unos:
+
+      | Byte | Binario | Unos |
+      |---|---|---|
+      | 255 | `11111111` | 8 |
+      | 255 | `11111111` | 8 |
+      | 255 | `11111111` | 8 |
+      | 248 | `11111000` | 5 |
+
+      **Paso 2.** Los sumo: 8 + 8 + 8 + 5 = 29. Resultado: **/29**.
+
+      **Comprobación.** Los unos están todos seguidos, así que es una máscara válida. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>De CIDR a máscara: <code>/14</code></summary>
+
+      **Paso 1.** Reparto los 14 unos en bytes de 8: 14 ÷ 8 = 1 y sobran 6. Son 1 byte completo (255) y uno con 6 unos.
+
+      **Paso 2.** El byte incompleto: `11111100` = 128 + 64 + 32 + 16 + 8 + 4 = 252.
+
+      **Paso 3.** Los que quedan son 0. Resultado: **`255.252.0.0`**.
+
+      **Comprobación.** 8 + 6 + 0 + 0 = 14. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>De CIDR a máscara: <code>/27</code></summary>
+
+      **Paso 1.** Reparto los 27 unos en bytes de 8: 27 ÷ 8 = 3 y sobran 3. Son 3 bytes completos (255) y uno con 3 unos.
+
+      **Paso 2.** El byte incompleto: `11100000` = 128 + 64 + 32 = 224.
+
+      **Paso 3.** Los que quedan son 0. Resultado: **`255.255.255.224`**.
+
+      **Comprobación.** 8 + 8 + 8 + 3 = 27. ✔
+      </details>
+
+      ### Los datos de una subred
+
+      Con una IP y su máscara se obtiene todo lo demás:
+
+      - **Dirección de red:** la IP con los bits de host **a 0**. Es la primera del bloque y da nombre a la red. Se calcula con **IP AND máscara**.
+      - **Broadcast:** la IP con los bits de host **a 1**. Es la última del bloque.
+      - **IP útiles:** todas las que hay en medio. Son **2ʰ − 2**, donde *h* son los bits de host.
+      - **IP del router:** por convenio, la primera útil. No es obligatorio, y en algunas redes se usa la última.
+
+      ![Operación AND entre 192.168.10.77 y la máscara /26](esquema:tema5/mascara-and "Donde la máscara tiene un 1, el bit pasa igual. Donde tiene un 0, sale 0.")
+
+      **¿Por qué se restan 2?** Porque la primera y la última ya tienen un significado (la red y «todos») y no se pueden poner a un equipo.
+
+      ### El método rápido: el salto
+
+      Pasar a binario siempre funciona, pero hay un atajo. El **salto** es el tamaño del bloque en el byte donde cambia la máscara:
+
+      **salto = 256 − valor de la máscara en ese byte**
+
+      Las subredes empiezan en los múltiplos del salto. Solo tienes que buscar entre cuáles cae tu IP:
+
+      ![Los cuatro bloques de una red /24 dividida en /26, con la IP .77 en el segundo](esquema:tema5/bloques-26 "Con /26 el salto es 64. La .77 cae en el bloque que empieza en .64.")
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Todos los datos de <code>192.168.10.77/26</code></summary>
+
+      **Paso 1. Máscara.** /26 = `255.255.255.192`. El byte donde cambia es el **cuarto**: vale 192.
+
+      **Paso 2. Salto.** 256 − 192 = **64**. Las subredes empiezan, en ese byte, en 0, 64, 128, 192
+
+      **Paso 3. Red.** En ese byte la IP tiene un 77. El múltiplo de 64 más cercano por debajo es **64** (el siguiente ya sería 128). Red: **`192.168.10.64`**.
+
+      **Paso 4. Broadcast.** Es la IP anterior a la subred siguiente: 128 − 1 = 127. Broadcast: **`192.168.10.127`**.
+
+      **Paso 5. Rango útil.** De red + 1 a broadcast − 1: **`192.168.10.65`** a **`192.168.10.126`**.
+
+      **Paso 6. Cuántos equipos.** Bits de host: 32 − 26 = 6. 2⁶ − 2 = **62** IP útiles.
+
+      **Comprobación en binario.** Hago el AND en el cuarto byte:
+
+      | | Cuarto byte | Decimal |
+      |---|---|---|
+      | IP | `01001101` | 77 |
+      | Máscara | `11000000` | 192 |
+      | **AND** | **`01000000`** | **64** |
+
+      Coincide con el paso 3. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Todos los datos de <code>172.16.45.200/20</code></summary>
+
+      **Paso 1. Máscara.** /20 = `255.255.240.0`. El byte donde cambia es el **tercero**: vale 240.
+
+      **Paso 2. Salto.** 256 − 240 = **16**. Las subredes empiezan, en ese byte, en 0, 16, 32, 48, 64…
+
+      **Paso 3. Red.** En ese byte la IP tiene un 45. El múltiplo de 16 más cercano por debajo es **32** (el siguiente ya sería 48). Los bytes que quedan a la derecha son todo host: **0** en la red y **255** en el broadcast. Red: **`172.16.32.0`**.
+
+      **Paso 4. Broadcast.** Es la IP anterior a la subred siguiente: 48 − 1 = 47. Broadcast: **`172.16.47.255`**.
+
+      **Paso 5. Rango útil.** De red + 1 a broadcast − 1: **`172.16.32.1`** a **`172.16.47.254`**.
+
+      **Paso 6. Cuántos equipos.** Bits de host: 32 − 20 = 12. 2¹² − 2 = **4.094** IP útiles.
+
+      **Comprobación en binario.** Hago el AND en el tercer byte:
+
+      | | Tercer byte | Decimal |
+      |---|---|---|
+      | IP | `00101101` | 45 |
+      | Máscara | `11110000` | 240 |
+      | **AND** | **`00100000`** | **32** |
+
+      Coincide con el paso 3. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Todos los datos de <code>10.130.7.9/11</code></summary>
+
+      **Paso 1. Máscara.** /11 = `255.224.0.0`. El byte donde cambia es el **segundo**: vale 224.
+
+      **Paso 2. Salto.** 256 − 224 = **32**. Las subredes empiezan, en ese byte, en 0, 32, 64, 96, 128…
+
+      **Paso 3. Red.** En ese byte la IP tiene un 130. El múltiplo de 32 más cercano por debajo es **128** (el siguiente ya sería 160). Los bytes que quedan a la derecha son todo host: **0** en la red y **255** en el broadcast. Red: **`10.128.0.0`**.
+
+      **Paso 4. Broadcast.** Es la IP anterior a la subred siguiente: 160 − 1 = 159. Broadcast: **`10.159.255.255`**.
+
+      **Paso 5. Rango útil.** De red + 1 a broadcast − 1: **`10.128.0.1`** a **`10.159.255.254`**.
+
+      **Paso 6. Cuántos equipos.** Bits de host: 32 − 11 = 21. 2²¹ − 2 = **2.097.150** IP útiles.
+
+      **Comprobación en binario.** Hago el AND en el segundo byte:
+
+      | | Segundo byte | Decimal |
+      |---|---|---|
+      | IP | `10000010` | 130 |
+      | Máscara | `11100000` | 224 |
+      | **AND** | **`10000000`** | **128** |
+
+      Coincide con el paso 3. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Todos los datos de <code>192.168.3.94/28</code></summary>
+
+      **Paso 1. Máscara.** /28 = `255.255.255.240`. El byte donde cambia es el **cuarto**: vale 240.
+
+      **Paso 2. Salto.** 256 − 240 = **16**. Las subredes empiezan, en ese byte, en 0, 16, 32, 48, 64…
+
+      **Paso 3. Red.** En ese byte la IP tiene un 94. El múltiplo de 16 más cercano por debajo es **80** (el siguiente ya sería 96). Red: **`192.168.3.80`**.
+
+      **Paso 4. Broadcast.** Es la IP anterior a la subred siguiente: 96 − 1 = 95. Broadcast: **`192.168.3.95`**.
+
+      **Paso 5. Rango útil.** De red + 1 a broadcast − 1: **`192.168.3.81`** a **`192.168.3.94`**.
+
+      **Paso 6. Cuántos equipos.** Bits de host: 32 − 28 = 4. 2⁴ − 2 = **14** IP útiles.
+
+      **Comprobación en binario.** Hago el AND en el cuarto byte:
+
+      | | Cuarto byte | Decimal |
+      |---|---|---|
+      | IP | `01011110` | 94 |
+      | Máscara | `11110000` | 240 |
+      | **AND** | **`01010000`** | **80** |
+
+      Coincide con el paso 3. ✔
+      </details>
+
+      ### Tabla de referencia
+
+      | CIDR | Máscara | Salto | IP totales | IP útiles | Subredes en un /24 |
+      |---|---|---|---|---|---|
+      | /24 | 255.255.255.0 | | 256 | 254 | 1 |
+      | /25 | 255.255.255.128 | 128 | 128 | 126 | 2 |
+      | /26 | 255.255.255.192 | 64 | 64 | 62 | 4 |
+      | /27 | 255.255.255.224 | 32 | 32 | 30 | 8 |
+      | /28 | 255.255.255.240 | 16 | 16 | 14 | 16 |
+      | /29 | 255.255.255.248 | 8 | 8 | 6 | 32 |
+      | /30 | 255.255.255.252 | 4 | 4 | 2 | 64 |
+
+      Al pasar de una fila a la siguiente, el número de subredes **se duplica** y el de IP **se reduce a la mitad**. No necesitas memorizarla: con eso la reconstruyes en un minuto en el examen.
+
+      Por encima de /24 ocurre lo mismo, pero en el tercer byte: /23 son 512 IP, /22 son 1.024, /21 son 2.048 y /20 son 4.096. En esos casos el salto se cuenta en el **tercer** número.
+
+      > **/31 y /32.** Con la cuenta de siempre no tendrían ninguna IP útil. Pero el /31 se admite en enlaces entre dos routers (RFC 3021), donde no hace falta broadcast, y el /32 señala **un solo equipo** en rutas y reglas de cortafuegos.
+
+      ### ¿Están en la misma red?
+
+      Dos equipos hablan **directamente** solo si tienen la misma dirección de red. Si no, el mensaje tiene que pasar por el router. El propio equipo hace esta cuenta con cada paquete que envía.
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Están en la misma red <code>192.168.15.95/27</code> y <code>192.168.15.97/27</code>?</summary>
+
+      Los números están muy cerca, pero eso no dice nada. Hay que calcular la red de cada una.
+
+      **Paso 1.** Compruebo que la máscara es la misma en las dos. ✔
+
+      **Paso 2.** /27 → 255.255.255.224 → salto de 32: 0, 32, 64, 96, 128…
+
+      **Paso 3.** La .95 cae entre 64 y 96: su red es **`192.168.15.64`**.
+
+      **Paso 4.** La .97 cae entre 96 y 128: su red es **`192.168.15.96`**.
+
+      **Resultado:** **no** están en la misma red. Además, la .95 es el broadcast de la suya, así que ni siquiera se puede asignar.
+
+      **Comprobación en binario.** Tienen que coincidir los 27 primeros bits, es decir, los 3 primeros del último byte: .95 = `010 11111` y .97 = `011 00001`. No coinciden. ✔
+
+      **¿Y con /25?** El salto es 128, las dos caen en `192.168.15.0` y **sí** estarían en la misma.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Agrupar varias IP <code>/28</code> por subred y decir de qué tipo es cada una</summary>
+
+      **Paso 1.** /28 → salto de 256 − 240 = 16. Los bloques son 0-15, 16-31, 32-47, 48-63…
+
+      **Paso 2.** Coloco cada IP en su bloque. Si es el primer número, es la red; si es el último, el broadcast:
+
+      | IP | Bloque | Subred | Tipo |
+      |---|---|---|---|
+      | `10.0.5.33` | 32 a 47 | S1 | Útil |
+      | `10.0.5.46` | 32 a 47 | S1 | Útil |
+      | `10.0.5.48` | 48 a 63 | S2 | ID de red |
+      | `10.0.5.63` | 48 a 63 | S2 | Broadcast |
+      | `10.0.5.32` | 32 a 47 | S1 | ID de red |
+      | `10.0.5.50` | 48 a 63 | S2 | Útil |
+
+      **Resultado:** pertenecen a **2 subredes**: S1 = `10.0.5.32/28` y S2 = `10.0.5.48/28`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>La subred más pequeña que contiene <code>.70</code>, <code>.82</code> y <code>.91</code> (red 192.168.7.x)</summary>
+
+      «Más pequeña» quiere decir con el CIDR **más alto** posible: el que deja menos IP.
+
+      **Paso 1.** Los tres primeros bytes son iguales, así que comparo solo el último en binario:
+
+      | IP | Último byte |
+      |---|---|
+      | .70 | `01000110` |
+      | .82 | `01010010` |
+      | .91 | `01011011` |
+
+      **Paso 2.** Cuento cuántos bits coinciden **desde la izquierda**: `010` es común a las tres y el cuarto ya es distinto. Son 3 bits.
+
+      **Paso 3.** CIDR = 24 + 3 = **/27**. Máscara: `255.255.255.224`.
+
+      **Paso 4.** Red: dejo los bits comunes y pongo a 0 el resto: `01000000` = 64 → **`192.168.7.64`**. Broadcast: `01011111` = 95 → **`192.168.7.95`**.
+
+      **Paso 5.** IP útiles: 2⁵ − 2 = **30**.
+
+      **Comprobación.** Ninguna de las tres es la .64 ni la .95, así que todas son útiles. ✔ Con un /28 los bloques serían 64-79 y 80-95, y la .70 se quedaría fuera. ✔
+      </details>
+
+      ### ¿Está bien configurado este equipo?
+
+      Para que un PC tenga red, comprueba en este orden:
+
+      1. ¿La **IP** es válida? Cada número entre 0 y 255, y que no empiece por 0, por 127 ni por 224 o más.
+      2. ¿La **máscara** es válida? Unos consecutivos.
+      3. ¿La IP **no es la de red ni la de broadcast**?
+      4. ¿La **puerta de enlace** está en la misma subred que el equipo?
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Tres equipos sin red: ¿cuál está mal configurado?</summary>
+
+      **Equipo A:** `192.168.4.130`, máscara `255.255.255.128`, puerta de enlace `192.168.4.1`
+
+      - Salto: 256 − 128 = 128. Bloques: 0-127 y 128-255.
+      - El equipo está en el bloque .128 y el router en el .0. **Mal: la puerta de enlace está en otra subred.** El PC ve a sus vecinos, pero no sale a Internet.
+      - Solución: poner como puerta de enlace una IP entre .129 y .254, la que tenga el router en esa subred.
+
+      **Equipo B:** `10.20.63.255`, máscara `255.255.192.0`, puerta de enlace `10.20.0.1`
+
+      - La máscara cambia en el tercer byte. Salto: 256 − 192 = 64. Bloque: 0 a 63.
+      - El broadcast es `10.20.63.255`. **Mal: es justo la IP del equipo.**
+
+      **Equipo C:** `172.18.9.0`, máscara `255.255.252.0`, puerta de enlace `172.18.8.1`
+
+      - Salto en el tercer byte: 256 − 252 = 4. Bloque: 8 a 11.
+      - Red `172.18.8.0` y broadcast `172.18.11.255`. La `172.18.9.0` está **en medio** y el router está en la misma subred. **Bien configurado**, aunque acabe en 0.
+      </details>
+
+      ### Dividir una red: *subnetting*
+
+      Dividir una red en trozos sirve para **aislar** (que el alumnado no vea los equipos de administración), para **reducir broadcast** y para **no desperdiciar** direcciones.
+
+      Se hace tomando prestados bits de la parte de host. Con *s* bits prestados se obtienen **2ˢ subredes**. Hay dos tipos de enunciado, y conviene no mezclarlos:
+
+      - **«Necesito N equipos por subred»:** empieza por los bits de **host**. Busca el menor *h* que cumpla 2ʰ − 2 ≥ N.
+      - **«Necesito N subredes»:** empieza por los bits **prestados**. Busca el menor *s* que cumpla 2ˢ ≥ N. Aquí **no se resta 2**.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Por equipos: dividir <code>192.168.60.0/24</code> para que quepan al menos 25 equipos en cada subred</summary>
+
+      **Paso 1. Bits de host.** Busco el menor *h* con 2ʰ − 2 ≥ 25. Con 4: 16 − 2 = 14, no llega. Con 5: 32 − 2 = **30**. ✔ Necesito **5 bits de host**.
+
+      **Paso 2. CIDR.** 32 − 5 = **/27**. Máscara `255.255.255.224`.
+
+      **Paso 3. Cuántas subredes salen.** He tomado 27 − 24 = 3 bits: 2³ = **8 subredes**.
+
+      **Paso 4. Las escribo.** Salto de 32:
+
+      | Subred | Red | Primera útil (router) | Última útil | Broadcast |
       |---|---|---|---|---|
-      | 20/21 | FTP | | 110 | POP3 |
-      | 22 | **SSH**, SFTP | | 143 | IMAP |
-      | 23 | Telnet (inseguro) | | **443** | **HTTPS** |
-      | 25 | SMTP | | 445 | SMB (compartir en Windows) |
-      | **53** | **DNS** | | 3306 | MySQL / MariaDB |
-      | 67/68 | DHCP | | 3389 | Escritorio remoto (RDP) |
-      | **80** | **HTTP** | | 5432 | PostgreSQL |
+      | 1 | .0 | .1 | .30 | .31 |
+      | 2 | .32 | .33 | .62 | .63 |
+      | 3 | .64 | .65 | .94 | .95 |
+      | … | … | … | … | … |
+      | 8 | .224 | .225 | .254 | .255 |
 
-      Rangos: **0–1023** puertos bien conocidos, **1024–49151** registrados,
-      **49152–65535** dinámicos (los que usa el cliente al conectarse).
+      **Paso 5. Equipos reales.** De las 30 útiles, una es para el router: quedan **29 equipos** por subred.
 
-  - slug: servicios-red
-    titulo: Servicios de red, NAT y cortafuegos
+      **Comprobación.** 8 subredes × 32 IP = 256, todo el /24. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Por subredes: dividir <code>172.20.0.0/16</code> en al menos 50 subredes lo más grandes posible</summary>
+
+      **Paso 1. Bits prestados.** Busco el menor *s* con 2ˢ ≥ 50. Con 5: 32, no llega. Con 6: **64**. ✔ Tomo **6 bits**. Aquí no se resta 2.
+
+      **Paso 2. CIDR.** 16 + 6 = **/22**. Máscara: 8 + 8 + 6 unos = `255.255.252.0`.
+
+      **Paso 3. Equipos.** Quedan 32 − 22 = 10 bits de host: 2¹⁰ − 2 = **1.022** IP útiles por subred.
+
+      **Paso 4. Salto.** En el **tercer** byte: 256 − 252 = 4. Las redes son `172.20.0.0`, `172.20.4.0`, `172.20.8.0`… hasta `172.20.252.0`.
+
+      **Paso 5. La primera subred:**
+
+      | Dato | Valor |
+      |---|---|
+      | Red | `172.20.0.0/22` |
+      | Router | `172.20.0.1` |
+      | Primer PC | `172.20.0.2` |
+      | Última útil | `172.20.3.254` |
+      | Broadcast | `172.20.3.255` |
+
+      **Comprobación.** 64 subredes × 1.024 IP = 65.536 = 2¹⁶. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Una sola red: 40 equipos, y el servidor tiene que ser <code>192.168.30.150</code></summary>
+
+      **Paso 1. Cuántas IP hacen falta.** 40 equipos (servidor incluido) + 1 router + red + broadcast = **43**.
+
+      **Paso 2. Tamaño.** La potencia de 2 que lo cubre es 64 = 2⁶. CIDR: 32 − 6 = **/26**, máscara `255.255.255.192`.
+
+      **Paso 3. Qué bloque.** El servidor obliga a usar el que contiene la .150. Salto 64: 0, 64, **128**, 192. La .150 está en el que empieza en .128.
+
+      **Paso 4. Resultado.**
+
+      | Dato | Valor |
+      |---|---|
+      | Red | `192.168.30.128/26` |
+      | Router | `192.168.30.129` |
+      | Broadcast | `192.168.30.191` |
+      | Útiles | 62 |
+      | Usadas | 40 equipos + 1 router = 41 |
+      | Libres | 62 − 41 = **21** |
+
+      **Comprobación.** 64 IP totales − 43 ocupadas = 21. ✔
+      </details>
+
+      > **¿Se pueden usar la primera y la última subred?** Hoy sí. En documentos antiguos verás que se descartaban (las de bits de subred todos a 0 o todos a 1) porque algunos equipos no las entendían. Si un libro te dice «2ˢ − 2 subredes», es por eso.
+
+      ### Unir redes: *supernetting*
+
+      Es lo contrario: juntar dos bloques contiguos en uno mayor quitando un bit a la máscara. Así `192.168.21.0/26` y `192.168.21.64/26` forman `192.168.21.0/25`. Un router lo aprovecha para tener una fila en vez de dos.
+
+      Solo funciona si los bloques son **del mismo tamaño, contiguos y alineados**. El segundo y el tercer /26 (.64 y .128) son contiguos, pero no se pueden unir: un /25 solo puede empezar en .0 o en .128.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿Qué CIDR es `255.255.248.0`? → 8 + 8 + 5 = **/21**
+      2. Red y broadcast de `10.4.200.9/18` → 200 AND 192 = 192: red **10.4.192.0**, broadcast **10.4.255.255**
+      3. ¿Cuántas IP útiles tiene un /22? → 2¹⁰ − 2 = **1.022**
+      4. Necesitas 6 subredes iguales en un /24. ¿Qué CIDR? → 2³ = 8 ≥ 6, 24 + 3 = **/27**
+      5. ¿Puede un PC tener la IP `192.168.7.191/26`? → **No**: es el broadcast del bloque .128.
+      6. PC `172.16.5.130/25` con puerta de enlace `172.16.5.1`. ¿Funciona? → **No**: el PC está en el bloque .128 y el router en el .0.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Máscara: unos a la izquierda (red), ceros a la derecha (host). /n es el número de unos.
+      - Red = host a 0. Broadcast = host a 1. Útiles = 2ʰ − 2.
+      - Salto = 256 − byte de la máscara. Las subredes empiezan en sus múltiplos.
+      - Por equipos: 2ʰ − 2 ≥ N. Por subredes: 2ˢ ≥ N.
+      - La puerta de enlace tiene que estar en la misma subred que el equipo.
+      </div>
+
+  - slug: encaminamiento
+    titulo: Encaminamiento y diseño de una red
     contenido: |
-      - **DHCP**: reparte automáticamente IP, máscara, puerta de enlace y DNS
-        (proceso **DORA**: Discover, Offer, Request, Acknowledge).
-      - **DNS**: traduce nombres a IP (`www.ejemplo.es` → `93.184.216.34`).
-        Registros: **A** (IPv4), **AAAA** (IPv6), **CNAME** (alias), **MX**
-        (correo), **NS** (servidor de nombres).
-      - **NAT**: el router cambia las IP privadas por su IP pública al salir a
-        Internet. **PAT** usa además los puertos para que muchos equipos
-        compartan una IP. **Redirección de puertos** (*port forwarding*):
-        abrir un servicio interno al exterior. **CG-NAT**: la operadora hace
-        NAT también, y no tienes IP pública propia.
-      - **Cortafuegos (firewall)**: filtra el tráfico por IP, puerto,
-        protocolo o estado. Política recomendada: **denegar todo y permitir
-        solo lo necesario**.
-      - **DMZ**: zona intermedia donde se ponen los servidores accesibles
-        desde Internet, separada de la LAN interna.
-      - **Proxy**: intermediario que hace las peticiones en nombre de los
-        clientes (caché, filtrado). **VPN**: túnel cifrado hasta otra red.
+      ### Qué hace un equipo antes de enviar
 
-      ```mermaid
-      flowchart LR
-        I((Internet)) --- FW[Firewall / Router]
-        FW --- DMZ[DMZ: servidor web, correo]
-        FW --- LAN[LAN interna: PCs, servidor de ficheros]
+      Cada vez que tu PC quiere enviar un paquete, se hace una pregunta: **¿el destino está en mi red?** Calcula la dirección de red del destino con su propia máscara y la compara con la suya.
+
+      - **Sí:** lo entrega directamente. Averigua la MAC del destino y le envía la trama.
+      - **No:** lo entrega a su **puerta de enlace**, el router. La IP de destino sigue siendo la del equipo final, pero la **MAC de destino es la del router**.
+
+      ![Un paquete cruza un router: las IP no cambian y las MAC sí](esquema:tema5/salto-router "La IP dice a dónde va el paquete. La MAC, quién es el siguiente que lo recoge.")
+
+      Esta es una de las ideas más importantes del tema: **en cada salto la trama es nueva, pero el paquete es el mismo**. (Hay una excepción, NAT, que cambia las IP a propósito.)
+
+      ### ARP: de la IP a la MAC
+
+      El equipo sabe la IP del destino, pero para fabricar la trama necesita su MAC. La averigua **ARP** (*Address Resolution Protocol*):
+
+      ![A pregunta a todos quién tiene una IP y solo contesta su dueño](esquema:tema5/arp "La pregunta va a todos. La respuesta, solo a quien preguntó.")
+
+      1. A mira su **tabla ARP**, donde guarda lo aprendido hace poco. Si está, no pregunta.
+      2. Si no está, envía un **broadcast**: «¿quién tiene la 192.168.1.1? Díselo a 192.168.1.10».
+      3. Todos lo reciben, pero solo contesta el dueño, directamente a A, con su MAC.
+      4. A la apunta en su tabla durante unos minutos y envía la trama.
+
+      ARP **no cruza routers**, porque un broadcast tampoco los cruza. Si el destino está en otra red, A no pregunta por la MAC del destino, sino por la del router.
+
+      Puedes ver la tabla con `ip neigh` en Linux o `arp -a` en Windows. El protocolo contrario, **RARP** (de MAC a IP), está obsoleto: lo sustituyó DHCP. En IPv6 esta tarea la hace **NDP**.
+
+      > **Un riesgo.** ARP se cree cualquier respuesta. Un atacante de la misma LAN puede contestar «el router soy yo» y ver pasar el tráfico ajeno (***ARP spoofing***). Es un motivo más para usar HTTPS incluso en la red de casa.
+
+      ### La tabla de rutas
+
+      Un router no conoce el camino completo. Solo sabe, para cada red, **quién es el siguiente**. Esa información es su **tabla de rutas**:
+
+      | Destino | Máscara | Puerta de enlace | Interfaz | Se lee así |
+      |---|---|---|---|---|
+      | 192.168.1.0 | /24 | 0.0.0.0 | eth0 | Es mía: la entrego directamente por eth0 |
+      | 192.168.2.0 | /24 | 10.0.0.2 | eth1 | Se lo paso al router 10.0.0.2, que está en eth1 |
+      | 0.0.0.0 | /0 | 80.0.0.1 | ppp0 | Todo lo demás, a la operadora |
+
+      - **Puerta de enlace `0.0.0.0`** (o `*`, o «en vínculo»): la red está conectada directamente.
+      - **`default`** o `0.0.0.0/0`: la ruta por defecto. Cualquier IP la cumple, así que recoge lo que no encaja en ninguna otra.
+
+      ![El router compara el destino con cada fila, elige la de máscara más larga y, si no hay, la de por defecto](esquema:tema5/decision-ruta "Si no encaja ninguna fila y tampoco hay ruta por defecto, el paquete se descarta.")
+
+      Si un destino encaja en varias filas, gana la **más específica**, la de máscara más larga. Entre una /16 y una /24 que lo contienen, se usa la /24.
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Por dónde sale cada paquete?</summary>
+
+      Un router tiene esta tabla:
+
+      | Fila | Destino | Puerta de enlace | Interfaz |
+      |---|---|---|---|
+      | 1 | `10.0.0.0/8` | 10.255.0.2 | eth1 |
+      | 2 | `10.8.0.0/16` | 10.255.0.6 | eth2 |
+      | 3 | `192.168.5.0/24` | 0.0.0.0 | eth0 |
+      | 4 | `0.0.0.0/0` | 80.0.0.1 | ppp0 |
+
+      **Paso 1.** Aplico al destino la máscara de cada fila y miro si coincide.
+
+      **Paso 2.** Si coinciden varias, me quedo con la de máscara más larga.
+
+      | Destino | Filas que encajan | Gana | Sale por |
+      |---|---|---|---|
+      | `10.8.3.4` | 1, 2 y 4 | 2 (/16) | eth2, hacia 10.255.0.6 |
+      | `10.9.3.4` | 1 y 4 | 1 (/8) | eth1, hacia 10.255.0.2 |
+      | `192.168.5.77` | 3 y 4 | 3 (/24) | eth0, entrega directa |
+      | `8.8.8.8` | 4 | 4 (/0) | ppp0, hacia la operadora |
+      </details>
+
+      Los PC también tienen tabla de rutas, aunque suele ser corta. En Linux se ve con `ip route`, y en Windows con `route print`:
+
+      ```bash
+      $ ip route
+      default via 192.168.1.1 dev enp0s3 proto dhcp
+      192.168.1.0/24 dev enp0s3 proto kernel scope link src 192.168.1.10
       ```
 
-      ### Diagnóstico de red paso a paso
-      1. ¿Tengo IP? (`ip a` / `ipconfig`). Si es `169.254.x.x`, falla el DHCP.
-      2. ¿Llego a mi puerta de enlace? (`ping 192.168.1.1`)
-      3. ¿Llego a Internet por IP? (`ping 8.8.8.8`)
-      4. ¿Funciona el DNS? (`nslookup google.com`, `ping google.com`)
-      5. ¿Dónde se corta? (`traceroute` / `tracert`)
+      La primera línea es la puerta de enlace. La segunda dice que la 192.168.1.0/24 está conectada directamente.
+
+      ### ¿Quién rellena la tabla?
+
+      - **Rutas estáticas:** las escribe el administrador. Son simples y seguras, pero no reaccionan si un enlace se cae.
+      - **Rutas dinámicas:** los routers se cuentan entre sí lo que conocen, mediante un protocolo.
+
+      | Protocolo | Dónde se usa | Cómo elige |
+      |---|---|---|
+      | **RIP** | Redes pequeñas, casi en desuso | El camino con menos saltos (15 como máximo) |
+      | **OSPF** | Dentro de una organización | El de menor coste, según la velocidad de los enlaces |
+      | **BGP** | Entre operadoras: es lo que une Internet | Según políticas y acuerdos |
+
+      RIP y OSPF son de tipo **IGP** (interiores) y BGP es **EGP** (exterior).
+
+      ### Diseñar una red completa: el ejercicio de examen
+
+      Este es el ejercicio que tienes resuelto a mano (parte E). Reúne todo lo anterior: contar equipos, elegir máscaras, repartir direcciones y escribir las tablas de rutas.
+
+      **Enunciado.** Se dispone de la red **192.168.21.0/24** para toda la instalación. La operadora ha asignado la IP pública 200.32.16.12/24, con puerta de enlace 200.32.16.1. Hay tres routers:
+
+      ![Tres routers en línea con siete subredes, de S1 a S7](esquema:tema5/ejercicio-topologia "R1 da salida a Internet. S6 y S7 son los enlaces entre routers.")
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>a) y b) Identificar los routers, sus interfaces y las subredes</summary>
+
+      **Paso 1.** Doy nombre a los routers y a cada una de sus conexiones. Las de red local las llamo `eth0`, `eth1`…, y la que va a la operadora, `ppp0`.
+
+      **Paso 2.** Cada interfaz de un router está en una subred distinta. Recorro las conexiones y pongo un nombre a cada una. **El cable entre dos routers también es una subred**: es lo que más se olvida.
+
+      | Subred | Qué hay | Routers conectados |
+      |---|---|---|
+      | S1 | 50 portátiles por Wi-Fi | R2 (eth0) |
+      | S2 | 31 PC | R2 (eth2) |
+      | S3 | 20 PC (Token Ring) | R3 (eth0) |
+      | S4 | 10 PC y el servidor de ficheros | R3 (eth2) |
+      | S5 | El servidor web | R1 (eth0) |
+      | S6 | El enlace entre R1 y R2 | R1 (eth1) y R2 (eth1) |
+      | S7 | El enlace entre R2 y R3 | R2 (eth3) y R3 (eth1) |
+
+      **Resultado: 3 routers y 7 subredes.**
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>c) Paso 1: calcular el tamaño de cada subred</summary>
+
+      Para cada subred: **IP necesarias = equipos + routers + 2** (red y broadcast). Después busco la potencia de 2 que las cubre.
+
+      | Subred | Equipos | Routers | IP necesarias | Bloque | CIDR | Libres |
+      |---|---|---|---|---|---|---|
+      | S1 | 50 | 1 | 53 | 64 | /26 | 11 |
+      | S2 | 31 | 1 | 34 | 64 | /26 | 30 |
+      | S3 | 20 | 1 | 23 | 32 | /27 | 9 |
+      | S4 | 11 | 1 | 14 | 16 | /28 | 2 |
+      | S5 | 1 | 1 | 4 | 4 | /30 | 0 |
+      | S6 | 0 | 2 | 4 | 4 | /30 | 0 |
+      | S7 | 0 | 2 | 4 | 4 | /30 | 0 |
+
+      **Ejemplo con S1:** 50 + 1 + 2 = 53. La potencia de 2 siguiente es 64 = 2⁶, así que hacen falta 6 bits de host: 32 − 6 = **/26**. Libres: 64 − 53 = **11**.
+
+      **Compruebo que cabe todo:** 64 + 64 + 32 + 16 + 4 + 4 + 4 = **188**, y en el /24 hay 256. ✔
+
+      > **Dos despistes fáciles.** En S1, restar 64 − 36 en lugar de 64 − 53: lo que se resta son las IP ocupadas, contando router, red y broadcast. En S4, contar solo los 10 PC y olvidar el servidor de ficheros, que también necesita IP.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>c) Paso 2: repartir las direcciones</summary>
+
+      Asigno los bloques seguidos, **de mayor a menor**. Así cada uno empieza siempre en un múltiplo de su tamaño y no quedan huecos.
+
+      ![Barra de 256 direcciones con las siete subredes colocadas una detrás de otra](esquema:tema5/reparto-vlsm "Cada subred empieza donde acaba la anterior. Las últimas 68 direcciones quedan para ampliar.")
+
+      La siguiente red es siempre **red + tamaño**: 0 + 64 = 64, 64 + 64 = 128, 128 + 32 = 160, 160 + 16 = 176, 176 + 4 = 180, 180 + 4 = 184.
+
+      En binario se ve otra forma de hacerlo: se **suma 1** a los bits de subred y, si la siguiente es más pequeña, se añaden ceros por la derecha.
+
+      | Subred | CIDR | Último byte | Red | Broadcast | IP de cada router |
+      |---|---|---|---|---|---|
+      | S1 | /26 | `00 hhhhhh` | 192.168.21.0 | 192.168.21.63 | 192.168.21.1 (R2 eth0) |
+      | S2 | /26 | `01 hhhhhh` | 192.168.21.64 | 192.168.21.127 | 192.168.21.65 (R2 eth2) |
+      | S3 | /27 | `100 hhhhh` | 192.168.21.128 | 192.168.21.159 | 192.168.21.129 (R3 eth0) |
+      | S4 | /28 | `1010 hhhh` | 192.168.21.160 | 192.168.21.175 | 192.168.21.161 (R3 eth2) |
+      | S5 | /30 | `101100 hh` | 192.168.21.176 | 192.168.21.179 | 192.168.21.177 (R1 eth0) |
+      | S6 | /30 | `101101 hh` | 192.168.21.180 | 192.168.21.183 | 192.168.21.181 (R1 eth1) y 192.168.21.182 (R2 eth1) |
+      | S7 | /30 | `101110 hh` | 192.168.21.184 | 192.168.21.187 | 192.168.21.185 (R2 eth3) y 192.168.21.186 (R3 eth1) |
+
+      Usar máscaras distintas dentro de la misma red se llama **VLSM** (*Variable Length Subnet Mask*).
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>d) Configurar los equipos</summary>
+
+      **Paso 1.** Busco en qué subred está cada equipo. De ahí sale la **máscara**.
+
+      **Paso 2.** La **puerta de enlace** es la IP del router **en esa misma subred**.
+
+      **Paso 3.** Doy a cada equipo una IP libre del rango, a partir de la del router.
+
+      | Equipo | Subred | IP | Máscara | Puerta de enlace |
+      |---|---|---|---|---|
+      | PC1 | S3 | 192.168.21.130 | 255.255.255.224 | 192.168.21.129 |
+      | PC2 | S3 | 192.168.21.131 | 255.255.255.224 | 192.168.21.129 |
+      | PC3 | S4 | 192.168.21.162 | 255.255.255.240 | 192.168.21.161 |
+      | PC4 | S4 | 192.168.21.163 | 255.255.255.240 | 192.168.21.161 |
+      | PC5 | S2 | 192.168.21.66 | 255.255.255.192 | 192.168.21.65 |
+      | PC6 | S2 | 192.168.21.67 | 255.255.255.192 | 192.168.21.65 |
+      | Laptop1 | S1 | 192.168.21.2 | 255.255.255.192 | 192.168.21.1 |
+      | Servidor de ficheros | S4 | 192.168.21.164 | 255.255.255.240 | 192.168.21.161 |
+      | Servidor web | S5 | 192.168.21.178 | 255.255.255.252 | 192.168.21.177 |
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>e) Construir las tablas de rutas</summary>
+
+      Para cada router recorro las siete subredes y me pregunto: **¿la tengo conectada directamente?**
+
+      - **Sí:** puerta de enlace `0.0.0.0` y la interfaz donde está.
+      - **No:** ¿por qué router vecino se llega? Pongo la IP de **ese vecino en la subred que compartimos**, y mi interfaz hacia él.
+
+      Al final añado la ruta por defecto, que apunta siempre **hacia Internet**.
+
+      **Router 1**
+
+      | Subred | Destino | Máscara | Puerta de enlace | Interfaz |
+      |---|---|---|---|---|
+      | S1 | 192.168.21.0/26 | 255.255.255.192 | 192.168.21.182 | eth1 |
+      | S2 | 192.168.21.64/26 | 255.255.255.192 | 192.168.21.182 | eth1 |
+      | S3 | 192.168.21.128/27 | 255.255.255.224 | 192.168.21.182 | eth1 |
+      | S4 | 192.168.21.160/28 | 255.255.255.240 | 192.168.21.182 | eth1 |
+      | S5 | 192.168.21.176/30 | 255.255.255.252 | 0.0.0.0 (directa) | eth0 |
+      | S6 | 192.168.21.180/30 | 255.255.255.252 | 0.0.0.0 (directa) | eth1 |
+      | S7 | 192.168.21.184/30 | 255.255.255.252 | 192.168.21.182 | eth1 |
+      | | **default** | 0.0.0.0 | 200.32.16.1 | ppp0 |
+
+      **Router 2**
+
+      | Subred | Destino | Máscara | Puerta de enlace | Interfaz |
+      |---|---|---|---|---|
+      | S1 | 192.168.21.0/26 | 255.255.255.192 | 0.0.0.0 (directa) | eth0 |
+      | S2 | 192.168.21.64/26 | 255.255.255.192 | 0.0.0.0 (directa) | eth2 |
+      | S3 | 192.168.21.128/27 | 255.255.255.224 | 192.168.21.186 | eth3 |
+      | S4 | 192.168.21.160/28 | 255.255.255.240 | 192.168.21.186 | eth3 |
+      | S5 | 192.168.21.176/30 | 255.255.255.252 | 192.168.21.181 | eth1 |
+      | S6 | 192.168.21.180/30 | 255.255.255.252 | 0.0.0.0 (directa) | eth1 |
+      | S7 | 192.168.21.184/30 | 255.255.255.252 | 0.0.0.0 (directa) | eth3 |
+      | | **default** | 0.0.0.0 | 192.168.21.181 | eth1 |
+
+      **Router 3**
+
+      | Subred | Destino | Máscara | Puerta de enlace | Interfaz |
+      |---|---|---|---|---|
+      | S1 | 192.168.21.0/26 | 255.255.255.192 | 192.168.21.185 | eth1 |
+      | S2 | 192.168.21.64/26 | 255.255.255.192 | 192.168.21.185 | eth1 |
+      | S3 | 192.168.21.128/27 | 255.255.255.224 | 0.0.0.0 (directa) | eth0 |
+      | S4 | 192.168.21.160/28 | 255.255.255.240 | 0.0.0.0 (directa) | eth2 |
+      | S5 | 192.168.21.176/30 | 255.255.255.252 | 192.168.21.185 | eth1 |
+      | S6 | 192.168.21.180/30 | 255.255.255.252 | 192.168.21.185 | eth1 |
+      | S7 | 192.168.21.184/30 | 255.255.255.252 | 0.0.0.0 (directa) | eth1 |
+      | | **default** | 0.0.0.0 | 192.168.21.185 | eth1 |
+
+      **Simplificar.** Si una fila tiene la misma puerta de enlace y la misma interfaz que la ruta por defecto, sobra. En R3 se pueden quitar S1, S2, S5 y S6, y en R2, S5. En R1 no sobra ninguna, pero S1 y S2 son contiguas, del mismo tamaño y van al mismo sitio: se pueden unir en `192.168.21.0/25`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>f) Seguir un paquete</summary>
+
+      **Caso 1. R1 recibe un paquete para `192.168.21.140`.**
+
+      1. **R1** busca en su tabla. 140 está entre 128 y 159, así que es de **S3**. No la tiene conectada: lo envía por **eth1** a `192.168.21.182` (R2).
+      2. **R2** hace lo mismo. Para S3 le toca enviarlo por **eth3** a `192.168.21.186` (R3).
+      3. **R3** tiene S3 conectada en **eth0**. Averigua por ARP la MAC de la .140 y se lo **entrega**.
+
+      **Caso 2. R3 recibe un paquete para `195.128.131.10`.**
+
+      1. **R3:** no encaja en ninguna subred. Usa la ruta por defecto: por **eth1** a `192.168.21.185` (R2).
+      2. **R2:** tampoco la conoce. Por defecto, por **eth1** a `192.168.21.181` (R1).
+      3. **R1:** tampoco. Por defecto, por **ppp0** a `200.32.16.1`, el router de la operadora. El paquete **sale a Internet**, y antes R1 cambia la IP privada de origen por la pública (NAT).
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. Un PC `192.168.1.20/24` envía a `192.168.2.30`. ¿Qué MAC de destino pone? → La de **su router**.
+      2. ¿Y qué IP de destino? → **192.168.2.30**, la final.
+      3. Un destino encaja en `10.0.0.0/8` y en `10.5.0.0/16`. ¿Qué ruta se usa? → La **/16**, más específica.
+      4. ¿Qué significa `0.0.0.0` como puerta de enlace en una fila? → Que esa red está **conectada directamente**.
+      5. ¿Cuántas IP necesita un enlace entre dos routers y qué CIDR le corresponde? → 2 útiles + red + broadcast = 4: **/30**.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Misma red: entrega directa. Otra red: a la puerta de enlace.
+      - En cada salto cambian las MAC y se mantienen las IP.
+      - ARP pregunta por broadcast la MAC de una IP de la propia red.
+      - La tabla de rutas dice el siguiente salto. Gana la máscara más larga y, si no hay ninguna, la ruta por defecto.
+      - Para diseñar: cuenta las IP (equipos + routers + 2), ordena de mayor a menor y asigna bloques seguidos.
+      </div>
+
+  - slug: transporte
+    titulo: "Capa de transporte: TCP, UDP y puertos"
+    contenido: |
+      IP lleva el paquete hasta el equipo correcto, pero en ese equipo hay muchos programas usando la red a la vez: el navegador, el correo, un juego. La **capa de transporte** entrega cada dato **al programa que le corresponde** y, si hace falta, se asegura de que llegue todo.
+
+      ### Sus funciones
+
+      - **Identificar las aplicaciones** con números de **puerto**.
+      - **Segmentar:** partir los datos en trozos y volver a unirlos. Así varias conversaciones se intercalan en el mismo cable, y si algo se pierde solo se repite un trozo.
+      - **Fiabilidad, orden y control de flujo** (solo TCP).
+
+      **Ejemplo paso a paso: ¿en cuántos segmentos viaja un archivo de 1 MB?**
+
+      1. La MTU de Ethernet es de 1.500 bytes. De ahí se restan 20 de la cabecera IP y 20 de la TCP: quedan **1.460 bytes** útiles. Ese valor se llama **MSS**.
+      2. 1.000.000 ÷ 1.460 = 684,9.
+      3. No existe medio segmento, así que se redondea hacia arriba: **685 segmentos**.
+
+      ### Los puertos
+
+      Un **puerto** es un número de 16 bits, de **0 a 65.535**, que identifica una aplicación dentro de un equipo. Si la IP es la dirección de un edificio, el puerto es el número de la puerta.
+
+      | Rango | Nombre | Para qué |
+      |---|---|---|
+      | 0 a 1023 | **Bien conocidos** | Servicios estándar. En Linux, solo root puede abrirlos |
+      | 1024 a 49151 | **Registrados** | Aplicaciones concretas: MySQL 3306, PostgreSQL 5432 |
+      | 49152 a 65535 | **Dinámicos o efímeros** | Los que toma el cliente al conectarse |
+
+      El **servidor** usa un puerto fijo y conocido, para que los clientes sepan dónde llamar. El **cliente** usa uno cualquiera que esté libre, que será la dirección de respuesta.
+
+      ![Dos pestañas y un correo del mismo PC salen por puertos distintos](esquema:tema5/puertos "Las dos pestañas van al mismo servidor y al mismo puerto. Se distinguen por el puerto de origen.")
+
+      - **Socket:** la pareja **IP:puerto**, como `192.168.1.10:51000`.
+      - **Conexión:** se identifica por la pareja de sockets (origen y destino) y el protocolo. Por eso un servidor puede atender a miles de clientes por el mismo puerto 443.
+
+      | Puerto | Protocolo | Servicio | | Puerto | Protocolo | Servicio |
+      |---|---|---|---|---|---|---|
+      | 20 y 21 | TCP | FTP | | 143 / 993 | TCP | IMAP / IMAPS |
+      | **22** | TCP | **SSH**, SFTP | | **443** | TCP y UDP | **HTTPS** |
+      | 23 | TCP | Telnet | | 445 | TCP | SMB |
+      | 25 / 587 | TCP | SMTP / envío de clientes | | 1433 | TCP | SQL Server |
+      | **53** | UDP y TCP | **DNS** | | 3306 | TCP | MySQL y MariaDB |
+      | 67 y 68 | UDP | DHCP | | 3389 | TCP y UDP | Escritorio remoto |
+      | **80** | TCP | **HTTP** | | 5432 | TCP | PostgreSQL |
+      | 110 / 995 | TCP | POP3 / POP3S | | 8080 | TCP | HTTP alternativo |
+
+      > El 443 también es UDP porque **HTTP/3** funciona sobre QUIC, un protocolo que usa UDP.
+
+      ### TCP: el que se asegura
+
+      **TCP** (*Transmission Control Protocol*) está **orientado a conexión**: antes de enviar nada, los dos extremos se ponen de acuerdo. Después numera cada byte, confirma lo recibido y repite lo que se pierde. Es una llamada de teléfono: marcas, contestan, habláis y os despedís.
+
+      **Abrir la conexión: *three-way handshake*.**
+
+      ![Cliente y servidor intercambian SYN, SYN-ACK y ACK](esquema:tema5/handshake "Los números de secuencia iniciales son aleatorios. Aquí se usan 100 y 300 para verlo claro.")
+
+      1. **SYN:** el cliente dice «quiero hablar; empiezo a contar en 100».
+      2. **SYN-ACK:** el servidor responde «de acuerdo, espero tu 101; yo empiezo en 300».
+      3. **ACK:** el cliente confirma «espero tu 301». Ya pueden enviarse datos.
+
+      **¿Por qué tres pasos y no dos?** Porque cada lado tiene que anunciar su número y saber que el otro lo ha recibido. Con dos, el servidor no sabría si su respuesta llegó.
+
+      **Confirmar los datos.** El **número de ACK** es siempre **el siguiente byte que espero**, no el último recibido.
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué número de ACK se envía?</summary>
+
+      **Caso 1. Llega todo.** El emisor envía 4 segmentos de 1.200 bytes, empezando por el byte 5.000.
+
+      1. Bytes enviados: 4 × 1.200 = 4.800.
+      2. El último recibido es el 5.000 + 4.800 − 1 = 9.799.
+      3. El ACK pide el siguiente: **9.800**.
+
+      **Caso 2. Se pierde uno.** Se pierde el segundo segmento, el que va del 6.200 al 7.399. El primero, el tercero y el cuarto llegan bien.
+
+      1. Del 5.000 al 6.199 lo tiene sin huecos.
+      2. A partir del 6.200 falta algo, aunque después haya más.
+      3. El ACK es **6.200**, y lo repite con cada segmento que sigue llegando.
+      4. Al ver varios ACK iguales, el emisor entiende que ese segmento se ha perdido y lo repite sin esperar a que se agote el tiempo.
+      5. Cuando llega, el hueco se rellena y el ACK salta directamente a **9.800**.
+      </details>
+
+      **Controlar el flujo: la ventana.** Si hubiera que confirmar cada segmento, se perdería mucho tiempo esperando. La **ventana** es la cantidad de bytes que el emisor puede tener enviados **sin confirmar**. La anuncia el receptor según la memoria libre que le queda.
+
+      ![Con ventana de 3.000 bytes se envían tres segmentos antes de esperar el ACK](esquema:tema5/ventana "El receptor puede reducir la ventana si no da abasto.")
+
+      Además, TCP va aumentando el ritmo hasta que detecta pérdidas y entonces lo reduce: es el **control de congestión**. Por eso una descarga empieza despacio y se acelera.
+
+      **Cerrar la conexión.** Cada sentido se cierra por separado, así que hacen falta cuatro mensajes: **FIN**, **ACK**, **FIN**, **ACK**. A menudo los dos del centro se envían juntos.
+
+      ![Cierre en cuatro pasos: FIN, ACK, FIN y ACK](esquema:tema5/cierre-tcp "Entre el primer ACK y el segundo FIN, el servidor todavía puede enviar lo que le quede.")
+
+      **Los indicadores (*flags*)** de la cabecera dicen qué tipo de segmento es: **SYN** (abrir), **ACK** (confirmar), **FIN** (cerrar), **RST** (cortar de golpe), **PSH** (entregar ya a la aplicación) y **URG** (urgente).
+
+      > **Dos fallos que se distinguen por esto.** Si al conectar sale enseguida «conexión rechazada», el equipo ha respondido con un **RST**: está encendido, pero nadie escucha en ese puerto. Si se queda esperando hasta agotar el tiempo, lo más probable es que un **cortafuegos** esté descartando el SYN o que el equipo esté apagado.
+
+      ### UDP: el que no espera
+
+      **UDP** (*User Datagram Protocol*) solo añade los puertos, la longitud y una suma de comprobación. No abre conexión, no confirma, no ordena y no repite. Es una postal: la echas al buzón y confías.
+
+      **¿Para qué sirve algo que no garantiza nada?** Para cuando **llegar tarde es peor que no llegar**. En una videollamada, si se pierde medio segundo de voz, de nada sirve recibirlo dos segundos después. También va bien para preguntas cortas como las de DNS: si no hay respuesta, se pregunta otra vez.
+
+      | | **TCP** | **UDP** |
+      |---|---|---|
+      | Conexión previa | Sí | No |
+      | Confirma y reenvía | Sí | No |
+      | Entrega en orden | Sí | No |
+      | Control de flujo | Sí (ventana) | No |
+      | Cabecera | 20 bytes o más | 8 bytes |
+      | Velocidad | Menor | Mayor |
+      | Difusión y multicast | No | Sí |
+      | Usos | Web, correo, SSH, archivos, bases de datos | DNS, DHCP, VoIP, juegos, vídeo en directo |
+
+      Que UDP no sea fiable no significa que la aplicación no pueda serlo: si lo necesita, tiene que encargarse ella. Es lo que hace QUIC.
+
+      Hay otros protocolos de transporte menos comunes: **SCTP**, que combina mensajes y fiabilidad y puede usar varias IP por extremo, y **DCCP**, que controla la congestión sin garantizar la entrega.
+
+      > **Un vídeo de YouTube no usa UDP «porque es vídeo».** Los vídeos bajo demanda se descargan por HTTP con varios segundos de adelanto, así que hay tiempo para repetir lo perdido. UDP puro es para lo que ocurre **en directo**.
+
+      ### Ver los puertos de tu equipo
+
+      ```bash
+      # t: TCP, u: UDP, l: escuchando, p: proceso, n: sin traducir números
+      sudo ss -tulpn
+      ```
+
+      En Windows el equivalente es `netstat -ano`. En la salida, `0.0.0.0:22` significa que SSH acepta conexiones desde cualquier interfaz, y `127.0.0.1:5432`, que PostgreSQL solo admite las del propio equipo. Revisarlo es un buen hábito en un servidor: cada puerto abierto es una puerta que alguien puede probar.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿Qué puerto usa el cliente al abrir `https://ejemplo.es`? → Uno **dinámico** de origen, y el **443** de destino.
+      2. Recibes bytes hasta el 4.999 sin huecos. ¿Qué ACK envías? → **5000**
+      3. ¿TCP o UDP para copiar una base de datos? → **TCP**: no puede faltar nada.
+      4. ¿Cuántos segmentos hacen falta para 10.000 bytes con MSS de 1.460? → 6,85, es decir, **7**
+      5. `connection refused` al conectar por SSH. ¿Está apagado el servidor? → **No**: responde, pero no hay nada escuchando en el 22.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - El puerto identifica la aplicación; socket = IP:puerto.
+      - Bien conocidos hasta 1023, registrados hasta 49151 y dinámicos hasta 65535.
+      - TCP: SYN, SYN-ACK, ACK. Numera, confirma, ordena y repite.
+      - El ACK es el siguiente byte esperado. La ventana, lo que se puede enviar sin confirmar.
+      - UDP: rápido y sin garantías, para tiempo real y consultas cortas.
+      </div>
+
+  - slug: servicios-red
+    titulo: "Capa de aplicación: DHCP, DNS, web y correo"
+    contenido: |
+      Aquí están los protocolos que usan los programas. Casi todos siguen el modelo **cliente-servidor**: el cliente pregunta y el servidor, un programa que se ejecuta en segundo plano (en Linux, un **demonio**), escucha en su puerto y responde.
+
+      ### DHCP: configurar la red sin tocar nada
+
+      Para funcionar en una red, un equipo necesita cuatro datos: **IP, máscara, puerta de enlace y servidor DNS**. Ponerlos a mano en 200 equipos es lento y acaba en errores, como dos equipos con la misma IP. **DHCP** (*Dynamic Host Configuration Protocol*) los reparte solo.
+
+      ![Cliente y servidor DHCP intercambian Discover, Offer, Request y Ack](esquema:tema5/dhcp-dora "Las iniciales forman DORA. El cliente usa el puerto UDP 68 y el servidor, el 67.")
+
+      1. **Discover:** el equipo aún no tiene IP, así que grita a toda la red (origen `0.0.0.0`, destino `255.255.255.255`): «¿hay algún servidor DHCP?».
+      2. **Offer:** cada servidor que lo oye le ofrece una IP libre.
+      3. **Request:** el equipo acepta una y lo anuncia a todos, para que los demás servidores retiren su oferta.
+      4. **Ack:** el servidor confirma y apunta el préstamo.
+
+      La IP es un **alquiler** (*lease*) con fecha de caducidad. Hacia la mitad del plazo, el equipo pide renovarlo. Así las direcciones de quienes se han ido vuelven a quedar libres.
+
+      - **Rango (*pool*):** las IP que el servidor puede repartir. Deja fuera las que uses de forma fija.
+      - **Reserva:** una IP ligada a una MAC. El equipo recibe siempre la misma sin configurar nada en él. Es ideal para impresoras.
+
+      Como el Discover es un broadcast, **no cruza routers**. Si el servidor está en otra red, se activa en el router un agente de reenvío (***DHCP relay***).
+
+      En casa, el servidor DHCP es el propio router.
+
+      ### DNS: de nombres a direcciones
+
+      Las personas recordamos nombres y los equipos usan números. **DNS** (*Domain Name System*) los relaciona. Es una enorme agenda repartida entre miles de servidores, porque una sola no podría atender a todo Internet.
+
+      Un nombre se lee **de derecha a izquierda**, de lo general a lo concreto. En `www.ejemplo.es.`:
+
+      - **`.`** es la **raíz** (casi nunca se escribe).
+      - **`es`** es el **dominio de primer nivel** (TLD). Los hay de país (`es`, `fr`) y genéricos (`com`, `org`).
+      - **`ejemplo`** es el dominio que alguien ha registrado.
+      - **`www`** es un subdominio o un equipo de ese dominio.
+
+      ![El servidor DNS pregunta a la raíz, al servidor de .es y al de ejemplo.es](esquema:tema5/dns-resolucion "El PC hace una sola pregunta. Es su servidor DNS quien recorre la jerarquía.")
+
+      **Paso a paso, al abrir `www.ejemplo.es`:**
+
+      1. El sistema mira si ya lo sabe: el archivo `hosts` y su **caché**.
+      2. Si no, pregunta al servidor DNS que tiene configurado (consulta **recursiva**: «dame la respuesta final»).
+      3. Ese servidor pregunta a la raíz, que no la sabe, pero le dice quién lleva `.es`.
+      4. El de `.es` le dice quién lleva `ejemplo.es`.
+      5. El de `ejemplo.es` es el **autoritativo**: tiene el dato y responde con la IP.
+      6. El servidor guarda la respuesta durante el tiempo que marca su **TTL** y se la da al PC.
+
+      Los pasos 3 a 5 son consultas **iterativas**: cada servidor responde «yo no, pregunta a este». Gracias a la caché, la mayoría de las veces no hacen falta.
+
+      | Registro | Qué contiene | Ejemplo |
+      |---|---|---|
+      | **A** | IPv4 de un nombre | `www` → `203.0.113.10` |
+      | **AAAA** | IPv6 de un nombre | `www` → `2001:db8::10` |
+      | **CNAME** | Alias: «es lo mismo que este otro nombre» | `blog` → `www.ejemplo.es` |
+      | **MX** | Servidor que recibe el correo del dominio | `10 mail.ejemplo.es` |
+      | **NS** | Servidores DNS del dominio | `ns1.proveedor.com` |
+      | **PTR** | Al revés: de IP a nombre | `10.113.0.203.in-addr.arpa` |
+      | **TXT** | Texto libre; se usa para verificar el dominio y proteger el correo | `v=spf1 ...` |
+
+      > **¿Has cambiado un registro y sigue saliendo la IP antigua?** Los servidores conservan la respuesta anterior hasta que caduque su TTL. Antes de una mudanza se baja el TTL, por ejemplo, a 300 segundos. En tu equipo puedes vaciar la caché con `ipconfig /flushdns` en Windows o `resolvectl flush-caches` en Linux.
+
+      ### La URL
+
+      Una **URL** dice qué quieres, dónde está y cómo pedirlo:
+
+      ![Partes de una URL: protocolo, subdominio, dominio, puerto, ruta, parámetros y ancla](esquema:tema5/url-partes "El puerto casi nunca aparece, porque se sobrentiende: 80 en HTTP y 443 en HTTPS.")
+
+      - **Protocolo:** `https://`.
+      - **Host:** subdominio, dominio y extensión. Es lo que se busca en el DNS.
+      - **Puerto:** solo se escribe si no es el habitual.
+      - **Ruta:** la carpeta y el recurso dentro del servidor.
+      - **Parámetros:** empiezan por `?`, tienen forma `clave=valor` y se separan con `&`.
+      - **Ancla (`#`):** un punto dentro de la página. Es cosa del navegador: **no se envía al servidor**.
+
+      > **Para no caer en un engaño,** lee el dominio de derecha a izquierda. En `www.mibanco.es.acceso-seguro.com`, el dominio de verdad es `acceso-seguro.com`.
+
+      ### HTTP y HTTPS
+
+      **HTTP** funciona por **petición y respuesta**. El cliente pide un recurso con un **método** y el servidor responde con un **código de estado** y el contenido:
+
+      ```http
+      GET /index.html HTTP/1.1
+      Host: www.ejemplo.es
+
+      HTTP/1.1 200 OK
+      Content-Type: text/html; charset=utf-8
+
+      <html>...
+      ```
+
+      | Método | Para qué |
+      |---|---|
+      | **GET** | Pedir un recurso. Los datos van en la URL |
+      | **POST** | Enviar datos, como un formulario. Van en el cuerpo |
+      | **PUT** | Crear o reemplazar un recurso |
+      | **DELETE** | Borrarlo |
+
+      | Código | Significado | Ejemplos |
+      |---|---|---|
+      | **2xx** | Ha ido bien | 200 OK |
+      | **3xx** | Está en otro sitio | 301 movido para siempre |
+      | **4xx** | Error **del cliente** | 403 prohibido, 404 no encontrado |
+      | **5xx** | Error **del servidor** | 500 error interno, 502 el proxy no logra respuesta de la aplicación |
+
+      HTTP **no tiene memoria**: cada petición es independiente de la anterior. Por eso las webs usan **cookies** para recordar quién eres.
+
+      **HTTPS** es HTTP dentro de un canal cifrado con **TLS**. Da tres garantías: nadie lee el contenido (**confidencialidad**), nadie lo cambia (**integridad**) y el servidor es el dueño del dominio (**autenticación**, mediante un certificado). El candado **no** garantiza que la web sea honrada: una página falsa también puede tener su certificado.
+
+      ### El correo electrónico
+
+      El correo usa un protocolo para **enviar** y otro para **recoger**:
+
+      ![Recorrido de un correo desde el cliente de Ana hasta el de Luis](esquema:tema5/correo "SMTP empuja el mensaje hasta el buzón. IMAP o POP3 lo recogen.")
+
+      - **SMTP** (25 entre servidores, 587 para los clientes): envía.
+      - **POP3** (110, cifrado en 995): descarga los mensajes y, por lo general, los borra del servidor. Sirve si usas un solo equipo.
+      - **IMAP** (143, cifrado en 993): los mensajes se quedan en el servidor y se sincronizan. Es lo normal si lees el correo en el móvil y en el PC.
+
+      Los programas que intervienen tienen nombre: **MUA** es el cliente (Thunderbird), **MTA** el que transporta entre servidores (Postfix) y **MDA** el que deja el mensaje en el buzón (Dovecot).
+
+      **Paso a paso, de `ana@uno.es` a `luis@dos.es`:** el programa de Ana lo envía por SMTP a su servidor. Este pregunta al DNS por el registro **MX** de `dos.es`, se conecta por SMTP a ese servidor y se lo entrega. El MDA lo guarda en el buzón de Luis, que lo lee por IMAP.
+
+      ### Archivos y acceso remoto
+
+      | Protocolo | Puerto | Para qué | ¿Cifrado? |
+      |---|---|---|---|
+      | **FTP** | 21 (órdenes) y 20 (datos, en modo activo) | Transferir archivos | No |
+      | **SFTP** | 22 | Transferir archivos sobre SSH | Sí |
+      | **SMB** (Samba en Linux) | 445 | Carpetas e impresoras compartidas en Windows | Sí, desde SMB 3 si se activa |
+      | **NFS** | 2049 | Carpetas compartidas entre equipos Linux | No, por defecto |
+      | **Telnet** | 23 | Terminal remota | **No: la contraseña viaja en claro** |
+      | **SSH** | 22 | Terminal remota | Sí |
+      | **RDP** | 3389 | Escritorio remoto de Windows | Sí |
+
+      FTP es raro porque usa **dos conexiones**: una para las órdenes y otra para los datos. En **modo activo**, el servidor abre la segunda hacia el cliente, y los cortafuegos suelen bloquearla. En **modo pasivo** la abre el cliente, y por eso es el habitual.
+
+      ### Todo junto: qué pasa al escribir una dirección
+
+      Acabas de encender el portátil y abres `https://www.ejemplo.es`:
+
+      1. **DHCP:** el portátil obtiene IP, máscara, puerta de enlace y DNS.
+      2. **DNS:** pregunta la IP de `www.ejemplo.es`. Es un datagrama UDP al puerto 53.
+      3. **Decisión:** la IP del servidor no es de mi red, así que toca ir por la puerta de enlace.
+      4. **ARP:** averigua la MAC del router.
+      5. **TCP:** *handshake* con el puerto 443 del servidor.
+      6. **TLS:** comprueba el certificado y acuerda las claves.
+      7. **HTTP:** `GET /`. El servidor responde `200 OK` con la página.
+      8. El navegador lee el HTML y repite las peticiones para el CSS, el JavaScript y las imágenes.
+
+      Si puedes explicar estos ocho pasos sin mirar, has entendido el tema.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿Qué registro DNS cambias para llevar tu web a otra IP? → El **A** (y el AAAA si usas IPv6).
+      2. ¿Y para que el correo lo reciba otro proveedor? → El **MX**.
+      3. Un 404 y un 500, ¿de quién es la culpa? → 404, del **cliente** (pide algo que no existe); 500, del **servidor**.
+      4. Lees el correo en el móvil y ha desaparecido del PC. ¿Qué protocolo está mal elegido? → Seguramente **POP3**. Cambia a IMAP.
+      5. ¿Cuál es el dominio real de `paypal.com.login.info`? → **login.info**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - DHCP: Discover, Offer, Request, Ack. Presta IP, máscara, puerta de enlace y DNS.
+      - DNS: A, AAAA, CNAME, MX, NS. Se resuelve de derecha a izquierda y se guarda en caché según el TTL.
+      - HTTP: GET y POST; 2xx bien, 3xx redirección, 4xx culpa del cliente, 5xx culpa del servidor.
+      - SMTP envía. IMAP sincroniza y POP3 descarga.
+      - SSH y SFTP en lugar de Telnet y FTP.
+      </div>
+
+  - slug: seguridad-red
+    titulo: NAT, cortafuegos, DMZ y VPN
+    contenido: |
+      ### NAT: muchos equipos con una sola IP pública
+
+      En tu casa hay diez aparatos con IP privada y la operadora te ha dado **una** IP pública. Las privadas no pueden circular por Internet, así que el router las **traduce** al salir. Eso es **NAT** (*Network Address Translation*).
+
+      El problema es la vuelta: si todas las respuestas llegan a la misma IP pública, ¿cómo sabe el router de quién es cada una? Usa los **puertos**. Cuando un equipo sale, el router apunta en una tabla qué puerto le ha asignado:
+
+      ![Dos PC salen a Internet con la misma IP pública y puertos distintos](esquema:tema5/nat-pat "El servidor solo ve la IP pública del router. Los puertos permiten deshacer la traducción.")
+
+      **Ejemplo paso a paso.** PC1 (`192.168.1.10`) y PC2 (`192.168.1.11`) abren la misma web, y los dos han elegido por casualidad el puerto 51000.
+
+      1. PC1 envía un paquete con origen `192.168.1.10:51000`.
+      2. El router cambia el origen por `203.0.113.5:40001` y lo apunta.
+      3. PC2 envía el suyo desde `192.168.1.11:51000`. El router le asigna `203.0.113.5:40002`.
+      4. El servidor responde a `203.0.113.5:40002`.
+      5. El router mira la tabla: 40002 corresponde a `192.168.1.11:51000`. Cambia el destino y lo entrega a PC2.
+
+      **Tipos:**
+
+      - **NAT estático:** una IP privada ligada siempre a una pública.
+      - **NAT dinámico:** varias privadas se turnan un grupo de públicas.
+      - **PAT** o **NAPT:** todas comparten una IP y se distinguen por el puerto. Es el del router de casa, y a lo que casi todo el mundo llama NAT.
+
+      **Redirección de puertos (*port forwarding*).** Desde fuera nadie puede iniciar una conexión, porque no hay ninguna línea en la tabla. Si tienes un servidor en casa, hay que crear una fija: «lo que llegue al puerto 443, a `192.168.1.50:443`».
+
+      **CG-NAT.** Algunas operadoras hacen **otro NAT** en su red y reparten una IP pública entre muchos clientes. Entonces no puedes abrir puertos, porque el router de la operadora no es tuyo. Lo reconoces si la IP que muestra tu router como externa está entre `100.64.0.0` y `100.127.255.255`, o si no coincide con la que ves en una web de «cuál es mi IP».
+
+      > **NAT no es un cortafuegos.** Oculta los equipos y bloquea las conexiones entrantes como efecto secundario, pero no analiza nada. En IPv6 no hay NAT, así que el filtrado tiene que hacerlo un cortafuegos de verdad.
+
+      ### Cortafuegos
+
+      Un **cortafuegos** (*firewall*) examina el tráfico y decide si pasa, según unas **reglas**. El nombre viene de los muros que frenan un incendio entre dos edificios. Hay dos sitios donde ponerlo:
+
+      - **De red:** entre tu red e Internet. Protege a todos a la vez.
+      - **De host:** en cada equipo, como el de Windows o `ufw` en Linux. Protege también de los vecinos de tu propia red.
+
+      Lo recomendable es tener los dos: si uno falla, queda el otro (**defensa en profundidad**).
+
+      **Las reglas se leen de arriba abajo, y se aplica la primera que coincide:**
+
+      | N.º | Origen | Destino | Puerto | Acción |
+      |---|---|---|---|---|
+      | 1 | 192.168.1.0/24 | Servidor | TCP 22 | Permitir |
+      | 2 | Cualquiera | Servidor | TCP 443 | Permitir |
+      | 3 | Cualquiera | Servidor | TCP 80 | Permitir |
+      | 4 | Cualquiera | Cualquiera | Todos | **Denegar** |
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué hace esta tabla con cada conexión?</summary>
+
+      **1. Desde `192.168.1.20` por SSH (22).** Regla 1: el origen está en la red 192.168.1.0/24 y el puerto coincide. **Permitido.**
+
+      **2. Desde `85.10.4.4` por HTTPS (443).** La regla 1 no coincide. La 2, sí. **Permitido.**
+
+      **3. Desde `85.10.4.4` por SSH (22).** La 1 no coincide, porque el origen es de fuera. La 2 y la 3, tampoco, por el puerto. Llega a la 4. **Denegado.**
+
+      **4. ¿Y si la regla 4 estuviera la primera?** Coincidiría con todo y **nadie podría entrar**, tampoco tú. El orden importa: primero lo concreto y al final lo general.
+      </details>
+
+      La última regla es la más importante: **denegar todo lo que no se haya permitido**. Es más seguro abrir lo necesario que intentar adivinar todo lo malo.
+
+      Al denegar hay dos opciones. **Rechazar** (*reject*) avisa al emisor. **Descartar** (*drop*) no dice nada, y el emisor se queda esperando, lo que da menos pistas a un atacante.
+
+      **Con `ufw` en un servidor Linux:**
+
+      ```bash
+      # Primero permito SSH, o me quedaré fuera al activarlo
+      sudo ufw allow 22/tcp
+      sudo ufw allow 80,443/tcp
+      # Todo lo demás que entre, denegado
+      sudo ufw default deny incoming
+      sudo ufw enable
+      sudo ufw status numbered
+      ```
+
+      **Tipos, de más sencillo a más completo:**
+
+      | Tipo | Capa | Qué mira | Limitación |
+      |---|---|---|---|
+      | **Filtrado de paquetes** (sin estado) | 3 y 4 | IP y puertos de cada paquete, aislado | No recuerda nada. Hay que escribir también las reglas de vuelta |
+      | **Pasarela de nivel de circuito** | 5 | Que la conexión se abra bien | Después deja de vigilar |
+      | **Con estado** (*stateful*) | 3 y 4 | La conexión completa. Si salió la pregunta, deja entrar la respuesta | No entiende el contenido |
+      | **Proxy o de aplicación** | 7 | El contenido: HTTP, FTP… | Más lento |
+      | **Nueva generación** (NGFW) | Hasta 7 | Todo lo anterior, más aplicaciones, usuarios y ataques conocidos | Caro y complejo |
+
+      ### DMZ: la zona intermedia
+
+      Si publicas un servidor web, cualquiera puede llegar a él, y tarde o temprano alguien intentará asaltarlo. Si está en la misma red que los PC, quien lo tome tendrá delante todo lo demás. La **DMZ** (zona desmilitarizada) es una **red aparte** para los servidores expuestos:
+
+      ![Internet, DMZ y LAN unidas por un cortafuegos de tres patas, con el tráfico permitido y el bloqueado](esquema:tema5/dmz "Si alguien toma el servidor web, se queda encerrado en la DMZ.")
+
+      | Desde | Hacia | ¿Se permite? |
+      |---|---|---|
+      | Internet | DMZ | Solo los puertos publicados (80, 443, 25) |
+      | Internet | LAN | **No** |
+      | LAN | Internet y DMZ | Sí |
+      | DMZ | LAN | **No**, salvo algo muy concreto, como el servidor web a su base de datos |
+
+      - **Tres patas:** un solo cortafuegos con tres interfaces. Es lo más habitual.
+      - **Doble cortafuegos:** uno entre Internet y la DMZ y otro entre la DMZ y la LAN. Más seguro, sobre todo si son de fabricantes distintos: un mismo fallo no abre los dos.
+
+      > **La opción «DMZ» del router de casa es otra cosa.** Envía a un equipo **todos** los puertos que no tengan otra regla. No aísla nada: lo deja expuesto. Es mejor redirigir solo el puerto que necesites.
+
+      ### Proxy y VPN
+
+      - **Proxy:** un intermediario que hace las peticiones **en nombre de los clientes**. Sirve para filtrar webs, guardar copias (caché) y registrar accesos.
+      - **Proxy inverso:** lo mismo, pero del lado del **servidor**. Recibe las peticiones y las reparte entre las aplicaciones. Es lo que hace **Nginx** delante de una aplicación Django con Gunicorn.
+      - **VPN:** un **túnel cifrado** hasta otra red a través de Internet. Tu equipo se comporta como si estuviera conectado allí. Se usa para trabajar desde casa o para unir dos sedes. Ejemplos: WireGuard, OpenVPN e IPsec.
+
+      Una VPN comercial no te hace anónimo: lo que antes veía tu operadora lo ve ahora la empresa de la VPN.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. ¿Cómo distingue un router con PAT las respuestas de dos PC? → Por el **puerto** que asignó a cada uno.
+      2. Tu router muestra `100.72.15.3` como IP externa. ¿Puedes abrir puertos? → **No**: estás detrás de **CG-NAT**.
+      3. Pones «denegar todo» en la primera línea y «permitir 443» en la segunda. ¿Funciona la web? → **No**: se aplica la primera que coincide.
+      4. ¿Dónde pones la base de datos de la web pública, en la DMZ o en la LAN? → En la **LAN** (o en otra red interna), permitiendo solo la conexión desde el servidor web.
+      5. ¿Qué cortafuegos necesita reglas para la respuesta? → El de **filtrado de paquetes sin estado**.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - NAT traduce IP privadas a públicas. PAT añade puertos para compartir una sola.
+      - Para publicar un servicio interno: redirección de puertos. Con CG-NAT no es posible.
+      - Cortafuegos: gana la primera regla que coincide y la última es «denegar todo».
+      - DMZ: los servidores públicos, separados de la LAN.
+      - Proxy inverso delante del servidor; VPN para entrar cifrado en otra red.
+      </div>
+
+  - slug: diagnostico
+    titulo: "Diagnóstico: ICMP, ping y traceroute"
+    contenido: |
+      ### ICMP: los avisos de la red
+
+      IP no informa de los problemas, así que necesita un compañero. **ICMP** (*Internet Control Message Protocol*) lleva los mensajes de error y de control. Viaja dentro de paquetes IP y solo **avisa**: no arregla nada.
+
+      | Tipo | Mensaje | Cuándo aparece |
+      |---|---|---|
+      | **8** y **0** | Solicitud y respuesta de eco | Los usa `ping` |
+      | **3** | Destino inaccesible | No hay ruta, o el puerto UDP está cerrado |
+      | **5** | Redirección | «Hay un router mejor para ese destino» |
+      | **11** | Tiempo excedido | El TTL ha llegado a 0. Lo usa `traceroute` |
+
+      ### Ping
+
+      `ping` envía una solicitud de eco y mide cuánto tarda en volver. Si responde, sabes que el cable, la tarjeta, la IP y las rutas de ida y vuelta están bien, es decir, **las capas 1 a 3**. No dice nada de los servicios: un servidor puede responder al ping y tener la web caída.
+
+      ```bash
+      $ ping -c 4 8.8.8.8
+      64 bytes from 8.8.8.8: icmp_seq=1 ttl=115 time=32.1 ms
+      ...
+      4 packets transmitted, 4 received, 0% packet loss
+      ```
+
+      - **`ttl=115`**: los saltos que le quedaban al paquete **al llegar**. Los sistemas suelen empezar en 64 (Linux), 128 (Windows) o 255. Si llega con 115, seguramente salió con 128 y ha cruzado 13 routers.
+      - **`time`**: el tiempo de ida y vuelta.
+      - **`packet loss`**: los perdidos. Más de un 1 o 2 % sostenido ya se nota.
+
+      En Linux no para hasta que pulses **Ctrl + C**, salvo que limites con `-c`. En Windows envía 4, y con `-t` no para.
+
+      **Qué significa cada respuesta:**
+
+      | Mensaje | Qué ha pasado | Qué mirar |
+      |---|---|---|
+      | Responde | Todo bien hasta la capa 3 | Si algo falla, está más arriba: puerto, servicio, DNS |
+      | **Tiempo de espera agotado** | No ha vuelto nada | Equipo apagado, cortafuegos que descarta el ping o ruta de vuelta rota |
+      | **Host de destino inaccesible** | Alguien avisa de que no puede entregarlo | Si lo dice tu propia IP, ARP no ha tenido respuesta. Si lo dice un router, no sabe llegar |
+      | **Red inaccesible** | Tu equipo no tiene ruta | Falta la puerta de enlace |
+      | **No se encuentra el host** | Falla el nombre, no la red | DNS |
+
+      > **Que no responda al ping no prueba que esté apagado.** Windows y muchos servidores lo bloquean. Comprueba entonces un puerto: `nc -zv servidor 443` en Linux o `Test-NetConnection servidor -Port 443` en PowerShell.
+
+      ### Traceroute: ver el camino
+
+      `traceroute` (en Windows, `tracert`) muestra los routers por los que pasa un paquete. Aprovecha el TTL con mucho ingenio:
+
+      ![Paquetes con TTL 1, 2 y 3: cada router descarta uno y revela su IP](esquema:tema5/traceroute "Cada aviso de «tiempo excedido» descubre un router.")
+
+      1. Envía un paquete con **TTL = 1**. El primer router lo baja a 0, lo descarta y responde «tiempo excedido». Ya sabemos quién es.
+      2. Repite con **TTL = 2**: contesta el segundo router.
+      3. Sigue sumando hasta que responde el destino, con un máximo de 30 saltos.
+
+      Si una línea sale con `* * *`, ese router no contesta, pero no tiene por qué estar averiado: muchos no envían esos avisos. Lo que importa es si **los siguientes** responden. Si a partir de uno ya no contesta nadie, el problema está cerca de ese punto.
+
+      ### El método: de abajo arriba
+
+      Cuando alguien dice «no va Internet», no pruebes cosas al azar. Ve capa por capa, y el primer paso que falle te dice dónde está el problema:
+
+      ![Escalera de diagnóstico: cable, IP, puerta de enlace, Internet por IP, DNS y servicio](esquema:tema5/diagnostico "Cada escalón que funciona descarta todos los de abajo.")
+
+      | Paso | Linux | Windows | Si falla |
+      |---|---|---|---|
+      | 1. ¿Hay enlace? | `ip link` | `getmac /v` | Cable, roseta, boca del switch, Wi-Fi apagado |
+      | 2. ¿Tengo IP? | `ip a` | `ipconfig /all` | `169.254.x.x`: DHCP. Si es fija, revisa la máscara |
+      | 3. ¿Llego al router? | `ip route` y `ping 192.168.1.1` | `ping 192.168.1.1` | Puerta de enlace mal puesta, VLAN equivocada, router caído |
+      | 4. ¿Salgo a Internet? | `ping 8.8.8.8` | `ping 8.8.8.8` | La operadora, NAT o el cortafuegos |
+      | 5. ¿Resuelvo nombres? | `nslookup ejemplo.es` | `nslookup ejemplo.es` | DNS mal configurado o caído |
+      | 6. ¿Responde el servicio? | `curl -I https://ejemplo.es` | `Test-NetConnection ejemplo.es -Port 443` | Servicio parado o puerto cerrado |
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Caso 1: el PC tiene IP, pero no navega</summary>
+
+      ```bash
+      $ ip a show enp0s3
+          inet 192.168.10.112/24 ...
+      $ ip route
+      192.168.10.0/24 dev enp0s3 proto kernel scope link src 192.168.10.112
+      $ ping -c 2 8.8.8.8
+      ping: connect: La red es inaccesible
+      ```
+
+      **Paso 1.** Hay enlace e IP: los escalones 1 y 2 están bien.
+
+      **Paso 2.** En `ip route` falta la línea **`default`**. El equipo solo sabe llegar a su propia red.
+
+      **Paso 3.** Encaja con el mensaje: «red inaccesible» lo dice el propio equipo, porque no tiene a quién pasarle el paquete.
+
+      **Solución.** Añadir la puerta de enlace y comprobar:
+
+      ```bash
+      sudo ip route add default via 192.168.10.1
+      ping -c 2 8.8.8.8
+      ```
+
+      El cambio se pierde al reiniciar. Para que se quede hay que ponerlo en la configuración de red.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Caso 2: «la web no carga desde ningún PC»</summary>
+
+      ```bash
+      $ ping -c 1 192.168.1.50
+      64 bytes from 192.168.1.50: icmp_seq=1 ttl=64 time=0.4 ms
+      $ curl -I http://192.168.1.50
+      curl: (7) Failed to connect to 192.168.1.50 port 80: Conexión rehusada
+      ```
+
+      **Paso 1.** El ping responde: las capas 1 a 3 están bien. No es el cable ni la IP.
+
+      **Paso 2.** «Conexión rehusada», y al instante: el servidor ha contestado con un RST. Está encendido, pero **nadie escucha en el puerto 80**.
+
+      **Paso 3.** Lo confirmo en el servidor con `sudo ss -tlnp | grep :80`. Si no sale nada, el servicio está parado.
+
+      **Solución.** Arrancarlo, `sudo systemctl start nginx`, y mirar por qué se paró: `journalctl -u nginx`.
+
+      **Si en vez de rechazar se quedara esperando,** sospecharía de un cortafuegos que descarta los paquetes.
+      </details>
+
+      ### Comandos por tarea
+
+      | Quiero… | Linux | Windows |
+      |---|---|---|
+      | Ver mi IP | `ip a` | `ipconfig` |
+      | Ver la MAC | `ip link` | `getmac /v` |
+      | Ver la puerta de enlace | `ip route` | `ipconfig` o `route print` |
+      | Ver la tabla ARP | `ip neigh` | `arp -a` |
+      | Renovar la IP | `sudo dhclient -r && sudo dhclient` | `ipconfig /release` y `/renew` |
+      | Ver el camino | `traceroute` o `tracepath` | `tracert` |
+      | Consultar el DNS | `dig` o `nslookup` | `nslookup` |
+      | Saber de quién es un dominio | `whois ejemplo.es` | |
+      | Ver puertos abiertos | `ss -tulpn` | `netstat -ano` |
+      | Ver el estado de la tarjeta | `sudo ethtool enp0s3` | `Get-NetAdapter` (PowerShell) |
+
+      En Linux, `ifconfig`, `route`, `arp` y `netstat` son del paquete antiguo *net-tools*. Aún aparecen en muchos apuntes, pero los sustituyen `ip` y `ss`.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ponte a prueba (con soluciones)</summary>
+
+      1. `ping 8.8.8.8` responde y `ping google.com` no. → Falla el **DNS**.
+      2. `ping 127.0.0.1` responde. ¿Funciona la tarjeta de red? → **No se sabe**: esa dirección no sale del equipo.
+      3. Recibes un ping con `ttl=57`. ¿Cuántos routers ha cruzado, seguramente? → 64 − 57 = **7**
+      4. ¿Qué mensaje ICMP hace posible `traceroute`? → El **tipo 11**, tiempo excedido.
+      5. La web de un servidor no carga, pero responde al ping. ¿Qué compruebas? → El **servicio y el puerto**: `curl -I`, `ss -tulpn` en el servidor y el cortafuegos.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - ICMP avisa de los errores; no los corrige.
+      - Ping comprueba hasta la capa 3. Que no responda no prueba que esté apagado.
+      - Traceroute usa TTL crecientes para descubrir cada router.
+      - Diagnóstico: enlace, IP, router, Internet por IP, DNS y servicio, en ese orden.
+      </div>
 
 conceptos:
   - {termino: LAN, seccion: conceptos-red, definicion: "Red de área local: un edificio o una oficina."}
   - {termino: WAN, seccion: conceptos-red, definicion: "Red de área extensa: conecta redes a grandes distancias. Internet es la mayor."}
-  - {termino: Topología en estrella, seccion: conceptos-red, definicion: "Todos los equipos conectados a un dispositivo central (switch). La más común en LAN."}
-  - {termino: Switch, seccion: conceptos-red, definicion: "Dispositivo de capa 2 que envía cada trama solo al puerto donde está la MAC destino."}
-  - {termino: Router, seccion: conceptos-red, definicion: "Dispositivo de capa 3 que conecta redes distintas y encamina paquetes según la IP."}
+  - {termino: Topología en estrella, seccion: topologias, definicion: "Todos los equipos conectados a un dispositivo central (switch). La más común en LAN."}
+  - {termino: Switch, seccion: topologias, definicion: "Dispositivo de capa 2 que envía cada trama solo al puerto donde está la MAC destino."}
+  - {termino: Router, seccion: topologias, definicion: "Dispositivo de capa 3 que conecta redes distintas y encamina paquetes según la IP."}
   - {termino: UTP, seccion: medios-cableado, definicion: "Par trenzado sin apantallar. Máximo 100 m por segmento."}
   - {termino: T568B, seccion: medios-cableado, definicion: "Norma de colores del RJ45 que empieza por blanco-naranja, naranja."}
   - {termino: Cable cruzado, seccion: medios-cableado, definicion: "T568A en un extremo y T568B en el otro. Hoy casi innecesario por Auto-MDIX."}
@@ -259,8 +2447,8 @@ conceptos:
   - {termino: Modelo OSI, seccion: modelos-osi-tcpip, definicion: "Modelo teórico de 7 capas: física, enlace, red, transporte, sesión, presentación y aplicación."}
   - {termino: Modelo TCP/IP, seccion: modelos-osi-tcpip, definicion: "Modelo práctico de 4 capas: acceso a red, internet, transporte y aplicación."}
   - {termino: Encapsulación, seccion: modelos-osi-tcpip, definicion: "Cada capa añade su cabecera a los datos de la capa superior antes de enviarlos."}
-  - {termino: Dirección MAC, seccion: mac-ip, definicion: "Identificador físico de 48 bits de la tarjeta de red, en hexadecimal. Los 3 primeros bytes son del fabricante."}
-  - {termino: ARP, seccion: mac-ip, definicion: "Protocolo que averigua la MAC que corresponde a una IP de la red local."}
+  - {termino: Dirección MAC, seccion: enlace, definicion: "Identificador físico de 48 bits de la tarjeta de red, en hexadecimal. Los 3 primeros bytes son del fabricante."}
+  - {termino: ARP, seccion: encaminamiento, definicion: "Protocolo que averigua la MAC que corresponde a una IP de la red local."}
   - {termino: IP privada, seccion: mac-ip, definicion: "Rangos 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. No se enrutan en Internet."}
   - {termino: APIPA (169.254.x.x), seccion: mac-ip, definicion: "IP que se asigna el propio equipo cuando no recibe respuesta del servidor DHCP."}
   - {termino: localhost, seccion: mac-ip, definicion: "127.0.0.1 (o ::1 en IPv6): el propio equipo."}
@@ -270,7 +2458,7 @@ conceptos:
   - {termino: Dirección de red, seccion: subredes, definicion: "IP AND máscara: todos los bits de host a 0. No se asigna a ningún equipo."}
   - {termino: Broadcast, seccion: subredes, definicion: "Todos los bits de host a 1: un mensaje a esa dirección llega a toda la subred."}
   - {termino: Hosts útiles, seccion: subredes, definicion: "2^(bits de host) − 2 (se restan la de red y la de broadcast)."}
-  - {termino: Puerta de enlace (gateway), seccion: subredes, definicion: "Router por el que salen los paquetes destinados a otras redes."}
+  - {termino: Puerta de enlace (gateway), seccion: encaminamiento, definicion: "Router por el que salen los paquetes destinados a otras redes."}
   - {termino: TCP, seccion: transporte, definicion: "Protocolo de transporte orientado a conexión y fiable (handshake, confirmaciones, reenvíos)."}
   - {termino: UDP, seccion: transporte, definicion: "Protocolo de transporte sin conexión, rápido pero sin garantías. DNS, streaming, VoIP."}
   - {termino: Puerto, seccion: transporte, definicion: "Número de 0 a 65535 que identifica una aplicación en un equipo. HTTP 80, HTTPS 443, SSH 22."}
@@ -278,22 +2466,53 @@ conceptos:
   - {termino: DHCP, seccion: servicios-red, definicion: "Asigna automáticamente IP, máscara, puerta de enlace y DNS (Discover, Offer, Request, Ack)."}
   - {termino: DNS, seccion: servicios-red, definicion: "Sistema que traduce nombres de dominio a direcciones IP. Puerto 53."}
   - {termino: Registro MX, seccion: servicios-red, definicion: "Registro DNS que indica el servidor de correo de un dominio."}
-  - {termino: NAT, seccion: servicios-red, definicion: "Traducción de las IP privadas a la IP pública del router al salir a Internet."}
-  - {termino: Port forwarding, seccion: servicios-red, definicion: "Regla de NAT que redirige un puerto de la IP pública a un equipo interno."}
-  - {termino: DMZ, seccion: servicios-red, definicion: "Zona de red aislada donde se colocan los servidores accesibles desde Internet."}
-  - {termino: Firewall, seccion: servicios-red, definicion: "Filtra el tráfico según reglas. Buena práctica: denegar por defecto y permitir lo necesario."}
+  - {termino: NAT, seccion: seguridad-red, definicion: "Traducción de las IP privadas a la IP pública del router al salir a Internet."}
+  - {termino: Port forwarding, seccion: seguridad-red, definicion: "Regla de NAT que redirige un puerto de la IP pública a un equipo interno."}
+  - {termino: DMZ, seccion: seguridad-red, definicion: "Zona de red aislada donde se colocan los servidores accesibles desde Internet."}
+  - {termino: Firewall, seccion: seguridad-red, definicion: "Filtra el tráfico según reglas. Buena práctica: denegar por defecto y permitir lo necesario."}
+  - {termino: "Protocolo", seccion: conceptos-red, definicion: "Conjunto de reglas que emisor y receptor respetan para entenderse: formato, orden y qué hacer si algo falla."}
+  - {termino: "P2P", seccion: conceptos-red, definicion: "Red entre iguales: cada equipo es cliente y servidor a la vez."}
+  - {termino: "Topología lógica", seccion: topologias, definicion: "Cómo viajan los datos, que puede no coincidir con la forma del cableado. Un hub es estrella física y bus lógico."}
+  - {termino: "Hub", seccion: topologias, definicion: "Dispositivo de capa 1 que repite por todas las bocas lo que recibe por una. Obsoleto."}
+  - {termino: "Punto de acceso (AP)", seccion: topologias, definicion: "Une los clientes Wi-Fi con la red cableada. Trabaja en capa 2."}
+  - {termino: "PDU", seccion: modelos-osi-tcpip, definicion: "Nombre del bloque de datos de cada capa: datos, segmento, paquete, trama y bits."}
+  - {termino: "Estándar de facto", seccion: modelos-osi-tcpip, definicion: "El que se impone por el uso. El de iure lo aprueba un organismo oficial."}
+  - {termino: "Diafonía", seccion: medios-cableado, definicion: "Interferencia de un par sobre otro del mismo cable. Se reduce trenzando."}
+  - {termino: "Atenuación", seccion: medios-cableado, definicion: "Pérdida de fuerza de la señal con la distancia."}
+  - {termino: "Dispersión modal", seccion: medios-cableado, definicion: "En la fibra multimodo, ensanchamiento del pulso porque los rayos recorren caminos de distinta longitud."}
+  - {termino: "Modulación", seccion: inalambricas, definicion: "Cambiar la amplitud, la frecuencia o la fase de una onda portadora para que transporte datos."}
+  - {termino: "SSID", seccion: inalambricas, definicion: "Nombre de una red Wi-Fi."}
+  - {termino: "CSMA/CA", seccion: inalambricas, definicion: "Acceso al medio del Wi-Fi: evita las colisiones esperando, porque no puede detectarlas mientras transmite."}
+  - {termino: "CSMA/CD", seccion: enlace, definicion: "Acceso al medio de Ethernet con hub: escuchar, transmitir y, si hay colisión, parar y esperar un tiempo al azar."}
+  - {termino: "FCS", seccion: enlace, definicion: "Cola de 4 bytes de la trama Ethernet, con un CRC para detectar errores."}
+  - {termino: "VLAN", seccion: enlace, definicion: "Red local virtual: separa en redes distintas los equipos conectados al mismo switch."}
+  - {termino: "Dominio de colisión", seccion: enlace, definicion: "Zona en la que dos transmisiones simultáneas chocan. Cada boca de un switch es uno distinto."}
+  - {termino: "Dominio de difusión", seccion: enlace, definicion: "Zona a la que llega un mensaje enviado a todos. Lo separan los routers y las VLAN."}
+  - {termino: "TTL", seccion: mac-ip, definicion: "Contador de la cabecera IP que resta 1 en cada router. Al llegar a 0 el paquete se descarta, y así no da vueltas para siempre."}
+  - {termino: "MTU", seccion: mac-ip, definicion: "Tamaño máximo de paquete que admite un enlace. En Ethernet, 1.500 bytes."}
+  - {termino: "VLSM", seccion: subredes, definicion: "Usar máscaras de distinta longitud dentro de una red, para que cada subred tenga el tamaño que necesita."}
+  - {termino: "Tabla de rutas", seccion: encaminamiento, definicion: "Lista de destinos con la puerta de enlace y la interfaz por las que se llega. Si encajan varias filas, gana la máscara más larga."}
+  - {termino: "Ruta por defecto", seccion: encaminamiento, definicion: "0.0.0.0/0: la que se usa cuando no encaja ninguna otra."}
+  - {termino: "Handshake de tres pasos", seccion: transporte, definicion: "Apertura de una conexión TCP: SYN, SYN-ACK y ACK."}
+  - {termino: "Ventana TCP", seccion: transporte, definicion: "Bytes que el emisor puede enviar sin esperar confirmación. La anuncia el receptor."}
+  - {termino: "Puerto efímero", seccion: transporte, definicion: "Puerto temporal que el sistema asigna al cliente para cada conexión."}
+  - {termino: "SMTP, IMAP y POP3", seccion: servicios-red, definicion: "SMTP envía el correo. IMAP lo lee y lo deja en el servidor. POP3 lo descarga."}
+  - {termino: "Registro A y AAAA", seccion: servicios-red, definicion: "Registros DNS que asocian un nombre a una IPv4 (A) o a una IPv6 (AAAA)."}
+  - {termino: "VPN", seccion: seguridad-red, definicion: "Túnel cifrado que une un equipo o una sede a una red privada a través de Internet."}
+  - {termino: "ICMP", seccion: diagnostico, definicion: "Protocolo de avisos de la capa de red. Lo usan ping y traceroute."}
+  - {termino: "Loopback", seccion: diagnostico, definicion: "Interfaz del propio equipo (127.0.0.1). Un ping a ella comprueba la pila TCP/IP sin usar la red."}
 
 comandos:
   - {sistema: linux, seccion: mac-ip, nombre: ip, descripcion: "Muestra y configura interfaces, IP y rutas. Sustituye a ifconfig y route.", sintaxis: "ip a | ip link | ip route | ip neigh", ejemplo: "ip a                       # IP de cada interfaz\nip route                   # puerta de enlace (default via ...)\nip neigh                   # tabla ARP\nsudo ip link set enp0s3 down"}
   - {sistema: linux, seccion: mac-ip, nombre: ifconfig, descripcion: "Comando clásico (paquete net-tools) para ver y configurar interfaces.", sintaxis: "ifconfig [interfaz] [up|down]", ejemplo: "ifconfig enp0s3\nsudo ifconfig enp0s3 hw ether 02:11:22:33:44:55"}
-  - {sistema: linux, seccion: servicios-red, nombre: ping, descripcion: "Comprueba si un equipo responde (ICMP). `-c` número de paquetes.", sintaxis: "ping [-c N] destino", ejemplo: "ping -c 4 192.168.1.1\nping -c 4 8.8.8.8\nping -c 4 google.com"}
-  - {sistema: linux, seccion: servicios-red, nombre: traceroute / tracepath, descripcion: "Muestra los routers por los que pasan los paquetes hasta el destino.", sintaxis: "traceroute destino", ejemplo: "tracepath www.gobiernodecanarias.org"}
+  - {sistema: linux, seccion: diagnostico, nombre: ping, descripcion: "Comprueba si un equipo responde (ICMP). `-c` número de paquetes.", sintaxis: "ping [-c N] destino", ejemplo: "ping -c 4 192.168.1.1\nping -c 4 8.8.8.8\nping -c 4 google.com"}
+  - {sistema: linux, seccion: diagnostico, nombre: traceroute / tracepath, descripcion: "Muestra los routers por los que pasan los paquetes hasta el destino.", sintaxis: "traceroute destino", ejemplo: "tracepath www.gobiernodecanarias.org"}
   - {sistema: linux, seccion: servicios-red, nombre: nslookup / dig, descripcion: "Consultan el DNS.", sintaxis: "nslookup nombre [servidor] | dig nombre [tipo]", ejemplo: "nslookup google.com\ndig MX gmail.com\ndig +short ejemplo.es"}
   - {sistema: linux, seccion: transporte, nombre: ss, descripcion: "Muestra conexiones y puertos en escucha (sustituye a netstat). `-t` TCP, `-u` UDP, `-l` escuchando, `-n` numérico, `-p` proceso.", sintaxis: "ss -tulpn", ejemplo: "sudo ss -tulpn | grep :80"}
-  - {sistema: linux, seccion: servicios-red, nombre: curl, descripcion: "Hace peticiones HTTP desde la terminal. `-I` solo cabeceras.", sintaxis: "curl [-I] URL", ejemplo: "curl -I https://www.ejemplo.es\ncurl ifconfig.me   # tu IP pública"}
+  - {sistema: linux, seccion: diagnostico, nombre: curl, descripcion: "Hace peticiones HTTP desde la terminal. `-I` solo cabeceras.", sintaxis: "curl [-I] URL", ejemplo: "curl -I https://www.ejemplo.es\ncurl ifconfig.me   # tu IP pública"}
   - {sistema: cmd, seccion: mac-ip, nombre: ipconfig, descripcion: "Muestra la configuración IP. `/all` detalles (MAC, DHCP, DNS), `/release` y `/renew` piden IP de nuevo, `/flushdns` vacía la caché DNS.", sintaxis: "ipconfig [/all] [/release] [/renew] [/flushdns]", ejemplo: "ipconfig /all\nipconfig /release && ipconfig /renew\nipconfig /flushdns"}
   - {sistema: cmd, seccion: mac-ip, nombre: getmac / arp, descripcion: "`getmac /v` muestra las MAC; `arp -a` la tabla ARP.", sintaxis: "getmac /v | arp -a", ejemplo: "getmac /v\narp -a"}
-  - {sistema: cmd, seccion: servicios-red, nombre: tracert / nslookup, descripcion: "Traza la ruta y consulta el DNS en Windows. `ping -t` hace ping continuo.", sintaxis: "tracert destino | nslookup nombre", ejemplo: "ping -t 192.168.1.1\ntracert 8.8.8.8\nnslookup ejemplo.es 1.1.1.1"}
+  - {sistema: cmd, seccion: diagnostico, nombre: tracert / nslookup, descripcion: "Traza la ruta y consulta el DNS en Windows. `ping -t` hace ping continuo.", sintaxis: "tracert destino | nslookup nombre", ejemplo: "ping -t 192.168.1.1\ntracert 8.8.8.8\nnslookup ejemplo.es 1.1.1.1"}
   - {sistema: cmd, seccion: transporte, nombre: netstat, descripcion: "Conexiones y puertos. `-a` todas, `-n` numérico, `-o` PID, `-b` programa (como administrador).", sintaxis: "netstat -ano", ejemplo: "netstat -ano | findstr :3389"}
   - {sistema: powershell, seccion: mac-ip, nombre: Get-NetIPAddress / Test-NetConnection, descripcion: "Cmdlets de red de PowerShell.", sintaxis: "Get-NetIPAddress | Get-NetAdapter | Test-NetConnection host -Port N", ejemplo: "Get-NetAdapter | Select Name, MacAddress\nTest-NetConnection servidor -Port 22"}
 
@@ -363,6 +2582,82 @@ preguntas:
   - enunciado: ¿Qué comando de Windows vacía la caché DNS?
     opciones: [ipconfig /flushdns, ipconfig /release, nslookup /clear, netstat -c]
     correcta: 0
+  - enunciado: "¿Cuántos enlaces tiene una malla completa de 6 equipos?"
+    opciones: ["15", "30", "6", "36"]
+    correcta: 0
+    explicacion: "n × (n − 1) ÷ 2 = 6 × 5 ÷ 2 = 15."
+  - enunciado: "Diez PC conectados a un hub: ¿qué topología lógica tienen?"
+    opciones: ["Bus", "Estrella", "Anillo", "Malla"]
+    correcta: 0
+    explicacion: "La física es estrella, pero el hub repite todo a todos, como en un cable compartido."
+  - enunciado: "¿Cómo se llama la PDU de la capa de enlace?"
+    opciones: ["Trama", "Paquete", "Segmento", "Bit"]
+    correcta: 0
+    explicacion: "Segmento en transporte, paquete en red y trama en enlace."
+  - enunciado: "Un enlace Gigabit se queda en 100 Mb/s. ¿Qué es lo más probable?"
+    opciones: ["Un hilo mal crimpado", "El DNS está caído", "La máscara es incorrecta", "Falta la puerta de enlace"]
+    correcta: 0
+    explicacion: "A 1 Gb/s hacen falta los cuatro pares. Con dos, el enlace baja a 100 Mb/s."
+  - enunciado: "¿Qué fibra se usa para enlaces de decenas de kilómetros?"
+    opciones: ["Monomodo", "Multimodo de índice escalonado", "Multimodo de índice gradual", "Cualquiera de ellas"]
+    correcta: 0
+    explicacion: "Con un solo camino para la luz no hay dispersión modal."
+  - enunciado: "¿Qué tres canales de 2,4 GHz no se solapan?"
+    opciones: ["1, 6 y 11", "1, 2 y 3", "2, 5 y 8", "4, 6 y 8"]
+    correcta: 0
+    explicacion: "Hacen falta 5 números de separación."
+  - enunciado: "Cuando un switch no tiene en su tabla la MAC de destino…"
+    opciones: ["Envía la trama por todas las bocas menos la de entrada", "La descarta", "La envía al router", "Pregunta por DNS"]
+    correcta: 0
+    explicacion: "Aprenderá la boca cuando ese equipo responda."
+  - enunciado: "¿Qué separa un router y no un switch sin VLAN?"
+    opciones: ["Los dominios de difusión", "Los dominios de colisión", "Las tramas con errores", "Los cables"]
+    correcta: 0
+  - enunciado: "Al cruzar un router (sin NAT), ¿qué cambia en el mensaje?"
+    opciones: ["Las MAC de origen y destino", "Las IP de origen y destino", "Los puertos", "Nada"]
+    correcta: 0
+    explicacion: "Las IP se mantienen de extremo a extremo y la trama se rehace en cada salto."
+  - enunciado: "¿Se puede asignar 172.16.45.0/20 a un equipo?"
+    opciones: ["Sí: está en medio del bloque", "No: es la dirección de red", "No: es el broadcast", "No: acaba en 0"]
+    correcta: 0
+    explicacion: "El bloque va de 172.16.32.0 a 172.16.47.255."
+  - enunciado: "¿Qué CIDR usarías para el enlace entre dos routers?"
+    opciones: ["/30", "/24", "/28", "/32"]
+    correcta: 0
+    explicacion: "4 direcciones: red, broadcast y una para cada router."
+  - enunciado: "Una subred tendrá 30 PC y un router. ¿Qué CIDR necesita?"
+    opciones: ["/26", "/27", "/28", "/25"]
+    correcta: 0
+    explicacion: "30 + 1 + 2 = 33 direcciones, y un /27 solo tiene 32."
+  - enunciado: "En la tabla de rutas encajan 10.0.0.0/8 y 10.8.0.0/16. ¿Cuál gana?"
+    opciones: ["10.8.0.0/16", "10.0.0.0/8", "La que esté primero", "La ruta por defecto"]
+    correcta: 0
+    explicacion: "Gana la máscara más larga, que es la más concreta."
+  - enunciado: "¿Cuál es el orden del handshake de TCP?"
+    opciones: ["SYN, SYN-ACK, ACK", "SYN, ACK, SYN-ACK", "ACK, SYN, FIN", "SYN, FIN, ACK"]
+    correcta: 0
+  - enunciado: "Recibes bien los bytes 1 a 1.000 y 2.001 a 3.000. ¿Qué ACK envías?"
+    opciones: ["1.001", "3.001", "2.001", "1.000"]
+    correcta: 0
+    explicacion: "El ACK pide el primer byte que falta."
+  - enunciado: "¿Qué protocolo deja el correo en el servidor y lo sincroniza entre dispositivos?"
+    opciones: ["IMAP", "POP3", "SMTP", "FTP"]
+    correcta: 0
+  - enunciado: "¿Cuál es el orden de los mensajes de DHCP?"
+    opciones: ["Discover, Offer, Request, Ack", "Request, Offer, Discover, Ack", "Discover, Request, Offer, Ack", "Offer, Discover, Ack, Request"]
+    correcta: 0
+    explicacion: "DORA."
+  - enunciado: "Dos PC salen con la misma IP pública. ¿Cómo sabe el router a quién va cada respuesta?"
+    opciones: ["Por el puerto que anotó en la tabla NAT", "Por la MAC del servidor", "Por el DNS", "Se la envía a los dos"]
+    correcta: 0
+  - enunciado: "Un curl al puerto 80 falla al instante con «Conexión rehusada» y el ping responde. ¿Qué pasa?"
+    opciones: ["El equipo está encendido, pero el servicio web está parado", "El cable está desconectado", "Falla el DNS", "No hay puerta de enlace"]
+    correcta: 0
+    explicacion: "El rechazo inmediato lo envía el propio equipo: nadie escucha en ese puerto."
+  - enunciado: "¿Cómo descubre traceroute los routers del camino?"
+    opciones: ["Envía paquetes con TTL cada vez mayor", "Los pregunta al DNS", "Lee la tabla ARP", "Hace ping al broadcast"]
+    correcta: 0
+    explicacion: "Cada router que deja el TTL a 0 envía un aviso y revela su IP."
 
 retos:
   - slug: sin-internet-diagnostico

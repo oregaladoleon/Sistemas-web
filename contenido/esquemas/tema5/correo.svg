@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" text-anchor="middle">
+  <defs><marker id="p-correo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="8" y="70" width="130" height="62" rx="8"/>
+  <text class="b" x="73" y="97">Ana</text>
+  <text class="s" x="73" y="115">escribe el correo</text>
+  <rect class="mo" x="196" y="70" width="130" height="62" rx="8"/>
+  <text class="b" x="261" y="97">Servidor</text>
+  <text class="s" x="261" y="115">de salida de Ana</text>
+  <rect class="mo" x="392" y="70" width="130" height="62" rx="8"/>
+  <text class="b" x="457" y="97">Servidor</text>
+  <text class="s" x="457" y="115">de correo de Luis</text>
+  <rect class="ve" x="582" y="70" width="130" height="62" rx="8"/>
+  <text class="b" x="647" y="97">Luis</text>
+  <text class="s" x="647" y="115">lo lee</text>
+  <line class="lin marca" x1="140" y1="101" x2="194" y2="101" marker-end="url(#p-correo)"/>
+  <text class="b" x="167" y="92">SMTP</text>
+  <line class="lin marca" x1="328" y1="101" x2="390" y2="101" marker-end="url(#p-correo)"/>
+  <text class="b" x="359" y="92">SMTP</text>
+  <line class="lin marca" x1="580" y1="101" x2="526" y2="101" marker-end="url(#p-correo)"/>
+  <text class="b" x="553" y="76">IMAP</text>
+  <text class="s" x="553" y="60">o POP3</text>
+  <text class="s" x="300" y="155">pregunta al DNS</text>
+  <text class="s" x="300" y="172">por el registro MX</text>
+  <text class="s" x="457" y="30"></text>
+  <rect class="am" x="402" y="160" width="110" height="36" rx="8"/>
+  <text class="b" x="457" y="183">Buzón</text>
+  <line class="lin" x1="457" y1="134" x2="457" y2="158" marker-end="url(#p-correo)"/>
+</svg>

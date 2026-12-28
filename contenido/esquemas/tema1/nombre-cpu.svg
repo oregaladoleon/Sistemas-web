@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <text class="b" x="20" y="42" text-anchor="start">Intel Core</text>
+  <text class="b" x="20" y="192" text-anchor="start">AMD Ryzen</text>
+  <rect class="az" x="130" y="14" width="100" height="46" rx="6"/>
+  <text class="m g" x="180" y="45">i5</text>
+  <line class="lin" x1="180" y1="64" x2="180" y2="82"/>
+  <text class="b" x="180" y="98">Gama</text>
+  <text class="s" x="180" y="116">media</text>
+  <rect class="ve" x="270" y="14" width="100" height="46" rx="6"/>
+  <text class="m g" x="320" y="45">14</text>
+  <line class="lin" x1="320" y1="64" x2="320" y2="82"/>
+  <text class="b" x="320" y="98">Generación</text>
+  <text class="s" x="320" y="116">14.ª</text>
+  <rect class="am" x="410" y="14" width="120" height="46" rx="6"/>
+  <text class="m g" x="470" y="45">400</text>
+  <line class="lin" x1="470" y1="64" x2="470" y2="82"/>
+  <text class="b" x="470" y="98">Modelo</text>
+  <text class="s" x="470" y="116">dentro de la gama</text>
+  <rect class="ro" x="570" y="14" width="100" height="46" rx="6"/>
+  <text class="m g" x="620" y="45">F</text>
+  <line class="lin" x1="620" y1="64" x2="620" y2="82"/>
+  <text class="b" x="620" y="98">Sufijo</text>
+  <text class="s" x="620" y="116">sin gráfica</text>
+  <rect class="az" x="130" y="164" width="100" height="46" rx="6"/>
+  <text class="m g" x="180" y="195">7</text>
+  <line class="lin" x1="180" y1="214" x2="180" y2="232"/>
+  <text class="b" x="180" y="248">Gama</text>
+  <text class="s" x="180" y="266">alta</text>
+  <rect class="ve" x="270" y="164" width="100" height="46" rx="6"/>
+  <text class="m g" x="320" y="195">5</text>
+  <line class="lin" x1="320" y1="214" x2="320" y2="232"/>
+  <text class="b" x="320" y="248">Serie</text>
+  <text class="s" x="320" y="266">5000</text>
+  <rect class="am" x="410" y="164" width="120" height="46" rx="6"/>
+  <text class="m g" x="470" y="195">700</text>
+  <line class="lin" x1="470" y1="214" x2="470" y2="232"/>
+  <text class="b" x="470" y="248">Modelo</text>
+  <text class="s" x="470" y="266">dentro de la gama</text>
+  <rect class="ro" x="570" y="164" width="100" height="46" rx="6"/>
+  <text class="m g" x="620" y="195">G</text>
+  <line class="lin" x1="620" y1="214" x2="620" y2="232"/>
+  <text class="b" x="620" y="248">Sufijo</text>
+  <text class="s" x="620" y="266">con gráfica</text>
+</svg>

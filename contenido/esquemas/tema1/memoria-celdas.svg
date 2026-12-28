@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-memoria-celdas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="15" y="95" width="120" height="110" rx="8"/>
+  <text class="b" x="75" y="137">CPU</text>
+  <text class="s" x="75" y="155">quiere leer</text>
+  <text class="s" x="75" y="173">la dirección 21</text>
+  <text class="b" x="470" y="20">Dirección</text>
+  <text class="b" x="605" y="20">Contenido</text>
+  <rect class="gr" x="430" y="32" width="80" height="42" rx="4"/>
+  <text class="m b" x="470" y="59">19</text>
+  <rect class="gr" x="518" y="32" width="175" height="42" rx="4"/>
+  <text class="m" x="605" y="59">0100 1101</text>
+  <rect class="gr" x="430" y="82" width="80" height="42" rx="4"/>
+  <text class="m b" x="470" y="109">20</text>
+  <rect class="gr" x="518" y="82" width="175" height="42" rx="4"/>
+  <text class="m" x="605" y="109">0000 0111</text>
+  <rect class="ve" x="430" y="132" width="80" height="42" rx="4"/>
+  <text class="m b" x="470" y="159">21</text>
+  <rect class="ve" x="518" y="132" width="175" height="42" rx="4"/>
+  <text class="m" x="605" y="159">0000 0101</text>
+  <rect class="gr" x="430" y="182" width="80" height="42" rx="4"/>
+  <text class="m b" x="470" y="209">22</text>
+  <rect class="gr" x="518" y="182" width="175" height="42" rx="4"/>
+  <text class="m" x="605" y="209">0000 0000</text>
+  <rect class="gr" x="430" y="232" width="80" height="42" rx="4"/>
+  <text class="m b" x="470" y="259">23</text>
+  <rect class="gr" x="518" y="232" width="175" height="42" rx="4"/>
+  <text class="m" x="605" y="259">1110 0010</text>
+  <rect class="marco" x="415" y="28" width="290" height="252" rx="10"/>
+  <line class="lin" x1="139" y1="112" x2="410" y2="112" marker-end="url(#p-memoria-celdas)"/>
+  <text class="s" x="275" y="104">Direcciones: 21</text>
+  <line class="lin" x1="139" y1="150" x2="410" y2="150" marker-end="url(#p-memoria-celdas)"/>
+  <text class="s" x="275" y="142">Control: leer</text>
+  <line class="lin" x1="410" y1="188" x2="139" y2="188" marker-end="url(#p-memoria-celdas)"/>
+  <text class="s" x="275" y="180">Datos: 0000 0101 (5)</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 375" text-anchor="middle">
+  <defs><marker id="p-grupo-vs-dominio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="5" y="5" width="340" height="365" rx="12"/>
+  <rect class="marco" x="375" y="5" width="340" height="365" rx="12"/>
+  <text class="b" x="175" y="30">Grupo de trabajo</text>
+  <text class="b" x="545" y="30">Dominio</text>
+  <rect class="az" x="133" y="48" width="84" height="52" rx="6"/>
+  <rect class="gr" x="168" y="100" width="14" height="9" rx="0"/>
+  <rect class="gr" x="151" y="109" width="48" height="6" rx="3"/>
+  <text class="b" x="175" y="133">PC 1</text>
+  <rect class="am" x="219" y="48" width="86" height="50" rx="5"/>
+  <text class="xs" x="262" y="68">ana</text>
+  <text class="xs" x="262" y="84">luis</text>
+  <rect class="az" x="33" y="205" width="84" height="52" rx="6"/>
+  <rect class="gr" x="68" y="257" width="14" height="9" rx="0"/>
+  <rect class="gr" x="51" y="266" width="48" height="6" rx="3"/>
+  <text class="b" x="75" y="290">PC 2</text>
+  <rect class="am" x="32" y="300" width="86" height="50" rx="5"/>
+  <text class="xs" x="75" y="320">ana</text>
+  <text class="xs" x="75" y="336">marta</text>
+  <rect class="az" x="233" y="205" width="84" height="52" rx="6"/>
+  <rect class="gr" x="268" y="257" width="14" height="9" rx="0"/>
+  <rect class="gr" x="251" y="266" width="48" height="6" rx="3"/>
+  <text class="b" x="275" y="290">PC 3</text>
+  <rect class="am" x="232" y="300" width="86" height="34" rx="5"/>
+  <text class="xs" x="275" y="320">luis</text>
+  <line class="lin" x1="140" y1="125" x2="95" y2="198" marker-start="url(#p-grupo-vs-dominio)" marker-end="url(#p-grupo-vs-dominio)"/>
+  <line class="lin" x1="210" y1="125" x2="255" y2="198" marker-start="url(#p-grupo-vs-dominio)" marker-end="url(#p-grupo-vs-dominio)"/>
+  <line class="lin" x1="122" y1="235" x2="228" y2="235" marker-start="url(#p-grupo-vs-dominio)" marker-end="url(#p-grupo-vs-dominio)"/>
+  <text class="s" x="175" y="258">iguales</text>
+  <rect class="mo" x="481" y="48" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="493" cy="58" r="3"/>
+  <line class="lin" x1="516" y1="58" x2="549" y2="58"/>
+  <rect class="mo" x="481" y="71" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="493" cy="81" r="3"/>
+  <line class="lin" x1="516" y1="81" x2="549" y2="81"/>
+  <rect class="mo" x="481" y="94" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="493" cy="104" r="3"/>
+  <line class="lin" x1="516" y1="104" x2="549" y2="104"/>
+  <text class="b" x="520" y="134">Controlador</text>
+  <rect class="am" x="580" y="48" width="100" height="82" rx="5"/>
+  <text class="xs" x="630" y="68">ana</text>
+  <text class="xs" x="630" y="84">luis</text>
+  <text class="xs" x="630" y="100">marta</text>
+  <text class="xs" x="630" y="116">(una lista)</text>
+  <rect class="az" x="392" y="215" width="76" height="52" rx="6"/>
+  <rect class="gr" x="423" y="267" width="14" height="9" rx="0"/>
+  <rect class="gr" x="406" y="276" width="48" height="6" rx="3"/>
+  <text class="b" x="430" y="300">PC 1</text>
+  <line class="lin" x1="430" y1="210" x2="491.2" y2="143" marker-end="url(#p-grupo-vs-dominio)"/>
+  <rect class="az" x="507" y="215" width="76" height="52" rx="6"/>
+  <rect class="gr" x="538" y="267" width="14" height="9" rx="0"/>
+  <rect class="gr" x="521" y="276" width="48" height="6" rx="3"/>
+  <text class="b" x="545" y="300">PC 2</text>
+  <line class="lin" x1="545" y1="210" x2="520" y2="143" marker-end="url(#p-grupo-vs-dominio)"/>
+  <rect class="az" x="622" y="215" width="76" height="52" rx="6"/>
+  <rect class="gr" x="653" y="267" width="14" height="9" rx="0"/>
+  <rect class="gr" x="636" y="276" width="48" height="6" rx="3"/>
+  <text class="b" x="660" y="300">PC 3</text>
+  <line class="lin" x1="660" y1="210" x2="548.8" y2="143" marker-end="url(#p-grupo-vs-dominio)"/>
+  <text class="s" x="545" y="330">Preguntan al servidor</text>
+</svg>

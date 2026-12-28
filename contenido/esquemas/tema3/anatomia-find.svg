@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" text-anchor="middle">
+  <defs><marker id="p-anatomia-find" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="8" y="16" width="56" height="40" rx="6"/>
+  <text class="m" x="36" y="41">find</text>
+  <rect class="az" x="74" y="16" width="76" height="40" rx="6"/>
+  <text class="m" x="112" y="41">/home</text>
+  <line class="lin" x1="112" y1="92" x2="112" y2="62" marker-end="url(#p-anatomia-find)"/>
+  <text class="b" x="112" y="112">Dónde</text>
+  <text class="xs" x="112" y="130">si falta, aquí mismo</text>
+  <rect class="ve" x="160" y="16" width="96" height="40" rx="6"/>
+  <text class="m" x="208" y="41">-type f</text>
+  <line class="lin" x1="208" y1="92" x2="208" y2="62" marker-end="url(#p-anatomia-find)"/>
+  <text class="b" x="208" y="112">Criterio</text>
+  <text class="xs" x="208" y="130">solo archivos</text>
+  <rect class="ve" x="266" y="16" width="146" height="40" rx="6"/>
+  <text class="m" x="339" y="41">-name &quot;*.tmp&quot;</text>
+  <line class="lin" x1="339" y1="92" x2="339" y2="62" marker-end="url(#p-anatomia-find)"/>
+  <text class="b" x="339" y="112">Criterio</text>
+  <text class="xs" x="339" y="130">por nombre</text>
+  <rect class="ve" x="422" y="16" width="120" height="40" rx="6"/>
+  <text class="m" x="482" y="41">-mtime +30</text>
+  <line class="lin" x1="482" y1="92" x2="482" y2="62" marker-end="url(#p-anatomia-find)"/>
+  <text class="b" x="482" y="112">Criterio</text>
+  <text class="xs" x="482" y="130">más de 30 días</text>
+  <rect class="ro" x="552" y="16" width="160" height="40" rx="6"/>
+  <text class="m" x="632" y="41">-delete</text>
+  <line class="lin" x1="632" y1="92" x2="632" y2="62" marker-end="url(#p-anatomia-find)"/>
+  <text class="b" x="632" y="112">Acción</text>
+  <text class="xs" x="632" y="130">si falta, los lista</text>
+  <text class="s" x="360" y="166">Los criterios se combinan solos con «y»: un archivo debe cumplirlos todos.</text>
+  <text class="s" x="360" y="186">Se evalúan de izquierda a derecha, y la acción va siempre al final.</text>
+</svg>

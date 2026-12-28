@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" text-anchor="middle">
+  <defs><marker id="p-bosque" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="5" y="5" width="710" height="310" rx="30"/>
+  <text class="b" x="360" y="30">Bosque</text>
+  <rect class="gr suave" x="25" y="45" width="390" height="255" rx="18"/>
+  <rect class="gr suave" x="445" y="45" width="250" height="255" rx="18"/>
+  <text class="b" x="40" y="68" text-anchor="start">Árbol 1</text>
+  <text class="b" x="682" y="68" text-anchor="end">Árbol 2</text>
+  <line class="lin" x1="190" y1="150" x2="120" y2="193"/>
+  <line class="lin" x1="250" y1="150" x2="320" y2="193"/>
+  <line class="lin" x1="570" y1="150" x2="570" y2="193"/>
+  <path class="az" d="M220 58L266 120.1H174Z"/>
+  <text class="b" x="220" y="138.1">empresa.com</text>
+  <path class="ve" d="M115 195L161 257.1H69Z"/>
+  <text class="s" x="115" y="275.1">madrid.empresa.com</text>
+  <path class="ve" d="M315 195L361 257.1H269Z"/>
+  <text class="s" x="315" y="275.1">tenerife.empresa.com</text>
+  <path class="am" d="M570 58L616 120.1H524Z"/>
+  <text class="b" x="570" y="138.1">otra.com</text>
+  <path class="ve" d="M570 195L616 257.1H524Z"/>
+  <text class="s" x="570" y="275.1">ventas.otra.com</text>
+  <line class="lin gorda" x1="272" y1="105" x2="518" y2="105" marker-start="url(#p-bosque)" marker-end="url(#p-bosque)"/>
+  <rect class="fondo" x="355.7" y="79" width="78.6" height="20" rx="5"/>
+  <text class="s" x="395" y="94">confianza</text>
+</svg>

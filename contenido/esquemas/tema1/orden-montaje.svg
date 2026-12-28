@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <defs><marker id="p-orden-montaje" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="8" y="8" width="534" height="112" rx="12"/>
+  <text class="b" x="275" y="30">Fuera de la caja</text>
+  <rect class="marco" x="8" y="164" width="704" height="112" rx="12"/>
+  <text class="b" x="360" y="266">Dentro de la caja</text>
+  <rect class="az" x="20" y="42" width="160" height="62" rx="8"/>
+  <text class="b" x="100" y="69">1. Procesador</text>
+  <text class="s" x="100" y="87">sin apretar</text>
+  <rect class="az" x="195" y="42" width="160" height="62" rx="8"/>
+  <text class="b" x="275" y="69">2. Memoria</text>
+  <text class="s" x="275" y="87">hasta el clic</text>
+  <rect class="az" x="370" y="42" width="160" height="62" rx="8"/>
+  <text class="b" x="450" y="69">3. M.2 y disipador</text>
+  <text class="s" x="450" y="87">pasta y CPU_FAN</text>
+  <rect class="am" x="560" y="42" width="150" height="62" rx="8"/>
+  <text class="b" x="635" y="69">4. Preparar caja</text>
+  <text class="s" x="635" y="87">chapa y separadores</text>
+  <line class="lin" x1="182" y1="73" x2="192" y2="73" marker-end="url(#p-orden-montaje)"/>
+  <line class="lin" x1="357" y1="73" x2="367" y2="73" marker-end="url(#p-orden-montaje)"/>
+  <line class="lin" x1="533" y1="73" x2="556" y2="73" marker-end="url(#p-orden-montaje)"/>
+  <path class="lin" d="M635 108V178" marker-end="url(#p-orden-montaje)"/>
+  <rect class="ve" x="552" y="182" width="152" height="62" rx="8"/>
+  <text class="b" x="628" y="209">5. Placa</text>
+  <text class="s" x="628" y="227">atornillar</text>
+  <line class="lin" x1="549" y1="213" x2="530" y2="213" marker-end="url(#p-orden-montaje)"/>
+  <rect class="ve" x="375" y="182" width="152" height="62" rx="8"/>
+  <text class="b" x="451" y="209">6. Fuente y discos</text>
+  <text class="s" x="451" y="227">sujetar</text>
+  <line class="lin" x1="372" y1="213" x2="353" y2="213" marker-end="url(#p-orden-montaje)"/>
+  <rect class="ve" x="198" y="182" width="152" height="62" rx="8"/>
+  <text class="b" x="274" y="209">7. Cables y tarjetas</text>
+  <text class="s" x="274" y="227">ATX, EPS, SATA…</text>
+  <line class="lin" x1="195" y1="213" x2="176" y2="213" marker-end="url(#p-orden-montaje)"/>
+  <rect class="ro" x="21" y="182" width="152" height="62" rx="8"/>
+  <text class="b" x="97" y="209">8. Probar</text>
+  <text class="s" x="97" y="227">antes de cerrar</text>
+</svg>

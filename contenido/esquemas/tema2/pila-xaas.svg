@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" text-anchor="middle">
+  <text class="b" x="92" y="20">Propio</text>
+  <text class="s" x="92" y="38">todo tú</text>
+  <rect class="az" x="8" y="48" width="168" height="28" rx="4"/>
+  <text class="s2" x="92" y="67">Datos y accesos</text>
+  <rect class="az" x="8" y="80" width="168" height="28" rx="4"/>
+  <text class="s2" x="92" y="99">Aplicación</text>
+  <rect class="az" x="8" y="112" width="168" height="28" rx="4"/>
+  <text class="s2" x="92" y="131">Entorno (runtime)</text>
+  <rect class="az" x="8" y="144" width="168" height="28" rx="4"/>
+  <text class="s2" x="92" y="163">Middleware</text>
+  <rect class="az" x="8" y="176" width="168" height="28" rx="4"/>
+  <text class="s2" x="92" y="195">Sistema operativo</text>
+  <rect class="az" x="8" y="208" width="168" height="28" rx="4"/>
+  <text class="s2" x="92" y="227">Virtualización</text>
+  <rect class="az" x="8" y="240" width="168" height="28" rx="4"/>
+  <text class="s2" x="92" y="259">Servidores</text>
+  <rect class="az" x="8" y="272" width="168" height="28" rx="4"/>
+  <text class="s2" x="92" y="291">Almacenamiento</text>
+  <rect class="az" x="8" y="304" width="168" height="28" rx="4"/>
+  <text class="s2" x="92" y="323">Red</text>
+  <text class="b" x="270" y="20">IaaS</text>
+  <text class="s" x="270" y="38">te dan la máquina</text>
+  <rect class="az" x="186" y="48" width="168" height="28" rx="4"/>
+  <text class="s2" x="270" y="67">Datos y accesos</text>
+  <rect class="az" x="186" y="80" width="168" height="28" rx="4"/>
+  <text class="s2" x="270" y="99">Aplicación</text>
+  <rect class="az" x="186" y="112" width="168" height="28" rx="4"/>
+  <text class="s2" x="270" y="131">Entorno (runtime)</text>
+  <rect class="az" x="186" y="144" width="168" height="28" rx="4"/>
+  <text class="s2" x="270" y="163">Middleware</text>
+  <rect class="az" x="186" y="176" width="168" height="28" rx="4"/>
+  <text class="s2" x="270" y="195">Sistema operativo</text>
+  <rect class="ve" x="186" y="208" width="168" height="28" rx="4"/>
+  <text class="s2" x="270" y="227">Virtualización</text>
+  <rect class="ve" x="186" y="240" width="168" height="28" rx="4"/>
+  <text class="s2" x="270" y="259">Servidores</text>
+  <rect class="ve" x="186" y="272" width="168" height="28" rx="4"/>
+  <text class="s2" x="270" y="291">Almacenamiento</text>
+  <rect class="ve" x="186" y="304" width="168" height="28" rx="4"/>
+  <text class="s2" x="270" y="323">Red</text>
+  <text class="b" x="448" y="20">PaaS</text>
+  <text class="s" x="448" y="38">subes el código</text>
+  <rect class="az" x="364" y="48" width="168" height="28" rx="4"/>
+  <text class="s2" x="448" y="67">Datos y accesos</text>
+  <rect class="az" x="364" y="80" width="168" height="28" rx="4"/>
+  <text class="s2" x="448" y="99">Aplicación</text>
+  <rect class="ve" x="364" y="112" width="168" height="28" rx="4"/>
+  <text class="s2" x="448" y="131">Entorno (runtime)</text>
+  <rect class="ve" x="364" y="144" width="168" height="28" rx="4"/>
+  <text class="s2" x="448" y="163">Middleware</text>
+  <rect class="ve" x="364" y="176" width="168" height="28" rx="4"/>
+  <text class="s2" x="448" y="195">Sistema operativo</text>
+  <rect class="ve" x="364" y="208" width="168" height="28" rx="4"/>
+  <text class="s2" x="448" y="227">Virtualización</text>
+  <rect class="ve" x="364" y="240" width="168" height="28" rx="4"/>
+  <text class="s2" x="448" y="259">Servidores</text>
+  <rect class="ve" x="364" y="272" width="168" height="28" rx="4"/>
+  <text class="s2" x="448" y="291">Almacenamiento</text>
+  <rect class="ve" x="364" y="304" width="168" height="28" rx="4"/>
+  <text class="s2" x="448" y="323">Red</text>
+  <text class="b" x="626" y="20">SaaS</text>
+  <text class="s" x="626" y="38">solo lo usas</text>
+  <rect class="az" x="542" y="48" width="168" height="28" rx="4"/>
+  <text class="s2" x="626" y="67">Datos y accesos</text>
+  <rect class="ve" x="542" y="80" width="168" height="28" rx="4"/>
+  <text class="s2" x="626" y="99">Aplicación</text>
+  <rect class="ve" x="542" y="112" width="168" height="28" rx="4"/>
+  <text class="s2" x="626" y="131">Entorno (runtime)</text>
+  <rect class="ve" x="542" y="144" width="168" height="28" rx="4"/>
+  <text class="s2" x="626" y="163">Middleware</text>
+  <rect class="ve" x="542" y="176" width="168" height="28" rx="4"/>
+  <text class="s2" x="626" y="195">Sistema operativo</text>
+  <rect class="ve" x="542" y="208" width="168" height="28" rx="4"/>
+  <text class="s2" x="626" y="227">Virtualización</text>
+  <rect class="ve" x="542" y="240" width="168" height="28" rx="4"/>
+  <text class="s2" x="626" y="259">Servidores</text>
+  <rect class="ve" x="542" y="272" width="168" height="28" rx="4"/>
+  <text class="s2" x="626" y="291">Almacenamiento</text>
+  <rect class="ve" x="542" y="304" width="168" height="28" rx="4"/>
+  <text class="s2" x="626" y="323">Red</text>
+  <rect class="az" x="180" y="346" width="16" height="16" rx="3"/>
+  <text class="s" x="204" y="359" text-anchor="start">Lo gestionas tú</text>
+  <rect class="ve" x="380" y="346" width="16" height="16" rx="3"/>
+  <text class="s" x="404" y="359" text-anchor="start">Lo gestiona el proveedor</text>
+</svg>

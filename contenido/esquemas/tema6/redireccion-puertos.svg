@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" text-anchor="middle">
+  <defs><marker id="p-redireccion-puertos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="28" y="55" width="84" height="52" rx="6"/>
+  <rect class="gr" x="63" y="107" width="14" height="9" rx="0"/>
+  <rect class="gr" x="46" y="116" width="48" height="6" rx="3"/>
+  <text class="b" x="70" y="140">Compañero</text>
+  <rect class="marco" x="235" y="15" width="470" height="165" rx="14"/>
+  <text class="b" x="249" y="37" text-anchor="start">Tu equipo (anfitrión)</text>
+  <rect class="am" x="255" y="60" width="190" height="70" rx="8"/>
+  <text class="b" x="350" y="91">Puerto 2222</text>
+  <text class="s" x="350" y="109">del anfitrión</text>
+  <rect class="mo" x="571" y="60" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="583" cy="70" r="3"/>
+  <line class="lin" x1="606" y1="70" x2="639" y2="70"/>
+  <rect class="mo" x="571" y="83" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="583" cy="93" r="3"/>
+  <line class="lin" x1="606" y1="93" x2="639" y2="93"/>
+  <rect class="mo" x="571" y="106" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="583" cy="116" r="3"/>
+  <line class="lin" x1="606" y1="116" x2="639" y2="116"/>
+  <text class="b" x="610" y="146">VM · puerto 22</text>
+  <line class="lin" x1="116" y1="85" x2="251" y2="92" marker-end="url(#p-redireccion-puertos)"/>
+  <line class="lin" x1="449" y1="95" x2="566" y2="95" marker-end="url(#p-redireccion-puertos)"/>
+  <text class="s" x="508" y="85">regla NAT</text>
+  <text class="xs" x="178" y="72">ssh -p 2222</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" text-anchor="middle">
+  <defs><marker id="p-fhs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="20" y="140" width="80" height="60" rx="8"/>
+  <text class="b" x="60" y="166">/</text>
+  <text class="s" x="60" y="184">la raíz</text>
+  <path class="lin" d="M104 170H130V28H156" marker-end="url(#p-fhs)"/>
+  <rect class="az" x="160" y="8" width="150" height="40" rx="5"/>
+  <text class="m b" x="235" y="34">/usr/bin</text>
+  <text class="s" x="325" y="33" text-anchor="start">el ejecutable: vlc</text>
+  <path class="lin" d="M104 170H130V76H156" marker-end="url(#p-fhs)"/>
+  <rect class="az" x="160" y="56" width="150" height="40" rx="5"/>
+  <text class="m b" x="235" y="82">/usr/lib</text>
+  <text class="s" x="325" y="81" text-anchor="start">las bibliotecas</text>
+  <path class="lin" d="M104 170H130V124H156" marker-end="url(#p-fhs)"/>
+  <rect class="az" x="160" y="104" width="150" height="40" rx="5"/>
+  <text class="m b" x="235" y="130">/usr/share</text>
+  <text class="s" x="325" y="129" text-anchor="start">iconos, manual, traducciones</text>
+  <path class="lin" d="M104 170H130V172H156" marker-end="url(#p-fhs)"/>
+  <rect class="am" x="160" y="152" width="150" height="40" rx="5"/>
+  <text class="m b" x="235" y="178">/etc</text>
+  <text class="s" x="325" y="177" text-anchor="start">la configuración del sistema</text>
+  <path class="lin" d="M104 170H130V220H156" marker-end="url(#p-fhs)"/>
+  <rect class="mo" x="160" y="200" width="150" height="40" rx="5"/>
+  <text class="m b" x="235" y="226">/var/log</text>
+  <text class="s" x="325" y="225" text-anchor="start">los registros</text>
+  <path class="lin" d="M104 170H130V268H156" marker-end="url(#p-fhs)"/>
+  <rect class="ve" x="160" y="248" width="150" height="40" rx="5"/>
+  <text class="m b" x="235" y="274">/usr/local</text>
+  <text class="s" x="325" y="273" text-anchor="start">lo que instalas tú a mano</text>
+  <path class="lin" d="M104 170H130V316H156" marker-end="url(#p-fhs)"/>
+  <rect class="ve" x="160" y="296" width="150" height="40" rx="5"/>
+  <text class="m b" x="235" y="322">/opt</text>
+  <text class="s" x="325" y="321" text-anchor="start">programas de terceros en bloque</text>
+  <rect class="marco" x="560" y="8" width="150" height="232" rx="10"/>
+  <text class="s" x="635" y="70">Lo coloca</text>
+  <text class="s" x="635" y="90">el gestor</text>
+  <text class="s" x="635" y="110">de paquetes</text>
+  <text class="b" x="635" y="140">No lo edites</text>
+  <text class="s" x="635" y="160">a mano,</text>
+  <text class="s" x="635" y="178">salvo /etc</text>
+  <rect class="marco" x="560" y="248" width="150" height="88" rx="10"/>
+  <text class="s" x="635" y="288">El gestor</text>
+  <text class="s" x="635" y="308">casi no lo usa</text>
+</svg>

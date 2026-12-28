@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <defs><marker id="p-clasificacion-so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="260" y="8" width="200" height="42" rx="8"/>
+  <text class="b" x="360" y="34">Sistema operativo</text>
+  <line class="lin" x1="360" y1="50" x2="360" y2="70"/>
+  <line class="lin" x1="95" y1="70" x2="625" y2="70"/>
+  <line class="lin" x1="95" y1="70" x2="95" y2="84" marker-end="url(#p-clasificacion-so)"/>
+  <rect class="az" x="12" y="88" width="166" height="52" rx="8"/>
+  <text class="b" x="95" y="110">Usuarios</text>
+  <text class="s" x="95" y="128">¿a cuántos atiende?</text>
+  <rect class="gr" x="12" y="152" width="166" height="50" rx="8"/>
+  <text class="b" x="95" y="173">Monousuario</text>
+  <text class="s" x="95" y="191">MS-DOS</text>
+  <rect class="gr" x="12" y="212" width="166" height="50" rx="8"/>
+  <text class="b" x="95" y="233">Multiusuario</text>
+  <text class="s" x="95" y="251">Linux, UNIX</text>
+  <line class="lin" x1="272" y1="70" x2="272" y2="84" marker-end="url(#p-clasificacion-so)"/>
+  <rect class="ve" x="189" y="88" width="166" height="52" rx="8"/>
+  <text class="b" x="272" y="110">Tareas</text>
+  <text class="s" x="272" y="128">¿cuántas a la vez?</text>
+  <rect class="gr" x="189" y="152" width="166" height="50" rx="8"/>
+  <text class="b" x="272" y="173">Monotarea</text>
+  <text class="s" x="272" y="191">MS-DOS</text>
+  <rect class="gr" x="189" y="212" width="166" height="50" rx="8"/>
+  <text class="b" x="272" y="233">Multitarea</text>
+  <text class="s" x="272" y="251">Windows, Linux</text>
+  <line class="lin" x1="449" y1="70" x2="449" y2="84" marker-end="url(#p-clasificacion-so)"/>
+  <rect class="am" x="366" y="88" width="166" height="52" rx="8"/>
+  <text class="b" x="449" y="110">Procesadores</text>
+  <text class="s" x="449" y="128">¿cuántos aprovecha?</text>
+  <rect class="gr" x="366" y="152" width="166" height="50" rx="8"/>
+  <text class="b" x="449" y="173">Monoproceso</text>
+  <text class="s" x="449" y="191">MS-DOS</text>
+  <rect class="gr" x="366" y="212" width="166" height="50" rx="8"/>
+  <text class="b" x="449" y="233">Multiproceso</text>
+  <text class="s" x="449" y="251">casi todos hoy</text>
+  <line class="lin" x1="626" y1="70" x2="626" y2="84" marker-end="url(#p-clasificacion-so)"/>
+  <rect class="mo" x="543" y="88" width="166" height="52" rx="8"/>
+  <text class="b" x="626" y="110">Servicios</text>
+  <text class="s" x="626" y="128">¿para quién?</text>
+  <rect class="gr" x="543" y="152" width="166" height="50" rx="8"/>
+  <text class="b" x="626" y="173">De escritorio</text>
+  <text class="s" x="626" y="191">Windows 11</text>
+  <rect class="gr" x="543" y="212" width="166" height="50" rx="8"/>
+  <text class="b" x="626" y="233">De red</text>
+  <text class="s" x="626" y="251">Windows Server</text>
+  <text class="s" x="360" y="282">En servicios hay un tercer tipo: distribuido, con varios equipos que parecen uno solo</text>
+</svg>

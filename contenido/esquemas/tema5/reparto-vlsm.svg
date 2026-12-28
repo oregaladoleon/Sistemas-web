@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" text-anchor="middle">
+  <rect class="az" x="14" y="60" width="171.8" height="64" rx="2"/>
+  <text class="b" x="100.4" y="88">S1</text>
+  <text class="s" x="100.4" y="108">64</text>
+  <text class="s2" x="14" y="50" text-anchor="start">.0</text>
+  <rect class="mo" x="186.8" y="60" width="171.8" height="64" rx="2"/>
+  <text class="b" x="273.2" y="88">S2</text>
+  <text class="s" x="273.2" y="108">64</text>
+  <text class="s2" x="186.8" y="50" text-anchor="start">.64</text>
+  <rect class="ve" x="359.6" y="60" width="85.4" height="64" rx="2"/>
+  <text class="b" x="402.8" y="88">S3</text>
+  <text class="s" x="402.8" y="108">32</text>
+  <text class="s2" x="359.6" y="50" text-anchor="start">.128</text>
+  <rect class="am" x="446" y="60" width="42.2" height="64" rx="2"/>
+  <text class="b" x="467.6" y="88">S4</text>
+  <text class="s" x="467.6" y="108">16</text>
+  <text class="s2" x="446" y="50" text-anchor="start">.160</text>
+  <rect class="ro" x="489.2" y="60" width="9.8" height="64" rx="2"/>
+  <line class="lin" x1="494.6" y1="126" x2="448.6" y2="156"/>
+  <text class="b" x="448.6" y="172">S5</text>
+  <text class="s" x="448.6" y="190">.176</text>
+  <rect class="ro" x="500" y="60" width="9.8" height="64" rx="2"/>
+  <line class="lin" x1="505.4" y1="126" x2="505.4" y2="156"/>
+  <text class="b" x="505.4" y="172">S6</text>
+  <text class="s" x="505.4" y="190">.180</text>
+  <rect class="ro" x="510.8" y="60" width="9.8" height="64" rx="2"/>
+  <line class="lin" x1="516.2" y1="126" x2="562.2" y2="156"/>
+  <text class="b" x="562.2" y="172">S7</text>
+  <text class="s" x="562.2" y="190">.184</text>
+  <rect class="hueco" x="521.6" y="60" width="182.6" height="64" rx="2"/>
+  <rect class="marco" x="521.6" y="60" width="182.6" height="64" rx="2"/>
+  <text class="b" x="613.4" y="88">Libre</text>
+  <text class="s" x="613.4" y="108">68</text>
+  <text class="s2" x="521.6" y="50" text-anchor="start">.188</text>
+  <text class="b" x="14" y="24" text-anchor="start">192.168.21.0/24: 256 direcciones</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" text-anchor="middle">
+  <text class="b" x="195" y="22">Dom</text>
+  <text class="b" x="307" y="22">Lun</text>
+  <text class="b" x="419" y="22">Mar</text>
+  <text class="b" x="531" y="22">Mié</text>
+  <text class="b" x="643" y="22">Jue</text>
+  <text class="b" x="70" y="82">Completa</text>
+  <line class="lin tenue" x1="140" y1="126" x2="700" y2="126"/>
+  <rect class="az" x="165" y="72" width="60" height="52" rx="3"/>
+  <rect class="az" x="277" y="72" width="60" height="52" rx="3"/>
+  <rect class="am" x="277" y="63" width="60" height="8" rx="2"/>
+  <rect class="az" x="389" y="72" width="60" height="52" rx="3"/>
+  <rect class="am" x="389" y="63" width="60" height="8" rx="2"/>
+  <rect class="am" x="389" y="54" width="60" height="8" rx="2"/>
+  <rect class="az" x="501" y="72" width="60" height="52" rx="3"/>
+  <rect class="am" x="501" y="63" width="60" height="8" rx="2"/>
+  <rect class="am" x="501" y="54" width="60" height="8" rx="2"/>
+  <rect class="am" x="501" y="45" width="60" height="8" rx="2"/>
+  <rect class="az" x="613" y="72" width="60" height="52" rx="3"/>
+  <rect class="am" x="613" y="63" width="60" height="8" rx="2"/>
+  <rect class="am" x="613" y="54" width="60" height="8" rx="2"/>
+  <rect class="am" x="613" y="45" width="60" height="8" rx="2"/>
+  <rect class="am" x="613" y="36" width="60" height="8" rx="2"/>
+  <text class="b" x="70" y="190">Diferencial</text>
+  <line class="lin tenue" x1="140" y1="234" x2="700" y2="234"/>
+  <rect class="az" x="165" y="180" width="60" height="52" rx="3"/>
+  <rect class="am" x="277" y="223" width="60" height="8" rx="2"/>
+  <rect class="am" x="389" y="223" width="60" height="8" rx="2"/>
+  <rect class="am" x="389" y="214" width="60" height="8" rx="2"/>
+  <rect class="am" x="501" y="223" width="60" height="8" rx="2"/>
+  <rect class="am" x="501" y="214" width="60" height="8" rx="2"/>
+  <rect class="am" x="501" y="205" width="60" height="8" rx="2"/>
+  <rect class="am" x="613" y="223" width="60" height="8" rx="2"/>
+  <rect class="am" x="613" y="214" width="60" height="8" rx="2"/>
+  <rect class="am" x="613" y="205" width="60" height="8" rx="2"/>
+  <rect class="am" x="613" y="196" width="60" height="8" rx="2"/>
+  <text class="b" x="70" y="298">Incremental</text>
+  <line class="lin tenue" x1="140" y1="342" x2="700" y2="342"/>
+  <rect class="az" x="165" y="288" width="60" height="52" rx="3"/>
+  <rect class="am" x="277" y="331" width="60" height="8" rx="2"/>
+  <rect class="am" x="389" y="331" width="60" height="8" rx="2"/>
+  <rect class="am" x="501" y="331" width="60" height="8" rx="2"/>
+  <rect class="am" x="613" y="331" width="60" height="8" rx="2"/>
+  <rect class="az" x="180" y="350" width="14" height="12" rx="2"/>
+  <text class="s" x="200" y="361" text-anchor="start">todos los datos</text>
+  <rect class="am" x="400" y="350" width="14" height="12" rx="2"/>
+  <text class="s" x="420" y="361" text-anchor="start">los cambios de un día</text>
+</svg>

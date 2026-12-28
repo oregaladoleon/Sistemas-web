@@ -15,284 +15,2860 @@ tema:
 
 secciones:
   - slug: software
-    titulo: Gestión de software
+    titulo: Paquetes de software
     contenido: |
-      Un **paquete** contiene un programa (o parte de él) más metadatos: versión,
-      arquitectura y **dependencias** (otros paquetes que necesita). El **gestor
-      de paquetes** instala, actualiza y desinstala resolviendo esas dependencias
-      a partir de **repositorios**.
+      Instalar un programa parece copiar un archivo, pero casi nunca lo es. Un programa necesita bibliotecas, iconos, manuales, ficheros de configuración y, a menudo, otros programas. Esta sección explica cómo se empaqueta todo eso y cómo leer la etiqueta de un paquete para no instalar el equivocado.
 
-      | Familia | Formato | Bajo nivel | Alto nivel |
-      |---|---|---|---|
-      | Debian, Ubuntu, Mint | `.deb` | `dpkg` | `apt`, `apt-get` |
-      | Red Hat, Fedora, CentOS | `.rpm` | `rpm` | `dnf`, `yum` |
-      | openSUSE | `.rpm` | `rpm` | `zypper` |
-      | Windows | `.msi`, `.exe`, `.msix` | — | `winget`, Microsoft Store |
+      ### Qué es un paquete
+
+      Un **paquete** es un archivo que reúne un programa (o una parte de él) con todo lo que hace falta para instalarlo:
+
+      - los **ficheros**: ejecutables, bibliotecas, iconos, manuales;
+      - los **metadatos**: nombre, versión, arquitectura, quién lo mantiene;
+      - la lista de **dependencias**, es decir, los otros paquetes que necesita;
+      - pequeños **scripts** que se ejecutan al instalar o desinstalar, por ejemplo para crear un usuario o arrancar un servicio.
+
+      Una aplicación pequeña cabe en un solo paquete. Una grande, como LibreOffice, se reparte en decenas para que puedas instalar solo lo que usas.
+
+      > **Analogía:** un paquete es como un mueble para montar. La caja trae las piezas, las instrucciones y una nota que dice «necesitas un destornillador». El destornillador es la dependencia: si no lo tienes, no puedes montar nada.
+
+      ### Por qué existen las dependencias
+
+      Muchos programas necesitan hacer lo mismo: abrir una ventana, reproducir un vídeo, cifrar una conexión. En lugar de que cada uno lleve su copia de ese código, se guarda una sola vez en una **biblioteca** compartida y todos la usan. Así se ahorra espacio y, sobre todo, cuando aparece un fallo de seguridad se corrige una vez y quedan arreglados todos los programas.
+
+      El precio es que el software queda **interrelacionado**: si borras o cambias una biblioteca, pueden dejar de funcionar programas que no tienen nada que ver entre sí. Por eso no se hace a mano, sino con un **gestor de paquetes**, que lleva la cuenta de quién necesita a quién.
+
+      No todas las relaciones son igual de fuertes. En Debian y Ubuntu hay cinco:
+
+      ![El paquete vlc con sus dependencias obligatorias, las recomendadas y las sugeridas](esquema:tema4/dependencias "Relaciones reales del paquete vlc en Ubuntu. Por defecto apt instala las obligatorias y las recomendadas, pero no las sugeridas.")
+
+      | Relación | Qué significa | Si falta… |
+      |---|---|---|
+      | **Predependencia** (*pre-depends*) | Debe estar instalada **antes de empezar** | Ni siquiera comienza la instalación |
+      | **Dependencia** (*depends*) | Imprescindible para funcionar | El programa no funciona |
+      | **Recomendación** (*recommends*) | Lo normal es tenerla | Funciona, pero le faltan funciones habituales |
+      | **Sugerencia** (*suggests*) | Un extra que puede gustarte | No se nota |
+      | **Mejora** (*enhances*) | Al revés: este paquete mejora a **otro** | No se nota |
+
+      Puedes cambiar lo que se instala en una orden concreta: `sudo apt install --no-install-recommends vlc` instala lo mínimo y `sudo apt install --install-suggests vlc` lo instala todo.
+
+      ### Formatos de paquete
+
+      | Extensión | Dónde se usa |
+      |---|---|
+      | `.deb` | Debian y derivadas: Ubuntu, Linux Mint |
+      | `.rpm` | Red Hat y derivadas (Fedora, CentOS, Rocky, AlmaLinux) y también openSUSE |
+      | `.apk` | Alpine Linux y, sin relación entre sí, Android |
+      | `.msi`, `.msix` | Windows, para su instalador nativo |
+      | `.exe` | Windows. Es cualquier ejecutable, y a veces ese ejecutable es un instalador |
+      | `.tar.gz`, `.tar.xz`, `.tgz` | Archivos comprimidos normales. Suelen traer **código fuente**, no un programa listo para instalar |
+
+      **Binario o código fuente.** Un paquete binario ya está compilado para un procesador concreto: se instala y funciona. Con el código fuente tienes que **compilarlo** tú. Tarda más y es más delicado, pero permite adaptarlo antes de instalarlo.
 
       ### Leer el nombre de un paquete
-      `nano_8.1-1_amd64.deb` → programa `nano`, versión `8.1`, revisión `1`,
-      arquitectura `amd64` (x86 de 64 bits), formato Debian.
 
-      | Etiqueta | Significado |
+      El nombre de un paquete es una ficha técnica. Hay que saber separarla en trozos:
+
+      ![Las partes de los nombres nano_7.2-2build1_amd64.deb y nano-5.6.1-6.el9.x86_64.rpm](esquema:tema4/nombre-paquete "Los .deb separan los campos con guion bajo y los .rpm con guiones y puntos, pero la información es la misma.")
+
+      **La arquitectura** dice para qué procesador está compilado. Es lo primero que hay que mirar, porque si no coincide no hay nada que hacer:
+
+      | Etiqueta | Procesador |
       |---|---|
-      | `amd64` / `x86_64` | PC de 64 bits (Intel/AMD) |
-      | `i386` / `i586` | 32 bits |
-      | `arm64` / `aarch64` | ARM de 64 bits (Raspberry Pi, Mac M) |
-      | `noarch` / `all` | Independiente de la arquitectura |
-      | `el9`, `fc40` | Distribución destino (RHEL 9, Fedora 40) |
+      | `amd64`, `x86_64` | Intel o AMD de **64 bits**. Es lo normal en un PC. Se llama «amd64» porque la inventó AMD, pero vale igual para Intel |
+      | `i386`, `i586`, `i686`, `x86` | Intel o AMD de **32 bits**. Suelen funcionar también en uno de 64 si se instalan las bibliotecas de 32 |
+      | `arm64`, `aarch64` | ARM de 64 bits: Raspberry Pi actuales, Mac con chip M, servidores ARM |
+      | `armhf`, `armel` | ARM de 32 bits |
+      | `all` (.deb), `noarch` (.rpm) | Cualquiera: documentación, tipos de letra, scripts |
 
-      ### Ciclo de vida de una versión
-      `nightly` → `alpha` → `beta` → `RC` (*release candidate*) → **estable**
-      (*stable*, *release*) → **LTS** (soporte largo). En producción, solo
-      versiones estables o LTS.
+      **La distribución** aparece sobre todo en los `.rpm`: `el9` es Enterprise Linux 9 (Red Hat, Rocky, AlmaLinux), `fc41` es Fedora 41, `mga` es Mageia y `omv` es OpenMandriva.
 
-      ### Repositorios de Ubuntu
-      **main** (libre, soportado por Canonical), **restricted** (drivers
-      propietarios), **universe** (libre, de la comunidad), **multiverse**
-      (no libre). Se configuran en `/etc/apt/sources.list` y
-      `/etc/apt/sources.list.d/`.
+      **Otras etiquetas** que cambian el contenido:
 
-      ```mermaid
-      flowchart LR
-        R[(Repositorio)] -- apt update --> I[Índice local de paquetes]
-        I -- apt install nginx --> D{¿Dependencias?}
-        D -- sí --> DD[Descarga dependencias] --> P[Instala nginx]
-        D -- no --> P
+      - `-dev` (o `-devel` en rpm): ficheros para **programar** usando esa biblioteca.
+      - `-doc`: solo la documentación.
+      - `-src`: el código fuente.
+      - `-dbg`: incluye información de depuración (*unstripped*). Ocupa mucho más y solo sirve para investigar fallos.
+      - `es`, `es_MX`, `en_US`: idioma y país.
+
+      **El entorno de uso** no siempre está en el nombre, pero importa. Un mismo sistema puede existir en versión **Desktop** (muchos programas, cómoda, más permisiva), **Server** (lo mínimo, a menudo sin escritorio, más cerrada), **Cloud**, **IoT** o **Mobile**. Poner una Desktop en un servidor significa tener docenas de programas y servicios que no necesitas, y cada uno es una puerta más que vigilar.
+
+      ### El ciclo de vida: ¿está terminado?
+
+      ![Línea del ciclo de vida: nightly, alpha, beta, RC, estable, LTS y obsoleto](esquema:tema4/ciclo-vida "Cuanto más a la izquierda, más novedades y más fallos. En producción, solo lo verde.")
+
+      - ***Nightly*:** se genera sola cada noche con el código tal y como lo dejaron los programadores ese día. Puede no arrancar siquiera.
+      - **Alpha:** casi todas las funciones están, pero apenas se ha probado.
+      - **Beta:** están **todas** las funciones y ahora se buscan fallos con usuarios reales. Suele haber varias (beta1, beta2…).
+      - **RC (*Release Candidate*):** candidata a definitiva. Si nadie encuentra un fallo serio, se publica tal cual. Si aparece, se arregla y sale la RC2.
+      - **Estable:** la versión final. Normalmente **no lleva etiqueta**: si el nombre no dice nada, es la final. Antes se veían nombres como RTM, GA o Gold.
+      - **LTS (*Long Term Support*):** una versión final con soporte largo, normalmente de varios años. Es la que conviene en servidores: recibe parches de seguridad sin obligarte a cambiar de versión cada pocos meses.
+      - **ESM (*Extended Security Maintenance*):** años extra de parches de seguridad después de la LTS, a menudo de pago.
+      - **Deprecated:** obsoleta. Nadie la corrige ya. Solo se usa si no queda otra salida.
+
+      Algunos proyectos, como Debian, ofrecen a la vez tres ramas: ***stable*** (muy probada, con programas menos recientes), ***testing*** (la futura estable) y ***unstable*** (lo último de lo último).
+
+      > **La regla:** en tu equipo puedes experimentar. En un servidor en producción, **solo estable, y si hay LTS, LTS**. Una beta de una biblioteca compartida puede estropear programas que no tienen nada que ver con ella.
+
+      ### Los números de versión
+
+      No hay una norma única, pero la más extendida es el **versionado semántico**, con tres números:
+
+      ![La versión 3.5.7 con sus partes major, minor y patch y qué pasa al subir cada una](esquema:tema4/semver "Al subir un número, los que tiene a la derecha vuelven a cero.")
+
+      - **Mayor (*major*):** cambios importantes. Lo que funcionaba con la 3 puede **no** funcionar con la 4.
+      - **Menor (*minor*):** novedades compatibles con lo anterior.
+      - **Parche (*patch*):** solo corrige errores.
+
+      Cuando lees «compatible con 2.x», la x significa «cualquiera»: 2.0, 2.1, 2.9… pero no 3.0.
+
+      Otras formas de numerar:
+
+      - **Por fecha (CalVer):** Ubuntu 24.04 salió en abril de 2024. LibreOffice pasó de la 7.6 a la 24.2 (febrero de 2024).
+      - **Con nombre en clave:** Ubuntu usa adjetivo y animal (*Noble Numbat*) y Linux Mint, nombres de mujer. Conviene conocerlos porque los repositorios usan esos nombres: `noble`, `jammy`, `bookworm`.
+
+      ### Antes y después de instalar algo importante
+
+      En un equipo de trabajo, instalar es un procedimiento, no un clic:
+
+      1. **Estudia** el programa: requisitos, compatibilidad con el sistema, licencia y número de puestos permitidos.
+      2. **Haz copia de seguridad** de los datos y de la configuración.
+      3. **Lee cómo se instala:** por gestor de paquetes, instalador propio, descomprimir, compilar.
+      4. **Instala leyendo lo que pregunta.** Muchos problemas vienen de pulsar «Siguiente» sin mirar.
+      5. **Configura** y comprueba que funciona, y que no ha roto otra cosa.
+
+      Al **desinstalar**, usa siempre el desinstalador o el gestor, nunca borres la carpeta a mano. Exporta antes los datos que quieras conservar. Y si te pregunta si quieres eliminar ficheros compartidos con otros programas, la respuesta prudente es **no**.
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Elegir el paquete correcto para un servidor Rocky Linux 9 con procesador Intel</summary>
+
+      La web de un programa ofrece estos ficheros:
+
+      | | Fichero |
+      |---|---|
+      | a | `monitor-4.2.0-3.el9.aarch64.rpm` |
+      | b | `monitor-4.2.0-3.el9.x86_64.rpm` |
+      | c | `monitor_4.2.0-1_amd64.deb` |
+      | d | `monitor-4.3.0-0.beta2.el9.x86_64.rpm` |
+      | e | `monitor-4.2.0-3.fc41.x86_64.rpm` |
+      | f | `monitor-4.2.0.tar.gz` |
+
+      **Paso 1. El formato.** Rocky Linux deriva de Red Hat, así que necesito un `.rpm`. Descarto **c**, que es de Debian, y **f**, que es un comprimido con el código fuente.
+
+      **Paso 2. La arquitectura.** Un Intel actual es `x86_64`. Descarto **a**, que es para ARM.
+
+      **Paso 3. La distribución.** Rocky 9 es compatible con Enterprise Linux 9, `el9`. Descarto **e**, que es para Fedora 41.
+
+      **Paso 4. El ciclo de vida.** Quedan b y d. La **d** es más nueva, pero dice `beta2`, y en un servidor no se instalan betas.
+
+      **Resultado:** **b**, `monitor-4.2.0-3.el9.x86_64.rpm`.
+
+      **Comprobación.** Leo la elegida trozo a trozo: programa monitor, versión 4.2.0, revisión 3 del paquete, para EL9, Intel/AMD de 64 bits, formato rpm. Todo coincide. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué puede romperse al actualizar una biblioteca de la 5.5 a la 6.0?</summary>
+
+      **Situación.** Quiero instalar un programa nuevo que exige `libdatos 6.0` y en mi equipo está la `5.5`, que usan otros dos programas.
+
+      **Paso 1. ¿Qué número cambia?** Pasa de 5 a 6: es el **mayor**. No se garantiza que lo que funcionaba con la 5 funcione con la 6.
+
+      **Paso 2. ¿A quién afecta?** A los dos programas que ya la usaban. En Ubuntu lo miro con `apt-cache rdepends libdatos`, que lista quién depende de ella.
+
+      **Paso 3. ¿Qué opciones tengo?**
+
+      - Si las dos versiones pueden **convivir** (muchas bibliotecas llevan el número en el nombre del paquete justo por eso), instalo la nueva al lado y listo.
+      - Si no, busco una versión del programa nuevo que acepte la 5.5, o una versión de los otros dos que acepte la 6.0.
+      - Si nada encaja, aíslo el programa nuevo en un contenedor, un Flatpak o una máquina virtual.
+
+      **Conclusión.** Un salto de 5.5 a 5.6 habría sido tranquilo. De 5.5 a 6.0 hay que comprobarlo antes. Este lío tiene nombre propio: *dependency hell*, el infierno de las dependencias.
+      </details>
+
+      ### Ahora tú
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. ¿Qué paquete instalas en una Raspberry Pi con un sistema Debian de 64 bits: `amd64.deb`, `arm64.deb` o `aarch64.rpm`? → **`arm64.deb`**
+      2. De la 2.8.4 se publica una versión con una función nueva compatible. ¿Qué número tendrá? → **2.9.0**
+      3. ¿Qué diferencia hay entre `libssl3` y `libssl-dev`? → la segunda trae los ficheros para **programar** con ella
+      4. Un paquete termina en `_all.deb`. ¿En qué procesador funciona? → **en cualquiera**
+      5. ¿Qué es más maduro, una beta o una RC? → la **RC**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Un paquete es el programa más sus metadatos y su lista de dependencias.
+      - Por orden de fuerza: predependencia, dependencia, recomendación, sugerencia.
+      - Al elegir: formato, arquitectura, distribución y ciclo de vida, en ese orden.
+      - `amd64` = `x86_64` = PC de 64 bits, también Intel. `arm64` = `aarch64` = ARM.
+      - En producción, solo versiones estables, mejor LTS.
+      </div>
+
+  - slug: software-linux
+    titulo: Software en GNU/Linux
+    contenido: |
+      En Windows lo habitual ha sido buscar el programa en una web y descargarlo. En Linux funciona al revés: tu distribución tiene un almacén con decenas de miles de programas revisados y tú solo le dices cuál quieres.
+
+      ### Los repositorios
+
+      Un **repositorio** es un servidor con paquetes listos para instalar. Los **oficiales** los mantiene la propia distribución, que comprueba que los paquetes funcionan juntos, los firma digitalmente y publica parches de seguridad.
+
+      Esto tiene una ventaja enorme: la mayoría de las infecciones empiezan con un programa dudoso que instala el propio usuario. Si solo instalas desde los repositorios oficiales, cierras casi del todo esa puerta.
+
+      Ubuntu reparte los suyos en cuatro **componentes**, según quién los mantiene y si el software es libre:
+
+      ![Tabla de dos por dos con main, restricted, universe y multiverse](esquema:tema4/repositorios-ubuntu "Dos preguntas bastan: ¿es software libre? ¿Lo mantiene Canonical o la comunidad?")
+
+      Además, cada versión de Ubuntu tiene varios canales:
+
+      | Canal | Qué trae |
+      |---|---|
+      | `noble` | Lo que había el día que salió la versión 24.04 |
+      | `noble-updates` | Correcciones de errores posteriores |
+      | `noble-security` | Parches de **seguridad**. No lo desactives nunca |
+      | `noble-backports` | Versiones más nuevas de algunos programas, con menos pruebas |
+
+      Las distribuciones derivadas aprovechan los de su «madre»: Linux Mint usa los de Ubuntu y añade los suyos.
+
+      ### Dónde se configuran
+
+      En `/etc/apt/sources.list` y en los ficheros de `/etc/apt/sources.list.d/`. Puedes encontrarte dos formatos.
+
+      El clásico, una línea por repositorio:
+
       ```
+      deb http://archive.ubuntu.com/ubuntu jammy main restricted universe
+      ```
+
+      Se lee así: `deb` (paquetes binarios; `deb-src` sería código fuente), la **dirección**, la **versión** de la distribución y los **componentes**.
+
+      El moderno (llamado deb822), que Ubuntu usa por defecto desde la 24.04 en `/etc/apt/sources.list.d/ubuntu.sources`:
+
+      ```
+      Types: deb
+      URIs: http://archive.ubuntu.com/ubuntu/
+      Suites: noble noble-updates noble-backports
+      Components: main universe restricted multiverse
+      Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+      ```
+
+      Es la misma información con nombre en cada campo.
+
+      ### Repositorios de terceros
+
+      A veces lo que buscas no está en los oficiales. Las alternativas, de más a menos recomendable:
+
+      1. **Flatpak, Snap y AppImage.** Paquetes que valen para muchas distribuciones porque llevan dentro casi todo lo que necesitan. Flatpak y Snap funcionan además con cierto aislamiento. Ocupan más y rompen la idea de una biblioteca compartida, y por eso tienen detractores.
+      2. **El repositorio de la empresa** que hace el programa (Google, Microsoft, Docker…).
+      3. **Un PPA** (*Personal Package Archive*): repositorio personal alojado en Launchpad. Lo puede crear cualquiera.
+      4. **Un `.deb` suelto** descargado de una web. No se actualizará solo, salvo que al instalarse añada su propio repositorio, como hace Google Chrome.
+
+      > **Cuidado:** al instalar un paquete, sus scripts se ejecutan **como administrador**. Añadir un repositorio es dar las llaves de tu casa a quien lo mantiene, hoy y en cada actualización futura.
+
+      ### Las herramientas: por capas
+
+      ![Capas: Synaptic y aptitude arriba, apt y apt-get en medio, dpkg debajo y el sistema al fondo](esquema:tema4/capas-apt "Las de arriba son más cómodas y siempre acaban llamando a dpkg, que es quien instala de verdad.")
+
+      - **`dpkg`** es el obrero: instala un `.deb` que ya tienes en el disco. No sabe descargar ni resolver dependencias.
+      - **`apt-get` y `apt-cache`** son los encargados: buscan en los repositorios, calculan las dependencias, descargan y llaman a dpkg. Su salida apenas cambia de una versión a otra, así que son los adecuados para **scripts**.
+      - **`apt`** reúne lo más usado de los dos con una salida más agradable. Es el recomendado para **escribir a mano**. Él mismo avisa de que no garantiza una salida estable para scripts.
+      - **`aptitude`** (menús en la terminal) y **Synaptic** (ventanas) son interfaces cómodas para lo mismo.
+
+      Solo puede trabajar uno a la vez. Si ves un error que dice que no se pudo obtener el bloqueo (`Could not get lock /var/lib/dpkg/lock-frontend`), es que hay otra instalación en marcha, a menudo las actualizaciones automáticas. **Espera**; no borres el fichero de bloqueo.
+
+      ### `update` y `upgrade`: la confusión de siempre
+
+      ![apt update actualiza la lista local desde el repositorio; apt upgrade instala las versiones nuevas en el sistema](esquema:tema4/update-upgrade "Primero te enteras de lo que hay y después lo instalas.")
+
+      - **`sudo apt update`** descarga la **lista** de paquetes disponibles. No instala nada.
+      - **`sudo apt upgrade`** instala las **versiones nuevas** según esa lista.
+
+      > **Analogía:** `update` es recoger el folleto nuevo del supermercado. `upgrade` es ir a comprar. Si vas con el folleto del mes pasado, pedirás cosas que ya no están.
+
+      Por eso, cuando añades un repositorio, tienes que hacer `update` antes de poder instalar nada de él: hasta entonces tu equipo no conoce su catálogo.
+
+      ### Tabla de operaciones
+
+      | Quiero… | Comando |
+      |---|---|
+      | Actualizar la lista | `sudo apt update` |
+      | Ver qué se puede actualizar | `apt list --upgradeable` |
+      | Actualizar todo | `sudo apt upgrade` |
+      | Actualizar aunque haya que quitar paquetes | `sudo apt full-upgrade` |
+      | Actualizar **solo** un paquete | `sudo apt install --only-upgrade vlc` |
+      | Buscar | `apt search reproductor` |
+      | Ver la ficha de un paquete | `apt show vlc` |
+      | Ver qué versión se instalaría y de dónde | `apt policy vlc` |
+      | Ver qué necesita | `apt depends vlc` |
+      | Instalar | `sudo apt install vlc` |
+      | Reinstalar | `sudo apt reinstall vlc` |
+      | Desinstalar y **conservar** la configuración | `sudo apt remove vlc` |
+      | Desinstalar y **borrar** la configuración | `sudo apt purge vlc` |
+      | Quitar dependencias que ya nadie usa | `sudo apt autoremove` |
+      | Listar lo instalado | `apt list --installed` |
+      | Congelar una versión | `sudo apt-mark hold vlc` (y `unhold` para liberarla) |
+      | Vaciar las descargas guardadas | `sudo apt clean` |
+      | Simular sin tocar nada | `sudo apt install -s vlc` |
+
+      Fíjate en el patrón del `sudo`: **consultar no lo necesita; cambiar el sistema, sí**.
+
+      > **Ojo con Linux Mint:** Mint trae su propio `apt`, con órdenes como `apt hold`, `apt held`, `apt version` o `apt sources`. En Ubuntu y Debian dan el error *Invalid operation*. Lo que funciona en todas es `apt-mark hold` y `apt-mark showhold`.
+
+      **Con dpkg:** `sudo dpkg -i fichero.deb` instala, `dpkg -l` lista, `dpkg -s vlc` da el estado, `dpkg -L vlc` dice qué ficheros puso un paquete y `dpkg -S /usr/bin/vlc` hace la pregunta contraria: de qué paquete es este fichero.
+
+      **En otras distribuciones** cambia el nombre, no la idea: `dnf` en Fedora y Red Hat (antes `yum`), `zypper` en openSUSE, `pacman` en Arch.
+
+      ### ¿Dónde acaba cada cosa? El FHS
+
+      En Windows un programa vive casi entero en su carpeta. En Linux **se reparte**: cada parte va al directorio de su tipo. Ese reparto lo fija el **FHS** (*Filesystem Hierarchy Standard*).
+
+      ![Árbol de directorios con lo que un paquete deja en /usr/bin, /usr/lib, /usr/share, /etc, /var/log y dónde van /usr/local y /opt](esquema:tema4/fhs "Un mismo programa deja piezas en varios directorios. dpkg -L te dice cuáles.")
+
+      | Directorio | Contenido |
+      |---|---|
+      | `/bin`, `/sbin` | Comandos esenciales; los de `sbin`, para administrar |
+      | `/usr/bin`, `/usr/sbin` | Los programas instalados por la distribución |
+      | `/usr/local` | Lo que instala **el administrador** por su cuenta, por ejemplo compilándolo. El gestor no lo toca |
+      | `/opt` | Programas de terceros que vienen en un bloque, cada uno en su carpeta (Chrome) |
+      | `/lib`, `/usr/lib` | Bibliotecas. `/lib32` y `/lib64` son las de cada arquitectura |
+      | `/etc` | **Configuración** del sistema, en texto |
+      | `/var/log` | Registros (*logs*) |
+      | `/tmp` | Temporales. Se puede vaciar al reiniciar |
+      | `/home` | Datos de los usuarios |
+      | `/boot` | Kernel y gestor de arranque |
+      | `/dev`, `/proc`, `/sys` | No son ficheros de verdad: representan dispositivos y datos del kernel |
+
+      **¿Por qué hay tres `bin`?** Históricamente `/bin` tenía lo mínimo para arrancar y reparar, `/usr/bin` el resto y `/usr/local/bin` lo instalado a mano. En las distribuciones actuales `/bin` es ya un simple enlace a `/usr/bin`. Compruébalo con `ls -ld /bin`.
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Instalar un programa de un repositorio externo y dejar después el equipo como estaba</summary>
+
+      **Paso 1. Añadir el repositorio.** Tomo como ejemplo un PPA:
+
+      ```
+      sudo add-apt-repository ppa:equipo/programa
+      ```
+
+      **Paso 2. Actualizar la lista.** Sin este paso, apt respondería que el paquete no existe:
+
+      ```
+      sudo apt update
+      ```
+
+      **Paso 3. Comprobar de dónde vendrá.** Antes de instalar miro qué versión propone y su origen:
+
+      ```
+      apt policy programa
+      ```
+
+      En «Candidate» sale la versión que se instalaría y debajo la dirección del repositorio. Si no es el PPA, algo falla.
+
+      **Paso 4. Instalar:** `sudo apt install programa`
+
+      **Ahora lo deshago, en orden inverso.**
+
+      **Paso 5. Desinstalar con su configuración:** `sudo apt purge programa`
+
+      **Paso 6. Quitar el repositorio:** `sudo add-apt-repository --remove ppa:equipo/programa`
+
+      **Paso 7. Limpiar y refrescar la lista:** `sudo apt autoremove` y `sudo apt update`
+
+      **Comprobación.** `apt policy programa` ya no debe mostrar el PPA como origen. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Cuántos paquetes tengo instalados?</summary>
+
+      **Paso 1. Listarlos:** `apt list --installed`. Salen cientos o miles de líneas.
+
+      **Paso 2. Contarlos** con una tubería a `wc -l`:
+
+      ```
+      apt list --installed 2>/dev/null | wc -l
+      ```
+
+      El `2>/dev/null` descarta el aviso de apt sobre su salida en scripts.
+
+      **Paso 3. Corregir la cabecera.** La primera línea es «Listando…», que no es un paquete, así que resto 1.
+
+      **Comprobación por otro camino.** En `dpkg -l`, los instalados empiezan por `ii`:
+
+      ```
+      dpkg -l | grep -c "^ii"
+      ```
+
+      `-c` cuenta y `^` significa «al principio de la línea». Debería dar el mismo número o casi. ✔
+
+      **Para el total de los repositorios:** `apt-cache pkgnames | wc -l`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>He instalado un .deb con dpkg y se queja de las dependencias</summary>
+
+      **Qué ha pasado.** `sudo dpkg -i editor.deb` copia el programa, pero ve que faltan bibliotecas y lo deja **a medio configurar**. dpkg no sabe descargar nada.
+
+      **Paso 1.** Le pido a apt que complete lo que falta:
+
+      ```
+      sudo apt -f install
+      ```
+
+      La `-f` es de *fix-broken*: mira qué dependencias faltan, las descarga y termina la configuración.
+
+      **Paso 2.** Compruebo el estado con `dpkg -s editor`. Debe decir `Status: install ok installed`. ✔
+
+      **La próxima vez, en un solo paso:** `sudo apt install ./editor.deb`. El `./` es importante: le dice a apt que es un fichero de esta carpeta y no un nombre que buscar en los repositorios.
+      </details>
+
+      ### Ahora tú
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. Mostrar la ficha de `htop` antes de instalarlo → **`apt show htop`**
+      2. Desinstalar `gimp` pensando en volver a instalarlo con los mismos ajustes → **`sudo apt remove gimp`**
+      3. Evitar que `mysql-server` cambie de versión → **`sudo apt-mark hold mysql-server`**
+      4. ¿Qué paquete instaló `/usr/bin/convert`? → **`dpkg -S /usr/bin/convert`**
+      5. ¿Dónde pondrías un script tuyo para que lo usen todos los usuarios? → **`/usr/local/bin`**
+      6. ¿En qué componente está un controlador privativo mantenido por Canonical? → **restricted**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - `update` renueva la lista. `upgrade` instala lo nuevo.
+      - `remove` conserva la configuración. `purge` la borra.
+      - `dpkg` instala ficheros sueltos y no resuelve dependencias; `apt` sí.
+      - main y restricted son de Canonical; universe y multiverse, de la comunidad.
+      - Consultar no pide `sudo`. Cambiar el sistema, sí.
+      - Configuración en `/etc`, registros en `/var/log`, lo tuyo en `/usr/local`.
+      </div>
+
+  - slug: software-windows
+    titulo: Software en Windows
+    contenido: |
+      En Windows conviven varias formas de instalar, desde el clásico «Siguiente, siguiente» hasta un gestor de paquetes por comandos. También cambia dónde se guarda la configuración: no en ficheros de texto, sino en el Registro.
+
+      ### Los formatos de instalación
+
+      - **`.msi`**: el formato de **Windows Installer** (`msiexec.exe`), el instalador del propio sistema. Es una base de datos que describe qué copiar y qué claves crear, y por eso sabe desinstalar y reparar. Es el preferido en empresas, porque se puede instalar sin preguntas: `msiexec /i programa.msi /qn`.
+      - **`.exe`**: aquí el instalador es un programa hecho por otra empresa (InstallShield, Inno Setup, NSIS…). Más vistoso y flexible, pero cada uno funciona a su manera. Recuerda que `.exe` significa **ejecutable**, no «instalador».
+      - **`.msix`** y **`.appx`**: formatos modernos. La aplicación se instala aislada y se desinstala sin dejar rastro. Son los de la Microsoft Store.
+      - **`.cab`**: un comprimido con firma digital. Hoy casi siempre va escondido dentro de un `.msi`.
+      - **`.msu`** y **`.msp`**: actualizaciones de Windows y parches de un `.msi`.
+
+      ### Dónde queda instalado
+
+      | Qué | Dónde |
+      |---|---|
+      | Programas de 64 bits | `C:\Program Files` («Archivos de programa» en el Explorador) |
+      | Programas de 32 bits | `C:\Program Files (x86)` |
+      | Datos comunes a todos los usuarios | `C:\ProgramData` |
+      | Datos y ajustes de cada usuario | `C:\Users\nombre\AppData` (carpeta oculta) |
+      | Configuración del sistema y de los programas | **Registro de Windows** |
+
+      ### El Registro de Windows
+
+      Es una **base de datos jerárquica** donde Windows y casi todos los programas guardan su configuración. Sustituyó a los ficheros `.ini` que antes tenía cada aplicación repartidos por el disco.
+
+      Se entiende bien si lo comparas con el Explorador de archivos:
+
+      ![Árbol del Registro: claves raíz, subclaves como carpetas y valores con nombre, tipo y dato](esquema:tema4/registro "Las claves son carpetas y los valores son lo que hay dentro. La ruta del ejemplo guarda la lista de programas que se pueden desinstalar.")
+
+      - Las **claves** son como carpetas: contienen valores y otras claves.
+      - Los **valores** guardan la información. Cada uno tiene **nombre, tipo y dato**. Tipos habituales: `REG_SZ` (texto), `REG_DWORD` (entero de 32 bits) y `REG_BINARY` (binario).
+
+      | Clave raíz | Abreviatura | Contenido |
+      |---|---|---|
+      | `HKEY_LOCAL_MACHINE` | HKLM | Configuración **del equipo**, igual para todos |
+      | `HKEY_CURRENT_USER` | HKCU | Configuración **del usuario** que ha iniciado sesión |
+      | `HKEY_CLASSES_ROOT` | HKCR | Qué programa abre cada tipo de fichero |
+      | `HKEY_USERS` | HKU | Los perfiles de todos los usuarios cargados |
+
+      > **Cuidado:** el Registro no tiene «Deshacer» ni comprueba lo que escribes. Un valor equivocado puede impedir que Windows arranque. Cambia siempre las cosas desde Configuración o desde el propio programa. Si no hay más remedio, **exporta antes la clave**.
+
+      Se puede ver con **`regedit`** (gráfico) o con el comando **`reg`**:
+
+      | Quiero… | Comando |
+      |---|---|
+      | Consultar | `reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall` |
+      | Hacer copia de una clave | `reg export HKCU\Software\MiApp copia.reg` |
+      | Recuperar la copia | `reg import copia.reg` |
+      | Añadir o cambiar un valor | `reg add HKCU\Software\MiApp /v Idioma /t REG_SZ /d es` |
+      | Borrar un valor | `reg delete HKCU\Software\MiApp /v Idioma` |
+
+      ### winget: el «apt» de Windows
+
+      Windows tardó años en tener un gestor de paquetes propio. Antes surgieron alternativas de terceros como **Chocolatey** y **Scoop**, que siguen en uso. Desde 2021 Microsoft ofrece **winget** (*Windows Package Manager*), incluido en Windows 11 y en las últimas versiones de Windows 10.
+
+      | Quiero… | winget | En Ubuntu |
+      |---|---|---|
+      | Ver los repositorios | `winget source list` | ver `/etc/apt/sources.list.d` |
+      | Actualizar la lista | `winget source update` | `sudo apt update` |
+      | Buscar | `winget search vlc` | `apt search vlc` |
+      | Ver la ficha | `winget show VideoLAN.VLC` | `apt show vlc` |
+      | Instalar | `winget install VideoLAN.VLC` | `sudo apt install vlc` |
+      | Ver lo instalado | `winget list` | `apt list --installed` |
+      | Ver qué se puede actualizar | `winget upgrade` | `apt list --upgradeable` |
+      | Actualizar uno | `winget upgrade VideoLAN.VLC` | `sudo apt install --only-upgrade vlc` |
+      | Actualizar todo | `winget upgrade --all` | `sudo apt upgrade` |
+      | Desinstalar | `winget uninstall VideoLAN.VLC` | `sudo apt remove vlc` |
+
+      Dos diferencias importantes:
+
+      - En winget, `upgrade` **sin nada detrás solo muestra** lo que hay pendiente. En apt, `upgrade` lo instala.
+      - winget casi nunca aloja el programa: descarga el instalador **de la web del fabricante**, comprueba que su huella coincide con la registrada y lo ejecuta por ti.
+
+      > **Consejo:** usa el **Id** (`VideoLAN.VLC`) y no el nombre. Al buscar «vlc» pueden salir varios programas parecidos, y el Id es único.
+
+      Con `winget export -o programas.json` guardas la lista de lo que tienes, y con `winget import -i programas.json` lo instalas todo en otro equipo. Es la forma más rápida de preparar un PC nuevo.
+
+      ### El caso de WMIC
+
+      En muchos apuntes verás **`wmic`**, por ejemplo `wmic product get name,version` para listar programas. Hay que conocerlo, pero con dos avisos:
+
+      - **Está retirado.** Microsoft lo ha eliminado de las versiones de Windows 11 con soporte (2026). Sigue apareciendo en Windows 10 y en equipos sin actualizar.
+      - `wmic product` solo muestra lo instalado con **Windows Installer**, no todo.
+
+      Su sustituto es PowerShell:
+
+      | Antes | Ahora |
+      |---|---|
+      | `wmic product get name,version` | `winget list` |
+      | `wmic process where name="notepad.exe" get processid` | `Get-Process notepad` |
+      | `wmic` en general | `Get-CimInstance Win32_Process` (y otras clases) |
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Preparar un PC nuevo con VLC y 7-Zip solo con comandos</summary>
+
+      **Paso 1. Actualizar la lista:** `winget source update`
+
+      **Paso 2. Buscar el Id de cada programa:**
+
+      ```
+      winget search vlc
+      winget search 7zip
+      ```
+
+      Me fijo en la columna **Id**: `VideoLAN.VLC` y `7zip.7zip`.
+
+      **Paso 3. Leer la ficha** antes de instalar, para ver versión, editor y licencia: `winget show VideoLAN.VLC`
+
+      **Paso 4. Instalar:**
+
+      ```
+      winget install --id VideoLAN.VLC -e
+      winget install --id 7zip.7zip -e
+      ```
+
+      `-e` (*exact*) exige que el Id coincida exactamente, y así no se cuela otro parecido.
+
+      **Comprobación:** `winget list --id VideoLAN.VLC`. Debe aparecer con su versión. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Cuántos paquetes hay disponibles? (contar líneas en cmd)</summary>
+
+      En Linux usarías `wc -l`. En cmd no existe, pero hay un truco con `find`:
+
+      ```
+      winget search . | find /v "" /c
+      ```
+
+      **Por partes:**
+
+      1. `winget search .` busca un punto, que aparece en todos los Id, así que lista todo.
+      2. `|` pasa esa lista al siguiente comando.
+      3. `find /v ""` muestra las líneas que **no** (`/v`) son «nada», es decir, todas.
+      4. `/c` cuenta en lugar de mostrar.
+
+      Al total hay que restarle las dos líneas de la cabecera.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Consultar en el Registro qué programas se pueden desinstalar</summary>
+
+      **Paso 1. ¿En qué raíz?** Afecta a todo el equipo, no a mi usuario: **HKLM**.
+
+      **Paso 2. La ruta,** de lo general a lo concreto: Software → Microsoft → Windows → CurrentVersion → Uninstall.
+
+      **Paso 3. La consulta:**
+
+      ```
+      reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall
+      ```
+
+      **Paso 4. ¿Faltan programas?** Los de 32 bits en un Windows de 64 están en otra rama, `HKLM\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall`, y los que instalaste solo para ti, en la misma ruta de **HKCU**.
+
+      **Paso 5. Quedarme solo con los nombres:** añado `/s` (recorre las subclaves) y `/v DisplayName`.
+      </details>
+
+      ### Ahora tú
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. Ver qué programas tienen actualización pendiente → **`winget upgrade`**
+      2. Actualizarlos todos → **`winget upgrade --all`**
+      3. ¿En qué carpeta se instala un programa de 32 bits en un Windows de 64? → **`C:\Program Files (x86)`**
+      4. ¿Qué clave raíz guarda el fondo de escritorio de tu usuario? → **HKCU**
+      5. ¿Qué haces antes de tocar el Registro? → **exportar la clave** con `reg export`
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - `.msi` usa el instalador de Windows; un `.exe` puede ser cualquier cosa.
+      - El Registro es un árbol: claves (carpetas) y valores (nombre, tipo, dato).
+      - HKLM es del equipo y HKCU, del usuario actual.
+      - `winget upgrade` solo lista; con `--all` actualiza.
+      - `wmic` está retirado: usa winget o PowerShell.
+      </div>
 
   - slug: procesos
-    titulo: Procesos
+    titulo: Procesos e hilos
     contenido: |
-      Un **programa** es un fichero; un **proceso** es un programa en
-      ejecución, con su memoria, su **PID** (identificador) y su **PPID**
-      (PID del padre). Un proceso puede tener varios **hilos (threads)** que
-      comparten memoria.
+      Mientras lees esto, tu equipo tiene cientos de programas en marcha y solo unos pocos núcleos para ejecutarlos. Aquí verás cómo consigue el sistema operativo que todos avancen y parezca que funcionan a la vez.
 
-      ```mermaid
-      stateDiagram-v2
-        [*] --> Nuevo
-        Nuevo --> Listo
-        Listo --> Ejecución: el planificador le da CPU
-        Ejecución --> Listo: se acaba su turno
-        Ejecución --> Bloqueado: espera E/S
-        Bloqueado --> Listo: llega el dato
-        Ejecución --> Terminado
-        Terminado --> [*]
+      ### De programa a proceso
+
+      Un **programa** es un fichero en el disco. Está quieto y solo ocupa espacio. Un **proceso** es ese programa **en ejecución**: el sistema lo ha cargado en la RAM, le ha dado recursos y la CPU va ejecutando sus instrucciones.
+
+      ![El programa en disco se carga en la RAM y se convierte en un proceso que ejecuta la CPU](esquema:tema4/programa-proceso "El fichero es uno solo, pero puede haber varios procesos del mismo programa, cada uno con su PID.")
+
+      > **Analogía:** el programa es la receta y el proceso es estar cocinándola. Con la misma receta pueden cocinar tres personas a la vez, cada una con sus ingredientes y por un paso distinto.
+
+      ¿Y una **tarea**? Es una palabra menos precisa. Según el contexto significa lo mismo que proceso, un proceso lanzado desde tu terminal o cada una de las cosas que hace un programa. Fíjate siempre en quién la usa: el «Administrador de tareas» de Windows muestra procesos.
+
+      ### Qué recibe cada proceso
+
+      - Un **PID** (*Process ID*): número único que lo identifica.
+      - Un **PPID**: el PID de su **padre**, el proceso que lo creó.
+      - Una **zona de memoria privada**. Ningún otro proceso puede leerla. Si no fuera así, cualquier programa podría ver las contraseñas que escribes en el navegador.
+      - **Tiempo de CPU**, en porciones muy pequeñas.
+      - Un **usuario**, que determina qué puede hacer. Un proceso tuyo no puede borrar ficheros del sistema porque tú tampoco puedes.
+      - Una **prioridad**, sus **ficheros abiertos** y sus **variables de entorno**.
+
+      ### Todos tienen un padre
+
+      Los procesos forman un árbol. El kernel arranca el primero, con **PID 1**, y todos los demás descienden de él.
+
+      ![Árbol de procesos: systemd, sus hijos y la rama de una terminal con bash y ps](esquema:tema4/arbol-procesos "Cuando escribes ps en la terminal, bash crea un proceso hijo. Lo ves con pstree -p.")
+
+      Esto explica dos cosas que verás luego: por qué al cerrar una terminal suelen terminar los programas que lanzaste desde ella, y qué es un proceso **huérfano**. Si el padre muere antes que el hijo, al hijo lo adopta el PID 1 (o un gestor intermedio de la sesión).
+
+      ### El reparto de la CPU
+
+      Con 8 núcleos y 300 procesos, no pueden ejecutarse todos a la vez. El **planificador** (*scheduler*) reparte el tiempo: deja que un proceso se ejecute unos milisegundos, guarda por dónde iba, pasa al siguiente y así sin parar.
+
+      ![Tres procesos se turnan en un núcleo en porciones de tiempo iguales](esquema:tema4/round-robin "Round Robin con un núcleo. B termina en su segundo turno y A y C siguen alternándose.")
+
+      El algoritmo más sencillo es el ***Round Robin***: una cola circular en la que todos reciben turnos iguales. Como los turnos son tan cortos, te parece que todo avanza a la vez. Los sistemas reales añaden **prioridades**, y tienen que evitar la **inanición**: que un proceso poco importante se quede esperando para siempre.
+
+      Cambiar de un proceso a otro (**cambio de contexto**) también cuesta un poco. Por eso los turnos no pueden ser ridículamente cortos: se gastaría más tiempo cambiando que trabajando.
+
+      ### Los estados de un proceso
+
+      ![Estados de un proceso: nuevo, listo, en ejecución, bloqueado, detenido y terminado, con sus transiciones](esquema:tema4/estados-proceso "Un proceso bloqueado no puede pasar directamente a ejecutarse: vuelve a la cola de listos.")
+
+      - **Listo:** podría ejecutarse, pero espera su turno.
+      - **En ejecución:** está en un núcleo ahora mismo.
+      - **Bloqueado o en espera:** no puede seguir hasta que pase algo, como una tecla, un dato del disco o una respuesta de la red. **Es el estado más habitual.** Tu editor de texto pasa el 99 % del tiempo dormido, esperando a que escribas, y así no gasta CPU.
+      - **Detenido:** alguien lo ha pausado. No avanza hasta que se le diga.
+      - **Terminado.** Si su padre aún no ha recogido el resultado, queda como **zombi**: ya no usa CPU ni memoria, solo una línea en la tabla de procesos. Unos pocos son inofensivos; si se acumulan, el programa padre tiene un fallo.
+
+      ### Procesos o hilos
+
+      Un **hilo** (*thread*) es una línea de ejecución dentro de un proceso. Todo proceso tiene al menos uno. Si quiere hacer varias cosas a la vez, tiene dos caminos:
+
+      ![Tres procesos con memoria separada frente a un proceso con tres hilos que comparten memoria](esquema:tema4/procesos-hilos "Los procesos están aislados y repiten datos. Los hilos comparten la memoria y también los riesgos.")
+
+      **Un ejemplo.** Un juego tiene que controlar a 9 enemigos.
+
+      - **Con 9 procesos,** cada uno necesita su propia copia del mapa, y cada vez que un enemigo se mueve tiene que enviar un mensaje a los otros 8.
+      - **Con 9 hilos** en un solo proceso, el mapa está una vez en memoria y todos lo ven. Si uno se mueve, los demás lo saben al instante.
+
+      Entonces, ¿por qué no usar siempre hilos? Porque compartir tiene riesgos. Si dos hilos modifican el mismo dato a la vez, el resultado puede ser incorrecto, y hay que hacer que esperen por turnos con mecanismos como los **semáforos**. Y si un hilo falla, puede arrastrar a todo el proceso.
+
+      | | Varios procesos | Varios hilos |
+      |---|---|---|
+      | Memoria | Cada uno la suya | Compartida |
+      | Consumo | Mayor | Menor |
+      | Comunicación | Mensajes, más lenta | Directa, muy rápida |
+      | Si uno falla | Los demás siguen | Puede caer todo |
+      | Programarlo | Más sencillo | Más delicado |
+
+      En la práctica **se combinan**. Los navegadores usan un proceso por página o grupo de páginas (si una se cuelga, no se cae el navegador) y varios hilos dentro de cada uno.
+
+      > **No confundas** estos hilos con los «hilos» que anuncia un procesador (8 núcleos / 16 hilos). Aquellos son del hardware, y dicen cuántos hilos de software puede atender a la vez.
+
+      ### La prioridad
+
+      Cuando hay más procesos listos que núcleos, el planificador mira su **prioridad**. Lo que reproduce el sonido no puede esperar, porque se oirían cortes. Una copia de seguridad, sí.
+
+      La prioridad **no hace más rápida** a la máquina. Solo decide quién recibe más tiempo cuando hay competencia. Con la CPU libre, un proceso de prioridad mínima va igual de rápido que uno normal.
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Reparto de la CPU con Round Robin, paso a paso</summary>
+
+      **Enunciado.** Un núcleo, turnos de 10 ms. Llegan a la vez A (necesita 30 ms), B (20 ms) y C (40 ms). ¿Cuándo termina cada uno?
+
+      **Paso 1.** Hago una cola: A, B, C. Cada vez que uno gasta su turno, resto 10 ms y vuelve al final.
+
+      | Tiempo | Se ejecuta | Le queda | Cola después |
+      |---|---|---|---|
+      | 0–10 | A | 20 | B, C, A |
+      | 10–20 | B | 10 | C, A, B |
+      | 20–30 | C | 30 | A, B, C |
+      | 30–40 | A | 10 | B, C, A |
+      | 40–50 | B | **0, termina** | C, A |
+      | 50–60 | C | 20 | A, C |
+      | 60–70 | A | **0, termina** | C |
+      | 70–80 | C | 10 | C |
+      | 80–90 | C | **0, termina** | vacía |
+
+      **Resultado:** B termina a los **50 ms**, A a los **70 ms** y C a los **90 ms**.
+
+      **Comprobación.** 30 + 20 + 40 = 90 ms de trabajo, y el último acaba en el 90. Nunca hubo tiempo perdido. ✔
+
+      **Qué se aprende.** Si se hubieran ejecutado uno detrás de otro, C no habría empezado hasta el 50. Con turnos, todos han dado señales de vida antes de los 30 ms. Por eso el equipo parece ágil.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Procesos o hilos? Memoria de un servidor</summary>
+
+      **Enunciado.** Un servidor atiende 50 clientes. Cada uno necesita 4 MB propios y todos usan un catálogo de 100 MB. ¿Cuánta memoria hace falta con un proceso por cliente, sin compartir nada, y con un hilo por cliente?
+
+      **Con procesos.** Cada uno repite el catálogo: 50 × (100 + 4) = **5200 MB**.
+
+      **Con hilos.** El catálogo está una vez: 100 + 50 × 4 = **300 MB**.
+
+      **¿Es siempre mejor la segunda?** Consume 17 veces menos, pero un fallo grave en un hilo puede dejar sin servicio a los 50 clientes.
+
+      **Un matiz real:** los sistemas actuales permiten que los procesos hijos compartan páginas de memoria mientras nadie las modifique, así que la diferencia práctica suele ser menor.
+      </details>
+
+      ### Ahora tú
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. Abres tres ventanas del Bloc de notas clásico. ¿Cuántos programas y cuántos procesos hay? → **un programa y tres procesos**
+      2. ¿En qué estado está un programa que espera a que pulses una tecla? → **bloqueado** (dormido)
+      3. ¿Puede existir un proceso sin hilos? → **no**, tiene al menos uno
+      4. ¿Qué estado tiene un proceso acabado cuyo padre no ha leído el resultado? → **zombi**
+      5. Turnos de 10 ms, A necesita 10 y B 30, en ese orden. ¿Cuándo acaba B? → **a los 40 ms**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Programa es el fichero; proceso, el programa en marcha, con PID y memoria propia.
+      - El planificador reparte la CPU en turnos de milisegundos.
+      - La mayoría de los procesos están dormidos, esperando algo.
+      - Los procesos aíslan y los hilos comparten.
+      - La prioridad solo se nota cuando hay competencia por la CPU.
+      </div>
+
+  - slug: procesos-linux
+    titulo: Procesos en GNU/Linux
+    contenido: |
+      Un equipo va lento, un programa no se cierra o quieres dejar algo trabajando toda la noche. Todo eso se resuelve con un puñado de comandos: unos para **mirar** y otros para **actuar**.
+
+      ### Mirar: `ps`
+
+      `ps` hace una **foto** de los procesos en este instante. Sin opciones solo enseña los de tu terminal. Las dos formas que más usarás son:
+
+      - `ps aux`: todos los procesos, con su consumo.
+      - `ps -ef`: todos los procesos, con el PID de su padre (PPID).
+
+      ```
+      USER       PID %CPU %MEM    VSZ   RSS TTY   STAT START   TIME COMMAND
+      root         1  0.0  0.1 167744 11800 ?     Ss   08:00   0:01 /sbin/init
+      ana       2310  0.0  0.0  10500  5300 pts/0 Ss   11:40   0:00 bash
+      ana       4321 97.3  0.4  25000 16000 pts/0 R+   11:52  12:33 python3 calculo.py
       ```
 
-      ### Señales
-      | Señal | Nº | Efecto |
-      |---|---|---|
-      | `SIGTERM` | 15 | Pide terminar de forma ordenada (por defecto de `kill`) |
-      | `SIGKILL` | 9 | Mata sin dar opción (último recurso) |
-      | `SIGINT` | 2 | Interrumpir (Ctrl+C) |
-      | `SIGSTOP` / `SIGTSTP` | 19 / 20 | Pausar (Ctrl+Z envía SIGTSTP) |
-      | `SIGCONT` | 18 | Reanudar |
-      | `SIGHUP` | 1 | Se cerró la terminal; muchos demonios recargan su configuración |
+      | Columna | Qué dice |
+      |---|---|
+      | `USER` | A quién pertenece |
+      | `PID` | Su número |
+      | `%CPU`, `%MEM` | Parte de un núcleo y de la RAM que usa. Con varios núcleos, `%CPU` puede pasar de 100 |
+      | `VSZ` | Memoria virtual reservada, en KiB. Suele ser mucho mayor que la real |
+      | `RSS` | Memoria **que ocupa de verdad** en la RAM, en KiB |
+      | `TTY` | Terminal desde la que se lanzó. `?` significa ninguna: suele ser un servicio |
+      | `STAT` | Estado (tabla siguiente) |
+      | `START` | Cuándo empezó |
+      | `TIME` | Tiempo de **CPU** consumido, no el que lleva abierto |
+      | `COMMAND` | El comando completo |
 
-      ### Prioridad
-      El valor **nice** va de **-20** (más prioridad) a **19** (menos). Por
-      defecto 0. Solo root puede bajar de 0. `nice -n 10 cmd` al lanzar,
-      `renice -n 5 -p PID` después.
+      **TIME sorprende al principio.** Una terminal abierta desde ayer puede marcar 0:02, porque casi todo ese tiempo ha estado dormida.
+
+      | Letra de `STAT` | Estado |
+      |---|---|
+      | `R` | En ejecución o listo para ejecutarse |
+      | `S` | Dormido, esperando algo. Es lo normal |
+      | `D` | Dormido sin poder interrumpirse, casi siempre esperando al disco |
+      | `T` | Detenido (Ctrl+Z) |
+      | `Z` | Zombi |
+      | `I` | Hilo del kernel sin trabajo |
+
+      Detrás pueden venir más signos: `s` es líder de sesión, `+` está en primer plano, `l` tiene varios hilos, `<` tiene prioridad alta y `N`, baja.
+
+      **Otras formas útiles:**
+
+      | Quiero… | Comando |
+      |---|---|
+      | Los datos de un proceso concreto | `ps u -p 4321` |
+      | Los procesos de un usuario | `ps -u ana` |
+      | Ordenar por consumo de CPU | `ps aux --sort=-%cpu` |
+      | Elegir las columnas | `ps -eo pid,ppid,ni,comm` |
+      | Ver el árbol | `pstree -p` o `ps -ef --forest` |
+
+      ### Buscar el PID por el nombre
+
+      - **`pidof firefox`** exige el nombre **exacto** del ejecutable.
+      - **`pgrep fire`** busca nombres que **contengan** ese texto. Con `-l` muestra también el nombre, con `-f` busca en el comando completo, con `-u ana` solo los de ana y con `-x` exige coincidencia exacta.
+
+      > **¿Y `ps aux | grep fire`?** Funciona, pero tiene trampas. Encuentra el texto en cualquier columna, y suele encontrarse **a sí mismo**, porque el propio `grep fire` es un proceso que contiene «fire». Para obtener un PID, usa `pgrep`. Para ver los datos de un PID que ya conoces, `ps u -p PID`.
+
+      ### Mirar en directo: `top` y `htop`
+
+      `top` se actualiza cada pocos segundos. Arriba resume el sistema (carga, número de procesos, memoria) y debajo lista los procesos, por defecto ordenados por CPU. Teclas: `M` ordena por memoria, `P` por CPU, `k` envía una señal, `r` cambia la prioridad y `q` sale.
+
+      `htop` es lo mismo con colores, barras por núcleo y uso con ratón. Suele haber que instalarlo.
+
+      ### La carga del sistema
+
+      ```
+      $ uptime
+       11:52:07 up 3 days, 4:10,  2 users,  load average: 5.30, 3.10, 1.20
+      ```
+
+      De izquierda a derecha: la hora, cuánto lleva encendido, cuántas sesiones hay y la **carga media** en el último minuto, los últimos 5 y los últimos 15.
+
+      La **carga** es, de media, cuántos procesos estaban ejecutándose o esperando para hacerlo. En Linux también cuenta los que esperan al disco (estado `D`). Por sí solo el número no dice nada: hay que compararlo con los **núcleos**.
+
+      ![Ocho carriles que representan núcleos, con una carga de 5,3 y otra de 12](esquema:tema4/carga "Cada núcleo es un carril. Con 8 carriles, una carga de 5,3 fluye y una de 12 deja a 4 esperando.")
+
+      - Carga **menor** que los núcleos: hay capacidad libre.
+      - Carga **igual**: a pleno rendimiento.
+      - Carga **mayor**: hay procesos esperando.
+
+      Los núcleos se ven con `nproc`. Y comparar las tres cifras indica la **tendencia**: en el ejemplo, 5,30 → 3,10 → 1,20 significa que la carga está **subiendo**, porque lo más reciente es lo mayor.
+
+      ### Señales: cómo hablar con un proceso
+
+      Una **señal** es un aviso corto que se envía a un proceso. `kill` sirve para enviarlas. El nombre engaña: no siempre mata.
+
+      ![SIGTERM pide al proceso que cierre y le deja guardar; SIGKILL hace que el kernel lo elimine sin avisar](esquema:tema4/senales "Primero se pide por favor. El 9 es el último recurso.")
+
+      | Señal | N.º | Qué hace | ¿Puede ignorarla? |
+      |---|---|---|---|
+      | `SIGHUP` | 1 | Se ha cerrado la terminal. Muchos servicios la usan para recargar su configuración | Sí |
+      | `SIGINT` | 2 | Interrumpir: **Ctrl+C** | Sí |
+      | `SIGKILL` | 9 | El kernel lo elimina al instante | **No** |
+      | `SIGUSR1`, `SIGUSR2` | 10, 12 | Libres: cada programa decide para qué | Sí |
+      | `SIGTERM` | 15 | Pide que termine en orden. **Es la que se envía por defecto** | Sí |
+      | `SIGCONT` | 18 | Continúa si estaba detenido | — |
+      | `SIGSTOP` | 19 | Lo detiene | **No** |
+      | `SIGTSTP` | 20 | Lo detiene desde el teclado: **Ctrl+Z** | Sí |
+
+      > **Errata en los apuntes:** el resumen de procesos numera SIGSTOP como 17, SIGTSTP como 18 y SIGCONT como 19, y cruza las descripciones de las dos primeras. En un PC con Linux son **19, 20 y 18**. Compruébalo con `kill -l`. Para no depender del número, usa el nombre: `kill -STOP 4321`.
+
+      **¿Por qué no usar siempre el 9?** Porque el proceso no puede guardar, ni cerrar ficheros, ni borrar sus temporales. Una base de datos muerta así puede quedar dañada. El orden correcto: `kill PID`, esperar unos segundos y, solo si no responde, `kill -9 PID`.
+
+      | Comando | A quién envía la señal |
+      |---|---|
+      | `kill 4321` | A ese PID |
+      | `kill %1` | Al trabajo número 1 de esta terminal |
+      | `pkill fire` | A los que **contengan** ese nombre |
+      | `pkill -9 -u ana` | A **todos** los de ana, y de inmediato |
+      | `killall firefox` | A los que se llamen **exactamente** así |
+      | `xkill` | A la ventana en la que hagas clic |
+
+      Solo puedes enviar señales a **tus** procesos. Para los de otros necesitas `sudo`.
+
+      En tus scripts, `trap 'comandos' SEÑAL` permite reaccionar a una señal. Por ejemplo, `trap 'rm -f /tmp/mio.lock' EXIT` limpia al salir.
 
       ### Primer y segundo plano
-      `cmd &` lo lanza en segundo plano; **Ctrl+Z** lo pausa; `jobs` los
-      lista; `bg %1` lo continúa en segundo plano; `fg %1` lo trae al primero.
-      `nohup cmd &` sigue aunque cierres la terminal.
 
-      | Acción | Linux | Windows (cmd) |
+      Cuando lanzas un comando, la terminal queda ocupada hasta que termina: está en **primer plano** (*foreground*) y recibe lo que tecleas. En **segundo plano** (*background*) trabaja sin bloquearla, pero no puede leer del teclado.
+
+      ![Primer plano, segundo plano y detenido, con Ctrl+Z, bg, fg y el símbolo &](esquema:tema4/planos "Ctrl+Z no pasa a segundo plano: detiene. Para que siga trabajando hace falta bg.")
+
+      | Quiero… | Cómo |
+      |---|---|
+      | Lanzar en segundo plano | `comando &` |
+      | Detener lo que está en primer plano | **Ctrl+Z** |
+      | Que lo detenido siga en segundo plano | `bg %1` |
+      | Traerlo al primer plano | `fg %1` |
+      | Cancelarlo | **Ctrl+C** |
+      | Ver los trabajos, con su PID | `jobs -l` |
+
+      ```
+      $ sleep 300 &
+      [1] 5120
+      $ jobs -l
+      [1]+  5120 Ejecutando              sleep 300 &
+      ```
+
+      `[1]` es el número de **trabajo** (solo vale en esta terminal; se escribe `%1`) y `5120` es el **PID** (vale en todo el sistema). El `+` marca el trabajo que usarán `fg` y `bg` si no dices cuál, y el `-`, el siguiente.
+
+      **Los mensajes siguen saliendo por pantalla** aunque el proceso esté en segundo plano, y se mezclan con lo que escribes. Lo correcto es redirigirlos, y el `&` va siempre al final:
+
+      ```
+      ./informe.sh > informe.out 2> informe.err &
+      ```
+
+      ### Que siga al cerrar la terminal
+
+      Al cerrar la terminal, sus procesos reciben SIGHUP y suelen terminar. Hay dos remedios, según cuándo te acuerdes:
+
+      - **Antes de lanzarlo: `nohup`.** El proceso ignora SIGHUP: `nohup ./informe.sh > informe.out 2> informe.err &`. Si no rediriges, la salida va a `nohup.out`.
+      - **Ya está en marcha: `disown`.** Primero lo pasas a segundo plano (Ctrl+Z y `bg`) y después `disown %1`. El shell lo quita de su lista y ya no le avisa al cerrarse.
+
+      Ojo: `nohup` **no** pasa nada a segundo plano por sí solo. El `&` hay que ponerlo igual.
+
+      ### Prioridad: `nice` y `renice`
+
+      *Nice* significa «amable». Un proceso con **nice alto** es amable con los demás y les cede el paso. Va de **−20** (el más egoísta, máxima prioridad) a **19** (el más amable, mínima). Lo normal es 0.
+
+      ![Regla de prioridades del kernel de 0 a 139 con la zona de tiempo real y la de usuario, y el valor nice](esquema:tema4/prioridad "La columna PR de top es 20 + nice. Número más bajo, más prioridad.")
+
+      El kernel maneja 140 niveles: del 0 al 99 para tiempo real y del 100 al 139 para los procesos normales. En `top`, la columna `PR` muestra esa segunda zona como 0–39, y se calcula así: **PR = 20 + nice**.
+
+      | Quiero… | Comando |
+      |---|---|
+      | Lanzar con menos prioridad | `nice -n 10 comando` |
+      | Cambiarla en uno que ya se ejecuta | `renice -n 10 -p 4321` |
+      | Lanzar con más prioridad | `sudo nice -n -5 comando` |
+
+      Dos reglas que caen en los exámenes:
+
+      1. Un usuario normal solo puede **empeorar** la prioridad de sus procesos. Bajar el valor nice exige `sudo`.
+      2. En consecuencia, **no puede deshacerlo**: si subiste un proceso de 0 a 10, no podrás devolverlo a 0.
+
+      > **Erratas en los apuntes:** (1) el resumen calcula «20 + 10 = 39 (139)». La suma correcta es **30 (130)**; el 39 se alcanza con nice 19. (2) Otro documento dice que un nice mayor da más tiempo de procesador. Es al revés: **menor nice, más prioridad**.
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Interpretar la carga: 8 núcleos y 5,3 de carga</summary>
+
+      **Paso 1. Comparo la carga con los núcleos:** 5,3 ÷ 8 = 0,6625.
+
+      **Paso 2. A porcentaje:** aproximadamente un **66 %** de la capacidad.
+
+      **Paso 3. Interpreto.** Quedan 8 − 5,3 = 2,7 núcleos libres de media. El equipo trabaja bien, pero no está saturado.
+
+      **La misma carga en otros equipos:**
+
+      | Núcleos | Cálculo | Situación |
       |---|---|---|
-      | Listar procesos | `ps aux`, `ps -ef`, `top`, `htop` | `tasklist` |
-      | Buscar por nombre | `pgrep -l firefox`, `pidof firefox` | `tasklist /fi "IMAGENAME eq firefox.exe"` |
-      | Árbol de procesos | `pstree` | — |
-      | Terminar | `kill PID`, `pkill nombre`, `killall nombre` | `taskkill /PID 1234`, `taskkill /IM notepad.exe` |
-      | Forzar | `kill -9 PID` | `taskkill /F /PID 1234` |
-      | Prioridad | `nice`, `renice` | `start "" /high programa.exe` |
-      | Carga del sistema | `uptime`, `top` | Administrador de tareas |
+      | 4 | 5,3 ÷ 4 = 132 % | Saturado: de media, 1,3 procesos esperando |
+      | 8 | 66 % | Con margen |
+      | 16 | 33 % | Muy tranquilo |
+
+      **Conclusión.** Nunca digas si una carga es alta sin mirar `nproc`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Un programa no responde: del nombre a cerrarlo</summary>
+
+      **Situación.** Un programa de dibujo se ha colgado y solo recuerdo que su nombre contiene «draw».
+
+      **Paso 1. Encontrar el PID.** `pidof draw` no devuelve nada, porque exige el nombre exacto. Uso el que admite trozos:
+
+      ```
+      $ pgrep -l draw
+      6120 drawing
+      ```
+
+      **Paso 2. Comprobar que es él** antes de cerrar nada:
+
+      ```
+      $ ps u -p 6120
+      ```
+
+      Miro el usuario y el comando. Correcto.
+
+      **Paso 3. Pedirle que termine en orden:** `kill 6120` (lo mismo que `kill -15 6120`).
+
+      **Paso 4. Ver si ha hecho caso:** `pgrep draw`. Si no sale nada, listo.
+
+      **Paso 5. Si sigue ahí, a la fuerza:** `kill -9 6120`.
+
+      **Comprobación.** `ps -p 6120` solo muestra la cabecera. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>He lanzado un programa y me ha bloqueado la terminal</summary>
+
+      **Situación.** He escrito `xeyes` y no puedo teclear más comandos. Quiero recuperar la terminal sin cerrar el programa y que siga vivo cuando la cierre.
+
+      **Paso 1. Ctrl+Z.** Aparece `[1]+ Detenido xeyes`. Ya tengo la terminal, pero el programa está **congelado**.
+
+      **Paso 2. `bg %1`.** Ahora sigue trabajando en segundo plano.
+
+      **Paso 3. `jobs -l`.** Compruebo que pone «Ejecutando» y apunto el PID.
+
+      **Paso 4. `disown %1`.** Lo desvinculo de la terminal.
+
+      **Comprobación.** Cierro la terminal, abro otra y ejecuto `pgrep xeyes`. Sigue apareciendo. ✔
+
+      **Si lo hubiera pensado antes,** habría bastado con una línea:
+
+      ```
+      nohup xeyes > ~/xeyes.out 2> /dev/null &
+      ```
+
+      Aquí guardo la salida normal en un fichero y descarto los errores enviándolos a `/dev/null`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Prioridades: qué puedo cambiar y qué no</summary>
+
+      Trabajo como usuario normal.
+
+      **Paso 1. Lanzo un programa pesado 5 puntos peor de lo normal:** `nice -n 5 ./render.sh`. Queda con nice 5 y PR 20 + 5 = 25.
+
+      **Paso 2. Sigue molestando y quiero empeorarlo otros 5.** Aquí está la trampa: el `-n` de `renice` indica el **valor final**, no cuánto sumar. Si escribo 5, se queda igual. Necesito 10:
+
+      ```
+      $ renice -n 10 -p 4683
+      4683 (process ID) old priority 5, new priority 10
+      ```
+
+      **Paso 3. Quiero devolverlo a 0:**
+
+      ```
+      $ renice -n 0 -p 4683
+      renice: failed to set priority for 4683 (process ID): Permission denied
+      ```
+
+      **No se puede** como usuario normal. Solo lo consigue el administrador: `sudo renice -n 0 -p 4683`.
+
+      **Y los extremos.** Lo peor que puedo asignar es 19 (PR 39). Lo mejor, −20 (PR 0), solo con `sudo`.
+      </details>
+
+      ### Ahora tú
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. Obtener el PID del proceso que más memoria usa → **`ps aux --sort=-%mem | head -2`**
+      2. Terminar de inmediato todo lo que ejecuta `becario` → **`sudo pkill -9 -u becario`**
+      3. Congelar el proceso 900 y reanudarlo después → **`kill -STOP 900`** y **`kill -CONT 900`**
+      4. ¿Qué PR tendrá en top un proceso con nice −5? → **15**
+      5. Carga `0.40, 2.10, 6.00`. ¿Sube o baja? → **baja**
+      6. Lanzar `copia.sh` con la mínima prioridad y en segundo plano → **`nice -n 19 ./copia.sh &`**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - `ps` es una foto y `top`, un vídeo. `pgrep` da el PID a partir de un trozo del nombre.
+      - La carga se compara siempre con el número de núcleos.
+      - `kill` pide (15); `kill -9` mata. En ese orden.
+      - Ctrl+Z detiene, `bg` continúa en segundo plano y `fg` lo trae al primero.
+      - `nohup` antes de lanzar, `disown` si ya está en marcha.
+      - Nice de −20 a 19: cuanto más bajo, más prioridad. Bajarlo exige `sudo`.
+      </div>
+
+  - slug: procesos-windows
+    titulo: Procesos en Windows
+    contenido: |
+      Los conceptos son los mismos que en Linux: procesos, hilos, PID y prioridad. Cambian los comandos. En `cmd` hay dos principales: `tasklist` para mirar y `taskkill` para terminar.
+
+      ### Mirar: `tasklist`
+
+      ```
+      C:\> tasklist
+      Nombre de imagen               PID Nombre de sesión Núm. de ses Uso de memor
+      ========================= ======== ================ =========== ============
+      System Idle Process              0 Services                   0         8 KB
+      svchost.exe                    904 Services                   0    28.412 KB
+      notepad.exe                   7312 Console                    1    14.980 KB
+      ```
+
+      La **imagen** es el nombre del ejecutable. Verás muchos **`svchost.exe`**: es el anfitrión que utiliza Windows para ejecutar servicios. Con `tasklist /svc` sabes qué servicio hay dentro de cada uno.
+
+      | Opción | Qué añade |
+      |---|---|
+      | `/v` | Más detalle: usuario, estado, tiempo de CPU, título de la ventana |
+      | `/svc` | Los servicios de cada proceso |
+      | `/m` | Las bibliotecas (DLL) que usa |
+      | `/fi "filtro"` | Solo los que cumplen una condición |
+
+      ### Los filtros
+
+      Un filtro tiene siempre tres partes, y todo va **entre comillas**:
+
+      ![Un filtro de tasklist dividido en campo, operador y valor, con la lista de operadores](esquema:tema4/filtro-tasklist "Campo, operador y valor. Si pones varios /fi, se tienen que cumplir todos.")
+
+      | Operador | Significado | Truco |
+      |---|---|---|
+      | `eq` / `ne` | igual / distinto | *equal*, *not equal* |
+      | `gt` / `lt` | mayor / menor que | *greater than*, *less than* |
+      | `ge` / `le` | mayor o igual / menor o igual | *greater or equal*, *less or equal* |
+
+      Los campos más útiles son `IMAGENAME`, `PID`, `STATUS` (`RUNNING`, `NOT RESPONDING`), `USERNAME`, `CPUTIME` (hh:mm:ss) y `MEMUSAGE`, que va en **KB**.
+
+      > **Cuidado con dos cosas.** «Más de» es `gt`, no `lt`. Y la memoria va en KB: 50 MB son 50 × 1024 = **51200**.
+
+      ### Terminar: `taskkill`
+
+      | Quiero… | Comando |
+      |---|---|
+      | Pedirle que se cierre | `taskkill /PID 7312` |
+      | Por el nombre (**todos** los que se llamen así) | `taskkill /IM notepad.exe` |
+      | Forzarlo | `taskkill /F /PID 7312` |
+      | Terminar también a sus hijos | `taskkill /F /T /PID 7312` |
+      | Los que no responden | `taskkill /F /FI "STATUS eq NOT RESPONDING"` |
+
+      `/F` equivale al `kill -9` de Linux: el programa no puede guardar nada.
+
+      ### Prioridades
+
+      Windows no usa números de −20 a 19, sino seis **clases** con nombre:
+
+      ![Escalera con las seis clases de prioridad de Windows, de idle a realtime](esquema:tema4/prioridades-windows "Realtime puede dejar sin respuesta hasta el ratón. No la uses.")
+
+      **Al lanzar** se indica con `start`:
+
+      ```
+      start "" /low notepad.exe
+      ```
+
+      Las comillas vacías son el **título de la ventana**. Parecen inútiles, pero `start` toma lo primero que vaya entre comillas como título. Si las quitas y la ruta de tu programa lleva comillas, creerá que la ruta es el título y no abrirá nada.
+
+      Opciones: `/low`, `/belownormal`, `/normal`, `/abovenormal`, `/high` y `/realtime`.
+
+      **Con el proceso ya en marcha** los apuntes usan `wmic`:
+
+      ```
+      wmic process where name="notepad.exe" call setpriority "normal"
+      ```
+
+      Esto ya no funciona en un Windows 11 actualizado, porque `wmic` se ha retirado. Con PowerShell:
+
+      ```
+      (Get-Process notepad).PriorityClass = 'Normal'
+      ```
+
+      Eso funciona si solo hay un Bloc de notas abierto. Para varios: `Get-Process notepad | ForEach-Object { $_.PriorityClass = 'Normal' }`.
+
+      ### Equivalencias
+
+      | Acción | Linux | cmd | PowerShell |
+      |---|---|---|---|
+      | Listar | `ps aux` | `tasklist` | `Get-Process` |
+      | Buscar por nombre | `pgrep -l note` | `tasklist /fi "IMAGENAME eq note*"` | `Get-Process note*` |
+      | Terminar | `kill PID` | `taskkill /PID n` | `(Get-Process -Id n).CloseMainWindow()` |
+      | Forzar | `kill -9 PID` | `taskkill /F /PID n` | `Stop-Process -Id n -Force` |
+      | Lanzar con baja prioridad | `nice -n 19 cmd` | `start "" /low cmd` | — |
+      | En directo, con gráficos | `top`, `htop` | Administrador de tareas (Ctrl+Mayús+Esc) | — |
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Procesos con más de 10 s de CPU y más de 10 MB de memoria</summary>
+
+      **Paso 1. Separar las condiciones.** Son dos, así que necesito dos `/fi`.
+
+      **Paso 2. La CPU.** Campo `CPUTIME`, «más de» es `gt` y el valor va en hh:mm:ss: `"CPUTIME gt 00:00:10"`.
+
+      **Paso 3. La memoria.** Campo `MEMUSAGE`, en KB: 10 × 1024 = 10240. Queda `"MEMUSAGE gt 10240"`.
+
+      **Paso 4. Juntarlo:**
+
+      ```
+      tasklist /fi "CPUTIME gt 00:00:10" /fi "MEMUSAGE gt 10240"
+      ```
+
+      **Comprobación.** Añado `/v` para ver la columna de tiempo de CPU y reviso que todas las filas pasan de 0:00:10. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Abrir el Bloc de notas con prioridad mínima, encontrarlo, normalizarlo y cerrarlo</summary>
+
+      **Paso 1. Lanzarlo:** `start "" /low notepad.exe`
+
+      **Paso 2. Obtener su PID:**
+
+      ```
+      tasklist /fi "IMAGENAME eq notepad.exe"
+      ```
+
+      Supongamos que es el 7312.
+
+      **Paso 3. Prioridad normal.** En PowerShell: `(Get-Process -Id 7312).PriorityClass = 'Normal'`. En un Windows antiguo, `wmic process where processid="7312" call setpriority "normal"`.
+
+      **Paso 4. Cerrarlo de inmediato:** `taskkill /F /PID 7312`
+
+      **Comprobación.** Repito el paso 2 y responde que ninguna tarea cumple los criterios. ✔
+      </details>
+
+      ### Ahora tú
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. Procesos que consumen más de 1 MB → **`tasklist /fi "MEMUSAGE gt 1024"`**
+      2. Procesos cuyo nombre empieza por c → **`tasklist /fi "IMAGENAME eq c*"`**
+      3. Cerrar a la fuerza todos los Blocs de notas → **`taskkill /F /IM notepad.exe`**
+      4. Procesos con PID entre 1000 y 2000 → **`tasklist /fi "PID ge 1000" /fi "PID le 2000"`**
+      5. ¿Qué servicio hay dentro del `svchost.exe` 904? → **`tasklist /svc /fi "PID eq 904"`**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - `tasklist` mira y `taskkill` termina. `/F` fuerza y `/T` incluye a los hijos.
+      - Filtro: `/fi "CAMPO operador valor"`. Memoria en KB.
+      - `gt` es mayor que y `lt`, menor que.
+      - `start "" /low programa` lanza con prioridad baja.
+      - `wmic` está retirado: usa PowerShell.
+      </div>
 
   - slug: servicios
     titulo: Servicios y demonios
     contenido: |
-      Un **servicio** (en Linux, **demonio** o *daemon*) es un proceso que se
-      ejecuta en segundo plano sin interacción del usuario: servidor web, SSH,
-      impresión, cron… Sus nombres suelen acabar en **d**: `sshd`, `crond`.
+      Hay procesos que nadie ha abierto y que no tienen ventana, pero sin ellos no habría red, ni sonido, ni impresora. Son los servicios.
 
-      En las distribuciones actuales los gestiona **systemd** (PID 1) con
-      **`systemctl`**:
+      ### Qué es un servicio
 
-      | Acción | Comando |
-      |---|---|
-      | Ver estado | `systemctl status nginx` |
-      | Arrancar / parar / reiniciar | `systemctl start` / `stop` / `restart nginx` |
-      | Recargar configuración sin cortar | `systemctl reload nginx` |
-      | Arrancar con el sistema | `systemctl enable nginx` (`--now` también lo arranca) |
-      | No arrancar con el sistema | `systemctl disable nginx` |
-      | Impedir que arranque de ninguna forma | `systemctl mask nginx` |
-      | ¿Está activo? ¿habilitado? | `systemctl is-active` / `is-enabled nginx` |
-      | Listar servicios | `systemctl list-units --type=service` |
-      | Ver su log | `journalctl -u nginx` |
+      Un **servicio** es un proceso que trabaja **en segundo plano**, sin ventana ni teclado, normalmente desde que arranca el equipo. En Linux se llama también **demonio** (*daemon*).
 
-      ⚠️ `start` ≠ `enable`: **start** lo arranca ahora; **enable** hace que
-      arranque en el próximo inicio. Normalmente quieres los dos.
+      > **¿Por qué «demonio»?** El nombre es de 1963 y viene del demonio de Maxwell, un ser imaginario de la física que trabaja sin descanso y sin que nadie lo vea. No tiene nada de maligno: se parece más a un ángel de la guarda.
 
-      ### Niveles de ejecución (runlevels) y targets
-      | Runlevel (SysV) | Target (systemd) | Significado |
+      Sus nombres suelen acabar en **d**: `sshd`, `cupsd`, `atd`. Muchas veces hay una pareja, el **servicio** que espera y el **cliente** con el que hablas tú: `sshd` y `ssh`, `mysqld` y `mysql`, `atd` y `at`.
+
+      En qué se diferencian de un programa normal:
+
+      | | Programa normal | Servicio |
       |---|---|---|
-      | 0 | `poweroff.target` | Apagar |
-      | 1 | `rescue.target` | Monousuario (mantenimiento) |
-      | 3 | `multi-user.target` | Multiusuario con red, sin gráficos |
-      | 5 | `graphical.target` | Multiusuario con entorno gráfico |
-      | 6 | `reboot.target` | Reiniciar |
+      | Quién lo arranca | Tú | El sistema |
+      | De dónde lee | Teclado y ratón | Ficheros en `/etc` y peticiones de sus clientes |
+      | Dónde escribe | Pantalla | Registros: `/var/log` o el *journal* |
+      | Cuándo acaba | Al cerrarlo | Al apagar el equipo |
+      | Con qué usuario | El tuyo | `root` o un usuario propio muy limitado |
 
-      El sistema antiguo (SysV init) usaba scripts en `/etc/init.d/` y el
-      comando `service nginx start`, que hoy sigue funcionando como atajo.
+      **La seguridad importa mucho aquí.** Un servicio siempre está activo y a menudo atiende a gente de fuera, así que es un objetivo para los atacantes. Dos medidas básicas:
 
-      ### En Windows
-      Tipos de inicio: **Automático**, **Automático (retrasado)**, **Manual**
-      y **Deshabilitado**. Se gestionan con `services.msc`, con `sc` en cmd
-      (`sc query`, `sc start`, `sc stop`, `sc config X start= auto`) o con
-      PowerShell (`Get-Service`, `Start-Service`, `Stop-Service`,
-      `Restart-Service`).
+      - Muchos empiezan como `root`, hacen lo que requiere permisos y luego **cambian a un usuario con pocos privilegios** (`www-data` en un servidor web). Si alguien los asalta, puede hacer poco.
+      - **Ten activos solo los que necesites.** Cada servicio de más es una puerta de más.
+
+      ### Quién los arranca: el proceso init
+
+      ![Secuencia de arranque: firmware, GRUB, kernel, systemd con PID 1 y los servicios en paralelo](esquema:tema4/arranque "Si el proceso 1 no puede arrancar, no arranca nada.")
+
+      Cuando el kernel está cargado crea un único proceso, el **PID 1**, y le pasa el control. Ese proceso, llamado genéricamente **init**, arranca todo lo demás. Ha habido varios programas para ese papel:
+
+      - **System V (SysV):** el clásico. Usa scripts en `/etc/init.d/` y los ejecuta **uno detrás de otro**. Sencillo y muy probado, pero lento.
+      - **systemd:** nacido en 2010 y usado hoy por la mayoría de las distribuciones. Arranca servicios **en paralelo**, sabe de quién depende cada uno, los reinicia si se caen y guarda sus registros. Sus críticos dicen que abarca demasiado, en contra de la idea de Unix de «haz una sola cosa y hazla bien».
+
+      Para saber cuál usas: `ps -p 1 -o comm=`.
+
+      ### Los tres interruptores de un servicio
+
+      Esta es la parte que más se confunde. Un servicio tiene **tres ajustes que no dependen unos de otros**:
+
+      ![Tres preguntas independientes: activo, habilitado y enmascarado, con sus comandos](esquema:tema4/interruptores-servicio "Activo habla de ahora. Habilitado, del próximo arranque. Enmascarado, de si se permite.")
+
+      - **Activo o inactivo:** ¿está funcionando **ahora**? Se cambia con `start` y `stop`.
+      - **Habilitado o deshabilitado:** ¿arrancará solo **la próxima vez**? Se cambia con `enable` y `disable`.
+      - **Enmascarado:** ¿está **prohibido** arrancarlo? Se cambia con `mask` y `unmask`.
+
+      > **Analogía:** una lámpara. *Activo* es si está encendida. *Habilitado* es si tiene un temporizador que la enciende cada mañana. *Enmascarado* es haber quitado la bombilla: da igual quién pulse el interruptor.
+
+      De ahí salen combinaciones que parecen raras y son normales:
+
+      - **Activo y deshabilitado:** alguien lo arrancó a mano. Tras reiniciar, no estará.
+      - **Inactivo y habilitado:** se ha parado o ha fallado, pero volverá en el próximo arranque.
+      - **Activo y enmascarado:** ya estaba en marcha cuando lo enmascararon. Enmascarar **no lo para**.
+
+      La opción **`--now`** hace las dos cosas de golpe:
+
+      | Comando | Efecto |
+      |---|---|
+      | `sudo systemctl enable --now cups` | Habilita **y** arranca |
+      | `sudo systemctl disable --now cups` | Deshabilita **y** para |
+      | `sudo systemctl mask --now cups` | Prohíbe **y** para |
+
+      ### Deshabilitar no basta
+
+      Has hecho `disable --now` y al día siguiente el servicio está otra vez en marcha. ¿Magia? No: `disable` solo evita el arranque **automático**. Otro servicio que lo necesite puede arrancarlo, y también hay servicios que se activan solos cuando llega una petición (en systemd se llama activación por *socket*; `cups` funciona así).
+
+      Si quieres que no arranque **de ninguna forma**, enmascáralo.
+
+      ### Los comandos de `systemctl`
+
+      La estructura es siempre `systemctl acción servicio`:
+
+      | Quiero… | Comando | ¿`sudo`? |
+      |---|---|---|
+      | Ver el estado completo | `systemctl status cups` | No |
+      | Saber solo si está activo | `systemctl is-active cups` | No |
+      | Saber solo si está habilitado o enmascarado | `systemctl is-enabled cups` | No |
+      | Ver sus propiedades | `systemctl show cups` | No |
+      | Ver su fichero de unidad | `systemctl cat cups` | No |
+      | Listar los servicios cargados | `systemctl list-units --type=service` | No |
+      | Listar todos los instalados | `systemctl list-unit-files --type=service` | No |
+      | Listar los que han fallado | `systemctl --failed` | No |
+      | Arrancar, parar | `sudo systemctl start` / `stop cups` | **Sí** |
+      | Habilitar, deshabilitar | `sudo systemctl enable` / `disable cups` | **Sí** |
+      | Prohibir, permitir | `sudo systemctl mask` / `unmask cups` | **Sí** |
+      | Modificar su unidad | `sudo systemctl edit cups` | **Sí** |
+
+      El mismo patrón de siempre: **mirar no pide `sudo`, cambiar sí**.
+
+      En SysV el orden es el contrario, `service servicio acción` (`service cups status`), y muchos sistemas con systemd aún aceptan ese comando.
+
+      ### Cambiar la configuración sin cortar el servicio
+
+      La configuración suele estar en `/etc`. Pero la mayoría de los servicios **solo la leen al arrancar**. Por eso cambias el fichero y no pasa nada: el servicio sigue con lo que leyó al empezar. Hay que avisarle, y hay dos formas:
+
+      ![Comparación: reload no corta las conexiones y restart deja un hueco sin servicio](esquema:tema4/reload-restart "Durante un restart, lo que estuviera en curso se pierde.")
+
+      - **`reload`:** relee la configuración **sin parar**. Es lo ideal, pero no todos los servicios lo admiten.
+      - **`restart`:** lo para y lo vuelve a arrancar. Siempre funciona, pero **corta** lo que estuviera haciendo. En una tienda en línea, alguien podría perder su compra.
+
+      Hay variantes para no tener que averiguarlo antes. Se entienden por piezas: *reload-or* significa «recarga y, si no puedes, reinicia», y *try* significa «solo si ya estaba activo».
+
+      | Comando | Si estaba activo | Si estaba parado |
+      |---|---|---|
+      | `restart` | Reinicia | **Lo arranca** |
+      | `try-restart` | Reinicia | No hace nada |
+      | `reload` | Recarga, o da error si no lo admite | Error |
+      | `reload-or-restart` | Recarga y, si no puede, reinicia | **Lo arranca** |
+      | `try-reload-or-restart` | Recarga y, si no puede, reinicia | No hace nada |
+
+      La última es la más prudente: **interrumpe lo mínimo y respeta el estado que tenía**.
+
+      > **No lo confundas con `daemon-reload`.** Ese comando hace que el propio **systemd** relea los ficheros de unidad (`.service`). Se usa tras crear o editar uno a mano.
+
+      ### Leer los registros
+
+      Si un servicio no arranca, el motivo está en su registro:
+
+      | Quiero… | Comando |
+      |---|---|
+      | El registro de un servicio | `journalctl -u nginx` |
+      | Solo desde el último arranque | `journalctl -u nginx -b` |
+      | Ver las líneas nuevas según llegan | `journalctl -u nginx -f` |
+      | Solo errores | `journalctl -p err -b` |
+
+      ¿Y si es el arranque lo que va lento? `systemd-analyze` da el total repartido por fases (firmware, cargador, kernel y espacio de usuario) y `systemd-analyze blame` ordena los servicios por lo que tardaron.
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>El servicio que siempre vuelve: apagarlo de verdad y dejarlo después como estaba</summary>
+
+      **Situación.** Alguien mata una y otra vez el proceso `cupsd` y siempre reaparece.
+
+      **Paso 1. Sospecho que es un servicio,** porque acaba en d y vuelve solo. Lo compruebo:
+
+      ```
+      systemctl status cups
+      ```
+
+      Dice `active (running)` y `enabled`. Es un servicio: se gestiona con `systemctl`, no con `kill`.
+
+      **Paso 2. Pararlo y que no arranque solo, en un único comando:**
+
+      ```
+      sudo systemctl disable --now cups
+      ```
+
+      **Paso 3. Al día siguiente vuelve a estar en marcha.** Lo confirmo con los comandos que contestan una sola palabra:
+
+      ```
+      $ systemctl is-active cups
+      active
+      $ systemctl is-enabled cups
+      disabled
+      ```
+
+      No es contradictorio. No arrancó solo: **lo activó otro** servicio o una petición de impresión.
+
+      **Paso 4. Prohibirlo del todo.** Como está activo, añado `--now`:
+
+      ```
+      sudo systemctl mask --now cups
+      ```
+
+      **Paso 5. Comprobar:** `systemctl is-enabled cups` responde `masked`. ✔
+
+      **Paso 6. Dejarlo como al principio.** Primero quito la prohibición y luego habilito y arranco. En ese orden, porque un servicio enmascarado no se deja habilitar:
+
+      ```
+      sudo systemctl unmask cups
+      sudo systemctl enable --now cups
+      ```
+
+      **Los errores típicos:** usar `disable` creyendo que lo prohíbe, y olvidar el `sudo` en `stop`, `disable` y `mask`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>He cambiado la configuración de un servicio y no se nota</summary>
+
+      **Paso 1. ¿Por qué?** El servicio leyó su configuración al arrancar y no vigila si cambia.
+
+      **Paso 2. ¿Qué quiero exactamente?** Que lea la nueva, con el menor corte posible y sin arrancarlo si estaba parado.
+
+      **Paso 3. Traduzco cada condición:**
+
+      - Menor corte posible → `reload` antes que `restart`: **reload-or-restart**.
+      - Sin arrancarlo si estaba parado → **try**.
+
+      **Paso 4. El comando:**
+
+      ```
+      sudo systemctl try-reload-or-restart nginx
+      ```
+
+      **Paso 5. Antes de hacerlo en producción,** muchos servicios permiten validar el fichero: `sudo nginx -t` o `sudo sshd -t`. Si hay un error de escritura, un reinicio dejaría el servicio caído.
+
+      **Comprobación.** `systemctl status nginx` debe decir `active` y `journalctl -u nginx -b` no debe mostrar errores. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Es seguro parar cualquier servicio? ¿Y reiniciarlo?</summary>
+
+      **Parar: no siempre.** Antes me pregunto:
+
+      1. **¿Lo necesita el sistema?** Sin `systemd-logind` o `dbus` el equipo puede quedar inutilizable.
+      2. **¿Lo necesita otro servicio?** `systemctl list-dependencies --reverse cups` lista quién depende de él.
+      3. **¿Lo estoy usando yo ahora mismo?** Si estoy conectado por SSH y paro la red, me quedo fuera y alguien tendrá que ir hasta el servidor.
+
+      **Reiniciar: tampoco.** Corta lo que esté en curso, y si la configuración nueva tiene un error **no volverá a arrancar**. Por eso se valida antes y se hace en una ventana de mantenimiento, avisando.
+      </details>
+
+      ### Ahora tú
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. Que `apache2` arranque ahora y en cada inicio, con un comando → **`sudo systemctl enable --now apache2`**
+      2. Saber con una sola palabra si `ssh` está funcionando → **`systemctl is-active ssh`**
+      3. Un servicio está `disabled`. ¿Puede estar activo? → **sí**
+      4. Reiniciar `nginx` solo si ya estaba en marcha → **`sudo systemctl try-restart nginx`**
+      5. Ver en directo lo que registra `ssh` → **`journalctl -u ssh -f`**
+      6. ¿Qué servicio ha tardado más en arrancar? → **`systemd-analyze blame`**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Un servicio trabaja en segundo plano, lee de `/etc` y escribe en registros.
+      - Activo es ahora; habilitado, el próximo arranque; enmascarado, prohibido.
+      - `--now` aplica también el cambio en este momento.
+      - `disable` no impide que otro lo arranque; `mask`, sí.
+      - `reload` no corta; `restart`, sí. `try-` respeta si estaba parado.
+      - Consultar sin `sudo`, cambiar con `sudo`.
+      </div>
+
+  - slug: runlevels
+    titulo: Niveles de ejecución
+    contenido: |
+      Un equipo no siempre necesita arrancar con todo. Para reparar una avería conviene lo mínimo, y un servidor no necesita escritorio. Los niveles de ejecución definen **qué se pone en marcha**.
+
+      ### Los siete niveles
+
+      ![Escala de niveles de ejecución del 0 al 6 con su equivalente en systemd](esquema:tema4/runlevels "Del 1 al 5 se van sumando cosas. El 0 y el 6 no son modos de trabajo: son acciones.")
+
+      - **0:** apagar.
+      - **1, monousuario:** solo `root`, sin red, sin gráficos y casi sin servicios. Es el **modo de rescate**.
+      - **2:** multiusuario, pero sin red. Es la definición clásica: en Debian y Ubuntu los niveles 2 a 5 venían iguales de fábrica.
+      - **3:** multiusuario **con red**, en modo texto. Lo normal en un servidor.
+      - **4:** sin uso definido.
+      - **5:** como el 3 más **entorno gráfico**. Lo normal en un PC.
+      - **6:** reiniciar.
+
+      Solo el **0, el 1 y el 6** significan lo mismo en todas partes. Los demás dependían de cada distribución.
+
+      ### De runlevels a targets
+
+      Los niveles son una idea de System V. En systemd se llaman ***targets*** (objetivos) y tienen nombre en lugar de número:
+
+      | Runlevel | Target de systemd | También se consigue con |
+      |---|---|---|
+      | 0 | `poweroff.target` | `sudo poweroff` |
+      | 1 | `rescue.target` | — |
+      | 2, 3 y 4 | `multi-user.target` | — |
+      | 5 | `graphical.target` | — |
+      | 6 | `reboot.target` | `sudo reboot` |
+
+      Existe además `emergency.target`, todavía más básico que el de rescate: solo una consola, con el disco en modo lectura.
+
+      Por compatibilidad, muchos sistemas aceptan los nombres antiguos (`runlevel0.target`, `runlevel6.target`). Son un alias en proceso de desaparición: **aprende los dos y usa el nuevo**.
+
+      | Quiero… | Comando |
+      |---|---|
+      | Saber en qué nivel estoy | `who -r` o `runlevel` |
+      | Saber cuál es el de arranque | `systemctl get-default` |
+      | Cambiar **ahora** | `sudo systemctl isolate multi-user.target` |
+      | Cambiar el de **arranque** | `sudo systemctl set-default multi-user.target` |
+
+      `runlevel` contesta con dos valores, como `N 5`: el anterior (`N` si no hubo) y el actual.
+
+      > **Atención:** `isolate` **detiene todo lo que no pertenezca** al nivel nuevo. Si pasas de gráfico a texto, se cierra el escritorio con lo que tengas abierto sin guardar.
+
+      ### Cómo lo hacía System V
+
+      Cada nivel tenía un directorio, de `/etc/rc0.d` a `/etc/rc6.d`, con enlaces a los scripts de `/etc/init.d`. El nombre del enlace lo decía todo:
+
+      ```
+      /etc/rc5.d/S01cron -> ../init.d/cron
+      ```
+
+      - **S** (*start*): arrancar. Si fuera **K** (*kill*), parar.
+      - **01**: el orden. Primero el 01, luego el 02…
+      - **cron**: el servicio.
+
+      Se lee: «al entrar en el nivel 5, arranca cron de los primeros». Todavía encontrarás esos directorios, porque algunos paquetes los mantienen por compatibilidad, pero en un sistema con systemd **quien decide es systemd**. Esos enlaces se creaban con `update-rc.d`.
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Elegir el nivel según el problema</summary>
+
+      **Caso 1. Un controlador gráfico impide entrar al escritorio y necesito descargar el correcto.** Me hace falta red, pero no gráficos. El mínimo que tiene red es el **3**:
+
+      ```
+      sudo systemctl isolate multi-user.target
+      ```
+
+      **Caso 2. Un fallo en el sistema de archivos. Quiero lo mínimo en marcha.** El **1**, rescate:
+
+      ```
+      sudo systemctl isolate rescue.target
+      ```
+
+      **Caso 3. El equipo ni siquiera llega a arrancar.** No puedo escribir comandos, así que lo indico en el arranque: en el menú de GRUB elijo «Opciones avanzadas» y *recovery mode*, o edito la entrada con `e` y añado `systemd.unit=rescue.target` al final de la línea que empieza por `linux`.
+
+      **Caso 4. Un PC con escritorio pasa a ser servidor.** No es un cambio de ahora, sino de siempre: `sudo systemctl set-default multi-user.target`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Apagar y reiniciar usando niveles de ejecución</summary>
+
+      **Paso 1. ¿Qué número?** Apagar es el **0** y reiniciar, el **6**.
+
+      **Paso 2. ¿Qué comando cambia de nivel ahora?** `isolate`. Y como cambia el sistema, con `sudo`.
+
+      **Paso 3. Los comandos:**
+
+      | | Forma clásica | Forma actual |
+      |---|---|---|
+      | Apagar | `sudo systemctl isolate runlevel0.target` | `sudo systemctl isolate poweroff.target` |
+      | Reiniciar | `sudo systemctl isolate runlevel6.target` | `sudo systemctl isolate reboot.target` |
+
+      **Nota.** Para el día a día, `sudo poweroff`, `sudo reboot` y `sudo shutdown -h 21:30` son más cómodos. El último además avisa a los usuarios conectados.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué hace <code>/etc/rc3.d/K20cups</code>?</summary>
+
+      **Paso 1. El directorio:** `rc3.d` → se aplica al **entrar en el nivel 3**.
+
+      **Paso 2. La letra:** `K` → **parar**.
+
+      **Paso 3. El número:** `20` → el orden dentro de los que se paran.
+
+      **Paso 4. El nombre:** `cups` → el servicio de impresión.
+
+      **Resultado:** al pasar al nivel 3, se detiene el servicio de impresión en el turno 20.
+      </details>
+
+      ### Ahora tú
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. ¿En qué nivel trabaja normalmente un Linux Mint con escritorio? → **5**, `graphical.target`
+      2. `runlevel` responde `3 5`. ¿Qué significa? → estaba en el **3** y ahora está en el **5**
+      3. ¿Cuáles son los niveles estándar en todas las distribuciones? → **0, 1 y 6**
+      4. ¿Qué diferencia hay entre `isolate` y `set-default`? → el primero cambia **ahora**; el segundo, **el próximo arranque**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - 0 apagar, 1 rescate, 3 texto con red, 5 gráfico, 6 reiniciar.
+      - En systemd: poweroff, rescue, multi-user, graphical, reboot.
+      - `isolate` cambia ahora y `set-default`, en los próximos arranques.
+      - En SysV, S arranca y K para; el número es el orden.
+      </div>
+
+  - slug: servicios-windows
+    titulo: Servicios en Windows
+    contenido: |
+      La idea es la misma que en Linux, pero los tres interruptores se organizan de otra manera: Windows junta «habilitado» y «enmascarado» en un solo ajuste, el **tipo de inicio**.
+
+      ### El tipo de inicio
+
+      ![Los tipos de inicio de Windows y su equivalente en systemd](esquema:tema4/tipos-inicio "De arriba abajo, cada vez más difícil que arranque.")
+
+      - **Automático:** arranca con Windows. Como `enable`.
+      - **Automático (inicio retrasado):** también, pero espera un poco (unos dos minutos) para no competir con todo lo demás. Bueno para lo que no urge, como buscar actualizaciones.
+      - **Manual:** no arranca solo, pero tú u otro programa podéis iniciarlo. Como `disable`.
+      - **Deshabilitado:** no arranca de ninguna forma. Como `mask`.
+
+      Verás además la coletilla **«(desencadenar inicio)»** (*trigger start*). Significa que Windows lo inicia cuando **ocurre algo concreto**: se conecta un dispositivo, hay red, el equipo entra en un dominio…
+
+      > **Errata en los apuntes:** dicen que ese tipo solo arranca si no hay demasiados servicios en marcha. No depende de cuántos haya, sino de que se produzca su **desencadenante**.
+
+      ### Tres formas de gestionarlos
+
+      1. **Gráfica:** `services.msc` (en los apuntes aparece como `services.exe`, que en realidad es el proceso interno que los controla). También la pestaña Servicios del Administrador de tareas.
+      2. **cmd:** el comando `sc`.
+      3. **PowerShell:** los cmdlets `*-Service`.
+
+      | Quiero… | `sc` (cmd) | PowerShell |
+      |---|---|---|
+      | Ver el estado | `sc query Spooler` | `Get-Service Spooler` |
+      | Iniciar | `sc start Spooler` | `Start-Service Spooler` |
+      | Detener | `sc stop Spooler` | `Stop-Service Spooler` |
+      | Reiniciar | (no hay: `stop` y `start`) | `Restart-Service Spooler` |
+      | Pausar | `sc pause Spooler` | `Suspend-Service Spooler` |
+      | Reanudar | `sc continue Spooler` | `Resume-Service Spooler` |
+      | Ver la configuración | `sc qc Spooler` | `(Get-Service Spooler).StartType` |
+      | Cambiar el inicio | `sc config Spooler start= auto` | `Set-Service Spooler -StartupType Automatic` |
+      | Qué hacer si falla | `sc failure Spooler …` | — |
+      | Ver qué hará si falla | `sc qfailure Spooler` | — |
+
+      Para cambiar algo necesitas una consola **abierta como administrador**.
+
+      Valores de `start=`: `auto`, `delayed-auto`, `demand` (manual) y `disabled`.
+
+      ### Tres trampas de `sc`
+
+      1. **El espacio después del igual.** Se escribe `start= auto`, con el `=` pegado a la palabra y un espacio detrás. Con todo junto, `start=auto`, muchas versiones de Windows no reconocen la opción.
+      2. **`sc query` a secas solo lista los servicios activos.** Para los demás hay que añadir `state=`.
+      3. **En PowerShell, `sc` puede ser otra cosa.** En Windows PowerShell 5.1 es un alias de `Set-Content`, que escribe ficheros. Escribe `sc.exe` o usa los cmdlets.
+
+      **Pausar no es detener.** Un servicio pausado sigue cargado pero no acepta trabajo nuevo. Muchos no lo admiten y dan error.
+
+      ### Un nombre y un título
+
+      Cada servicio tiene un **nombre corto** (`Spooler`) y un **nombre para mostrar** («Cola de impresión»). Los comandos usan el corto. Para traducir: `sc getkeyname "Cola de impresión"`, o en PowerShell `Get-Service -DisplayName "*impresi*"`.
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Recorrido completo por un servicio con <code>sc</code></summary>
+
+      Uso `XblAuthManager` (autenticación de Xbox), que no es crítico. Abro `cmd` como administrador.
+
+      **Paso 1. Estado y configuración inicial.** Lo apunto para dejarlo igual al final:
+
+      ```
+      sc query XblAuthManager
+      sc qc XblAuthManager
+      ```
+
+      En el primero miro `ESTADO` (por ejemplo `1 STOPPED`) y en el segundo `TIPO_INICIO` (por ejemplo `3 DEMAND_START`, manual).
+
+      **Paso 2. Iniciarlo:** `sc start XblAuthManager`. Suele contestar `START_PENDING`, es decir, «en ello». Repito `sc query` hasta ver `4 RUNNING`.
+
+      **Paso 3. Pausarlo:** `sc pause XblAuthManager`. Es probable que dé error, porque pocos servicios admiten la pausa. Si la admitiera, continuaría con `sc continue XblAuthManager`.
+
+      **Paso 4. Que arranque con Windows:**
+
+      ```
+      sc config XblAuthManager start= auto
+      ```
+
+      **Paso 5. Detenerlo:** `sc stop XblAuthManager`
+
+      **Paso 6. Volver al tipo original:** `sc config XblAuthManager start= demand`
+
+      **Comprobación.** Repito el paso 1 y coincide con lo que apunté. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Listar solo los servicios que no están en marcha</summary>
+
+      **En cmd.** `sc query` solo muestra los activos, así que cambio el estado:
+
+      ```
+      sc query state= inactive
+      ```
+
+      Otra vez, espacio **después** del `=`. Para verlos todos, `sc query state= all`.
+
+      **En PowerShell** filtro por la propiedad `Status`:
+
+      ```
+      Get-Service | Where-Object Status -eq 'Stopped'
+      ```
+
+      `Get-Service` produce la lista, `|` la pasa y `Where-Object` se queda con los que cumplen la condición.
+      </details>
+
+      ### Ahora tú
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. Impedir que arranque `Fax` de ninguna forma → **`sc config Fax start= disabled`**
+      2. Reiniciar la cola de impresión en PowerShell → **`Restart-Service Spooler`**
+      3. ¿Qué equivale a `disable` de Linux: Manual o Deshabilitado? → **Manual**
+      4. Ver qué hará Windows si `Spooler` falla → **`sc qfailure Spooler`**
+      5. ¿Qué tiene de malo `sc config Fax start=auto`? → **falta el espacio tras el `=`**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Automático es como `enable`, Manual como `disable` y Deshabilitado como `mask`.
+      - `sc query` ve el estado, `sc qc` la configuración y `sc config` la cambia.
+      - Espacio después del igual: `start= auto`, `state= inactive`.
+      - En PowerShell: `Get-`, `Start-`, `Stop-`, `Restart-` y `Set-Service`.
+      </div>
 
   - slug: tareas-programadas
     titulo: Programación de tareas
     contenido: |
-      | Herramienta | Para qué |
+      La copia de seguridad debería hacerse de madrugada, cuando nadie usa el equipo. Pero nadie quiere madrugar para escribir un comando. Las tareas programadas hacen ese trabajo por ti.
+
+      ### Dos maneras de disparar una tarea
+
+      - **Por tiempo:** a una hora concreta, una vez o repetida.
+      - **Por evento:** cuando **pasa algo**. El equipo arranca, alguien inicia sesión, aparece un fichero, la carga baja…
+
+      A lo que pone en marcha la tarea se le llama **disparador** (*trigger*). En ambos casos hay un servicio vigilando sin parar. Si ese servicio está parado o el equipo apagado, la tarea no se ejecuta a su hora.
+
+      ![Guía para elegir herramienta según si la tarea es única, repetida o por evento](esquema:tema4/elegir-tarea "Empieza por la pregunta: ¿una vez, muchas veces o cuando pase algo?")
+
+      ### Tres reglas para que funcione cuando tú no miras
+
+      La tarea no se ejecuta en tu terminal, sino en un entorno mínimo, sin pantalla. Casi todos los «a mano me funciona y programado no» vienen de olvidar esto:
+
+      1. **Rutas absolutas siempre.** La carpeta de trabajo puede no ser la que crees. Escribe `/home/ana/copia.sh`, no `copia.sh`.
+      2. **Guarda la salida.** No hay pantalla donde verla: `>> /home/ana/copia.out 2>> /home/ana/copia.err`.
+      3. **No cuentes con tu configuración.** Los alias y variables de tu `.bashrc` no están cargados, y el `PATH` es más corto. Además, se ejecuta con `sh`, no con bash.
+
+      Y un consejo: **prueba el comando a mano** antes de programarlo.
+
+      ### Una sola vez: `at`
+
+      Suele haber que instalarlo (`sudo apt install at`). Tú usas `at`, y el demonio **`atd`** lo ejecuta a su hora.
+
+      **De forma interactiva.** Escribes la hora, luego los comandos y terminas con **Ctrl+D**:
+
+      ```
+      $ at 18:00 tomorrow
+      at> who >> /home/ana/usuarios.txt
+      at> <Ctrl+D>
+      job 3 at Tue Dec 29 18:00:00 2026
+      ```
+
+      **En una línea,** hay dos maneras equivalentes:
+
+      ```
+      echo "uptime >> ~/carga.txt" | at now + 10 minutes
+      at now + 10 minutes <<< "uptime >> ~/carga.txt"
+      ```
+
+      **Un script entero:** `at -f /home/ana/copia.sh 23:30`
+
+      > **Errata en los apuntes:** ponen `at … -f script.sh >> backup.txt`. Esa redirección guarda la respuesta **del propio `at`**, no la del script. Hay que redirigir dentro: `echo "/home/ana/copia.sh >> /home/ana/copia.out 2>&1" | at 23:30`.
+
+      **Cómo se dice el momento** (en inglés):
+
+      | Escribes | Significa |
       |---|---|
-      | `at` | Ejecutar **una vez** en un momento dado (`atq` lista, `atrm` borra) |
-      | `batch` | Una vez, cuando la carga del sistema sea baja |
-      | `cron` | Ejecutar **periódicamente** |
-      | `anacron` | Periódico para equipos que no están siempre encendidos |
-      | `schtasks` / Programador de tareas | Windows |
+      | `14:30`, `2:30 PM` | Hoy a esa hora, o mañana si ya ha pasado |
+      | `noon`, `midnight`, `teatime` | 12:00, 0:00 y 16:00 |
+      | `02:00 next monday` | El próximo lunes a las 2 |
+      | `now + 12 hours`, `now + 1 week` | Contando desde ahora |
+      | `10:00 2027-06-30` | Fecha exacta (año-mes-día, sin ambigüedad) |
 
-      ### Formato de crontab
-      ```
-      ┌───────── minuto (0-59)
-      │ ┌─────── hora (0-23)
-      │ │ ┌───── día del mes (1-31)
-      │ │ │ ┌─── mes (1-12)
-      │ │ │ │ ┌─ día de la semana (0-7, 0 y 7 = domingo)
-      │ │ │ │ │
-      * * * * * comando
-      ```
-      | Símbolo | Significado | Ejemplo |
+      Si no lo entiende, responde `Garbled time`.
+
+      **Gestionarlas:** `atq` las lista, `at -c 3` muestra qué hará la número 3 y `atrm 3` la borra.
+
+      Si el equipo estaba apagado a la hora prevista, `atd` la ejecuta **en cuanto vuelve a estar activo**.
+
+      **`batch`** es un primo de `at` sin hora: ejecuta la tarea **cuando la carga baja** de cierto límite (1,5 por defecto en Debian y Ubuntu). Ideal para trabajos pesados sin prisa: `echo "/home/ana/render.sh" | batch`.
+
+      ### Repetidas: `cron`
+
+      El demonio `cron` lee cada minuto unas tablas llamadas **crontab** y ejecuta lo que toque. Cada usuario tiene la suya.
+
+      | Comando | Qué hace |
+      |---|---|
+      | `crontab -e` | Editar tu tabla |
+      | `crontab -l` | Verla |
+      | `crontab -r` | **Borrarla entera, sin preguntar** |
+      | `crontab tareas.txt` | Sustituirla por un fichero. Lo que hubiera se pierde |
+
+      > **Cuidado:** en el teclado, la `r` está al lado de la `e`. Guarda una copia de vez en cuando: `crontab -l > ~/crontab.bak`.
+
+      Cada tarea es **una línea con cinco campos y el comando**:
+
+      ![Los cinco campos de una línea de crontab con sus rangos y un ejemplo](esquema:tema4/cron-campos "Orden: minuto, hora, día del mes, mes, día de la semana. De lo pequeño a lo grande, con el día de la semana al final.")
+
+      | Símbolo | Significa | Ejemplo |
       |---|---|---|
-      | `*` | Todos | `* * * * *` cada minuto |
-      | `,` | Lista | `0 8,14 * * *` a las 8:00 y a las 14:00 |
-      | `-` | Rango | `0 9 * * 1-5` de lunes a viernes a las 9:00 |
-      | `/` | Cada N | `*/15 * * * *` cada 15 minutos |
-      | `@reboot` | Al arrancar | `@reboot ~/inicio.sh` |
-      | `@daily` | Una vez al día | `@daily ~/copia.sh` |
+      | `*` | Todos | `*` en la hora: cada hora |
+      | `,` | Lista | `1,15` → el 1 y el 15 |
+      | `-` | Rango, ambos incluidos | `8-12` → 8, 9, 10, 11 y 12 |
+      | `/` | De cuántos en cuántos | `*/20` → 0, 20 y 40 |
+      | Combinados | Un paso dentro de un rango | `6-12/2` → 6, 8, 10 y 12 |
 
-      Comandos: `crontab -e` (editar), `crontab -l` (listar), `crontab -r`
-      (borrar todo), `crontab fichero` (cargar desde un fichero). La
-      configuración del sistema está en `/etc/crontab` y `/etc/cron.d/`.
+      En el día de la semana, **0 y 7 son domingo**, 1 lunes… y 6 sábado.
 
-      **Ejemplos con at**: `echo "uptime >> ~/carga.txt" | at 02:00 next monday`,
-      `at now + 12 hours < tarea.sh`, `at now + 1 week`.
+      **El fallo más común: dejar el minuto con `*`.** `* 3 * * *` no es «a las 3», sino **60 veces**, una por cada minuto entre las 3:00 y las 3:59. Lo que querías es `0 3 * * *`.
 
-      **Windows**: `schtasks /create /tn Copia /tr C:\scripts\copia.bat /sc daily /st 16:30`
-      (`/sc` puede ser `once`, `daily`, `weekly /d LUN,MIE,VIE`, `monthly`,
-      `onidle`, `onstart`).
+      Muchas versiones aceptan **atajos**: `@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly` y `@reboot` (al arrancar).
+
+      ### La trampa del día del mes y el día de la semana
+
+      Los cinco campos se combinan con «y»: tiene que coincidir el minuto **y** la hora **y** el mes. Pero hay una excepción que casi nadie espera: si **el día del mes y el día de la semana** están los dos restringidos (ninguno es `*`), basta con que se cumpla **uno de los dos**.
+
+      ![Calendario de febrero de 2027 con los días que ejecuta 1-15/2 y 1-5: se cumplen 22 días en vez de 6](esquema:tema4/cron-dias "Se pretendía ejecutar solo los 6 días que cumplen ambas condiciones, pero cron lo hace en 22.")
+
+      > **Errata en los apuntes:** el ejemplo `*/20 8-19 1-15/2 2,5,6,9 1-5` se explica como «de lunes a viernes durante los días impares de la primera quincena». En realidad se ejecuta los días impares hasta el 15 **y también todos los de lunes a viernes**.
+
+      Para exigir las dos condiciones, se deja una en cron y la otra se comprueba en el comando:
+
+      ```
+      */20 8-19 1-15/2 2,5,6,9 * [ "$(date +\%u)" -le 5 ] && uptime >> ~/carga.txt
+      ```
+
+      `date +%u` da el día de la semana (1 lunes, 7 domingo). El `%` lleva una barra delante porque en crontab un `%` suelto significa **salto de línea**.
+
+      ### Más allá de cron
+
+      - **`anacron`:** si el equipo estaba apagado, cron **se salta** la tarea. anacron, en cambio, se fija en cuántos días hace que no se ejecuta y la lanza al encender. Es lo adecuado para portátiles.
+      - **`/etc/crontab` y `/etc/cron.d/`:** las tareas del sistema. Llevan un campo más, el **usuario**, justo antes del comando.
+      - **Temporizadores de systemd** (*timers*): la alternativa moderna. Se listan con `systemctl list-timers`.
+      - **`watch`:** cron no baja del minuto. Para ver algo cada pocos segundos, `watch -n 2 -d uptime` repite cada 2 s y resalta los cambios (`-d`). Solo dura mientras lo tengas abierto.
+
+      **Por evento:**
+
+      | Cuándo | Dónde se pone |
+      |---|---|
+      | Al arrancar | `@reboot` en crontab, o un servicio de systemd |
+      | Al iniciar sesión cualquier usuario | un script en `/etc/profile.d/` |
+      | Al iniciar sesión un usuario concreto | su `~/.profile` |
+      | Al abrir una terminal bash | su `~/.bashrc` |
+      | Al cambiar un fichero | `incron` |
+      | Con poca carga | `batch` |
+
+      Tras editar `.bashrc`, las terminales ya abiertas no se enteran. Aplícalo con `source ~/.bashrc`.
+
+      ### En Windows: `schtasks`
+
+      ```
+      schtasks /create /tn "Copia diaria" /tr C:\scripts\copia.bat /sc daily /st 16:30
+      ```
+
+      | Opción | Qué indica |
+      |---|---|
+      | `/create`, `/query`, `/run`, `/delete` | Crear, ver, ejecutar ahora o borrar |
+      | `/tn` | Nombre de la tarea (*task name*) |
+      | `/tr` | Qué ejecutar (*task run*), con la **ruta completa** |
+      | `/sc` | Frecuencia (*schedule*) |
+      | `/st` | Hora de inicio, HH:MM |
+      | `/sd` | Fecha de inicio, en el formato regional del equipo |
+      | `/d` | Días: de la semana en `weekly`, del mes en `monthly` |
+      | `/mo` | Cada cuántos: `/sc hourly /mo 4` es cada 4 horas |
+      | `/ri` y `/du` | Repetir cada tantos minutos, durante cuánto tiempo |
+
+      Valores de `/sc`: `once`, `minute`, `hourly`, `daily`, `weekly`, `monthly`, `onstart` (arranque), `onlogon` (inicio de sesión), `onidle` (inactivo, exige `/i minutos`) y `onevent`.
+
+      Con el Windows en español, los días pueden ser `LUN,MIE,VIE` en vez de `MON,WED,FRI`. `schtasks /create /?` te dice cuáles acepta el tuyo. La versión gráfica es el **Programador de tareas** (`taskschd.msc`), y en PowerShell están los cmdlets `*-ScheduledTask`.
+
+      ### Equivalencias
+
+      | Tipo | Linux | Windows |
+      |---|---|---|
+      | Una vez | `at` | `schtasks /sc once` |
+      | Repetida | `cron` | `schtasks /sc daily`, `weekly`… |
+      | Al arrancar | `@reboot` | `/sc onstart` |
+      | Al iniciar sesión | `/etc/profile.d/`, `~/.profile` | `/sc onlogon` |
+      | Con el equipo desocupado | `batch` | `/sc onidle` |
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>De una frase a una línea de cron: las horas en punto de 8:00 a 12:00, los fines de semana de febrero a abril</summary>
+
+      Voy campo por campo, en orden, preguntándome qué dice la frase de cada uno:
+
+      | Campo | ¿Qué dice la frase? | Valor |
+      |---|---|---|
+      | Minuto | «en punto» → el 0 | `0` |
+      | Hora | de 8 a 12, ambas incluidas | `8-12` |
+      | Día del mes | nada → todos | `*` |
+      | Mes | de febrero a abril | `2-4` |
+      | Día de la semana | sábado y domingo | `6,0` |
+
+      **Resultado:**
+
+      ```
+      0 8-12 * 2-4 6,0 /home/ana/aviso.sh >> /home/ana/aviso.out 2>&1
+      ```
+
+      **Comprobación.** Pruebo con momentos concretos:
+
+      - Sábado 6 de marzo de 2027, 9:00 → minuto 0 ✔, hora 9 ✔, mes 3 ✔, sábado ✔. Se ejecuta.
+      - El mismo día a las 9:30 → el minuto no es 0. No.
+      - El mismo día a las 13:00 → fuera de rango. No.
+
+      Para comprobar las tuyas, la web crontab.guru traduce la línea a una frase.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿<code>at</code> o <code>cron</code>? Cinco casos</summary>
+
+      La pregunta clave es si se repite.
+
+      **1. Guardar la carga el próximo lunes a las 2:00.** «El próximo», una vez → `at`:
+
+      ```
+      echo "uptime >> ~/carga_lunes.txt" | at 02:00 next monday
+      ```
+
+      **2. Guardar la carga todos los lunes a las 2:00.** «Todos» → `cron`:
+
+      ```
+      0 2 * * 1 uptime >> ~/carga_lunes.txt
+      ```
+
+      **3. Cada 4 horas durante los diez primeros días de cada mes.** Se repite → `cron`. Cada 4 horas en punto es minuto `0` y hora `*/4` (0, 4, 8, 12, 16 y 20):
+
+      ```
+      0 */4 1-10 * * /home/ana/informe.sh >> /home/ana/informe.out 2>&1
+      ```
+
+      **4. Dentro de exactamente una semana.** Una vez → `at`:
+
+      ```
+      echo "/home/ana/informe.sh >> /home/ana/informe.out 2>&1" | at now + 1 week
+      ```
+
+      **5. Cuando el equipo esté descargado.** Es un evento → `batch`:
+
+      ```
+      echo "/home/ana/informe.sh >> /home/ana/informe.out 2>&1" | batch
+      ```
+
+      **Comprobación.** `atq` muestra los casos 1, 4 y 5, y `crontab -l`, los casos 2 y 3. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Apagar los equipos de lunes a viernes a las 21:30</summary>
+
+      **Paso 1. El horario.** Minuto 30, hora 21, cualquier día del mes, cualquier mes, de lunes a viernes: `30 21 * * 1-5`.
+
+      **Paso 2. ¿En la tabla de quién?** Apagar exige ser administrador y a esa hora no habrá nadie para teclear la contraseña de `sudo`. Va en la de **root**: `sudo crontab -e`. Ahí ya no se escribe `sudo` en el comando.
+
+      **Paso 3. El comando,** con su ruta completa (la averiguo con `which systemctl`):
+
+      ```
+      30 21 * * 1-5 /usr/bin/systemctl isolate poweroff.target
+      ```
+
+      En la forma clásica sería `isolate runlevel0.target`.
+
+      **Paso 4. Comprobar:** `sudo crontab -l`. Si uso `crontab -l` sin `sudo`, veré **mi** tabla, que es otra. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Tres tareas en Windows, de menos a más difícil</summary>
+
+      **1. Abrir la calculadora todos los días a las 10:30.** Primero averiguo la ruta con `where calc.exe`. El nombre de la tarea lleva espacios, así que va entre comillas:
+
+      ```
+      schtasks /create /tn "Iniciar calculadora" /tr C:\Windows\System32\calc.exe /sc daily /st 10:30
+      ```
+
+      La ruta tiene que terminar en el **programa**, no en la carpeta.
+
+      **2. Un informe los lunes, miércoles y viernes a las 20:00.** Es semanal en días concretos:
+
+      ```
+      schtasks /create /tn Informe /tr C:\scripts\informe.bat /sc weekly /d LUN,MIE,VIE /st 20:00
+      ```
+
+      Sin `/d`, se quedaría solo con un día.
+
+      **3. Mañana a las 12:00 y repetir hasta 5 veces, cada 10 minutos.** Es una sola fecha con repetición. Las cinco ejecuciones son 12:00, 12:10, 12:20, 12:30 y 12:40, así que la duración tiene que pasar de 40 minutos y no llegar a 50. Pongo 45:
+
+      ```
+      schtasks /create /tn Repetida /tr C:\scripts\informe.bat /sc once /sd 29/12/2026 /st 12:00 /ri 10 /du 0000:45
+      ```
+
+      **Comprobación.** `schtasks /query /tn Repetida /v /fo list` muestra la próxima ejecución y la repetición. ✔
+      </details>
+
+      ### Ahora tú
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. El día 1 de cada mes a las 0:15 → **`15 0 1 * *`**
+      2. Cada 5 minutos, solo de 9 a 13:55 en días laborables → **`*/5 9-13 * * 1-5`**
+      3. ¿Cuántas veces al día se ejecuta `0 */6 * * *`? → **4** (0, 6, 12 y 18 h)
+      4. ¿Y `*/30 8-10 * * *`? → **6** (8:00, 8:30, 9:00, 9:30, 10:00 y 10:30)
+      5. ¿Cuándo se ejecuta `0 9 13 * 5`? → a las 9:00 **todos los días 13 y también todos los viernes**
+      6. Cinco minutos después de arrancar → **`@reboot sleep 300 && /home/ana/mi_script.sh`**
+      7. En Windows, cuando lleve 10 minutos inactivo → **`/sc onidle /i 10`**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Una vez: `at`. Muchas: `cron`. Con poca carga: `batch`.
+      - cron: minuto, hora, día del mes, mes, día de la semana.
+      - Si restringes los dos campos de día, basta con que se cumpla uno.
+      - Rutas absolutas, salida a un fichero y no confiar en tu `.bashrc`.
+      - Equipo apagado: at lo hace al encender; cron se lo salta; anacron lo recupera.
+      - `>>` añade y `>` machaca.
+      </div>
 
   - slug: usuarios-grupos
-    titulo: Usuarios y grupos
+    titulo: Usuarios y grupos en GNU/Linux
     contenido: |
-      Cada usuario tiene un **UID** y un **grupo primario** (GID), y puede
-      pertenecer a varios **grupos secundarios**. `root` tiene UID 0; los
-      usuarios normales empiezan en 1000 y los de sistema están por debajo.
+      Linux es multiusuario de nacimiento: varias personas pueden trabajar en el mismo equipo sin verse ni estorbarse. Los usuarios sirven para eso y también para algo menos evidente: aislar los servicios.
 
-      | Fichero | Contenido |
-      |---|---|
-      | `/etc/passwd` | `usuario:x:UID:GID:comentario:home:shell` (lo lee todo el mundo) |
-      | `/etc/shadow` | Contraseñas cifradas y caducidad (solo root) |
-      | `/etc/group` | `grupo:x:GID:miembros,separados,por,comas` |
-      | `/etc/sudoers` | Quién puede usar `sudo` (editar con `visudo`) |
-      | `/etc/skel/` | Plantilla que se copia al home de los usuarios nuevos |
+      ### Tres clases de usuarios
 
-      | Acción | Linux | Windows (cmd) |
+      | Clase | UID | Para qué |
       |---|---|---|
-      | Crear usuario | `useradd -m -s /bin/bash ana` (o `adduser ana`) | `net user ana Clave123 /add` |
-      | Contraseña | `passwd ana` | `net user ana *` |
-      | Añadir a un grupo | `usermod -aG rrhh ana` (o `gpasswd -a ana rrhh`) | `net localgroup rrhh ana /add` |
-      | Cambiar shell | `usermod -s /bin/bash ana` | — |
-      | Bloquear / desbloquear | `usermod -L ana` / `-U` (o `passwd -l`/`-u`) | `net user ana /active:no` |
-      | Borrar usuario (y su home) | `userdel -r ana` | `net user ana /delete` |
-      | Crear / borrar grupo | `groupadd rrhh` / `groupdel rrhh` | `net localgroup rrhh /add` |
-      | Ver grupos | `id ana`, `groups ana` | `net user ana` |
-      | Caducidad | `chage -E 2026-06-30 ana` | `net user ana /expires:30/06/2026` |
-      | ¿Quién está conectado? | `who`, `w`, `last` | `query user` |
+      | **root** | 0 | El administrador. Puede hacerlo todo, incluso lo que no debería |
+      | **De sistema** | 1–999 | Cada servicio tiene el suyo: `www-data`, `sshd`… |
+      | **Personas** | 1000 en adelante | Tú |
 
-      ⚠️ **`usermod -G rrhh ana` sin `-a`** sustituye todos sus grupos
-      secundarios por `rrhh`. Para añadir sin quitar, siempre **`-aG`**.
+      Al sistema no le importa el nombre, sino el **UID** (*User ID*): es lo que se guarda en cada fichero.
 
-      Para ser otro usuario: `su - ana` (pide la contraseña de ana) o
-      `sudo comando` (pide la tuya y ejecuta como root si estás en sudoers).
+      **¿Por qué hay tantos usuarios si solo estoy yo?** Porque cada servicio se ejecuta con el suyo. Si un atacante se cuela por el servidor web, solo tendrá los permisos de `www-data`, que no puede leer tus documentos. Esos usuarios **no pueden abrir sesión**: su shell es `/usr/sbin/nologin` o `/bin/false`.
 
-      ### ACL
-      Cuando los permisos u/g/o se quedan cortos: `setfacl -m u:luis:rw fichero`
-      da permisos a un usuario concreto; `getfacl fichero` los muestra.
+      ### `/etc/passwd`: quién existe
+
+      Una línea por usuario y siete campos separados por `:`
+
+      ![Los siete campos de una línea de /etc/passwd señalados sobre un ejemplo](esquema:tema4/passwd "La x no es la contraseña: indica que está en /etc/shadow.")
+
+      | N.º | Campo | Detalle |
+      |---|---|---|
+      | 1 | Nombre | Con el que inicias sesión |
+      | 2 | Contraseña | Una `x`: está en `/etc/shadow` |
+      | 3 | UID | Identificador del usuario |
+      | 4 | GID | Su **grupo primario** |
+      | 5 | Comentario (GECOS) | Nombre completo, oficina, teléfono |
+      | 6 | Directorio personal | `/home/ana` |
+      | 7 | Shell | Programa que se abre al entrar |
+
+      Este fichero lo puede leer **todo el mundo**, porque muchos programas necesitan traducir UID a nombres. Por eso las contraseñas se sacaron de aquí.
+
+      ### `/etc/shadow`: las contraseñas
+
+      Solo lo lee root. Guarda el **hash** de la contraseña, un resumen que no se puede deshacer: el sistema nunca sabe tu contraseña, solo comprueba que lo que escribes produce el mismo hash.
+
+      ```
+      ana:$y$j9T$qVn…:20814:0:90:7:14:21000:
+      ```
+
+      | Campo | Ejemplo | Significado |
+      |---|---|---|
+      | Hash | `$y$…` | El principio indica el algoritmo: `$y$` yescrypt, `$6$` SHA-512 |
+      | Último cambio | `20814` | En días desde el 1 de enero de 1970 |
+      | Mínimo | `0` | Días que hay que esperar para volver a cambiarla |
+      | Máximo | `90` | Días que vale |
+      | Aviso | `7` | Días de antelación con que avisa |
+      | Inactividad | `14` | Margen tras caducar antes de bloquear |
+      | Expiración | `21000` | Día en que caduca **la cuenta** |
+
+      Si en el hash ves un **`!` delante**, la contraseña está bloqueada. Si solo hay `*` o `!`, no se puede entrar con contraseña.
+
+      ### `/etc/group`: los grupos
+
+      ```
+      diseno:x:1002:ana,luis
+      ```
+
+      Nombre, contraseña (casi nunca se usa), **GID** y miembros. Un usuario tiene:
+
+      - **Un** grupo **primario**, el de `/etc/passwd`. Es el que llevan los ficheros que crea.
+      - Los grupos **secundarios** que quieras, en `/etc/group`. Le dan permisos extra.
+
+      En Ubuntu, al crear a `ana` se crea también un grupo `ana`, que es su primario. Fíjate en que en `/etc/group` ese grupo suele aparecer **sin miembros**: la lista solo contiene a quienes lo tienen como secundario.
+
+      Muchos grupos del sistema dan acceso a algo: `sudo` (administrar), `lp` (la impresora), `lpadmin` (administrar impresoras), `scanner`, `audio`, `video`, `docker`.
+
+      > **Aviso:** pertenecer a `docker` equivale en la práctica a ser root. No lo des a la ligera.
+
+      ### Crear usuarios
+
+      Hay dos comandos con nombres casi iguales:
+
+      - **`useradd`** es el básico. Hace **solo lo que le pides**.
+      - **`adduser`** (Debian y Ubuntu) es un asistente: pregunta los datos, crea el directorio personal y pide la contraseña.
+
+      ```
+      sudo useradd -m -s /bin/bash -c "Ana López" -G diseno ana
+      sudo passwd ana
+      ```
+
+      | Opción | Efecto |
+      |---|---|
+      | `-m` | Crea el directorio personal, copiando dentro `/etc/skel` |
+      | `-s` | Shell |
+      | `-g` | Grupo **primario** |
+      | `-G` | Grupos **secundarios**, separados por comas |
+      | `-c` | Comentario |
+      | `-d` | Otro directorio personal |
+      | `-r` | Usuario de sistema |
+
+      > **Errata en los apuntes:** un tutorial dice que `useradd` crea el directorio personal por defecto. Depende de la distribución. En **Debian y Ubuntu no**: sin `-m`, el usuario queda registrado con `/home/ana`, pero la carpeta no existe. Y sin `-s`, su shell es `/bin/sh`.
+
+      Hasta que no se le pone contraseña con `passwd`, el usuario **no puede entrar**.
+
+      ### Modificar usuarios: `usermod`
+
+      | Quiero… | Comando |
+      |---|---|
+      | **Añadir** a grupos secundarios | `sudo usermod -aG lp,scanner ana` |
+      | Sustituir sus grupos secundarios | `sudo usermod -G lp ana` |
+      | Quitar de un grupo | `sudo gpasswd -d ana lp` |
+      | Cambiar el grupo primario | `sudo usermod -g diseno ana` |
+      | Cambiar la shell | `sudo usermod -s /bin/bash ana` |
+      | Mover su directorio | `sudo usermod -d /datos/ana -m ana` |
+      | Cambiar el nombre | `sudo usermod -l nuevo antiguo` |
+      | Bloquear, desbloquear | `sudo usermod -L ana`, `sudo usermod -U ana` |
+      | Cambiar los datos personales | `sudo chfn ana` |
+
+      ![Efecto de usermod -G, -aG y -g sobre los grupos de una usuaria](esquema:tema4/usermod-grupos "Olvidar la a es el error más caro: puedes quitarte a ti mismo del grupo sudo.")
+
+      Los cambios de grupo **no afectan a la sesión abierta**. Hay que cerrarla y volver a entrar.
+
+      > **Erratas en los apuntes:** (1) dicen que se bloquea con `usermod -l` y se desbloquea con `-u`. Son **mayúsculas**: `-L` y `-U`. La `-l` cambia el nombre y la `-u`, el UID. En `passwd`, en cambio, sí son minúsculas. (2) Para renombrar, el orden es `usermod -l nuevo antiguo`, no al revés. (3) Usan `usermod -G` para «agregar» grupos, y sin `-a` **sustituye** los que había.
+
+      **Bloquear** añade un `!` delante del hash, y desbloquear lo quita, así que no se pierde la contraseña. Pero solo bloquea la **contraseña**: quien entre por SSH con una clave seguirá pudiendo. Para cerrar la cuenta del todo, hazla caducar: `sudo usermod -L -e 1 ana`.
+
+      Para comprobar el estado: `sudo passwd -S ana`. La segunda columna dice `P` (con contraseña), `L` (bloqueada) o `NP` (sin contraseña).
+
+      ### Caducidad: `chage`
+
+      ![Línea de tiempo de una contraseña: cambio, aviso, caducidad, margen y bloqueo](esquema:tema4/chage "Con -M 20, -W 5 e -I 2: avisos desde el día 15, caduca el 20 y se bloquea pasado el 22.")
+
+      | Opción | Significa | Truco |
+      |---|---|---|
+      | `-M 20` | Hay que cambiarla cada 20 días | **M**áximo |
+      | `-m 1` | No se puede cambiar otra vez hasta pasado 1 día | **m**ínimo |
+      | `-W 5` | Avisar 5 días antes | ***W**arning* |
+      | `-I 2` | 2 días de margen una vez caducada | ***I**nactive* |
+      | `-E 2027-06-30` | La **cuenta** caduca ese día | ***E**xpire* |
+      | `-d 0` | Obliga a cambiarla en el próximo inicio | |
+      | `-l` | Mostrar la configuración | ***l**ist* |
+
+      ### Borrar usuarios
+
+      | Comando | Efecto |
+      |---|---|
+      | `sudo userdel ana` | Borra la cuenta y **deja** sus ficheros |
+      | `sudo userdel -r ana` | Borra también su directorio personal y su correo |
+      | `sudo userdel -rf ana` | Igual, aunque tenga la sesión abierta |
+
+      Si el usuario tiene procesos en marcha, `userdel` se niega. Conviene terminarlos antes: `sudo pkill -9 -u ana`.
+
+      Si borras la cuenta sin `-r`, sus ficheros quedan a nombre de un UID que ya no existe. Peor aún: si creas otro usuario y recibe ese mismo número, **heredará los ficheros**.
+
+      ### Grupos
+
+      `sudo groupadd diseno` lo crea, `sudo groupmod -n disenio diseno` lo renombra y `sudo groupdel diseno` lo borra. No se puede borrar un grupo que sea el **primario** de alguien.
+
+      `newgrp diseno` cambia tu grupo activo en la sesión: desde ese momento, los ficheros que crees serán de ese grupo.
+
+      ### Consultar
+
+      | Quiero saber… | Comando |
+      |---|---|
+      | Mi UID y mis grupos | `id` |
+      | Los de otro | `id ana`, `groups ana` |
+      | Si existe un usuario | `getent passwd ana` |
+      | Si existe un grupo | `getent group diseno` |
+      | Quién está conectado y qué hace | `who`, `w` |
+      | Los últimos inicios de sesión | `last` |
+
+      ### Ser otro usuario: `su` y `sudo`
+
+      ![Diferencia entre su, que pide la contraseña del otro, y sudo, que pide la tuya y consulta sudoers](esquema:tema4/su-sudo "Con sudo nadie necesita saber la contraseña de root, y queda registrado quién hizo qué.")
+
+      - **`su - ana`** abre una sesión como ana y pide **la contraseña de ana**. El guion es importante: carga **su entorno** (su `PATH`, sus variables, su directorio). Sin él, eres ana, pero con tu entorno.
+      - **`sudo comando`** ejecuta **un** comando como root y pide **tu** contraseña, si tienes permiso.
+
+      Los permisos están en **`/etc/sudoers`**. Edítalo solo con **`visudo`**, que comprueba la sintaxis antes de guardar: un error ahí te deja sin poder usar `sudo`. Cada regla se lee «quién, desde dónde = (como quién) qué»:
+
+      ```
+      %sudo   ALL=(ALL:ALL) ALL
+      luis    ALL=(root) /usr/bin/systemctl restart nginx
+      ```
+
+      - La primera: los miembros del grupo `sudo` (el `%` significa grupo) pueden hacer de todo.
+      - La segunda: luis solo puede reiniciar nginx. Los comandos van con **ruta completa**, para que nadie ponga un programa falso con el mismo nombre.
+
+      Es el **principio de mínimo privilegio**: a cada uno, solo los permisos que necesita.
+
+      ### Permisos que se asignan solos: `umask`
+
+      Cuando creas un fichero, ¿quién decide sus permisos? La **máscara**. Indica qué permisos **se quitan** a los máximos, que son 666 para ficheros (nunca nacen ejecutables) y 777 para directorios.
+
+      ![Cálculo bit a bit de umask 023 sobre un fichero y un directorio](esquema:tema4/umask "Donde la máscara tiene un 1, el permiso se apaga. Donde tiene un 0, se queda como estaba.")
+
+      > **No es una resta.** Con umask 023, 666 − 023 daría 643, y el resultado real es **644**. La máscara apaga bits, y uno que ya estaba apagado sigue apagado.
+
+      `umask` sin nada muestra la actual, `umask -S` la enseña con letras y `umask 027` la cambia para esa sesión. La habitual es `022`: los demás pueden leer, pero no modificar.
+
+      Recuerda también que `chown` y `chgrp` llevan **primero el dueño y después el fichero**: `sudo chown ana:diseno logo.png`. (Los apuntes lo muestran al revés.)
+
+      ### Cuando ugo no basta: ACL
+
+      Los permisos clásicos tienen un solo dueño y un solo grupo. ¿Y si quieres dar acceso a **una persona más**? Con una **ACL** (lista de control de acceso):
+
+      | Quiero… | Comando |
+      |---|---|
+      | Dar lectura y escritura a luis | `setfacl -m u:luis:rw informe.txt` |
+      | Dar permisos a un grupo más | `setfacl -m g:ventas:r informe.txt` |
+      | Ver la lista | `getfacl informe.txt` |
+      | Quitar a luis | `setfacl -x u:luis informe.txt` |
+      | Quitar todas | `setfacl -b informe.txt` |
+
+      En `ls -l`, un **`+`** al final de los permisos avisa de que hay una ACL.
+
+      ### Contraseñas que aguantan
+
+      Quien roba un fichero de hashes prueba combinaciones hasta acertar. Lo que tarda depende sobre todo de la **longitud**:
+
+      ![Tiempo para probar todas las combinaciones según la longitud y el tipo de caracteres](esquema:tema4/contrasenas "Cálculo propio, suponiendo 10.000 millones de intentos por segundo. Un equipo mayor tarda menos, y un hash lento, mucho más.")
+
+      Cada carácter añadido multiplica el trabajo. Por eso una frase larga protege más que ocho símbolos raros. El cálculo es **combinaciones = símbolos posibles ^ longitud**, y solo vale para contraseñas **al azar**: `Password123!` cumple todas las normas y cae al instante, porque está en los diccionarios.
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Vida completa de una cuenta: del alta a la baja</summary>
+
+      **Situación.** Entra Nerea en el departamento `diseno`. Su usuario será `nerea`.
+
+      **Paso 1. ¿Existe ya el grupo?**
+
+      ```
+      getent group diseno
+      ```
+
+      Si no devuelve nada, no existe. Con `grep diseno /etc/group` podría engañarme: también encontraría `rediseno`. Si uso `grep`, lo anclo: `grep "^diseno:" /etc/group`.
+
+      **Paso 2. Crear el grupo:** `sudo groupadd diseno`
+
+      **Paso 3. Crear la cuenta,** con su carpeta, su shell y el departamento como grupo primario:
+
+      ```
+      sudo useradd -m -s /bin/bash -c "Nerea Díaz" -g diseno nerea
+      ```
+
+      **Paso 4. Contraseña:** `sudo passwd nerea`
+
+      **Paso 5. Probar como ella,** con su entorno: `su - nerea`. Salgo con `exit`.
+
+      **Paso 6. Necesita imprimir y escanear.** Añadir **sin quitar** lo que tiene:
+
+      ```
+      sudo usermod -aG lp,scanner nerea
+      ```
+
+      Compruebo con `id nerea`. No es `-g`, que cambiaría su grupo primario.
+
+      **Paso 7. Caducidad:** cambio cada 20 días, 2 de margen, aviso 5 días antes y fin de contrato el 15 de junio de 2027:
+
+      ```
+      sudo chage -E 2027-06-15 -I 2 -M 20 -W 5 nerea
+      ```
+
+      Compruebo con `sudo chage -l nerea`.
+
+      **Paso 8. Una sanción: bloquear la cuenta 5 días y que se desbloquee sola.** Bloqueo y compruebo:
+
+      ```
+      $ sudo usermod -L nerea
+      $ sudo passwd -S nerea
+      nerea L 2026-12-27 0 20 5 2
+      ```
+
+      La `L` confirma el bloqueo. Para el desbloqueo uso `at`, una sola vez, desde la cuenta de root, porque dentro de 5 días nadie tecleará la contraseña de `sudo`:
+
+      ```
+      echo "usermod -U nerea" | at now + 5 days
+      ```
+
+      **Paso 9. Ya no debe imprimir:** `sudo gpasswd -d nerea lp`
+
+      **Paso 10. Se marcha.** Primero termino **de inmediato** lo que tenga en marcha y luego borro la cuenta con sus ficheros:
+
+      ```
+      sudo pkill -9 -u nerea
+      sudo userdel -r nerea
+      ```
+
+      Sin el `-9`, los procesos podrían ignorar la petición.
+
+      **Paso 11. El grupo ya está vacío:** `sudo groupdel diseno`
+
+      **Comprobación.** `getent passwd nerea` y `getent group diseno` no devuelven nada, y `/home/nerea` ya no existe. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Quién puede abrir una terminal en este equipo?</summary>
+
+      **Paso 1. ¿Qué campo me interesa?** El séptimo de `/etc/passwd`, la shell.
+
+      **Paso 2. Extraer nombre y shell** con `cut`, separando por `:`:
+
+      ```
+      cut -d: -f1,7 /etc/passwd
+      ```
+
+      **Paso 3. Descartar los que no pueden,** es decir, los que tienen `nologin` o `false`:
+
+      ```
+      cut -d: -f1,7 /etc/passwd | grep -vE "nologin|false"
+      ```
+
+      `-v` invierte la búsqueda y `-E` permite usar `|` como «o».
+
+      **Paso 4. Interpretar.** Suelen quedar `root`, `sync` (un caso especial que solo ejecuta ese comando) y las personas.
+
+      **Paso 5. Tener shell no basta para entrar.** Hace falta una contraseña válida, que se ve con `sudo passwd -S root`. En Ubuntu, root sale con `L`: existe y tiene shell, pero no se puede entrar con contraseña. Por eso se usa `sudo`.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Un alias y una variable que funcionen siempre</summary>
+
+      **Situación.** El usuario `nerea` quiere que `ll` haga `ls -l`, y su programa necesita una variable `LICENCIA` con el valor 7788.
+
+      **Paso 1. Probar en la terminal:**
+
+      ```
+      alias ll='ls -l'
+      export LICENCIA=7788
+      ```
+
+      `export` hace que los programas que lance también vean la variable. Sin él, solo la vería el shell. No hay espacios alrededor del `=`.
+
+      **Paso 2. Al abrir otra terminal ya no funciona.** Es normal: solo vivían en aquella. Para que se carguen siempre, añado esas dos líneas al final de `/home/nerea/.bashrc`.
+
+      **Paso 3. La terminal abierta sigue sin enterarse,** porque leyó el fichero al empezar. Lo releo:
+
+      ```
+      source /home/nerea/.bashrc
+      ```
+
+      **Comprobación.** `alias ll` muestra la definición y `echo $LICENCIA`, 7788. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Calcular los permisos con umask 027</summary>
+
+      **Paso 1. La máscara en binario,** una cifra octal son tres bits: 0 → `000`, 2 → `010`, 7 → `111`. Es decir, `000 010 111`.
+
+      **Paso 2. Un directorio** parte de 777:
+
+      | | Dueño | Grupo | Otros |
+      |---|---|---|---|
+      | Máximo 777 | `111` | `111` | `111` |
+      | Máscara 027 | `000` | `010` | `111` |
+      | Queda | `111` | `101` | `000` |
+
+      Son 7, 5 y 0: **750**, `rwxr-x---`.
+
+      **Paso 3. Un fichero** parte de 666:
+
+      | | Dueño | Grupo | Otros |
+      |---|---|---|---|
+      | Máximo 666 | `110` | `110` | `110` |
+      | Máscara 027 | `000` | `010` | `111` |
+      | Queda | `110` | `100` | `000` |
+
+      Son 6, 4 y 0: **640**, `rw-r-----`.
+
+      **Comprobación:** `umask 027; touch f; mkdir d; stat -c "%a %n" f d`. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Cuánto aguanta una contraseña?</summary>
+
+      Supongo 10.000 millones (10¹⁰) de intentos por segundo.
+
+      **Ocho letras minúsculas:** 26⁸ = 208.827.064.576 combinaciones. Entre 10¹⁰ son unos **21 segundos**.
+
+      **Doce letras minúsculas:** 26¹² ≈ 9,54 × 10¹⁶. Entre 10¹⁰ son 9.540.000 segundos, y entre 86.400 segundos que tiene un día, unos **110 días**.
+
+      **Ocho caracteres de todo tipo (95 posibles):** 95⁸ ≈ 6,63 × 10¹⁵, unos **7,7 días**.
+
+      **Conclusión.** Doce minúsculas al azar aguantan más que ocho caracteres con símbolos. Lo mejor es combinar longitud y variedad, y añadir un segundo factor.
+      </details>
+
+      ### Ahora tú
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. Dar permisos de administrador a `luis` sin quitarle nada → **`sudo usermod -aG sudo luis`**
+      2. Impedir que `demo` abra una terminal → **`sudo usermod -s /usr/sbin/nologin demo`**
+      3. Obligar a `ana` a cambiar la contraseña al entrar → **`sudo chage -d 0 ana`**
+      4. ¿Qué significa `x` en `/etc/passwd`? → el hash está en **`/etc/shadow`**
+      5. ¿Con qué permisos nace un fichero con umask 077? → **600**
+      6. ¿Por qué falla `sudo groupdel ana` si existe la usuaria `ana`? → es su **grupo primario**
+      7. ¿Qué contraseña pide `sudo` y cuál pide `su - root`? → **la tuya** y **la de root**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - root es el UID 0, los servicios hasta 999 y las personas desde 1000.
+      - `/etc/passwd` dice quién existe, `/etc/shadow` guarda los hashes y `/etc/group`, los grupos.
+      - `useradd -m -s /bin/bash` y después `passwd`.
+      - `-g` primario, `-G` sustituye secundarios, `-aG` añade.
+      - `usermod -L` y `-U` en mayúscula; `passwd -l` y `-u` en minúscula.
+      - `su` pide la contraseña del otro; `sudo`, la tuya.
+      - umask apaga permisos a partir de 666 y 777.
+      </div>
+
+  - slug: usuarios-windows
+    titulo: Usuarios y grupos en Windows
+    contenido: |
+      Con cuatro comandos que empiezan por `net` se gestiona casi todo. Antes conviene entender una distinción que en un PC de casa no se nota: cuentas locales y cuentas de dominio.
+
+      ### Local o de dominio
+
+      ![Equipos con cuentas locales independientes frente a un dominio con las cuentas en un servidor central](esquema:tema4/local-dominio "En local, cada equipo tiene su propia lista. En un dominio, la lista es una y la guarda el servidor.")
+
+      - **Local:** la cuenta existe solo en ese equipo. Con 50 equipos habría que crearla 50 veces y cambiar la contraseña en cada uno.
+      - **De dominio** (los «globales»): la cuenta está en un servidor central, el **controlador de dominio**, y vale en todos los equipos. Se ve en el tema 6.
+
+      Por eso hay dos familias: `net localgroup` para grupos **locales** y `net group` para los de **dominio**. En un equipo normal, `net group` da error.
+
+      ### Usuarios que ya vienen creados
+
+      | Cuenta | Para qué |
+      |---|---|
+      | Administrador | El administrador original. Suele estar **desactivado** |
+      | Invitado | Acceso sin cuenta. **Desactivado** por seguridad |
+      | DefaultAccount, WDAGUtilityAccount | Uso interno de Windows. No las toques |
+
+      Los grupos más importantes son **Administradores** (control total), **Usuarios** (trabajar sin cambiar el sistema), **Usuarios de escritorio remoto** y **Operadores de copia de seguridad**. Los nombres dependen del **idioma** de Windows: en inglés son `Administrators` y `Users`.
+
+      ### `net user`
+
+      Todo lo que modifica exige abrir la consola **como administrador**.
+
+      | Quiero… | Comando |
+      |---|---|
+      | Listar los usuarios | `net user` |
+      | Ver uno en detalle | `net user ana` |
+      | Crear, con la contraseña a la vista | `net user ana Clave.27 /add` |
+      | Crear, y que la pida sin mostrarla | `net user ana * /add` |
+      | Activar o desactivar | `net user ana /active:yes` o `/active:no` |
+      | Que cambie la contraseña al entrar | `net user ana /logonpasswordchg:yes` |
+      | Exigir que tenga contraseña | `net user ana /passwordreq:yes` |
+      | Impedir que la cambie | `net user ana /passwordchg:no` |
+      | Que caduque la cuenta | `net user ana /expires:30/06/2027` |
+      | Nombre completo y comentario | `net user ana /fullname:"Ana López" /comment:"Diseño"` |
+      | Borrar | `net user ana /delete` |
+
+      El **asterisco** es lo recomendable: si escribes la contraseña en el comando, queda a la vista de cualquiera que mire la pantalla y en el historial de la consola.
+
+      La fecha de `/expires` sigue el **formato regional** del equipo. En uno en inglés de EE. UU. sería `06/30/2027`.
+
+      ### `net localgroup`
+
+      | Quiero… | Comando |
+      |---|---|
+      | Listar los grupos | `net localgroup` |
+      | Ver quién pertenece | `net localgroup Administradores` |
+      | Crear | `net localgroup diseno /add` |
+      | Añadir a alguien | `net localgroup diseno ana /add` |
+      | Sacarlo | `net localgroup diseno ana /delete` |
+      | Borrar el grupo | `net localgroup diseno /delete` |
+
+      > **Cuidado:** `net localgroup diseno /delete` borra **el grupo entero** y `net localgroup diseno ana /delete` solo saca a ana. La diferencia es una palabra.
+
+      El orden es **grupo primero y usuario después**, al revés que en `usermod -aG grupo usuario`.
+
+      ### `net accounts`: las normas para todos
+
+      | Opción | Qué fija |
+      |---|---|
+      | `/minpwlen:8` | Longitud mínima |
+      | `/maxpwage:30` | Días que dura (`unlimited`, sin límite) |
+      | `/minpwage:1` | Días que hay que esperar para cambiarla otra vez |
+      | `/uniquepw:3` | No repetir las 3 últimas |
+      | `/forcelogoff:no` | Si se expulsa al usuario al acabar su horario |
+
+      `net accounts` sin nada muestra las normas actuales. Es lo que en Linux hace `chage`, con una diferencia: `chage` va **usuario a usuario** y `net accounts` afecta a **todos**.
+
+      Hay una pareja con sentido: `/uniquepw` sin `/minpwage` sirve de poco, porque alguien puede cambiarla cuatro veces seguidas y volver a la de siempre.
+
+      ### Equivalencias
+
+      | Acción | Linux | Windows |
+      |---|---|---|
+      | Crear usuario | `sudo useradd -m -s /bin/bash ana` | `net user ana * /add` |
+      | Cambiar contraseña | `sudo passwd ana` | `net user ana *` |
+      | Crear grupo | `sudo groupadd diseno` | `net localgroup diseno /add` |
+      | Añadir al grupo | `sudo usermod -aG diseno ana` | `net localgroup diseno ana /add` |
+      | Quitar del grupo | `sudo gpasswd -d ana diseno` | `net localgroup diseno ana /delete` |
+      | Bloquear | `sudo usermod -L ana` | `net user ana /active:no` |
+      | Forzar cambio al entrar | `sudo chage -d 0 ana` | `net user ana /logonpasswordchg:yes` |
+      | Hacer administrador | `sudo usermod -aG sudo ana` | `net localgroup Administradores ana /add` |
+      | Ver sus grupos | `id ana` | `net user ana` |
+      | Quién soy | `whoami` | `whoami` |
+
+      En PowerShell: `New-LocalUser`, `Get-LocalUser`, `Disable-LocalUser`, `Add-LocalGroupMember`…
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Alta, normas y baja de un empleado</summary>
+
+      **Paso 1. Crear la cuenta** sin que se vea la contraseña: `net user nerea * /add`. Windows la pide dos veces.
+
+      **Paso 2. Crear el grupo y meterla dentro:**
+
+      ```
+      net localgroup diseno /add
+      net localgroup diseno nerea /add
+      ```
+
+      **Paso 3. Se desactivó por error.** Hay que reactivarla y, de paso, exigir contraseña, obligar a cambiarla al entrar y poner fin de contrato el 15 de junio de 2027. Todo son opciones de `net user`, así que caben en una línea:
+
+      ```
+      net user nerea /active:yes /expires:15/06/2027 /logonpasswordchg:yes /passwordreq:yes
+      ```
+
+      **Paso 4. Normas para todos:** cambio cada 20 días, mínimo 8 caracteres y no repetir las 3 últimas. Como es **para todos**, ya no es `net user`:
+
+      ```
+      net accounts /maxpwage:20 /minpwlen:8 /uniquepw:3
+      ```
+
+      **Paso 5. Comprobar:** `net user nerea` y `net accounts`.
+
+      **Paso 6. Baja:**
+
+      ```
+      net user nerea /delete
+      net localgroup diseno /delete
+      ```
+
+      Esto **no borra** `C:\Users\nerea`. Hay que eliminar el perfil aparte, después de guardar lo que interese.
+
+      **Comprobación.** `net user` y `net localgroup` ya no los muestran. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>He creado un usuario sin contraseña y no puedo usarlo por red</summary>
+
+      **Qué pasa.** `net user prueba /add` crea la cuenta con contraseña vacía. En el propio equipo puede entrar, pero Windows **rechaza las contraseñas vacías en accesos por red** y escritorio remoto. Es una directiva de seguridad activada de fábrica.
+
+      **Solución.** Ponerle una: `net user prueba *`.
+
+      **¿Y si no aparece en la pantalla de inicio?** Miro si está activo y a qué grupo pertenece con `net user prueba`. Debe decir «Cuenta activa: Sí» y estar en **Usuarios**.
+      </details>
+
+      ### Ahora tú
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. Hacer administrador a `luis` → **`net localgroup Administradores luis /add`**
+      2. Ver quién es administrador → **`net localgroup Administradores`**
+      3. Exigir 10 caracteres a todos → **`net accounts /minpwlen:10`**
+      4. Que `kiosko` no pueda cambiar su contraseña → **`net user kiosko /passwordchg:no`**
+      5. ¿Por qué falla `net group` en tu PC? → es para **dominios**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Local: solo en ese equipo. Dominio: en todos, desde un servidor.
+      - `net user` para uno, `net localgroup` para grupos y `net accounts` para las normas de todos.
+      - `*` pide la contraseña sin mostrarla.
+      - En `net localgroup`, primero el grupo y luego el usuario.
+      - Consola de administrador para cualquier cambio.
+      </div>
 
   - slug: copias-seguridad
     titulo: Copias de seguridad
     contenido: |
-      | Tipo | Qué copia | Ventaja | Inconveniente |
-      |---|---|---|---|
-      | **Completa** | Todo | Restaurar es lo más sencillo | Lenta y ocupa mucho |
-      | **Incremental** | Lo cambiado desde la **última copia** (de cualquier tipo) | La más rápida y pequeña | Para restaurar necesitas la completa + **todas** las incrementales |
-      | **Diferencial** | Lo cambiado desde la **última completa** | Restaurar: completa + la última diferencial | Crece cada día hasta la siguiente completa |
-      | **Espejo** | Copia exacta sin comprimir | Acceso directo a los ficheros | Si borras algo, se borra en el espejo |
+      Un disco se puede comprar otra vez. Los datos, no. Una copia de seguridad es una **copia guardada aparte del original** que permite volver atrás cuando algo sale mal.
 
-      ```mermaid
-      gantt
-        dateFormat  YYYY-MM-DD
-        axisFormat  %a
-        section Incremental
-        Completa (domingo) :done, 2026-12-13, 1d
-        Lun (cambios del lunes) :2026-12-14, 1d
-        Mar (cambios del martes) :2026-12-15, 1d
-        section Diferencial
-        Completa (domingo) :done, 2026-12-13, 1d
-        Lun (desde el domingo) :2026-12-14, 1d
-        Mar (desde el domingo) :2026-12-14, 2d
+      ### De qué te protege
+
+      - **Averías:** los discos fallan. No es cuestión de si, sino de cuándo.
+      - **Errores humanos:** la causa más frecuente. Un `rm -r` en la carpeta equivocada.
+      - **Ataques:** el *ransomware* cifra los datos y pide un rescate. Si tienes copia, no pagas.
+      - **Desastres:** incendio, inundación, robo.
+
+      Además, en muchas empresas guardar datos durante cierto tiempo es una **obligación** legal o contractual.
+
+      > **Lo que no es una copia de seguridad:**
+      >
+      > - **Un RAID.** Protege si se rompe un disco. Si borras un fichero, se borra en todos a la vez.
+      > - **Una carpeta sincronizada en la nube.** Si borras o te cifran un fichero, el cambio se sincroniza. Ayuda si guarda **versiones anteriores**, pero hay que comprobar cuántas y cuánto tiempo.
+      > - **Otra carpeta del mismo disco.** Cuando falle, se irán las dos.
+
+      ### Los tipos de copia
+
+      La diferencia está en **qué se copia cada día** y **respecto a qué**:
+
+      ![Comparación día a día de copia completa, diferencial e incremental](esquema:tema4/tipos-copia "Lo que se copia cada noche. La diferencial mira siempre a la completa; la incremental, a la copia anterior.")
+
+      - **Completa:** todo, cada vez.
+      - **Diferencial:** lo que ha cambiado desde la última **completa**. Cada día es mayor, porque arrastra lo de los días anteriores.
+      - **Incremental:** lo que ha cambiado desde la última copia, **sea del tipo que sea**. Todas son pequeñas.
+      - **Espejo:** un duplicado exacto y sin comprimir. Se usa al momento, pero si borras algo en el origen, también desaparece del espejo en la siguiente pasada.
+
+      > **Analogía:** tomas apuntes. La **completa** es pasar a limpio todo el cuaderno. La **diferencial**, copiar todo lo nuevo desde la última vez que lo pasaste entero. La **incremental**, copiar solo lo de hoy.
+
+      El trabajo que te ahorras al copiar lo pagas al **restaurar**:
+
+      ![Copias necesarias para recuperar el jueves con completa, diferencial e incremental](esquema:tema4/restaurar "Fallo el viernes por la mañana. Con incrementales, si una de la cadena está dañada, se pierde desde ahí.")
+
+      | | Tiempo de copia | Espacio | Restaurar | Copias necesarias |
+      |---|---|---|---|---|
+      | **Completa** | Mucho | Mucho | Lo más fácil | 1 |
+      | **Diferencial** | Medio, creciente | Medio | Fácil | 2: la completa y la última diferencial |
+      | **Incremental** | Poco | Poco | Lo más laborioso | La completa y **todas** las incrementales, en orden |
+
+      Lo habitual es combinarlas: una completa el fin de semana y diferenciales o incrementales a diario.
+
+      Dos variantes que verás en programas profesionales: la **completa sintética**, que se fabrica uniendo la última completa con sus incrementales sin volver a leer el origen, y la **incremental inversa**, que mantiene siempre al día la completa y guarda hacia atrás lo necesario para recuperar estados anteriores.
+
+      ### La regla 3-2-1
+
+      ![Regla 3-2-1: tres copias, dos soportes distintos y una fuera](esquema:tema4/regla-321 "El original cuenta como una de las tres.")
+
+      - **3** copias de los datos: el original y dos más.
+      - **2** tipos de soporte distintos, para que no fallen por lo mismo.
+      - **1** fuera del edificio.
+
+      Contra el *ransomware* se añade un requisito: que al menos una copia esté **desconectada** o no se pueda modificar. Si el disco de copias está siempre enchufado, también lo cifrarán.
+
+      ### Dónde guardarlas
+
+      | Soporte | A favor | En contra |
+      |---|---|---|
+      | **Disco externo** (HDD o SSD) | Barato y rápido | Hay que acordarse de conectarlo y de desconectarlo |
+      | **Cinta (LTO)** | Muy barata por TB, dura décadas, queda desconectada | La unidad es cara y el acceso, lento |
+      | **Disco óptico** (DVD, Blu-ray) | No se puede sobrescribir | Poca capacidad |
+      | **NAS** | Discos en red para toda la oficina | Está en el mismo edificio |
+      | **SAN** | Red dedicada solo al almacenamiento, muy rápida | Cara y compleja: para empresas |
+      | **Nube** | Fuera del edificio y sin mantenimiento | Cuota mensual, y depende de tu conexión |
+
+      ### Cuánto puedes perder: RPO y RTO
+
+      ![Línea de tiempo: última copia, fallo y servicio restaurado, con RPO y RTO](esquema:tema4/rpo-rto "RPO mira hacia atrás, a los datos. RTO mira hacia delante, al tiempo parado.")
+
+      - **RPO** (*Recovery Point Objective*): cuántos **datos** aceptas perder, medido en tiempo. Si haces una copia cada noche, puedes perder hasta un día de trabajo. **Decide cada cuánto copias.**
+      - **RTO** (*Recovery Time Objective*): cuánto **tiempo** puedes estar parado. **Decide el sistema de restauración.**
+
+      Una tienda en línea puede necesitar un RPO de minutos. A un blog personal le sirve una semana.
+
+      ### Restaurar es lo que cuenta
+
+      > Una copia que nunca se ha probado no es una copia: es una esperanza.
+
+      Programa un simulacro de vez en cuando: recupera algunos ficheros en **otro** lugar y comprueba que se abren. Y mide cuánto tardas, porque ese es tu RTO real.
+
+      ### Herramientas
+
+      **`tar`**: empaqueta y comprime una carpeta en un fichero.
+
+      ```
+      tar -czf /mnt/copias/docs_2026-12-27.tar.gz -C /home/ana documentos
       ```
 
-      ### Regla 3-2-1
-      **3** copias de los datos, en **2** soportes distintos, **1** fuera de la
-      oficina (o en la nube). Y **probar a restaurar** de vez en cuando: una
-      copia que no se ha probado no es una copia.
+      `c` crea, `z` comprime con gzip, `f` indica el fichero y `-C` se sitúa antes en esa carpeta, para no guardar la ruta entera. Para ver el contenido, `-tzf`; para extraer, `-xzf`.
 
-      Conceptos: **RPO** (cuántos datos puedes permitirte perder: marca la
-      frecuencia de las copias) y **RTO** (cuánto tiempo puedes estar parado:
-      marca la velocidad de restauración).
+      **`rsync`**: copia solo lo que ha cambiado, también a otro equipo por SSH.
 
-      Herramientas: `tar`, `rsync -av --delete origen destino` (sincroniza),
-      `dd` (copia de disco entero), Déjà Dup/Timeshift; en Windows, Historial
-      de archivos, Copia de seguridad de Windows y `robocopy /MIR`.
+      ```
+      rsync -av --delete /home/ana/documentos/ /mnt/copias/documentos/
+      ```
+
+      - `-a` conserva permisos, fechas y enlaces; `-v` muestra lo que hace.
+      - `--delete` borra en el destino lo que ya no está en el origen. Convierte la copia en un **espejo**.
+      - **La barra final importa:** `documentos/` copia el **contenido**; `documentos`, la **carpeta**.
+      - Con `-n` **simula** sin tocar nada. Úsalo siempre antes de un `--delete`.
+
+      **`dd`** copia un disco entero, bit a bit. Si te equivocas de destino, lo borra sin preguntar.
+
+      **Con ventanas:** Déjà Dup para tus ficheros y Timeshift para el **sistema** (viene en Linux Mint).
+
+      **En Windows:** Historial de archivos, puntos de restauración (solo sistema, no documentos) y `robocopy`:
+
+      ```
+      robocopy C:\Datos E:\Copia\Datos /MIR
+      ```
+
+      `/MIR` hace un espejo y, por tanto, **borra** en el destino. Si pones origen y destino al revés, borras los datos buenos. `/L` simula.
+
+      ### Ejercicios resueltos
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>¿Cuánto ocupa una semana con cada método?</summary>
+
+      **Enunciado.** 300 GB de datos. Cada día cambian 5 GB, siempre ficheros distintos. Completa el domingo y copia cada noche de lunes a sábado. ¿Cuánto espacio hace falta?
+
+      **Solo completas.** 7 días × 300 GB = **2100 GB** (sin contar lo que crecen los datos).
+
+      **Completa e incrementales.** Cada noche, 5 GB: 300 + 6 × 5 = **330 GB**.
+
+      **Completa y diferenciales.** Cada noche, lo acumulado desde el domingo:
+
+      | Lun | Mar | Mié | Jue | Vie | Sáb | Suma |
+      |---|---|---|---|---|---|---|
+      | 5 | 10 | 15 | 20 | 25 | 30 | 105 |
+
+      300 + 105 = **405 GB**. Si solo se conserva la última diferencial, 300 + 30 = 330 GB.
+
+      **Comprobación.** La del sábado (30 GB) coincide con la suma de las seis incrementales (6 × 5). Tiene sentido: contienen lo mismo, repartido de otra forma. ✔
+
+      **Conclusión.** La incremental ocupa menos y la diferencial cuesta 75 GB más, pero a cambio se restaura con dos copias.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>El disco falla el viernes a las 10:00. ¿Qué restauro y qué he perdido?</summary>
+
+      Completa el domingo por la noche y copia cada noche a las 23:00.
+
+      **Con diferenciales:**
+
+      1. Restauro la completa del **domingo**.
+      2. Encima, la diferencial del **jueves**. Ya contiene lunes, martes, miércoles y jueves.
+
+      **Con incrementales:**
+
+      1. La completa del **domingo**.
+      2. **Lunes, martes, miércoles y jueves, en ese orden.** Si cambio el orden, una versión antigua de un fichero podría pisar a la nueva.
+
+      **¿Y si está dañada la del miércoles?** Con diferenciales no pasa nada, porque no la necesito. Con incrementales solo puedo confiar en el estado del **martes**.
+
+      **¿Qué he perdido?** En ambos casos, lo hecho desde el jueves a las 23:00 hasta el viernes a las 10:00: **11 horas**. Para perder menos, hay que copiar más a menudo, es decir, bajar el RPO.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Montar una copia automática con <code>rsync</code> y cron</summary>
+
+      **Objetivo.** Cada noche a las 2:30, copiar los documentos de ana a un disco montado en `/mnt/copias`.
+
+      **Paso 1. Simular,** por si me he equivocado de rutas:
+
+      ```
+      rsync -avn --delete /home/ana/documentos/ /mnt/copias/documentos/
+      ```
+
+      Leo la lista. Si aparece un `deleting` que no espero, paro.
+
+      **Paso 2. Un script** en `/home/ana/copia.sh`:
+
+      ```
+      #!/bin/bash
+      # No seguir si el disco no está montado
+      mountpoint -q /mnt/copias || { echo "Falta el disco"; exit 1; }
+      rsync -a --delete /home/ana/documentos/ /mnt/copias/documentos/ \
+        && echo "$(date '+%F %T') copia correcta"
+      ```
+
+      La comprobación del montaje evita un fallo clásico: si el disco no está conectado, `/mnt/copias` es una carpeta normal y la «copia» acabaría en el mismo disco que el original.
+
+      **Paso 3. Darle permiso de ejecución y probarlo a mano:** `chmod 700 /home/ana/copia.sh` y `/home/ana/copia.sh`.
+
+      **Paso 4. Programarlo** con `crontab -e`:
+
+      ```
+      30 2 * * * /home/ana/copia.sh >> /home/ana/copia.log 2>&1
+      ```
+
+      **Paso 5. Probar a restaurar** un fichero en otra carpeta:
+
+      ```
+      mkdir -p /tmp/prueba
+      cp /mnt/copias/documentos/informe.odt /tmp/prueba/
+      ```
+
+      **Comprobación.** El fichero se abre y al día siguiente hay una línea nueva en `copia.log`. ✔
+
+      **¿Cumple 3-2-1?** Hay dos copias (original y disco). Falta una tercera **fuera**, por ejemplo en la nube. Y ojo: con `--delete` es un espejo, así que no guarda versiones anteriores.
+      </details>
+
+      ### Ahora tú
+
+      <details class="ejercicio" markdown="1">
+      <summary>Enunciados y soluciones rápidas</summary>
+
+      1. Completa el domingo e incrementales diarias. Para recuperar el martes, ¿cuántas copias necesitas? → **3** (domingo, lunes y martes)
+      2. ¿Y con diferenciales? → **2** (domingo y martes)
+      3. Una empresa acepta perder como mucho 1 hora de datos. ¿Eso es RPO o RTO? → **RPO**
+      4. ¿Un RAID 1 sustituye a la copia de seguridad? → **no**
+      5. 200 GB, 4 GB de cambios al día. ¿Cuánto ocupa la diferencial del quinto día? → **20 GB**
+      6. Extraer `docs.tar.gz` en `/tmp/r` → **`tar -xzf docs.tar.gz -C /tmp/r`**
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Completa: todo. Diferencial: desde la última completa. Incremental: desde la última copia.
+      - Para restaurar: 1, 2 o toda la cadena.
+      - 3 copias, 2 soportes, 1 fuera, y mejor si una está desconectada.
+      - RPO: cuántos datos puedes perder. RTO: cuánto tiempo puedes estar parado.
+      - RAID y sincronizar no son copias de seguridad.
+      - Prueba a restaurar.
+      </div>
 
 conceptos:
   - {termino: Paquete de software, seccion: software, definicion: "Fichero con un programa y sus metadatos (versión, arquitectura, dependencias) listo para que lo instale un gestor de paquetes."}
   - {termino: Dependencia, seccion: software, definicion: "Otro paquete que necesita un programa para funcionar. El gestor de paquetes las instala automáticamente."}
-  - {termino: Repositorio, seccion: software, definicion: "Servidor con paquetes listos para instalar. En Ubuntu se configuran en /etc/apt/sources.list."}
-  - {termino: apt update vs apt upgrade, seccion: software, definicion: "`update` descarga la lista de paquetes disponibles; `upgrade` instala las versiones nuevas."}
-  - {termino: apt remove vs apt purge, seccion: software, definicion: "`remove` desinstala el programa; `purge` además borra sus ficheros de configuración."}
-  - {termino: dpkg, seccion: software, definicion: "Gestor de paquetes .deb de bajo nivel: instala ficheros sueltos (`dpkg -i`) pero no resuelve dependencias."}
+  - {termino: Repositorio, seccion: software-linux, definicion: "Servidor con paquetes listos para instalar. En Ubuntu se configuran en /etc/apt/sources.list."}
+  - {termino: apt update vs apt upgrade, seccion: software-linux, definicion: "`update` descarga la lista de paquetes disponibles; `upgrade` instala las versiones nuevas."}
+  - {termino: apt remove vs apt purge, seccion: software-linux, definicion: "`remove` desinstala el programa; `purge` además borra sus ficheros de configuración."}
+  - {termino: dpkg, seccion: software-linux, definicion: "Gestor de paquetes .deb de bajo nivel: instala ficheros sueltos (`dpkg -i`) pero no resuelve dependencias."}
   - {termino: LTS, seccion: software, definicion: "*Long Term Support*: versión con soporte y actualizaciones de seguridad durante varios años."}
   - {termino: Release Candidate, seccion: software, definicion: "Versión candidata a final: ya no se esperan cambios salvo corrección de errores graves."}
   - {termino: amd64 / x86_64, seccion: software, definicion: "Etiqueta de arquitectura para PC de 64 bits con procesador Intel o AMD."}
   - {termino: Proceso, seccion: procesos, definicion: "Programa en ejecución, con su memoria y un identificador (PID)."}
-  - {termino: PID, seccion: procesos, definicion: "Número que identifica a un proceso. El PPID es el PID de su proceso padre."}
+  - {termino: PID, seccion: procesos-linux, definicion: "Número que identifica a un proceso. El PPID es el PID de su proceso padre."}
   - {termino: Hilo (thread), seccion: procesos, definicion: "Unidad de ejecución dentro de un proceso. Los hilos de un proceso comparten memoria."}
-  - {termino: SIGTERM, seccion: procesos, definicion: "Señal 15: pide al proceso que termine ordenadamente. Es la que envía `kill` por defecto."}
-  - {termino: SIGKILL, seccion: procesos, definicion: "Señal 9: el kernel mata el proceso sin darle opción a guardar nada. Último recurso."}
+  - {termino: SIGTERM, seccion: procesos-linux, definicion: "Señal 15: pide al proceso que termine ordenadamente. Es la que envía `kill` por defecto."}
+  - {termino: SIGKILL, seccion: procesos-linux, definicion: "Señal 9: el kernel mata el proceso sin darle opción a guardar nada. Último recurso."}
   - {termino: Proceso zombi, seccion: procesos, definicion: "Proceso que ha terminado pero cuyo padre aún no ha recogido su estado de salida."}
-  - {termino: nice, seccion: procesos, definicion: "Prioridad de un proceso de -20 (máxima) a 19 (mínima). Por defecto 0."}
-  - {termino: Segundo plano (background), seccion: procesos, definicion: "Proceso que se ejecuta sin bloquear la terminal. Se lanza con `&`; `fg` lo trae al primer plano."}
+  - {termino: nice, seccion: procesos-linux, definicion: "Prioridad de un proceso de -20 (máxima) a 19 (mínima). Por defecto 0."}
+  - {termino: Segundo plano (background), seccion: procesos-linux, definicion: "Proceso que se ejecuta sin bloquear la terminal. Se lanza con `&`; `fg` lo trae al primer plano."}
   - {termino: Demonio (daemon), seccion: servicios, definicion: "Proceso en segundo plano que ofrece un servicio sin interacción del usuario (sshd, cron, nginx)."}
   - {termino: systemd, seccion: servicios, definicion: "Sistema de inicio y gestor de servicios de la mayoría de distribuciones actuales. Es el proceso con PID 1."}
   - {termino: systemctl enable, seccion: servicios, definicion: "Hace que un servicio arranque automáticamente con el sistema (no lo arranca ahora, salvo con `--now`)."}
   - {termino: systemctl mask, seccion: servicios, definicion: "Impide que un servicio se arranque, ni a mano ni como dependencia."}
-  - {termino: Runlevel, seccion: servicios, definicion: "Nivel de ejecución de SysV init: 0 apagar, 1 monousuario, 3 multiusuario texto, 5 gráfico, 6 reiniciar."}
+  - {termino: Runlevel, seccion: runlevels, definicion: "Nivel de ejecución de SysV init: 0 apagar, 1 monousuario, 3 multiusuario texto, 5 gráfico, 6 reiniciar."}
   - {termino: journalctl, seccion: servicios, definicion: "Muestra los registros de systemd. `journalctl -u servicio` filtra por servicio."}
   - {termino: cron, seccion: tareas-programadas, definicion: "Demonio que ejecuta tareas periódicas según la tabla crontab."}
   - {termino: at, seccion: tareas-programadas, definicion: "Programa una tarea para ejecutarse una sola vez en un momento dado."}
@@ -312,28 +2888,47 @@ conceptos:
   - {termino: Regla 3-2-1, seccion: copias-seguridad, definicion: "3 copias, en 2 soportes distintos, 1 fuera de las instalaciones."}
   - {termino: RPO, seccion: copias-seguridad, definicion: "*Recovery Point Objective*: cuántos datos (tiempo) se pueden perder como máximo."}
   - {termino: RTO, seccion: copias-seguridad, definicion: "*Recovery Time Objective*: tiempo máximo para volver a estar operativos."}
+  - {termino: "Versionado semántico", seccion: software, definicion: "MAYOR.MENOR.PARCHE. Sube el primero si hay cambios incompatibles, el segundo si hay novedades compatibles y el tercero si solo se corrigen errores."}
+  - {termino: "FHS", seccion: software-linux, definicion: "Estándar que fija para qué sirve cada directorio de Linux: /usr/bin para los ejecutables, /etc para la configuración, /var para lo que cambia."}
+  - {termino: "PPA", seccion: software-linux, definicion: "Repositorio personal alojado en Launchpad. Trae versiones más nuevas, pero responde de él su autor y no Ubuntu."}
+  - {termino: "Registro de Windows", seccion: software-windows, definicion: "Base de datos en forma de árbol donde Windows y los programas guardan su configuración. Las claves son como carpetas y los valores, su contenido."}
+  - {termino: "Planificador", seccion: procesos, definicion: "Parte del kernel que decide qué proceso usa cada núcleo y durante cuánto tiempo."}
+  - {termino: "Carga media", seccion: procesos-linux, definicion: "Media de procesos que usan la CPU o esperan. Se compara con el número de núcleos: una carga de 4 es el tope en 4 núcleos y la mitad en 8."}
+  - {termino: "SIGSTOP y SIGTSTP", seccion: procesos-linux, definicion: "Las dos pausan un proceso. SIGTSTP (Ctrl+Z) se puede ignorar y SIGSTOP no. Se reanuda con SIGCONT."}
+  - {termino: "nohup y disown", seccion: procesos-linux, definicion: "Evitan que un proceso muera al cerrar la terminal. nohup se pone al lanzarlo y disown, cuando ya está en marcha."}
+  - {termino: "Activo y habilitado", seccion: servicios, definicion: "Activo: funciona ahora. Habilitado: arrancará solo en el próximo inicio. Son independientes."}
+  - {termino: "reload y restart", seccion: servicios, definicion: "reload relee la configuración sin parar el servicio. restart lo para y lo arranca, y corta las conexiones."}
+  - {termino: "try-reload-or-restart", seccion: servicios, definicion: "Recarga el servicio, o lo reinicia si no sabe recargar, pero solo si ya estaba en marcha."}
+  - {termino: "Target", seccion: runlevels, definicion: "Grupo de unidades de systemd que define un estado del sistema. multi-user.target equivale al runlevel 3 y graphical.target, al 5."}
+  - {termino: "Inicio automático retrasado", seccion: servicios-windows, definicion: "El servicio arranca solo, pero un poco después que los demás, para no frenar el inicio de Windows."}
+  - {termino: "Día del mes y día de la semana en cron", seccion: tareas-programadas, definicion: "Si se rellenan los dos campos, basta con que se cumpla uno de ellos."}
+  - {termino: "batch", seccion: tareas-programadas, definicion: "Variante de at que espera a que la carga del sistema sea baja para ejecutar la tarea."}
+  - {termino: "umask", seccion: usuarios-grupos, definicion: "Máscara con los permisos que se quitan a lo que se crea. Con 022, los ficheros nacen con 644 y los directorios con 755."}
+  - {termino: "Grupo secundario", seccion: usuarios-grupos, definicion: "Grupo adicional que da permisos extra al usuario. Puede tener varios y se ven en /etc/group."}
+  - {termino: "Dominio", seccion: usuarios-windows, definicion: "Red en la que las cuentas están en un servidor central y sirven en todos los equipos, en lugar de crearse en cada uno."}
+  - {termino: "Copia espejo", seccion: copias-seguridad, definicion: "Réplica exacta del origen. También replica los borrados, así que por sí sola no protege de un error humano."}
 
 comandos:
   # ---- software
-  - {sistema: linux, seccion: software, nombre: apt, descripcion: "Gestor de paquetes de Debian/Ubuntu.", sintaxis: "sudo apt update | install | remove | purge | upgrade | autoremove | search | show | list --installed", ejemplo: "sudo apt update && sudo apt install -y nginx\napt search editor\napt show nano\nsudo apt purge apache2 && sudo apt autoremove"}
-  - {sistema: linux, seccion: software, nombre: dpkg, descripcion: "Gestor .deb de bajo nivel. `-i` instala un fichero, `-l` lista, `-s` estado, `-r` desinstala.", sintaxis: "sudo dpkg -i paquete.deb", ejemplo: "sudo dpkg -i code_1.95_amd64.deb\nsudo apt -f install   # arregla dependencias que faltan\ndpkg -l | grep nano"}
-  - {sistema: linux, seccion: software, nombre: apt-mark hold, descripcion: "Congela un paquete para que no se actualice.", sintaxis: "sudo apt-mark hold|unhold paquete", ejemplo: "sudo apt-mark hold mysql-server"}
-  - {sistema: cmd, seccion: software, nombre: winget, descripcion: "Gestor de paquetes de Windows.", sintaxis: "winget search | install | upgrade | uninstall | list", ejemplo: "winget search vscode\nwinget install Microsoft.VisualStudioCode\nwinget upgrade --all"}
+  - {sistema: linux, seccion: software-linux, nombre: apt, descripcion: "Gestor de paquetes de Debian/Ubuntu.", sintaxis: "sudo apt update | install | remove | purge | upgrade | autoremove | search | show | list --installed", ejemplo: "sudo apt update && sudo apt install -y nginx\napt search editor\napt show nano\nsudo apt purge apache2 && sudo apt autoremove"}
+  - {sistema: linux, seccion: software-linux, nombre: dpkg, descripcion: "Gestor .deb de bajo nivel. `-i` instala un fichero, `-l` lista, `-s` estado, `-r` desinstala.", sintaxis: "sudo dpkg -i paquete.deb", ejemplo: "sudo dpkg -i code_1.95_amd64.deb\nsudo apt -f install   # arregla dependencias que faltan\ndpkg -l | grep nano"}
+  - {sistema: linux, seccion: software-linux, nombre: apt-mark hold, descripcion: "Congela un paquete para que no se actualice.", sintaxis: "sudo apt-mark hold|unhold paquete", ejemplo: "sudo apt-mark hold mysql-server"}
+  - {sistema: cmd, seccion: software-windows, nombre: winget, descripcion: "Gestor de paquetes de Windows.", sintaxis: "winget search | install | upgrade | uninstall | list", ejemplo: "winget search vscode\nwinget install Microsoft.VisualStudioCode\nwinget upgrade --all"}
   # ---- procesos
-  - {sistema: linux, seccion: procesos, nombre: ps, descripcion: "Lista procesos. `aux` todos con usuario y consumo; `-ef` formato completo con PPID.", sintaxis: "ps aux | ps -ef | ps -p PID", ejemplo: "ps aux | grep firefox\nps -ef --forest"}
-  - {sistema: linux, seccion: procesos, nombre: top / htop, descripcion: "Monitor de procesos en tiempo real (CPU, memoria, carga). En top: `k` mata, `r` renice, `q` sale.", sintaxis: "top", ejemplo: "top -u ana"}
-  - {sistema: linux, seccion: procesos, nombre: pgrep / pidof, descripcion: "Buscan el PID de un proceso por su nombre.", sintaxis: "pgrep [-l] nombre | pidof nombre", ejemplo: "pgrep -l apache"}
-  - {sistema: linux, seccion: procesos, nombre: kill / pkill / killall, descripcion: "Envían una señal (por defecto SIGTERM). `kill` por PID; `pkill` y `killall` por nombre.", sintaxis: "kill [-señal] PID", ejemplo: "kill 4321\nkill -9 4321\npkill -u becario\nkill -l   # lista las señales"}
-  - {sistema: linux, seccion: procesos, nombre: nice / renice, descripcion: "Lanzan un proceso con otra prioridad o la cambian después.", sintaxis: "nice -n N cmd | renice -n N -p PID", ejemplo: "nice -n 19 tar czf copia.tgz /home\nsudo renice -n -5 -p 1234"}
-  - {sistema: linux, seccion: procesos, nombre: jobs / fg / bg, descripcion: "Gestionan los trabajos de la terminal en primer y segundo plano.", sintaxis: "jobs | fg %N | bg %N", ejemplo: "sleep 300 &\njobs\nfg %1"}
-  - {sistema: cmd, seccion: procesos, nombre: tasklist, descripcion: "Lista los procesos. `/fi` filtra, `/v` detalles, `/svc` servicios de cada proceso.", sintaxis: "tasklist [/fi \"filtro\"]", ejemplo: "tasklist /fi \"IMAGENAME eq chrome.exe\"\ntasklist /fi \"MEMUSAGE gt 500000\""}
-  - {sistema: cmd, seccion: procesos, nombre: taskkill, descripcion: "Termina procesos por PID (`/PID`) o nombre (`/IM`). `/F` fuerza, `/T` incluye los hijos.", sintaxis: "taskkill [/F] [/T] /PID n | /IM nombre", ejemplo: "taskkill /IM notepad.exe\ntaskkill /F /T /PID 4321"}
+  - {sistema: linux, seccion: procesos-linux, nombre: ps, descripcion: "Lista procesos. `aux` todos con usuario y consumo; `-ef` formato completo con PPID.", sintaxis: "ps aux | ps -ef | ps -p PID", ejemplo: "ps aux | grep firefox\nps -ef --forest"}
+  - {sistema: linux, seccion: procesos-linux, nombre: top / htop, descripcion: "Monitor de procesos en tiempo real (CPU, memoria, carga). En top: `k` mata, `r` renice, `q` sale.", sintaxis: "top", ejemplo: "top -u ana"}
+  - {sistema: linux, seccion: procesos-linux, nombre: pgrep / pidof, descripcion: "Buscan el PID de un proceso por su nombre.", sintaxis: "pgrep [-l] nombre | pidof nombre", ejemplo: "pgrep -l apache"}
+  - {sistema: linux, seccion: procesos-linux, nombre: kill / pkill / killall, descripcion: "Envían una señal (por defecto SIGTERM). `kill` por PID; `pkill` y `killall` por nombre.", sintaxis: "kill [-señal] PID", ejemplo: "kill 4321\nkill -9 4321\npkill -u becario\nkill -l   # lista las señales"}
+  - {sistema: linux, seccion: procesos-linux, nombre: nice / renice, descripcion: "Lanzan un proceso con otra prioridad o la cambian después.", sintaxis: "nice -n N cmd | renice -n N -p PID", ejemplo: "nice -n 19 tar czf copia.tgz /home\nsudo renice -n -5 -p 1234"}
+  - {sistema: linux, seccion: procesos-linux, nombre: jobs / fg / bg, descripcion: "Gestionan los trabajos de la terminal en primer y segundo plano.", sintaxis: "jobs | fg %N | bg %N", ejemplo: "sleep 300 &\njobs\nfg %1"}
+  - {sistema: cmd, seccion: procesos-windows, nombre: tasklist, descripcion: "Lista los procesos. `/fi` filtra, `/v` detalles, `/svc` servicios de cada proceso.", sintaxis: "tasklist [/fi \"filtro\"]", ejemplo: "tasklist /fi \"IMAGENAME eq chrome.exe\"\ntasklist /fi \"MEMUSAGE gt 500000\""}
+  - {sistema: cmd, seccion: procesos-windows, nombre: taskkill, descripcion: "Termina procesos por PID (`/PID`) o nombre (`/IM`). `/F` fuerza, `/T` incluye los hijos.", sintaxis: "taskkill [/F] [/T] /PID n | /IM nombre", ejemplo: "taskkill /IM notepad.exe\ntaskkill /F /T /PID 4321"}
   # ---- servicios
   - {sistema: linux, seccion: servicios, nombre: systemctl, descripcion: "Gestiona servicios de systemd.", sintaxis: "sudo systemctl start|stop|restart|reload|status|enable|disable|mask servicio", ejemplo: "systemctl status ssh\nsudo systemctl enable --now nginx\nsystemctl list-units --type=service --state=failed"}
   - {sistema: linux, seccion: servicios, nombre: journalctl, descripcion: "Consulta los logs de systemd. `-u` un servicio, `-f` en tiempo real, `-b` desde el arranque, `-p err` solo errores.", sintaxis: "journalctl [-u servicio] [-f] [-b]", ejemplo: "journalctl -u nginx --since today\njournalctl -p err -b"}
   - {sistema: linux, seccion: servicios, nombre: service, descripcion: "Comando clásico (SysV) para gestionar servicios; hoy redirige a systemctl.", sintaxis: "sudo service servicio start|stop|restart|status", ejemplo: "service --status-all"}
-  - {sistema: cmd, seccion: servicios, nombre: sc, descripcion: "Gestiona servicios en cmd. ¡Ojo! En `sc config` va un espacio después del `=`.", sintaxis: "sc query|start|stop|qc servicio | sc config servicio start= auto|demand|disabled", ejemplo: "sc query Spooler\nsc stop Spooler\nsc config Spooler start= disabled"}
-  - {sistema: powershell, seccion: servicios, nombre: Get-Service / Restart-Service, descripcion: "Cmdlets de PowerShell para servicios.", sintaxis: "Get-Service | Start-Service | Stop-Service | Restart-Service -Name X", ejemplo: "Get-Service | Where-Object Status -eq Running\nRestart-Service -Name Spooler"}
+  - {sistema: cmd, seccion: servicios-windows, nombre: sc, descripcion: "Gestiona servicios en cmd. ¡Ojo! En `sc config` va un espacio después del `=`.", sintaxis: "sc query|start|stop|qc servicio | sc config servicio start= auto|demand|disabled", ejemplo: "sc query Spooler\nsc stop Spooler\nsc config Spooler start= disabled"}
+  - {sistema: powershell, seccion: servicios-windows, nombre: Get-Service / Restart-Service, descripcion: "Cmdlets de PowerShell para servicios.", sintaxis: "Get-Service | Start-Service | Stop-Service | Restart-Service -Name X", ejemplo: "Get-Service | Where-Object Status -eq Running\nRestart-Service -Name Spooler"}
   # ---- tareas
   - {sistema: linux, seccion: tareas-programadas, nombre: crontab, descripcion: "Edita (`-e`), lista (`-l`) o borra (`-r`) la tabla de tareas periódicas del usuario.", sintaxis: "crontab -e | -l | -r | fichero", ejemplo: "# min hora díaMes mes díaSemana comando\n0 2 * * 1 uptime >> ~/cargaAllMondays.txt\n*/30 * * * * uptime >> ~/carga30min.txt\n0 3 10,20,30 * * find /tmp -mtime +30 -delete"}
   - {sistema: linux, seccion: tareas-programadas, nombre: at / atq / atrm, descripcion: "Programan, listan y borran tareas de una sola ejecución.", sintaxis: "at HORA | atq | atrm N", ejemplo: "echo \"~/miscript.sh >> ~/datos_fecha.txt\" | at now + 12 hours\nat 02:00 next monday\natq"}
@@ -345,10 +2940,18 @@ comandos:
   - {sistema: linux, seccion: usuarios-grupos, nombre: groupadd / groupdel, descripcion: "Crean y borran grupos.", sintaxis: "sudo groupadd grupo", ejemplo: "sudo groupadd contabilidad"}
   - {sistema: linux, seccion: usuarios-grupos, nombre: id / groups / getent, descripcion: "Muestran UID, GID y grupos de un usuario, o sus líneas de passwd/group.", sintaxis: "id [usuario] | groups [usuario] | getent passwd|group nombre", ejemplo: "id marta\ngetent group rrhh"}
   - {sistema: linux, seccion: usuarios-grupos, nombre: passwd / chage, descripcion: "`passwd` cambia contraseñas (`-l` bloquea, `-S` estado); `chage` gestiona la caducidad.", sintaxis: "sudo passwd [-l|-u|-S] usuario | sudo chage -E fecha usuario", ejemplo: "sudo chage -E 2026-06-30 becario\nsudo chage -l becario"}
-  - {sistema: cmd, seccion: usuarios-grupos, nombre: net user / net localgroup, descripcion: "Gestionan usuarios y grupos locales en Windows.", sintaxis: "net user nombre [clave] /add | /delete ; net localgroup grupo usuario /add", ejemplo: "net user marta Secreta.26 /add\nnet localgroup Administradores marta /add\nnet user marta /active:no"}
+  - {sistema: cmd, seccion: usuarios-windows, nombre: net user / net localgroup, descripcion: "Gestionan usuarios y grupos locales en Windows.", sintaxis: "net user nombre [clave] /add | /delete ; net localgroup grupo usuario /add", ejemplo: "net user marta Secreta.26 /add\nnet localgroup Administradores marta /add\nnet user marta /active:no"}
   # ---- copias
   - {sistema: linux, seccion: copias-seguridad, nombre: rsync, descripcion: "Sincroniza directorios copiando solo lo que cambia. `-a` conserva permisos y fechas, `-v` detalle, `--delete` borra en destino lo que ya no está en origen.", sintaxis: "rsync -av [--delete] origen/ destino/", ejemplo: "rsync -av --delete ~/documentos/ /mnt/backup/documentos/\nrsync -avz ~/web/ usuario@servidor:/srv/web/"}
   - {sistema: cmd, seccion: copias-seguridad, nombre: robocopy, descripcion: "Copia robusta en Windows. `/MIR` hace un espejo, `/E` incluye subdirectorios.", sintaxis: "robocopy origen destino [/MIR] [/E]", ejemplo: "robocopy C:\\Datos E:\\Backup\\Datos /MIR"}
+  # ---- añadidos con la ampliación
+  - {sistema: linux, seccion: procesos-linux, nombre: "nohup / disown", descripcion: "Mantienen vivo un proceso al cerrar la terminal.", sintaxis: "nohup cmd & | disown [-h] %N", ejemplo: "nohup ./copia.sh > copia.log 2>&1 &\n./copia.sh &\ndisown %1"}
+  - {sistema: linux, seccion: servicios, nombre: "systemctl is-active / is-enabled", descripcion: "Preguntan si un servicio funciona ahora y si arrancará con el sistema. Van bien en scripts.", sintaxis: "systemctl is-active|is-enabled servicio", ejemplo: "systemctl is-active ssh\nsystemctl is-enabled ssh"}
+  - {sistema: linux, seccion: runlevels, nombre: "systemctl get-default / set-default / isolate", descripcion: "Consultan o cambian el target de arranque; `isolate` cambia el actual.", sintaxis: "systemctl get-default | sudo systemctl set-default X.target | sudo systemctl isolate X.target", ejemplo: "systemctl get-default\nsudo systemctl set-default multi-user.target"}
+  - {sistema: linux, seccion: usuarios-grupos, nombre: "umask", descripcion: "Muestra o cambia los permisos que se quitan a los ficheros nuevos.", sintaxis: "umask [máscara]", ejemplo: "umask\numask 027   # ficheros 640, directorios 750"}
+  - {sistema: linux, seccion: usuarios-grupos, nombre: "setfacl / getfacl", descripcion: "Dan permisos a un usuario o grupo concreto, y los muestran.", sintaxis: "setfacl -m u:usuario:permisos fichero | getfacl fichero", ejemplo: "setfacl -m u:luis:rw informe.txt\ngetfacl informe.txt\nsetfacl -x u:luis informe.txt"}
+  - {sistema: cmd, seccion: usuarios-windows, nombre: "net accounts", descripcion: "Muestra o cambia la política de contraseñas del equipo.", sintaxis: "net accounts [/minpwlen:N] [/maxpwage:N]", ejemplo: "net accounts\nnet accounts /minpwlen:12"}
+  - {sistema: cmd, seccion: software-windows, nombre: "reg query", descripcion: "Consulta claves y valores del Registro.", sintaxis: "reg query clave [/v valor] [/s]", ejemplo: "reg query HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall"}
 
 preguntas:
   - enunciado: ¿Qué paquete instalarías en un PC Intel de 64 bits con CentOS 9?
@@ -419,6 +3022,50 @@ preguntas:
   - enunciado: "La regla 3-2-1 significa…"
     opciones: [3 copias en 2 soportes con 1 fuera de la oficina, 3 discos en RAID con 2 de paridad y 1 de repuesto, 3 copias diarias 2 semanales y 1 mensual, Restaurar en 3 horas con 2 técnicos y 1 plan]
     correcta: 0
+  - enunciado: "Un programa pasa de la versión 3.5.7 a la 4.0.0. ¿Qué indica el cambio?"
+    opciones: ["Hay cambios grandes que pueden romper la compatibilidad", "Solo se han corregido errores", "Hay novedades compatibles con la anterior", "Es una versión de prueba"]
+    correcta: 0
+    explicacion: "El primer número es el mayor. Conviene leer las notas de la versión antes de actualizar."
+  - enunciado: "¿En qué se diferencian un programa y un proceso?"
+    opciones: ["El programa es un fichero en disco y el proceso es ese programa en ejecución", "Son lo mismo", "El proceso está en disco y el programa en memoria", "Un programa solo puede tener un proceso"]
+    correcta: 0
+    explicacion: "Un mismo programa puede tener varios procesos a la vez, cada uno con su PID."
+  - enunciado: "Un equipo de 8 núcleos tiene una carga media de 5,3. ¿Cómo está?"
+    opciones: ["Va holgado: de media usa el 66 % de los núcleos", "Está saturado, porque pasa de 1", "Hay 5 procesos bloqueados", "Le faltan 3 núcleos"]
+    correcta: 0
+    explicacion: "5,3 ÷ 8 = 0,66. Estaría saturado si la carga pasara de 8 de forma sostenida."
+  - enunciado: "Un usuario normal lanzó un proceso con nice 10. ¿Qué puede hacer sin sudo?"
+    opciones: ["Subirlo a 15", "Bajarlo a 5", "Ponerlo a -5", "Bajarlo a 0"]
+    correcta: 0
+    explicacion: "Sin privilegios solo se puede ceder prioridad, es decir, subir el valor nice."
+  - enunciado: "¿Qué filtro de tasklist muestra los procesos que usan más de 50 MB?"
+    opciones: ["MEMUSAGE gt 51200", "MEMUSAGE lt 51200", "MEMUSAGE gt 50", "MEMUSAGE eq 51200"]
+    correcta: 0
+    explicacion: "El valor va en KB (50 × 1024 = 51.200) y gt significa mayor que."
+  - enunciado: "Tras `sudo systemctl disable nginx`, ¿qué pasa con nginx si estaba en marcha?"
+    opciones: ["Sigue funcionando, pero no arrancará en el próximo inicio", "Se para ahora mismo", "Se desinstala", "No se podrá volver a arrancar"]
+    correcta: 0
+    explicacion: "Para pararlo también en ese momento se usa `disable --now`. Para prohibir que arranque, `mask`."
+  - enunciado: "Has cambiado la configuración de un servidor web con usuarios conectados. ¿Qué usas?"
+    opciones: ["systemctl reload", "systemctl restart", "systemctl stop", "systemctl enable"]
+    correcta: 0
+    explicacion: "reload relee la configuración sin cortar las conexiones, si el servicio lo admite."
+  - enunciado: "¿Qué comando deja un servidor arrancando sin entorno gráfico?"
+    opciones: ["sudo systemctl set-default multi-user.target", "sudo systemctl isolate reboot.target", "sudo systemctl set-default graphical.target", "sudo systemctl mask multi-user.target"]
+    correcta: 0
+    explicacion: "set-default decide el próximo arranque. isolate cambia el estado actual."
+  - enunciado: "¿Cuándo se ejecuta `0 3 13 * 5 cmd`?"
+    opciones: ["Todos los días 13 y además todos los viernes a las 3:00", "Solo los viernes 13 a las 3:00", "El día 5 de cada mes a las 13:03", "Todos los viernes de marzo"]
+    correcta: 0
+    explicacion: "Con los dos campos de día rellenos basta con que se cumpla uno."
+  - enunciado: "Con `umask 027`, ¿qué permisos tiene un fichero nuevo?"
+    opciones: ["640", "750", "027", "644"]
+    correcta: 0
+    explicacion: "El máximo de un fichero es 666. Se quita la escritura al grupo y todo a los demás: 640."
+  - enunciado: "La última copia es de las 23:00 y el disco falla a las 10:00 del día siguiente. ¿Cuántas horas de trabajo se pierden?"
+    opciones: ["11", "10", "13", "24"]
+    correcta: 0
+    explicacion: "Es lo que mide el RPO: el tiempo entre la última copia y el fallo."
 
 retos:
   # ------------------------------------------------------------------ libres

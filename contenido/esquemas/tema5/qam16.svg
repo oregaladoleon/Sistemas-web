@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" text-anchor="middle">
+  <defs><marker id="p-qam16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <line class="lin" x1="60" y1="180" x2="400" y2="180" marker-end="url(#p-qam16)"/>
+  <line class="lin" x1="230" y1="345" x2="230" y2="8" marker-end="url(#p-qam16)"/>
+  <circle class="az" cx="95" cy="50" r="7"/>
+  <text class="m" x="95" y="37">0000</text>
+  <circle class="az" cx="95" cy="136" r="7"/>
+  <text class="m" x="95" y="123">0001</text>
+  <circle class="az" cx="95" cy="222" r="7"/>
+  <text class="m" x="95" y="209">0011</text>
+  <circle class="az" cx="95" cy="308" r="7"/>
+  <text class="m" x="95" y="295">0010</text>
+  <circle class="az" cx="185" cy="50" r="7"/>
+  <text class="m" x="185" y="37">0100</text>
+  <circle class="az" cx="185" cy="136" r="7"/>
+  <text class="m" x="185" y="123">0101</text>
+  <circle class="az" cx="185" cy="222" r="7"/>
+  <text class="m" x="185" y="209">0111</text>
+  <circle class="az" cx="185" cy="308" r="7"/>
+  <text class="m" x="185" y="295">0110</text>
+  <circle class="az" cx="275" cy="50" r="7"/>
+  <text class="m" x="275" y="37">1100</text>
+  <circle class="az" cx="275" cy="136" r="7"/>
+  <text class="m" x="275" y="123">1101</text>
+  <circle class="az" cx="275" cy="222" r="7"/>
+  <text class="m" x="275" y="209">1111</text>
+  <circle class="az" cx="275" cy="308" r="7"/>
+  <text class="m" x="275" y="295">1110</text>
+  <circle class="az" cx="365" cy="50" r="7"/>
+  <text class="m" x="365" y="37">1000</text>
+  <circle class="az" cx="365" cy="136" r="7"/>
+  <text class="m" x="365" y="123">1001</text>
+  <circle class="az" cx="365" cy="222" r="7"/>
+  <text class="m" x="365" y="209">1011</text>
+  <circle class="az" cx="365" cy="308" r="7"/>
+  <text class="m" x="365" y="295">1010</text>
+  <line class="lin marca" x1="230" y1="180" x2="361" y2="54" marker-end="url(#p-qam16)"/>
+  <text class="b" x="440" y="70" text-anchor="start">Cada punto es una combinación</text>
+  <text class="b" x="440" y="90" text-anchor="start">de amplitud y fase</text>
+  <text class="s" x="440" y="130" text-anchor="start">Distancia al centro: amplitud</text>
+  <text class="s" x="440" y="152" text-anchor="start">Ángulo: fase</text>
+  <text class="s2" x="440" y="196" text-anchor="start">16 puntos = 2⁴: 4 bits por símbolo</text>
+  <text class="s" x="440" y="236" text-anchor="start">Los vecinos se diferencian en un bit:</text>
+  <text class="s" x="440" y="254" text-anchor="start">si el ruido confunde dos puntos</text>
+  <text class="s" x="440" y="272" text-anchor="start">próximos, solo falla uno</text>
+</svg>

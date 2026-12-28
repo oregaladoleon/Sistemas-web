@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" text-anchor="middle">
+  <defs><marker id="p-puertos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="10" y="10" width="260" height="240" rx="12"/>
+  <text class="b" x="140" y="30">Mi PC: 192.168.1.10</text>
+  <rect class="az" x="24" y="48" width="130" height="48" rx="8"/>
+  <text class="b" x="89" y="77">Pestaña 1</text>
+  <rect class="gr" x="180" y="56" width="80" height="32" rx="16"/>
+  <text class="m" x="220" y="78">51000</text>
+  <line class="lin" x1="156" y1="72" x2="178" y2="72"/>
+  <rect class="az" x="24" y="114" width="130" height="48" rx="8"/>
+  <text class="b" x="89" y="143">Pestaña 2</text>
+  <rect class="gr" x="180" y="122" width="80" height="32" rx="16"/>
+  <text class="m" x="220" y="144">51001</text>
+  <line class="lin" x1="156" y1="138" x2="178" y2="138"/>
+  <rect class="mo" x="24" y="180" width="130" height="48" rx="8"/>
+  <text class="b" x="89" y="209">Correo</text>
+  <rect class="gr" x="180" y="188" width="80" height="32" rx="16"/>
+  <text class="m" x="220" y="210">51002</text>
+  <line class="lin" x1="156" y1="204" x2="178" y2="204"/>
+  <rect class="marco" x="480" y="10" width="230" height="130" rx="12"/>
+  <text class="b" x="595" y="30">Servidor web 198.51.100.7</text>
+  <rect class="ve" x="494" y="58" width="60" height="40" rx="16"/>
+  <text class="m" x="524" y="84">443</text>
+  <rect class="ve" x="580" y="54" width="120" height="48" rx="8"/>
+  <text class="b" x="640" y="83">Servicio web</text>
+  <line class="lin" x1="556" y1="78" x2="578" y2="78"/>
+  <rect class="marco" x="480" y="160" width="230" height="90" rx="12"/>
+  <text class="b" x="595" y="180">Servidor de correo</text>
+  <rect class="am" x="494" y="196" width="60" height="40" rx="16"/>
+  <text class="m" x="524" y="222">993</text>
+  <rect class="am" x="580" y="192" width="120" height="48" rx="8"/>
+  <text class="b" x="640" y="221">IMAP</text>
+  <line class="lin" x1="556" y1="216" x2="578" y2="216"/>
+  <line class="lin" x1="262" y1="72" x2="490" y2="74" marker-start="url(#p-puertos)" marker-end="url(#p-puertos)"/>
+  <line class="lin" x1="262" y1="138" x2="490" y2="84" marker-start="url(#p-puertos)" marker-end="url(#p-puertos)"/>
+  <line class="lin" x1="262" y1="204" x2="490" y2="216" marker-start="url(#p-puertos)" marker-end="url(#p-puertos)"/>
+</svg>

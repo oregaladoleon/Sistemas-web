@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 265" text-anchor="middle">
+  <text class="b" x="210" y="24">Modificar: sí</text>
+  <text class="b" x="405" y="24">Sí, con la misma licencia</text>
+  <text class="b" x="600" y="24">Modificar: no</text>
+  <text class="b" x="56" y="95">Comercial</text>
+  <text class="b" x="56" y="113">sí</text>
+  <rect class="ve" x="117" y="40" width="188" height="100" rx="8"/>
+  <circle class="fondo" cx="211" cy="78" r="19"/>
+  <circle class="lin gorda" cx="211" cy="78" r="19"/>
+  <circle class="pin" cx="211" cy="69.5" r="3.4"/>
+  <rect class="pin" x="206.4" y="74.2" width="9.1" height="8.6" rx="3"/>
+  <rect class="pin" x="208.3" y="81.8" width="5.3" height="8.6" rx="1"/>
+  <text class="b" x="211" y="126">CC BY</text>
+  <rect class="az" x="315" y="40" width="188" height="100" rx="8"/>
+  <circle class="fondo" cx="385" cy="78" r="19"/>
+  <circle class="lin gorda" cx="385" cy="78" r="19"/>
+  <circle class="pin" cx="385" cy="69.5" r="3.4"/>
+  <rect class="pin" x="380.4" y="74.2" width="9.1" height="8.6" rx="3"/>
+  <rect class="pin" x="382.3" y="81.8" width="5.3" height="8.6" rx="1"/>
+  <circle class="fondo" cx="433" cy="78" r="19"/>
+  <circle class="lin gorda" cx="433" cy="78" r="19"/>
+  <path class="lin gorda" d="M424.4 75.2A9.1 9.1 0 1 1 424.4 81.8"/>
+  <text class="b" x="409" y="126">CC BY-SA</text>
+  <rect class="am" x="513" y="40" width="188" height="100" rx="8"/>
+  <circle class="fondo" cx="583" cy="78" r="19"/>
+  <circle class="lin gorda" cx="583" cy="78" r="19"/>
+  <circle class="pin" cx="583" cy="69.5" r="3.4"/>
+  <rect class="pin" x="578.4" y="74.2" width="9.1" height="8.6" rx="3"/>
+  <rect class="pin" x="580.3" y="81.8" width="5.3" height="8.6" rx="1"/>
+  <circle class="fondo" cx="631" cy="78" r="19"/>
+  <circle class="lin gorda" cx="631" cy="78" r="19"/>
+  <rect class="pin" x="623" y="72.3" width="16" height="3.8" rx="1"/>
+  <rect class="pin" x="623" y="79.9" width="16" height="3.8" rx="1"/>
+  <text class="b" x="607" y="126">CC BY-ND</text>
+  <text class="b" x="56" y="207">Comercial</text>
+  <text class="b" x="56" y="225">no</text>
+  <rect class="am" x="117" y="152" width="188" height="100" rx="8"/>
+  <circle class="fondo" cx="187" cy="190" r="19"/>
+  <circle class="lin gorda" cx="187" cy="190" r="19"/>
+  <circle class="pin" cx="187" cy="181.4" r="3.4"/>
+  <rect class="pin" x="182.4" y="186.2" width="9.1" height="8.6" rx="3"/>
+  <rect class="pin" x="184.3" y="193.8" width="5.3" height="8.6" rx="1"/>
+  <circle class="fondo" cx="235" cy="190" r="19"/>
+  <circle class="lin gorda" cx="235" cy="190" r="19"/>
+  <text class="b" x="235" y="196.3">€</text>
+  <line class="corte" x1="221.7" y1="176.7" x2="248.3" y2="203.3"/>
+  <text class="b" x="211" y="238">CC BY-NC</text>
+  <rect class="am" x="315" y="152" width="188" height="100" rx="8"/>
+  <circle class="fondo" cx="361" cy="190" r="19"/>
+  <circle class="lin gorda" cx="361" cy="190" r="19"/>
+  <circle class="pin" cx="361" cy="181.4" r="3.4"/>
+  <rect class="pin" x="356.4" y="186.2" width="9.1" height="8.6" rx="3"/>
+  <rect class="pin" x="358.3" y="193.8" width="5.3" height="8.6" rx="1"/>
+  <circle class="fondo" cx="409" cy="190" r="19"/>
+  <circle class="lin gorda" cx="409" cy="190" r="19"/>
+  <text class="b" x="409" y="196.3">€</text>
+  <line class="corte" x1="395.7" y1="176.7" x2="422.3" y2="203.3"/>
+  <circle class="fondo" cx="457" cy="190" r="19"/>
+  <circle class="lin gorda" cx="457" cy="190" r="19"/>
+  <path class="lin gorda" d="M448.4 187.2A9.1 9.1 0 1 1 448.4 193.8"/>
+  <text class="b" x="409" y="238">CC BY-NC-SA</text>
+  <rect class="ro" x="513" y="152" width="188" height="100" rx="8"/>
+  <circle class="fondo" cx="559" cy="190" r="19"/>
+  <circle class="lin gorda" cx="559" cy="190" r="19"/>
+  <circle class="pin" cx="559" cy="181.4" r="3.4"/>
+  <rect class="pin" x="554.4" y="186.2" width="9.1" height="8.6" rx="3"/>
+  <rect class="pin" x="556.3" y="193.8" width="5.3" height="8.6" rx="1"/>
+  <circle class="fondo" cx="607" cy="190" r="19"/>
+  <circle class="lin gorda" cx="607" cy="190" r="19"/>
+  <text class="b" x="607" y="196.3">€</text>
+  <line class="corte" x1="593.7" y1="176.7" x2="620.3" y2="203.3"/>
+  <circle class="fondo" cx="655" cy="190" r="19"/>
+  <circle class="lin gorda" cx="655" cy="190" r="19"/>
+  <rect class="pin" x="647" y="184.3" width="16" height="3.8" rx="1"/>
+  <rect class="pin" x="647" y="191.9" width="16" height="3.8" rx="1"/>
+  <text class="b" x="607" y="238">CC BY-NC-ND</text>
+</svg>

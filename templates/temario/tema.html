@@ -6,7 +6,7 @@
 <div class="prosa">{{ tema.resumen|markdown }}</div>
 
 {% if secciones %}
-<nav class="indice" aria-label="Índice del tema">
+<nav class="indice" id="indice" aria-label="Índice del tema">
   <strong>Índice:</strong>
   {% for s in secciones %}<a href="#{{ s.slug }}">{{ s.titulo }}</a>{% endfor %}
 </nav>
@@ -34,6 +34,7 @@
         {% for cmd in s.comandos.all %}{% include "temario/_comando.html" %}{% endfor %}
       </details>
     {% endif %}
+    <p class="volver"><a href="#indice">↑ Volver al índice</a></p>
   </section>
 {% endfor %}
 

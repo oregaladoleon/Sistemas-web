@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <defs><marker id="p-tipos-ordenadores" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="ro" x="225" y="10" width="270" height="58" rx="8"/>
+  <text class="b" x="360" y="34">Supercomputador</text>
+  <text class="s" x="360" y="54">Un cálculo gigantesco</text>
+  <rect class="am" x="195" y="76" width="330" height="58" rx="8"/>
+  <text class="b" x="360" y="100">Mainframe</text>
+  <text class="s" x="360" y="120">Millones de transacciones</text>
+  <rect class="az" x="165" y="142" width="390" height="58" rx="8"/>
+  <text class="b" x="360" y="166">Servidor</text>
+  <text class="s" x="360" y="186">Da servicio a una red</text>
+  <rect class="ve" x="135" y="208" width="450" height="58" rx="8"/>
+  <text class="b" x="360" y="232">Microordenador</text>
+  <text class="s" x="360" y="252">Un usuario</text>
+  <line class="lin" x1="60" y1="255" x2="60" y2="30" marker-end="url(#p-tipos-ordenadores)"/>
+  <text class="s" x="46" y="142" transform="rotate(-90 46 142)">Más potencia y precio</text>
+  <line class="lin" x1="660" y1="30" x2="660" y2="255" marker-end="url(#p-tipos-ordenadores)"/>
+  <text class="s" x="680" y="142" transform="rotate(90 680 142)">Más unidades en uso</text>
+</svg>

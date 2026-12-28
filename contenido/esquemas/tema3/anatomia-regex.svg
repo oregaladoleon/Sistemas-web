@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" text-anchor="middle">
+  <defs><marker id="p-anatomia-regex" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="s" x="360" y="22">Una línea que sea solo un DNI: 12345678Z</text>
+  <rect class="gr" x="40" y="44" width="60" height="46" rx="6"/>
+  <text class="m b" x="70" y="72">^</text>
+  <line class="lin" x1="70" y1="122" x2="70" y2="96" marker-end="url(#p-anatomia-regex)"/>
+  <text class="b" x="70" y="142">Empieza</text>
+  <text class="s" x="70" y="160">la línea</text>
+  <rect class="az" x="120" y="44" width="150" height="46" rx="6"/>
+  <text class="m b" x="195" y="72">[0-9]</text>
+  <line class="lin" x1="195" y1="122" x2="195" y2="96" marker-end="url(#p-anatomia-regex)"/>
+  <text class="b" x="195" y="142">Un carácter</text>
+  <text class="s" x="195" y="160">del 0 al 9</text>
+  <rect class="am" x="290" y="44" width="110" height="46" rx="6"/>
+  <text class="m b" x="345" y="72">{8}</text>
+  <line class="lin" x1="345" y1="122" x2="345" y2="96" marker-end="url(#p-anatomia-regex)"/>
+  <text class="b" x="345" y="142">Lo anterior</text>
+  <text class="s" x="345" y="160">8 veces justas</text>
+  <rect class="ve" x="420" y="44" width="150" height="46" rx="6"/>
+  <text class="m b" x="495" y="72">[A-Z]</text>
+  <line class="lin" x1="495" y1="122" x2="495" y2="96" marker-end="url(#p-anatomia-regex)"/>
+  <text class="b" x="495" y="142">Un carácter</text>
+  <text class="s" x="495" y="160">de la A a la Z</text>
+  <rect class="gr" x="590" y="44" width="60" height="46" rx="6"/>
+  <text class="m b" x="620" y="72">$</text>
+  <line class="lin" x1="620" y1="122" x2="620" y2="96" marker-end="url(#p-anatomia-regex)"/>
+  <text class="b" x="620" y="142">Termina</text>
+  <text class="s" x="620" y="160">la línea</text>
+  <text class="s" x="360" y="196">12345678Z ✓      1234567Z ✗ (7 cifras)      12345678z ✗ (minúscula)</text>
+  <text class="s" x="360" y="216">DNI 12345678Z ✗ (no empieza por cifra)</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" text-anchor="middle">
+  <defs><marker id="p-hub-switch-router" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="6" y="6" width="228" height="256" rx="10"/>
+  <text class="b" x="120" y="28">Hub</text>
+  <text class="b" x="120" y="232">Repite a todos</text>
+  <text class="xs" x="120" y="250">B y D lo reciben sin quererlo</text>
+  <line class="lin marca" x1="66" y1="81" x2="86" y2="122" marker-end="url(#p-hub-switch-router)"/>
+  <rect class="az" x="18" y="53" width="44" height="34" rx="5"/>
+  <path class="lin" d="M40 87V95M26 95H54"/>
+  <text class="b" x="40" y="75">A</text>
+  <line class="lin marca" x1="154" y1="122" x2="174" y2="81" marker-end="url(#p-hub-switch-router)"/>
+  <rect class="gr" x="178" y="53" width="44" height="34" rx="5"/>
+  <path class="lin" d="M200 87V95M186 95H214"/>
+  <text class="b" x="200" y="75">B</text>
+  <line class="lin marca" x1="154" y1="142" x2="174" y2="173" marker-end="url(#p-hub-switch-router)"/>
+  <rect class="az" x="178" y="163" width="44" height="34" rx="5"/>
+  <path class="lin" d="M200 197V205M186 205H214"/>
+  <text class="b" x="200" y="185">C</text>
+  <line class="lin marca" x1="86" y1="142" x2="66" y2="173" marker-end="url(#p-hub-switch-router)"/>
+  <rect class="gr" x="18" y="163" width="44" height="34" rx="5"/>
+  <path class="lin" d="M40 197V205M26 205H54"/>
+  <text class="b" x="40" y="185">D</text>
+  <rect class="ro" x="88" y="114" width="64" height="36" rx="8"/>
+  <text class="b" x="120" y="137">Hub</text>
+  <rect class="marco" x="246" y="6" width="228" height="256" rx="10"/>
+  <text class="b" x="360" y="28">Switch</text>
+  <text class="b" x="360" y="232">Entrega solo a C</text>
+  <text class="xs" x="360" y="250">B y D no se enteran</text>
+  <line class="lin marca" x1="306" y1="81" x2="326" y2="122" marker-end="url(#p-hub-switch-router)"/>
+  <rect class="az" x="258" y="53" width="44" height="34" rx="5"/>
+  <path class="lin" d="M280 87V95M266 95H294"/>
+  <text class="b" x="280" y="75">A</text>
+  <line class="lin tenue" x1="394" y1="122" x2="414" y2="81"/>
+  <rect class="gr" x="418" y="53" width="44" height="34" rx="5"/>
+  <path class="lin" d="M440 87V95M426 95H454"/>
+  <text class="b" x="440" y="75">B</text>
+  <line class="lin marca" x1="394" y1="142" x2="414" y2="173" marker-end="url(#p-hub-switch-router)"/>
+  <rect class="az" x="418" y="163" width="44" height="34" rx="5"/>
+  <path class="lin" d="M440 197V205M426 205H454"/>
+  <text class="b" x="440" y="185">C</text>
+  <line class="lin tenue" x1="326" y1="142" x2="306" y2="173"/>
+  <rect class="gr" x="258" y="163" width="44" height="34" rx="5"/>
+  <path class="lin" d="M280 197V205M266 205H294"/>
+  <text class="b" x="280" y="185">D</text>
+  <rect class="mo" x="328" y="114" width="64" height="36" rx="8"/>
+  <text class="b" x="360" y="137">Switch</text>
+  <rect class="marco" x="486" y="6" width="228" height="256" rx="10"/>
+  <text class="b" x="600" y="28">Router</text>
+  <text class="b" x="600" y="232">Une dos redes</text>
+  <text class="xs" x="600" y="250">A está en una red y C en otra</text>
+  <rect class="az suave" x="496" y="48" width="94" height="160" rx="10"/>
+  <rect class="ve suave" x="610" y="48" width="94" height="160" rx="10"/>
+  <text class="s2" x="543" y="66">Red 1</text>
+  <text class="s2" x="657" y="66">Red 2</text>
+  <line class="lin marca" x1="564" y1="132" x2="573" y2="132" marker-end="url(#p-hub-switch-router)"/>
+  <line class="lin marca" x1="627" y1="132" x2="636" y2="132" marker-end="url(#p-hub-switch-router)"/>
+  <rect class="az" x="502" y="106" width="56" height="34" rx="5"/>
+  <path class="lin" d="M530 140V148M516 148H544"/>
+  <text class="b" x="530" y="128">A</text>
+  <rect class="ve" x="642" y="106" width="56" height="34" rx="5"/>
+  <path class="lin" d="M670 140V148M656 148H684"/>
+  <text class="b" x="670" y="128">C</text>
+  <circle class="am" cx="600" cy="132" r="25"/>
+  <text class="b" x="600" y="137">R</text>
+</svg>

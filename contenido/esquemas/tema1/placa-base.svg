@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" text-anchor="middle">
+  <rect class="placa" x="90" y="10" width="540" height="420" rx="10"/>
+  <rect class="gr" x="98" y="30" width="52" height="175" rx="4"/>
+  <rect class="az" x="102" y="40" width="30" height="20" rx="2"/>
+  <rect class="az" x="102" y="68" width="30" height="20" rx="2"/>
+  <rect class="az" x="102" y="96" width="30" height="20" rx="2"/>
+  <rect class="am" x="102" y="128" width="30" height="16" rx="2"/>
+  <rect class="am" x="102" y="150" width="30" height="16" rx="2"/>
+  <rect class="mo" x="102" y="174" width="30" height="22" rx="2"/>
+  <circle class="num" cx="150" cy="118" r="13"/>
+  <text class="nb" x="150" y="123">10</text>
+  <rect class="gr" x="235" y="60" width="140" height="130" rx="6"/>
+  <rect class="metal" x="257" y="82" width="96" height="86" rx="3"/>
+  <text class="b" x="305" y="130">CPU</text>
+  <circle class="num" cx="235" cy="60" r="13"/>
+  <text class="nb" x="235" y="65">1</text>
+  <rect class="mo" x="420" y="40" width="14" height="185" rx="3"/>
+  <rect class="az" x="444" y="40" width="14" height="185" rx="3"/>
+  <rect class="mo" x="468" y="40" width="14" height="185" rx="3"/>
+  <rect class="az" x="492" y="40" width="14" height="185" rx="3"/>
+  <circle class="num" cx="426" cy="34" r="13"/>
+  <text class="nb" x="426" y="39">2</text>
+  <rect class="am" x="560" y="60" width="34" height="120" rx="4"/>
+  <rect class="gr" x="565" y="66" width="10" height="12" rx="1"/>
+  <rect class="gr" x="579" y="66" width="10" height="12" rx="1"/>
+  <rect class="gr" x="565" y="84" width="10" height="12" rx="1"/>
+  <rect class="gr" x="579" y="84" width="10" height="12" rx="1"/>
+  <rect class="gr" x="565" y="102" width="10" height="12" rx="1"/>
+  <rect class="gr" x="579" y="102" width="10" height="12" rx="1"/>
+  <rect class="gr" x="565" y="120" width="10" height="12" rx="1"/>
+  <rect class="gr" x="579" y="120" width="10" height="12" rx="1"/>
+  <rect class="gr" x="565" y="138" width="10" height="12" rx="1"/>
+  <rect class="gr" x="579" y="138" width="10" height="12" rx="1"/>
+  <rect class="gr" x="565" y="156" width="10" height="12" rx="1"/>
+  <rect class="gr" x="579" y="156" width="10" height="12" rx="1"/>
+  <circle class="num" cx="560" cy="60" r="13"/>
+  <text class="nb" x="560" y="65">8</text>
+  <rect class="ve" x="175" y="225" width="170" height="22" rx="3"/>
+  <text class="s2" x="260" y="241">SSD M.2</text>
+  <circle class="num" cx="175" cy="225" r="13"/>
+  <text class="nb" x="175" y="230">5</text>
+  <rect class="ro" x="130" y="275" width="300" height="18" rx="3"/>
+  <circle class="num" cx="130" cy="275" r="13"/>
+  <text class="nb" x="130" y="280">3</text>
+  <rect class="ro" x="130" y="330" width="75" height="14" rx="3"/>
+  <circle class="num" cx="130" cy="330" r="13"/>
+  <text class="nb" x="130" y="335">4</text>
+  <rect class="ro" x="130" y="385" width="300" height="18" rx="3"/>
+  <rect class="metal" x="480" y="270" width="90" height="90" rx="6"/>
+  <text class="b" x="525" y="320">Chipset</text>
+  <circle class="num" cx="480" cy="270" r="13"/>
+  <text class="nb" x="480" y="275">6</text>
+  <rect class="am" x="590" y="270" width="30" height="24" rx="3"/>
+  <rect class="am" x="590" y="304" width="30" height="24" rx="3"/>
+  <rect class="am" x="590" y="338" width="30" height="24" rx="3"/>
+  <circle class="num" cx="590" cy="262" r="13"/>
+  <text class="nb" x="590" y="267">7</text>
+  <circle class="metal" cx="300" cy="345" r="20"/>
+  <circle class="num" cx="322" cy="330" r="13"/>
+  <text class="nb" x="322" y="335">9</text>
+  <circle class="agujero" cx="106" cy="22" r="5"/>
+  <circle class="agujero" cx="614" cy="22" r="5"/>
+  <circle class="agujero" cx="106" cy="418" r="5"/>
+  <circle class="agujero" cx="614" cy="418" r="5"/>
+</svg>

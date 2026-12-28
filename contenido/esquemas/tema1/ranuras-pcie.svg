@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" text-anchor="middle">
+  <defs><marker id="p-ranuras-pcie" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="20" y="22" text-anchor="start">PCI Express</text>
+  <text class="m b" x="40" y="55">x1</text>
+  <rect class="az" x="75" y="36" width="105" height="26" rx="4"/>
+  <rect class="hueco" x="123" y="39" width="7" height="20" rx="0"/>
+  <text class="s" x="196" y="55" text-anchor="start">red, WiFi, sonido</text>
+  <text class="m b" x="40" y="97">x4</text>
+  <rect class="ve" x="75" y="78" width="163.8" height="26" rx="4"/>
+  <rect class="hueco" x="123" y="81" width="7" height="20" rx="0"/>
+  <text class="s" x="254.8" y="97" text-anchor="start">SSD, red rápida</text>
+  <text class="m b" x="40" y="139">x8</text>
+  <rect class="am" x="75" y="120" width="235.2" height="26" rx="4"/>
+  <rect class="hueco" x="123" y="123" width="7" height="20" rx="0"/>
+  <text class="s" x="326.2" y="139" text-anchor="start">tarjetas de servidor</text>
+  <text class="m b" x="40" y="181">x16</text>
+  <rect class="ro" x="75" y="162" width="373.8" height="26" rx="4"/>
+  <rect class="hueco" x="123" y="165" width="7" height="20" rx="0"/>
+  <text class="s" x="464.8" y="181" text-anchor="start">tarjeta gráfica</text>
+  <line class="lin" x1="126" y1="216" x2="126" y2="200" marker-end="url(#p-ranuras-pcie)"/>
+  <text class="s" x="136" y="220" text-anchor="start">muesca de PCIe</text>
+  <text class="b" x="40" y="252">PCI</text>
+  <rect class="gr" x="75" y="236" width="357" height="28" rx="4"/>
+  <rect class="hueco" x="365" y="239" width="8" height="22" rx="0"/>
+  <text class="s" x="448" y="256" text-anchor="start">antigua: muesca en el otro lado</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <rect class="marco" x="8" y="8" width="340" height="272" rx="12"/>
+  <text class="b" x="178" y="32">Windows: una letra por unidad</text>
+  <rect class="az" x="28" y="48" width="64" height="32" rx="6"/>
+  <text class="b" x="60" y="69">C:\</text>
+  <rect class="az" x="146" y="48" width="64" height="32" rx="6"/>
+  <text class="b" x="178" y="69">D:\</text>
+  <rect class="az" x="264" y="48" width="64" height="32" rx="6"/>
+  <text class="b" x="296" y="69">E:\</text>
+  <line class="lin" x1="60" y1="80" x2="60" y2="108"/>
+  <rect class="gr" x="17" y="108" width="86" height="32" rx="6"/>
+  <text class="b" x="60" y="129">Windows</text>
+  <line class="lin" x1="178" y1="80" x2="178" y2="108"/>
+  <rect class="gr" x="135" y="108" width="86" height="32" rx="6"/>
+  <text class="b" x="178" y="129">Datos</text>
+  <line class="lin" x1="296" y1="80" x2="296" y2="108"/>
+  <rect class="gr" x="253" y="108" width="86" height="32" rx="6"/>
+  <text class="b" x="296" y="129">Fotos</text>
+  <line class="lin" x1="60" y1="140" x2="60" y2="166"/>
+  <rect class="gr" x="17" y="166" width="86" height="32" rx="6"/>
+  <text class="b" x="60" y="187">Users</text>
+  <text class="s" x="178" y="236">Tres árboles separados</text>
+  <rect class="marco" x="372" y="8" width="340" height="272" rx="12"/>
+  <text class="b" x="542" y="32">Linux: un solo árbol</text>
+  <rect class="ro" x="517" y="48" width="50" height="32" rx="6"/>
+  <text class="b" x="542" y="69">/</text>
+  <path class="lin" d="M542 80V94H430V108"/>
+  <rect class="gr" x="385" y="108" width="90" height="32" rx="6"/>
+  <text class="b" x="430" y="129">home</text>
+  <path class="lin" d="M542 80V94H542V108"/>
+  <rect class="gr" x="497" y="108" width="90" height="32" rx="6"/>
+  <text class="b" x="542" y="129">mnt</text>
+  <path class="lin" d="M542 80V94H654V108"/>
+  <rect class="gr" x="609" y="108" width="90" height="32" rx="6"/>
+  <text class="b" x="654" y="129">media</text>
+  <path class="lin" d="M542 140V153H542V166"/>
+  <rect class="az" x="497" y="166" width="90" height="32" rx="6"/>
+  <text class="b" x="542" y="187">datos</text>
+  <path class="lin" d="M654 140V153H654V166"/>
+  <rect class="ve" x="609" y="166" width="90" height="32" rx="6"/>
+  <text class="b" x="654" y="187">usb</text>
+  <text class="s" x="542" y="218">segundo disco</text>
+  <text class="s" x="654" y="218">memoria USB</text>
+  <text class="s" x="542" y="256">Cada disco se «monta» en una carpeta</text>
+</svg>

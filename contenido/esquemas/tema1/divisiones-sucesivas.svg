@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-divisiones-sucesivas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="170" y="20">División</text>
+  <text class="b" x="330" y="20">Cociente</text>
+  <text class="b" x="450" y="20">Resto</text>
+  <rect class="gr" x="90" y="32" width="290" height="35" rx="5"/>
+  <text class="m" x="170" y="55">77 ÷ 2</text>
+  <text class="m" x="330" y="55">38</text>
+  <rect class="ve" x="425" y="32" width="50" height="35" rx="5"/>
+  <text class="m b" x="450" y="55">1</text>
+  <rect class="gr" x="90" y="73" width="290" height="35" rx="5"/>
+  <text class="m" x="170" y="96">38 ÷ 2</text>
+  <text class="m" x="330" y="96">19</text>
+  <rect class="az" x="425" y="73" width="50" height="35" rx="5"/>
+  <text class="m b" x="450" y="96">0</text>
+  <rect class="gr" x="90" y="114" width="290" height="35" rx="5"/>
+  <text class="m" x="170" y="137">19 ÷ 2</text>
+  <text class="m" x="330" y="137">9</text>
+  <rect class="ve" x="425" y="114" width="50" height="35" rx="5"/>
+  <text class="m b" x="450" y="137">1</text>
+  <rect class="gr" x="90" y="155" width="290" height="35" rx="5"/>
+  <text class="m" x="170" y="178">9 ÷ 2</text>
+  <text class="m" x="330" y="178">4</text>
+  <rect class="ve" x="425" y="155" width="50" height="35" rx="5"/>
+  <text class="m b" x="450" y="178">1</text>
+  <rect class="gr" x="90" y="196" width="290" height="35" rx="5"/>
+  <text class="m" x="170" y="219">4 ÷ 2</text>
+  <text class="m" x="330" y="219">2</text>
+  <rect class="az" x="425" y="196" width="50" height="35" rx="5"/>
+  <text class="m b" x="450" y="219">0</text>
+  <rect class="gr" x="90" y="237" width="290" height="35" rx="5"/>
+  <text class="m" x="170" y="260">2 ÷ 2</text>
+  <text class="m" x="330" y="260">1</text>
+  <rect class="az" x="425" y="237" width="50" height="35" rx="5"/>
+  <text class="m b" x="450" y="260">0</text>
+  <rect class="gr" x="90" y="278" width="290" height="35" rx="5"/>
+  <text class="m" x="170" y="301">1 ÷ 2</text>
+  <text class="m" x="330" y="301">0</text>
+  <rect class="ve" x="425" y="278" width="50" height="35" rx="5"/>
+  <text class="m b" x="450" y="301">1</text>
+  <line class="lin gorda" x1="500" y1="312" x2="500" y2="40" marker-end="url(#p-divisiones-sucesivas)"/>
+  <text class="s" x="520" y="150" text-anchor="start">Leo de abajo</text>
+  <text class="s" x="520" y="169" text-anchor="start">arriba:</text>
+  <text class="m b" x="520" y="200" text-anchor="start">1001101</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" text-anchor="middle">
+  <rect class="gr" x="8" y="45" width="108" height="60" rx="4"/>
+  <text class="b" x="62" y="80">Preámbulo</text>
+  <text class="s2" x="62" y="128">8</text>
+  <rect class="az" x="120" y="45" width="108" height="60" rx="4"/>
+  <text class="b" x="174" y="80">MAC destino</text>
+  <text class="s2" x="174" y="128">6</text>
+  <rect class="ve" x="232" y="45" width="108" height="60" rx="4"/>
+  <text class="b" x="286" y="80">MAC origen</text>
+  <text class="s2" x="286" y="128">6</text>
+  <rect class="am" x="344" y="45" width="72" height="60" rx="4"/>
+  <text class="b" x="380" y="80">Tipo</text>
+  <text class="s2" x="380" y="128">2</text>
+  <rect class="mo" x="420" y="45" width="196" height="60" rx="4"/>
+  <text class="b" x="518" y="80">Datos</text>
+  <text class="s2" x="518" y="128">46 a 1.500</text>
+  <rect class="ro" x="620" y="45" width="80" height="60" rx="4"/>
+  <text class="b" x="660" y="80">FCS</text>
+  <text class="s2" x="660" y="128">4</text>
+  <text class="s" x="60" y="25">sincroniza</text>
+  <text class="s" x="360" y="148">bytes</text>
+  <path class="lin" d="M120 32V22H700V32"/>
+  <text class="b" x="410" y="16">Trama: de 64 a 1.518 bytes</text>
+  <text class="s" x="648" y="172">detecta errores</text>
+</svg>

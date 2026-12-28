@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" text-anchor="middle">
+  <text class="b" x="20" y="24" text-anchor="start">1. Se calcula y se guarda</text>
+  <text class="s" x="86" y="48">Disco 1</text>
+  <rect class="az" x="20" y="56" width="30" height="36" rx="5"/>
+  <text class="m b" x="35" y="80">1</text>
+  <rect class="az" x="54" y="56" width="30" height="36" rx="5"/>
+  <text class="m b" x="69" y="80">0</text>
+  <rect class="az" x="88" y="56" width="30" height="36" rx="5"/>
+  <text class="m b" x="103" y="80">1</text>
+  <rect class="az" x="122" y="56" width="30" height="36" rx="5"/>
+  <text class="m b" x="137" y="80">1</text>
+  <text class="g" x="176" y="78">⊕</text>
+  <text class="s" x="262" y="48">Disco 2</text>
+  <rect class="ve" x="196" y="56" width="30" height="36" rx="5"/>
+  <text class="m b" x="211" y="80">0</text>
+  <rect class="ve" x="230" y="56" width="30" height="36" rx="5"/>
+  <text class="m b" x="245" y="80">1</text>
+  <rect class="ve" x="264" y="56" width="30" height="36" rx="5"/>
+  <text class="m b" x="279" y="80">1</text>
+  <rect class="ve" x="298" y="56" width="30" height="36" rx="5"/>
+  <text class="m b" x="313" y="80">0</text>
+  <text class="g" x="352" y="78">=</text>
+  <text class="s" x="438" y="48">Paridad</text>
+  <rect class="ro" x="372" y="56" width="30" height="36" rx="5"/>
+  <text class="m b" x="387" y="80">1</text>
+  <rect class="ro" x="406" y="56" width="30" height="36" rx="5"/>
+  <text class="m b" x="421" y="80">1</text>
+  <rect class="ro" x="440" y="56" width="30" height="36" rx="5"/>
+  <text class="m b" x="455" y="80">0</text>
+  <rect class="ro" x="474" y="56" width="30" height="36" rx="5"/>
+  <text class="m b" x="489" y="80">1</text>
+  <text class="s" x="520" y="68" text-anchor="start">distintos → 1</text>
+  <text class="s" x="520" y="88" text-anchor="start">iguales → 0</text>
+  <line class="lin tenue" x1="20" y1="118" x2="700" y2="118"/>
+  <text class="b" x="20" y="146" text-anchor="start">2. Muere el disco 2 y se recupera</text>
+  <text class="s" x="86" y="170">Disco 1</text>
+  <rect class="az" x="20" y="178" width="30" height="36" rx="5"/>
+  <text class="m b" x="35" y="202">1</text>
+  <rect class="az" x="54" y="178" width="30" height="36" rx="5"/>
+  <text class="m b" x="69" y="202">0</text>
+  <rect class="az" x="88" y="178" width="30" height="36" rx="5"/>
+  <text class="m b" x="103" y="202">1</text>
+  <rect class="az" x="122" y="178" width="30" height="36" rx="5"/>
+  <text class="m b" x="137" y="202">1</text>
+  <text class="g" x="176" y="200">⊕</text>
+  <text class="s" x="262" y="170">Paridad</text>
+  <rect class="ro" x="196" y="178" width="30" height="36" rx="5"/>
+  <text class="m b" x="211" y="202">1</text>
+  <rect class="ro" x="230" y="178" width="30" height="36" rx="5"/>
+  <text class="m b" x="245" y="202">1</text>
+  <rect class="ro" x="264" y="178" width="30" height="36" rx="5"/>
+  <text class="m b" x="279" y="202">0</text>
+  <rect class="ro" x="298" y="178" width="30" height="36" rx="5"/>
+  <text class="m b" x="313" y="202">1</text>
+  <text class="g" x="352" y="200">=</text>
+  <text class="s" x="438" y="170">Disco 2, recuperado</text>
+  <rect class="ve" x="372" y="178" width="30" height="36" rx="5"/>
+  <text class="m b" x="387" y="202">0</text>
+  <rect class="ve" x="406" y="178" width="30" height="36" rx="5"/>
+  <text class="m b" x="421" y="202">1</text>
+  <rect class="ve" x="440" y="178" width="30" height="36" rx="5"/>
+  <text class="m b" x="455" y="202">1</text>
+  <rect class="ve" x="474" y="178" width="30" height="36" rx="5"/>
+  <text class="m b" x="489" y="202">0</text>
+  <text class="s" x="520" y="190" text-anchor="start">la misma</text>
+  <text class="s" x="520" y="210" text-anchor="start">operación</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" text-anchor="middle">
+  <defs><marker id="p-potencia-fuente" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="am" x="40" y="50" width="320" height="46" rx="0"/>
+  <rect class="ve" x="360" y="50" width="192" height="46" rx="0"/>
+  <rect class="ro" x="552" y="50" width="128" height="46" rx="0"/>
+  <text class="s2" x="200" y="78">desaprovechada</text>
+  <text class="b" x="456" y="78">zona recomendada</text>
+  <text class="s2" x="616" y="78">forzada</text>
+  <line class="lin" x1="40" y1="96" x2="40" y2="106"/>
+  <text class="m" x="40" y="124">0 W</text>
+  <text class="s" x="40" y="144">0 %</text>
+  <line class="lin" x1="360" y1="96" x2="360" y2="106"/>
+  <text class="m" x="360" y="124">250 W</text>
+  <text class="s" x="360" y="144">50 %</text>
+  <line class="lin" x1="552" y1="96" x2="552" y2="106"/>
+  <text class="m" x="552" y="124">400 W</text>
+  <text class="s" x="552" y="144">80 %</text>
+  <line class="lin" x1="680" y1="96" x2="680" y2="106"/>
+  <text class="m" x="680" y="124">500 W</text>
+  <text class="s" x="680" y="144">100 %</text>
+  <line class="lin" x1="424" y1="30" x2="424" y2="50" marker-end="url(#p-potencia-fuente)"/>
+  <text class="b" x="424" y="20">consumo: 300 W (60 %)</text>
+</svg>

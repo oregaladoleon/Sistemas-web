@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 285" text-anchor="middle">
+  <rect class="az" x="60" y="134" width="84" height="112" rx="3"/>
+  <text class="b" x="102" y="196">8 TiB</text>
+  <text class="b" x="102" y="266">10 TiB</text>
+  <rect class="gr" x="60" y="106" width="84" height="28" rx="3"/>
+  <text class="s2" x="102" y="125">2</text>
+  <rect class="az" x="170" y="134" width="84" height="112" rx="3"/>
+  <text class="b" x="212" y="196">8 TiB</text>
+  <text class="b" x="212" y="266">10 TiB</text>
+  <rect class="gr" x="170" y="106" width="84" height="28" rx="3"/>
+  <text class="s2" x="212" y="125">2</text>
+  <rect class="az" x="280" y="134" width="84" height="112" rx="3"/>
+  <text class="b" x="322" y="196">8 TiB</text>
+  <text class="b" x="322" y="266">8 TiB</text>
+  <rect class="az" x="390" y="134" width="84" height="112" rx="3"/>
+  <text class="b" x="432" y="196">8 TiB</text>
+  <text class="b" x="432" y="266">14 TiB</text>
+  <rect class="gr" x="390" y="50" width="84" height="84" rx="3"/>
+  <text class="s2" x="432" y="97">6</text>
+  <line class="corte" x1="40" y1="134" x2="500" y2="134"/>
+  <text class="b" x="516" y="130" text-anchor="start">Manda el menor:</text>
+  <text class="s2" x="516" y="150" text-anchor="start">T = 8 TiB</text>
+  <rect class="az" x="516" y="176" width="16" height="16" rx="3"/>
+  <text class="s" x="540" y="189" text-anchor="start">Se usa: 32 TiB</text>
+  <rect class="gr" x="516" y="202" width="16" height="16" rx="3"/>
+  <text class="s" x="540" y="215" text-anchor="start">Se pierde: 10 TiB</text>
+</svg>

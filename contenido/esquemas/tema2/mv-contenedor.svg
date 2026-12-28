@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" text-anchor="middle">
+  <text class="b" x="175" y="22">Máquinas virtuales</text>
+  <text class="b" x="545" y="22">Contenedores</text>
+  <line class="lin tenue" x1="360" y1="12" x2="360" y2="300"/>
+  <rect class="ve" x="20" y="34" width="98" height="40" rx="8"/>
+  <text class="b" x="69" y="59">App A</text>
+  <rect class="am" x="20" y="78" width="98" height="34" rx="8"/>
+  <text class="b" x="69" y="100">Bibliotecas</text>
+  <rect class="az" x="20" y="116" width="98" height="56" rx="8"/>
+  <text class="b" x="69" y="140">SO invitado</text>
+  <text class="s" x="69" y="158">completo</text>
+  <rect class="ve" x="390" y="96" width="98" height="40" rx="8"/>
+  <text class="b" x="439" y="121">App A</text>
+  <rect class="am" x="390" y="140" width="98" height="34" rx="8"/>
+  <text class="b" x="439" y="162">Bibliotecas</text>
+  <rect class="ve" x="126" y="34" width="98" height="40" rx="8"/>
+  <text class="b" x="175" y="59">App B</text>
+  <rect class="am" x="126" y="78" width="98" height="34" rx="8"/>
+  <text class="b" x="175" y="100">Bibliotecas</text>
+  <rect class="az" x="126" y="116" width="98" height="56" rx="8"/>
+  <text class="b" x="175" y="140">SO invitado</text>
+  <text class="s" x="175" y="158">completo</text>
+  <rect class="ve" x="496" y="96" width="98" height="40" rx="8"/>
+  <text class="b" x="545" y="121">App B</text>
+  <rect class="am" x="496" y="140" width="98" height="34" rx="8"/>
+  <text class="b" x="545" y="162">Bibliotecas</text>
+  <rect class="ve" x="232" y="34" width="98" height="40" rx="8"/>
+  <text class="b" x="281" y="59">App C</text>
+  <rect class="am" x="232" y="78" width="98" height="34" rx="8"/>
+  <text class="b" x="281" y="100">Bibliotecas</text>
+  <rect class="az" x="232" y="116" width="98" height="56" rx="8"/>
+  <text class="b" x="281" y="140">SO invitado</text>
+  <text class="s" x="281" y="158">completo</text>
+  <rect class="ve" x="602" y="96" width="98" height="40" rx="8"/>
+  <text class="b" x="651" y="121">App C</text>
+  <rect class="am" x="602" y="140" width="98" height="34" rx="8"/>
+  <text class="b" x="651" y="162">Bibliotecas</text>
+  <rect class="ro" x="20" y="178" width="310" height="34" rx="8"/>
+  <text class="b" x="175" y="200">Hipervisor</text>
+  <rect class="gr" x="20" y="218" width="310" height="34" rx="8"/>
+  <text class="b" x="175" y="240">SO anfitrión (si es de tipo 2)</text>
+  <rect class="metal" x="20" y="258" width="310" height="34" rx="8"/>
+  <text class="b" x="175" y="280">Hardware</text>
+  <rect class="ro" x="390" y="178" width="310" height="34" rx="8"/>
+  <text class="b" x="545" y="200">Motor de contenedores (Docker)</text>
+  <rect class="az" x="390" y="218" width="310" height="34" rx="8"/>
+  <text class="b" x="545" y="240">Un solo SO: núcleo compartido</text>
+  <rect class="metal" x="390" y="258" width="310" height="34" rx="8"/>
+  <text class="b" x="545" y="280">Hardware</text>
+  <text class="s" x="545" y="66">Sin SO propio: más ligeros</text>
+</svg>

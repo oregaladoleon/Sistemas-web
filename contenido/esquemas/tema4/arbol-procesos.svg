@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" text-anchor="middle">
+  <defs><marker id="p-arbol-procesos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="ro" x="275" y="8" width="170" height="50" rx="8"/>
+  <text class="b" x="360" y="29">systemd</text>
+  <text class="s" x="360" y="47">PID 1</text>
+  <rect class="am" x="20" y="96" width="150" height="48" rx="8"/>
+  <text class="b" x="95" y="116">cron</text>
+  <text class="s" x="95" y="134">PID 610</text>
+  <line class="lin" x1="360" y1="60" x2="95" y2="92" marker-end="url(#p-arbol-procesos)"/>
+  <rect class="am" x="190" y="96" width="150" height="48" rx="8"/>
+  <text class="b" x="265" y="116">sshd</text>
+  <text class="s" x="265" y="134">PID 702</text>
+  <line class="lin" x1="360" y1="60" x2="265" y2="92" marker-end="url(#p-arbol-procesos)"/>
+  <rect class="am" x="360" y="96" width="150" height="48" rx="8"/>
+  <text class="b" x="435" y="116">NetworkManager</text>
+  <text class="s" x="435" y="134">PID 655</text>
+  <line class="lin" x1="360" y1="60" x2="435" y2="92" marker-end="url(#p-arbol-procesos)"/>
+  <rect class="az" x="550" y="96" width="150" height="48" rx="8"/>
+  <text class="b" x="625" y="116">sesión gráfica</text>
+  <text class="s" x="625" y="134">PID 1400</text>
+  <line class="lin" x1="360" y1="60" x2="625" y2="92" marker-end="url(#p-arbol-procesos)"/>
+  <rect class="az" x="550" y="176" width="150" height="46" rx="8"/>
+  <text class="b" x="625" y="195">terminal</text>
+  <text class="s" x="625" y="213">PID 2290</text>
+  <line class="lin" x1="625" y1="146" x2="625" y2="172" marker-end="url(#p-arbol-procesos)"/>
+  <rect class="az" x="370" y="176" width="130" height="46" rx="8"/>
+  <text class="b" x="435" y="195">firefox</text>
+  <text class="s" x="435" y="213">PID 2150</text>
+  <line class="lin" x1="560" y1="146" x2="450" y2="172" marker-end="url(#p-arbol-procesos)"/>
+  <rect class="ve" x="550" y="254" width="150" height="46" rx="8"/>
+  <text class="b" x="625" y="273">bash</text>
+  <text class="s" x="625" y="291">PID 2310</text>
+  <line class="lin" x1="625" y1="224" x2="625" y2="250" marker-end="url(#p-arbol-procesos)"/>
+  <rect class="ve" x="370" y="254" width="130" height="46" rx="8"/>
+  <text class="b" x="435" y="273">ps</text>
+  <text class="s" x="435" y="291">PID 5120</text>
+  <line class="lin" x1="546" y1="277" x2="504" y2="277" marker-end="url(#p-arbol-procesos)"/>
+  <text class="s" x="180" y="196">Cada proceso tiene un padre.</text>
+  <text class="s" x="180" y="216">El PPID de ps es 2310: su padre es bash.</text>
+</svg>

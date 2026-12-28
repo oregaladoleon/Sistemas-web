@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" text-anchor="middle">
+  <rect class="gr" x="90" y="25" width="44" height="52" rx="8"/>
+  <text class="m b" x="112" y="57">\\</text>
+  <line class="lin" x1="112" y1="81" x2="112" y2="112"/>
+  <text class="b" x="112" y="132">Es una ruta</text>
+  <text class="s" x="112" y="151">de red</text>
+  <rect class="az" x="140" y="25" width="124" height="52" rx="8"/>
+  <text class="m b" x="202" y="57">SRV01</text>
+  <line class="lin" x1="202" y1="81" x2="202" y2="112"/>
+  <text class="b" x="202" y="132">Equipo</text>
+  <text class="s" x="202" y="151">nombre o IP</text>
+  <rect class="am" x="270" y="25" width="144" height="52" rx="8"/>
+  <text class="m b" x="342" y="57">\Ventas</text>
+  <line class="lin" x1="342" y1="81" x2="342" y2="112"/>
+  <text class="b" x="342" y="132">Recurso compartido</text>
+  <text class="s" x="342" y="151">nombre elegido</text>
+  <rect class="ve" x="420" y="25" width="214" height="52" rx="8"/>
+  <text class="m b" x="527" y="57">\2027\enero.xlsx</text>
+  <line class="lin" x1="527" y1="81" x2="527" y2="112"/>
+  <text class="b" x="527" y="132">Ruta interior</text>
+  <text class="s" x="527" y="151">dentro del recurso</text>
+  <text class="m" x="360" y="182">En Linux: smb://SRV01/Ventas/2027/enero.xlsx</text>
+</svg>

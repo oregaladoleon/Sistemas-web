@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-nat-pat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="32" y="48" width="56" height="34" rx="5"/>
+  <path class="lin" d="M60 82V90M46 90H74"/>
+  <text class="b" x="60" y="70">PC1</text>
+  <rect class="ve" x="32" y="158" width="56" height="34" rx="5"/>
+  <path class="lin" d="M60 192V200M46 200H74"/>
+  <text class="b" x="60" y="180">PC2</text>
+  <text class="xs" x="60" y="108">192.168.1.10</text>
+  <text class="xs" x="60" y="218">192.168.1.11</text>
+  <circle class="am" cx="330" cy="125" r="36"/>
+  <text class="b" x="330" y="130">Router</text>
+  <rect class="ro" x="640" y="90" width="40" height="54" rx="4"/>
+  <path class="lin" d="M648 102H664"/>
+  <circle class="pin" cx="671" cy="102" r="2"/>
+  <path class="lin" d="M648 114H664"/>
+  <circle class="pin" cx="671" cy="114" r="2"/>
+  <path class="lin" d="M648 126H664"/>
+  <circle class="pin" cx="671" cy="126" r="2"/>
+  <text class="b" x="660" y="162">Servidor</text>
+  <line class="lin" x1="92" y1="70" x2="296" y2="112" marker-end="url(#p-nat-pat)"/>
+  <line class="lin" x1="92" y1="180" x2="296" y2="138" marker-end="url(#p-nat-pat)"/>
+  <line class="lin" x1="370" y1="125" x2="634" y2="120" marker-end="url(#p-nat-pat)"/>
+  <text class="s" x="190" y="64">origen .10:51000</text>
+  <text class="s" x="190" y="192">origen .11:51000</text>
+  <text class="s" x="500" y="84">origen 203.0.113.5:40001</text>
+  <text class="s" x="500" y="102">origen 203.0.113.5:40002</text>
+  <rect class="hueco" x="200" y="215" width="330" height="76" rx="4"/>
+  <rect class="lin" x="200" y="215" width="330" height="76" rx="4"/>
+  <line class="lin" x1="200" y1="240" x2="530" y2="240"/>
+  <text class="b" x="282" y="232">Dentro</text>
+  <text class="b" x="447" y="232">Fuera</text>
+  <text class="s2" x="282" y="258">192.168.1.10:51000</text>
+  <text class="s2" x="282" y="279">192.168.1.11:51000</text>
+  <text class="s2" x="447" y="258">puerto 40001</text>
+  <text class="s2" x="447" y="279">puerto 40002</text>
+  <line class="lin" x1="365" y1="216" x2="365" y2="290"/>
+  <line class="lin" x1="330" y1="163" x2="330" y2="212"/>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-dmz" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="gr" d="M21 132a20 20 0 0 1 2 -40a28 28 0 0 1 52 -10a23 23 0 0 1 40 12a19 19 0 0 1 0 38z"/>
+  <text class="b" x="69" y="116">Internet</text>
+  <rect class="ro" x="164" y="75" width="76" height="70" rx="8"/>
+  <text class="b" x="202" y="106">Corta-</text>
+  <text class="s" x="202" y="124">fuegos</text>
+  <line class="lin" x1="136" y1="110" x2="161" y2="110" marker-end="url(#p-dmz)"/>
+  <rect class="am suave" x="275" y="25" width="200" height="170" rx="12"/>
+  <text class="b" x="375" y="50">DMZ</text>
+  <rect class="am" x="286" y="75" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="298" cy="85" r="3"/>
+  <line class="lin" x1="321" y1="85" x2="354" y2="85"/>
+  <rect class="am" x="286" y="98" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="298" cy="108" r="3"/>
+  <line class="lin" x1="321" y1="108" x2="354" y2="108"/>
+  <rect class="am" x="286" y="121" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="298" cy="131" r="3"/>
+  <line class="lin" x1="321" y1="131" x2="354" y2="131"/>
+  <text class="b" x="325" y="161">Web</text>
+  <rect class="am" x="390" y="75" width="70" height="20" rx="4"/>
+  <circle class="pin" cx="402" cy="85" r="3"/>
+  <line class="lin" x1="421" y1="85" x2="450" y2="85"/>
+  <rect class="am" x="390" y="98" width="70" height="20" rx="4"/>
+  <circle class="pin" cx="402" cy="108" r="3"/>
+  <line class="lin" x1="421" y1="108" x2="450" y2="108"/>
+  <rect class="am" x="390" y="121" width="70" height="20" rx="4"/>
+  <circle class="pin" cx="402" cy="131" r="3"/>
+  <line class="lin" x1="421" y1="131" x2="450" y2="131"/>
+  <text class="b" x="425" y="161">Correo</text>
+  <line class="lin" x1="244" y1="110" x2="280" y2="110" marker-end="url(#p-dmz)"/>
+  <rect class="ve suave" x="510" y="25" width="205" height="170" rx="12"/>
+  <text class="b" x="612" y="50">Red interna</text>
+  <rect class="ve" x="530" y="75" width="70" height="20" rx="4"/>
+  <circle class="pin" cx="542" cy="85" r="3"/>
+  <line class="lin" x1="561" y1="85" x2="590" y2="85"/>
+  <rect class="ve" x="530" y="98" width="70" height="20" rx="4"/>
+  <circle class="pin" cx="542" cy="108" r="3"/>
+  <line class="lin" x1="561" y1="108" x2="590" y2="108"/>
+  <rect class="ve" x="530" y="121" width="70" height="20" rx="4"/>
+  <circle class="pin" cx="542" cy="131" r="3"/>
+  <line class="lin" x1="561" y1="131" x2="590" y2="131"/>
+  <text class="b" x="565" y="161">Nóminas</text>
+  <rect class="az" x="627" y="75" width="66" height="52" rx="6"/>
+  <rect class="gr" x="653" y="127" width="14" height="9" rx="0"/>
+  <rect class="gr" x="636" y="136" width="48" height="6" rx="3"/>
+  <text class="b" x="660" y="160">Equipos</text>
+  <line class="lin marca" x1="508" y1="90" x2="478" y2="90" marker-end="url(#p-dmz)"/>
+  <line class="lin corte" x1="375" y1="199" x2="375" y2="240"/>
+  <line class="lin corte" x1="375" y1="240" x2="612" y2="240"/>
+  <line class="lin corte" x1="612" y1="240" x2="612" y2="199"/>
+  <circle class="ro" cx="493" cy="240" r="11"/>
+  <line class="corte" x1="488" y1="235" x2="498" y2="245"/>
+  <line class="corte" x1="488" y1="245" x2="498" y2="235"/>
+  <text class="s" x="493" y="274">De la DMZ hacia dentro: prohibido</text>
+  <path class="lin" d="M200 149V240"/>
+  <text class="s" x="200" y="262">Hacia dentro</text>
+  <text class="s" x="200" y="280">no hay paso</text>
+  <circle class="ro" cx="200" cy="232" r="11"/>
+  <line class="corte" x1="195" y1="227" x2="205" y2="237"/>
+  <line class="corte" x1="195" y1="237" x2="205" y2="227"/>
+</svg>

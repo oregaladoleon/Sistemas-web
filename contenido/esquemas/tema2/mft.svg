@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 275" text-anchor="middle">
+  <defs><marker id="p-mft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="170" y="20">MFT: una ficha por fichero</text>
+  <rect class="gr" x="10" y="34" width="440" height="66" rx="8"/>
+  <rect class="ve" x="18" y="42" width="104" height="50" rx="8"/>
+  <text class="b" x="70" y="63">nota.txt</text>
+  <text class="s" x="70" y="81">nombre</text>
+  <rect class="mo" x="128" y="42" width="120" height="50" rx="8"/>
+  <text class="b" x="188" y="63">Info estándar</text>
+  <text class="s" x="188" y="81">fechas, ACL</text>
+  <rect class="ve" x="254" y="42" width="188" height="50" rx="8"/>
+  <text class="s2" x="348" y="72">datos: «comprar pan»</text>
+  <rect class="gr" x="10" y="112" width="440" height="66" rx="8"/>
+  <rect class="az" x="18" y="120" width="104" height="50" rx="8"/>
+  <text class="b" x="70" y="141">video.mp4</text>
+  <text class="s" x="70" y="159">nombre</text>
+  <rect class="mo" x="128" y="120" width="120" height="50" rx="8"/>
+  <text class="b" x="188" y="141">Info estándar</text>
+  <text class="s" x="188" y="159">fechas, ACL</text>
+  <rect class="am" x="254" y="120" width="188" height="50" rx="8"/>
+  <text class="s2" x="348" y="150">punteros a los bloques</text>
+  <rect class="gr" x="10" y="190" width="440" height="66" rx="8"/>
+  <rect class="az" x="18" y="198" width="104" height="50" rx="8"/>
+  <text class="b" x="70" y="219">clase.pdf</text>
+  <text class="s" x="70" y="237">nombre</text>
+  <rect class="mo" x="128" y="198" width="120" height="50" rx="8"/>
+  <text class="b" x="188" y="219">Info estándar</text>
+  <text class="s" x="188" y="237">fechas, ACL</text>
+  <rect class="am" x="254" y="198" width="188" height="50" rx="8"/>
+  <text class="s2" x="348" y="228">punteros a los bloques</text>
+  <text class="b" x="585" y="20">Resto del disco</text>
+  <rect class="marco" x="490" y="34" width="220" height="222" rx="10"/>
+  <text class="s" x="600" y="66">nada: ya está todo</text>
+  <text class="s" x="600" y="84">en la ficha</text>
+  <rect class="az" x="506" y="124" width="43" height="42" rx="4"/>
+  <rect class="az" x="555" y="124" width="43" height="42" rx="4"/>
+  <rect class="az" x="604" y="124" width="43" height="42" rx="4"/>
+  <rect class="az" x="653" y="124" width="43" height="42" rx="4"/>
+  <line class="lin" x1="446" y1="145" x2="500" y2="145" marker-end="url(#p-mft)"/>
+  <rect class="az" x="506" y="202" width="43" height="42" rx="4"/>
+  <rect class="az" x="555" y="202" width="43" height="42" rx="4"/>
+  <rect class="az" x="604" y="202" width="43" height="42" rx="4"/>
+  <rect class="az" x="653" y="202" width="43" height="42" rx="4"/>
+  <line class="lin" x1="446" y1="223" x2="500" y2="223" marker-end="url(#p-mft)"/>
+</svg>

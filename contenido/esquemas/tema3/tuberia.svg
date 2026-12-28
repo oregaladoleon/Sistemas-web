@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" text-anchor="middle">
+  <defs><marker id="p-tuberia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="8" y="20" width="134" height="62" rx="8"/>
+  <text class="m b" x="75" y="46">cut</text>
+  <text class="xs" x="75" y="68">deja solo el país</text>
+  <line class="lin gorda" x1="142" y1="51" x2="151" y2="51"/>
+  <rect class="ve" x="150" y="20" width="134" height="62" rx="8"/>
+  <text class="m b" x="217" y="46">sort</text>
+  <text class="xs" x="217" y="68">junta los iguales</text>
+  <line class="lin gorda" x1="284" y1="51" x2="293" y2="51"/>
+  <rect class="am" x="292" y="20" width="134" height="62" rx="8"/>
+  <text class="m b" x="359" y="46">uniq -c</text>
+  <text class="xs" x="359" y="68">cuenta cada grupo</text>
+  <line class="lin gorda" x1="426" y1="51" x2="435" y2="51"/>
+  <rect class="mo" x="434" y="20" width="134" height="62" rx="8"/>
+  <text class="m b" x="501" y="46">sort -rn</text>
+  <text class="xs" x="501" y="68">de mayor a menor</text>
+  <line class="lin gorda" x1="568" y1="51" x2="577" y2="51"/>
+  <rect class="ro" x="576" y="20" width="134" height="62" rx="8"/>
+  <text class="m b" x="643" y="46">head -n 5</text>
+  <text class="xs" x="643" y="68">los 5 primeros</text>
+  <line class="lin" x1="75" y1="86" x2="75" y2="108" marker-end="url(#p-tuberia)"/>
+  <text class="b" x="75" y="128">1000 líneas</text>
+  <text class="s" x="75" y="148">China, Rusia…</text>
+  <line class="lin" x1="217" y1="86" x2="217" y2="108" marker-end="url(#p-tuberia)"/>
+  <text class="b" x="217" y="128">1000 líneas</text>
+  <text class="s" x="217" y="148">ordenadas</text>
+  <line class="lin" x1="359" y1="86" x2="359" y2="108" marker-end="url(#p-tuberia)"/>
+  <text class="b" x="359" y="128">un país</text>
+  <text class="s" x="359" y="148">por línea</text>
+  <line class="lin" x1="501" y1="86" x2="501" y2="108" marker-end="url(#p-tuberia)"/>
+  <text class="b" x="501" y="128">192 China</text>
+  <text class="s" x="501" y="148">109 Indonesia…</text>
+  <line class="lin" x1="643" y1="86" x2="643" y2="108" marker-end="url(#p-tuberia)"/>
+  <text class="b" x="643" y="128">5 líneas</text>
+  <text class="s" x="643" y="148"></text>
+</svg>

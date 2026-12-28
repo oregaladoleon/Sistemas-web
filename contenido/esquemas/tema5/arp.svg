@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <defs><marker id="p-arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="6" y="6" width="348" height="276" rx="12"/>
+  <text class="b" x="180" y="28">1. Pregunta: a todos</text>
+  <line class="lin marca" x1="93" y1="110" x2="138" y2="130" marker-end="url(#p-arp)"/>
+  <rect class="az" x="33" y="88" width="56" height="34" rx="5"/>
+  <path class="lin" d="M61 122V130M47 130H75"/>
+  <text class="b" x="61" y="110">A</text>
+  <text class="s" x="61" y="147">.10</text>
+  <line class="lin marca" x1="160" y1="144" x2="136" y2="199" marker-end="url(#p-arp)"/>
+  <rect class="gr" x="108" y="203" width="56" height="34" rx="5"/>
+  <path class="lin" d="M136 237V245M122 245H150"/>
+  <text class="b" x="136" y="225">B</text>
+  <text class="s" x="136" y="262">.11</text>
+  <line class="lin marca" x1="200" y1="144" x2="226" y2="199" marker-end="url(#p-arp)"/>
+  <rect class="gr" x="198" y="203" width="56" height="34" rx="5"/>
+  <path class="lin" d="M226 237V245M212 245H240"/>
+  <text class="b" x="226" y="225">C</text>
+  <text class="s" x="226" y="262">.12</text>
+  <line class="lin marca" x1="222" y1="130" x2="274" y2="110" marker-end="url(#p-arp)"/>
+  <rect class="am" x="278" y="88" width="56" height="34" rx="5"/>
+  <path class="lin" d="M306 122V130M292 130H320"/>
+  <text class="b" x="306" y="110">R</text>
+  <text class="s" x="306" y="147">.1</text>
+  <rect class="mo" x="142" y="114" width="76" height="32" rx="8"/>
+  <text class="b" x="180" y="135">Switch</text>
+  <text class="b" x="180" y="62">«¿Quién tiene 192.168.1.1?»</text>
+  <rect class="marco" x="366" y="6" width="348" height="276" rx="12"/>
+  <text class="b" x="540" y="28">2. Respuesta: solo a quien preguntó</text>
+  <line class="lin marca" x1="498" y1="130" x2="453" y2="110" marker-end="url(#p-arp)"/>
+  <rect class="az" x="393" y="88" width="56" height="34" rx="5"/>
+  <path class="lin" d="M421 122V130M407 130H435"/>
+  <text class="b" x="421" y="110">A</text>
+  <text class="s" x="421" y="147">.10</text>
+  <line class="lin tenue" x1="520" y1="144" x2="496" y2="199"/>
+  <rect class="gr" x="468" y="203" width="56" height="34" rx="5"/>
+  <path class="lin" d="M496 237V245M482 245H510"/>
+  <text class="b" x="496" y="225">B</text>
+  <text class="s" x="496" y="262">.11</text>
+  <line class="lin tenue" x1="560" y1="144" x2="586" y2="199"/>
+  <rect class="gr" x="558" y="203" width="56" height="34" rx="5"/>
+  <path class="lin" d="M586 237V245M572 245H600"/>
+  <text class="b" x="586" y="225">C</text>
+  <text class="s" x="586" y="262">.12</text>
+  <line class="lin marca" x1="634" y1="110" x2="582" y2="130" marker-end="url(#p-arp)"/>
+  <rect class="am" x="638" y="88" width="56" height="34" rx="5"/>
+  <path class="lin" d="M666 122V130M652 130H680"/>
+  <text class="b" x="666" y="110">R</text>
+  <text class="s" x="666" y="147">.1</text>
+  <rect class="mo" x="502" y="114" width="76" height="32" rx="8"/>
+  <text class="b" x="540" y="135">Switch</text>
+  <text class="b" x="540" y="62">«Yo. Mi MAC es …»</text>
+</svg>

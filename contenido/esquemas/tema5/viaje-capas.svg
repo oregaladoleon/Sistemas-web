@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-viaje-capas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="82" y="25">PC</text>
+  <rect class="ve" x="20" y="35" width="125" height="40" rx="5"/>
+  <text class="s2" x="82" y="60">Aplicación</text>
+  <rect class="am" x="20" y="83" width="125" height="40" rx="5"/>
+  <text class="s2" x="82" y="108">Transporte</text>
+  <rect class="az" x="20" y="131" width="125" height="40" rx="5"/>
+  <text class="s2" x="82" y="156">Red</text>
+  <rect class="mo" x="20" y="179" width="125" height="40" rx="5"/>
+  <text class="s2" x="82" y="204">Enlace</text>
+  <rect class="gr" x="20" y="227" width="125" height="40" rx="5"/>
+  <text class="s2" x="82" y="252">Física</text>
+  <text class="b" x="267" y="169">Switch</text>
+  <rect class="mo" x="205" y="179" width="125" height="40" rx="5"/>
+  <text class="s2" x="267" y="204">Enlace</text>
+  <rect class="gr" x="205" y="227" width="125" height="40" rx="5"/>
+  <text class="s2" x="267" y="252">Física</text>
+  <text class="b" x="452" y="121">Router</text>
+  <rect class="az" x="390" y="131" width="125" height="40" rx="5"/>
+  <text class="s2" x="452" y="156">Red</text>
+  <rect class="mo" x="390" y="179" width="125" height="40" rx="5"/>
+  <text class="s2" x="452" y="204">Enlace</text>
+  <rect class="gr" x="390" y="227" width="125" height="40" rx="5"/>
+  <text class="s2" x="452" y="252">Física</text>
+  <text class="b" x="637" y="25">Servidor</text>
+  <rect class="ve" x="575" y="35" width="125" height="40" rx="5"/>
+  <text class="s2" x="637" y="60">Aplicación</text>
+  <rect class="am" x="575" y="83" width="125" height="40" rx="5"/>
+  <text class="s2" x="637" y="108">Transporte</text>
+  <rect class="az" x="575" y="131" width="125" height="40" rx="5"/>
+  <text class="s2" x="637" y="156">Red</text>
+  <rect class="mo" x="575" y="179" width="125" height="40" rx="5"/>
+  <text class="s2" x="637" y="204">Enlace</text>
+  <rect class="gr" x="575" y="227" width="125" height="40" rx="5"/>
+  <text class="s2" x="637" y="252">Física</text>
+  <path class="lin marca" d="M82 270V302H267V276" marker-end="url(#p-viaje-capas)"/>
+  <path class="lin marca" d="M285 270V302H452V276" marker-end="url(#p-viaje-capas)"/>
+  <path class="lin marca" d="M470 270V302H637V276" marker-end="url(#p-viaje-capas)"/>
+  <text class="s" x="360" y="322">cable o aire entre cada pareja de vecinos</text>
+</svg>

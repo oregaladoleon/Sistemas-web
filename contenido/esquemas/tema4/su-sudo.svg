@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" text-anchor="middle">
+  <defs><marker id="p-su-sudo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="10" y="10" width="342" height="250" rx="12"/>
+  <text class="m b" x="181" y="36">su - ana</text>
+  <rect class="marco" x="368" y="10" width="342" height="250" rx="12"/>
+  <text class="m b" x="539" y="36">sudo comando</text>
+  <rect class="ro" x="30" y="56" width="302" height="44" rx="8"/>
+  <text class="b" x="181" y="83">Pide la contraseña de ana</text>
+  <line class="lin" x1="181" y1="104" x2="181" y2="126" marker-end="url(#p-su-sudo)"/>
+  <rect class="az" x="30" y="130" width="302" height="44" rx="8"/>
+  <text class="b" x="181" y="157">Abre una sesión completa como ana</text>
+  <line class="lin" x1="181" y1="178" x2="181" y2="200" marker-end="url(#p-su-sudo)"/>
+  <rect class="gr" x="30" y="204" width="302" height="44" rx="8"/>
+  <text class="b" x="181" y="231">Hasta que escribas exit</text>
+  <rect class="ve" x="388" y="56" width="302" height="44" rx="8"/>
+  <text class="b" x="539" y="83">Pide TU contraseña</text>
+  <line class="lin" x1="539" y1="104" x2="539" y2="126" marker-end="url(#p-su-sudo)"/>
+  <rect class="am" x="388" y="130" width="302" height="44" rx="8"/>
+  <text class="b" x="539" y="157">¿Te autoriza /etc/sudoers?</text>
+  <line class="lin" x1="539" y1="178" x2="539" y2="200" marker-end="url(#p-su-sudo)"/>
+  <rect class="az" x="388" y="204" width="302" height="44" rx="8"/>
+  <text class="b" x="539" y="231">Ejecuta un comando como root</text>
+</svg>

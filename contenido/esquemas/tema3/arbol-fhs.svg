@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <rect class="ro" x="335" y="8" width="50" height="32" rx="6"/>
+  <text class="b" x="360" y="29">/</text>
+  <path class="lin" d="M360 40V57H47V74"/>
+  <rect class="az" x="8" y="74" width="78" height="32" rx="6"/>
+  <text class="b" x="47" y="95">/home</text>
+  <text class="xs" x="47" y="126">Carpetas de</text>
+  <text class="xs" x="47" y="142">los usuarios</text>
+  <path class="lin" d="M360 40V57H136.5V74"/>
+  <rect class="az" x="97.5" y="74" width="78" height="32" rx="6"/>
+  <text class="b" x="136.5" y="95">/root</text>
+  <text class="xs" x="136.5" y="126">Carpeta del</text>
+  <text class="xs" x="136.5" y="142">administrador</text>
+  <path class="lin" d="M360 40V57H226V74"/>
+  <rect class="am" x="187" y="74" width="78" height="32" rx="6"/>
+  <text class="b" x="226" y="95">/etc</text>
+  <text class="xs" x="226" y="126">Archivos de</text>
+  <text class="xs" x="226" y="142">configuración</text>
+  <path class="lin" d="M360 40V57H315.5V74"/>
+  <rect class="ve" x="276.5" y="74" width="78" height="32" rx="6"/>
+  <text class="b" x="315.5" y="95">/usr</text>
+  <text class="xs" x="315.5" y="126">Programas</text>
+  <text class="xs" x="315.5" y="142">(/usr/bin)</text>
+  <path class="lin" d="M360 40V57H405V74"/>
+  <rect class="mo" x="366" y="74" width="78" height="32" rx="6"/>
+  <text class="b" x="405" y="95">/var</text>
+  <text class="xs" x="405" y="126">Datos que</text>
+  <text class="xs" x="405" y="142">cambian (logs)</text>
+  <path class="lin" d="M360 40V57H494.5V74"/>
+  <rect class="gr" x="455.5" y="74" width="78" height="32" rx="6"/>
+  <text class="b" x="494.5" y="95">/tmp</text>
+  <text class="xs" x="494.5" y="126">Temporales, se</text>
+  <text class="xs" x="494.5" y="142">pueden borrar</text>
+  <path class="lin" d="M360 40V57H584V74"/>
+  <rect class="gr" x="545" y="74" width="78" height="32" rx="6"/>
+  <text class="b" x="584" y="95">/dev</text>
+  <text class="xs" x="584" y="126">Dispositivos</text>
+  <text class="xs" x="584" y="142">como archivos</text>
+  <path class="lin" d="M360 40V57H673.5V74"/>
+  <rect class="gr" x="634.5" y="74" width="78" height="32" rx="6"/>
+  <text class="b" x="673.5" y="95">/mnt</text>
+  <text class="xs" x="673.5" y="126">Discos</text>
+  <text class="xs" x="673.5" y="142">montados</text>
+  <path class="lin" d="M47 150V168H47V186"/>
+  <rect class="az" x="11" y="186" width="72" height="32" rx="6"/>
+  <text class="b" x="47" y="207">ana</text>
+  <path class="lin" d="M47 150V168H137V186"/>
+  <rect class="az" x="101" y="186" width="72" height="32" rx="6"/>
+  <text class="b" x="137" y="207">luis</text>
+  <path class="lin" d="M47 218V234H47V250"/>
+  <rect class="az" x="11" y="250" width="72" height="32" rx="6"/>
+  <text class="b" x="47" y="271">docs</text>
+  <path class="lin" d="M47 218V234H137V250"/>
+  <rect class="az" x="101" y="250" width="72" height="32" rx="6"/>
+  <text class="b" x="137" y="271">fotos</text>
+  <text class="s" x="270" y="200" text-anchor="start">Dentro de /home hay una carpeta por usuario.</text>
+  <text class="s" x="270" y="222" text-anchor="start">La de ana es /home/ana, y se abrevia ~</text>
+  <text class="s" x="270" y="264" text-anchor="start">/var/log guarda los registros del sistema.</text>
+  <text class="s" x="270" y="286" text-anchor="start">/media es donde aparecen los USB.</text>
+</svg>

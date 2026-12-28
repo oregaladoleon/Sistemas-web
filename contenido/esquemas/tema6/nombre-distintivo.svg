@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" text-anchor="middle">
+  <defs><marker id="p-nombre-distintivo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="30" y="20" width="140" height="48" rx="8"/>
+  <text class="m b" x="100" y="50">CN=Laser1</text>
+  <line class="lin" x1="100" y1="72" x2="100" y2="98"/>
+  <text class="b" x="100" y="118">Nombre común</text>
+  <text class="s" x="100" y="137">el objeto</text>
+  <rect class="am" x="192" y="20" width="145" height="48" rx="8"/>
+  <text class="m b" x="264.5" y="50">OU=Ventas</text>
+  <line class="lin" x1="264.5" y1="72" x2="264.5" y2="98"/>
+  <text class="b" x="264.5" y="118">Unidad organizativa</text>
+  <text class="s" x="264.5" y="137">dónde está guardado</text>
+  <rect class="ve" x="359" y="20" width="170" height="48" rx="8"/>
+  <text class="m b" x="444" y="50">DC=empresa</text>
+  <line class="lin" x1="444" y1="72" x2="444" y2="98"/>
+  <text class="b" x="444" y="118">Componente</text>
+  <text class="s" x="444" y="137">de dominio</text>
+  <rect class="ve" x="551" y="20" width="120" height="48" rx="8"/>
+  <text class="m b" x="611" y="50">DC=com</text>
+  <line class="lin" x1="611" y1="72" x2="611" y2="98"/>
+  <text class="b" x="611" y="118">Componente</text>
+  <text class="s" x="611" y="137">de dominio</text>
+  <line class="lin" x1="30" y1="165" x2="690" y2="165" marker-end="url(#p-nombre-distintivo)"/>
+  <text class="s" x="30" y="185" text-anchor="start">más concreto</text>
+  <text class="s" x="690" y="185" text-anchor="end">más general</text>
+</svg>

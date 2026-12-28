@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 265" text-anchor="middle">
+  <text class="b" x="150" y="24">RAID 5</text>
+  <text class="b" x="540" y="24">RAID 6</text>
+  <line class="lin tenue" x1="322" y1="14" x2="322" y2="255"/>
+  <rect class="marco" x="10" y="40" width="96" height="120" rx="8"/>
+  <rect class="az" x="14" y="44" width="88" height="34" rx="4"/>
+  <text class="b" x="58" y="66">A1</text>
+  <rect class="az" x="14" y="82" width="88" height="34" rx="4"/>
+  <text class="b" x="58" y="104">B1</text>
+  <rect class="ro" x="14" y="120" width="88" height="34" rx="4"/>
+  <text class="b" x="58" y="142">P</text>
+  <text class="s" x="58" y="180">Disco 1</text>
+  <rect class="marco" x="110" y="40" width="96" height="120" rx="8"/>
+  <rect class="az" x="114" y="44" width="88" height="34" rx="4"/>
+  <text class="b" x="158" y="66">A2</text>
+  <rect class="ro" x="114" y="82" width="88" height="34" rx="4"/>
+  <text class="b" x="158" y="104">P</text>
+  <rect class="az" x="114" y="120" width="88" height="34" rx="4"/>
+  <text class="b" x="158" y="142">C1</text>
+  <text class="s" x="158" y="180">Disco 2</text>
+  <rect class="marco" x="210" y="40" width="96" height="120" rx="8"/>
+  <rect class="ro" x="214" y="44" width="88" height="34" rx="4"/>
+  <text class="b" x="258" y="66">P</text>
+  <rect class="az" x="214" y="82" width="88" height="34" rx="4"/>
+  <text class="b" x="258" y="104">B2</text>
+  <rect class="az" x="214" y="120" width="88" height="34" rx="4"/>
+  <text class="b" x="258" y="142">C2</text>
+  <text class="s" x="258" y="180">Disco 3</text>
+  <rect class="marco" x="336" y="40" width="88" height="142" rx="8"/>
+  <rect class="az" x="340" y="44" width="80" height="30" rx="4"/>
+  <text class="b" x="380" y="64">A1</text>
+  <rect class="az" x="340" y="78" width="80" height="30" rx="4"/>
+  <text class="b" x="380" y="98">B1</text>
+  <rect class="ro" x="340" y="112" width="80" height="30" rx="4"/>
+  <text class="b" x="380" y="132">P</text>
+  <rect class="ro" x="340" y="146" width="80" height="30" rx="4"/>
+  <text class="b" x="380" y="166">Q</text>
+  <text class="s" x="380" y="202">Disco 1</text>
+  <rect class="marco" x="428" y="40" width="88" height="142" rx="8"/>
+  <rect class="az" x="432" y="44" width="80" height="30" rx="4"/>
+  <text class="b" x="472" y="64">A2</text>
+  <rect class="ro" x="432" y="78" width="80" height="30" rx="4"/>
+  <text class="b" x="472" y="98">P</text>
+  <rect class="ro" x="432" y="112" width="80" height="30" rx="4"/>
+  <text class="b" x="472" y="132">Q</text>
+  <rect class="az" x="432" y="146" width="80" height="30" rx="4"/>
+  <text class="b" x="472" y="166">D1</text>
+  <text class="s" x="472" y="202">Disco 2</text>
+  <rect class="marco" x="520" y="40" width="88" height="142" rx="8"/>
+  <rect class="ro" x="524" y="44" width="80" height="30" rx="4"/>
+  <text class="b" x="564" y="64">P</text>
+  <rect class="ro" x="524" y="78" width="80" height="30" rx="4"/>
+  <text class="b" x="564" y="98">Q</text>
+  <rect class="az" x="524" y="112" width="80" height="30" rx="4"/>
+  <text class="b" x="564" y="132">C1</text>
+  <rect class="az" x="524" y="146" width="80" height="30" rx="4"/>
+  <text class="b" x="564" y="166">D2</text>
+  <text class="s" x="564" y="202">Disco 3</text>
+  <rect class="marco" x="612" y="40" width="88" height="142" rx="8"/>
+  <rect class="ro" x="616" y="44" width="80" height="30" rx="4"/>
+  <text class="b" x="656" y="64">Q</text>
+  <rect class="az" x="616" y="78" width="80" height="30" rx="4"/>
+  <text class="b" x="656" y="98">B2</text>
+  <rect class="az" x="616" y="112" width="80" height="30" rx="4"/>
+  <text class="b" x="656" y="132">C2</text>
+  <rect class="ro" x="616" y="146" width="80" height="30" rx="4"/>
+  <text class="b" x="656" y="166">P</text>
+  <text class="s" x="656" y="202">Disco 4</text>
+  <text class="s2" x="158" y="214">Una paridad por fila: aguanta 1 fallo</text>
+  <text class="s2" x="522" y="238">Dos paridades, P y Q: aguanta 2 fallos</text>
+</svg>

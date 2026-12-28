@@ -3,7 +3,10 @@
 # Fuente: apuntes del módulo (SO, Windows vs Linux, comandos bash y cmd,
 # rutas, redirecciones, find/grep/ln, cut/wc, variables, compresión,
 # expresiones regulares, scripting bash y permisos). Redactado con
-# palabras propias.
+# palabras propias, con enunciados y datos de ejemplo propios.
+#
+# Imágenes: ![texto alternativo](esquema:tema3/nombre "Pie de figura")
+# inserta contenido/esquemas/tema3/nombre.svg
 # =====================================================================
 tema:
   numero: 3
@@ -13,7 +16,11 @@ tema:
     El sistema operativo y la terminal: moverse por el árbol de directorios,
     gestionar ficheros, redirecciones y tuberías, filtros de texto, búsquedas,
     enlaces, variables, compresión, expresiones regulares, permisos y scripts de
-    bash, siempre comparando GNU/Linux (bash) con Windows (cmd).
+    bash, siempre comparando GNU/Linux (bash) con Windows (cmd). También cómo
+    instalar Linux junto a Windows.
+
+    Los **ejercicios resueltos** están plegados: intenta cada uno en una terminal
+    antes de abrir la solución.
 
     > 💡 Los **retos en modo libre** de este tema tienen una terminal con un
     > sistema de ficheros simulado: puedes usar cualquier comando válido, lo que
@@ -21,336 +28,2416 @@ tema:
 
 secciones:
   - slug: sistema-operativo
-    titulo: El sistema operativo
+    titulo: El sistema operativo y la terminal
     contenido: |
-      El **sistema operativo (SO)** gestiona el hardware y ofrece servicios a los
-      programas y al usuario. Sus partes principales:
+      En el Tema 1 viste qué piezas tiene un sistema operativo por dentro: núcleo, gestión de procesos, de memoria, de archivos y *shell*. Aquí te sientas delante de esa *shell* y empiezas a darle órdenes.
 
-      - **Núcleo (kernel)**: gestiona CPU, memoria, dispositivos y ficheros.
-        Linux es un kernel; GNU/Linux es el sistema completo.
-      - **Intérprete de comandos (shell)**: traduce lo que escribimos en órdenes
-        para el kernel. En Linux, **bash**; en Windows, **cmd** y **PowerShell**.
-      - **Utilidades y entorno gráfico**.
+      Conviene tener claros tres nombres que se confunden a menudo:
 
-      ```mermaid
-      flowchart TB
-        U[Usuario] --> A[Aplicaciones]
-        U --> S[Shell: bash / cmd]
-        A --> K[Kernel]
-        S --> K
-        K --> H[Hardware]
-      ```
+      - **Núcleo (*kernel*).** Habla con el hardware. Linux, en sentido estricto, es solo un núcleo. El sistema completo, con sus utilidades, es **GNU/Linux**.
+      - **Shell o intérprete de comandos.** Es un programa que lee lo que escribes, lo entiende y se lo pide al sistema. En Linux la más habitual es **bash**. En Windows tienes **cmd** (el símbolo del sistema) y **PowerShell**, más moderna.
+      - **Terminal.** Es la ventana donde se dibuja el texto. Puedes cambiar de terminal y seguir usando la misma shell.
 
-      ### Clasificación de los SO
-      | Criterio | Tipos |
-      |---|---|
-      | Usuarios | Monousuario / multiusuario |
-      | Tareas | Monotarea / multitarea |
-      | Procesadores | Monoprocesador / multiprocesador |
-      | Uso | Escritorio, servidor, móvil, embebido, tiempo real |
-      | Licencia | Propietario (Windows, macOS) / libre (GNU/Linux, FreeBSD) |
+      > **Para recordarlo:** la terminal es el teléfono, la shell es la persona que descuelga y el núcleo es quien hace el trabajo.
+
+      ### ¿Por qué aprender comandos si hay ratón?
+
+      - **Se repiten y se automatizan.** Renombrar 500 fotos con el ratón lleva una tarde. Con una línea, un segundo, y mañana puedes volver a lanzarla.
+      - **Funcionan a distancia.** La mayoría de los servidores Linux no tienen escritorio: se administran por texto a través de la red.
+      - **Consumen poco** y son fáciles de documentar: «ejecuta esto» no deja dudas, «pulsa el botón de la derecha» sí.
+
+      A cambio hay que recordar los nombres y no te preguntan dos veces: un `rm` mal escrito borra sin avisar.
+
+      ### Anatomía de una orden
+
+      Casi todas las órdenes tienen la misma forma. Si sabes leer una, sabes leerlas todas:
+
+      ![Partes de una orden: prompt, comando, opciones y argumentos](esquema:tema3/anatomia-comando "El prompt no se escribe: indica que la shell está esperando.")
+
+      El **prompt** da más información de la que parece. En `ana@pc:~$`, `ana` es el usuario, `pc` es el equipo, `~` es la carpeta en la que estás y `$` indica usuario normal. Si en lugar de `$` ves `#`, eres **root**, el administrador, y conviene ir con el doble de cuidado.
+
+      Las **opciones cortas** llevan un guion y se pueden juntar: `ls -l -a -h` es lo mismo que `ls -lah`. Las **largas** llevan dos y no se juntan: `--all`, `--human-readable`.
+
+      ### Qué pasa cuando pulsas Intro
+
+      La shell no se limita a «lanzar el programa». Antes transforma lo que has escrito:
+
+      ![Ciclo de la shell: leer, expandir, buscar, ejecutar y mostrar](esquema:tema3/ciclo-shell "El paso 2 explica muchas sorpresas de este tema.")
+
+      El paso 2 es la clave de casi todo lo que viene después. Cuando escribes `rm *.tmp`, el comando `rm` **nunca ve el asterisco**: la shell lo ha cambiado antes por la lista de archivos. Por eso hay veces en las que tendrás que poner comillas, para pedirle que no toque nada.
+
+      ### Cómo pedir ayuda
+
+      Nadie se sabe todas las opciones. Lo importante es saber encontrarlas:
+
+      | Quiero… | bash | cmd |
+      |---|---|---|
+      | El manual completo | `man ls` (se sale con `q`) | `help dir` |
+      | Un resumen rápido | `ls --help` | `dir /?` |
+      | Ayuda de una orden interna de la shell | `help cd` | `cd /?` |
+      | Saber qué archivo se ejecuta | `which ls` | `where tree` |
+
+      Dentro de `man`, escribe `/texto` para buscar y `n` para ir a la siguiente coincidencia.
+
+      **Tres teclas que ahorran media vida:**
+
+      - **Tabulador:** completa el nombre que has empezado. Si no completa, es que el archivo no existe o hay varios que empiezan igual.
+      - **Flecha arriba:** recupera la orden anterior. `history` las enseña todas y `!!` repite la última.
+      - **Ctrl + C:** interrumpe lo que se está ejecutando.
+
+      ### Tipos de sistema operativo
+
+      ![Clasificación de los sistemas operativos por usuarios, tareas, procesadores y servicios](esquema:tema3/clasificacion-so "Un mismo sistema recibe una etiqueta de cada columna.")
+
+      Las categorías se combinan. Linux es a la vez **multiusuario** (varias personas conectadas al mismo tiempo, cada una con sus permisos), **multitarea** (muchos programas repartiéndose la CPU por turnos) y **multiprocesador** (usa todos los núcleos).
+
+      > **Multiusuario no es «tener varias cuentas».** Windows 11 permite crear muchas cuentas, pero en las ediciones de escritorio solo una persona usa el equipo en cada momento. En un servidor Linux puede haber decenas trabajando a la vez.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ejercicio resuelto: explica cada parte de <code>ls -lh /var/log</code></summary>
+
+      **Paso 1. Separo por los espacios.** Salen tres trozos: `ls`, `-lh` y `/var/log`.
+
+      **Paso 2. El primero siempre es el comando:** `ls` lista el contenido de una carpeta.
+
+      **Paso 3. Lo que empieza por guion son opciones.** Un solo guion con dos letras son dos opciones juntas: `-l`, formato largo (permisos, dueño, tamaño, fecha), y `-h`, tamaños legibles (`2,1K` en lugar de `2189`).
+
+      **Paso 4. Lo que queda es el argumento:** `/var/log`, la carpeta que quiero mirar. Si no lo pusiera, listaría la carpeta actual.
+
+      **En una frase:** muestra con detalle y con tamaños legibles lo que hay en `/var/log`.
+
+      **Compruébalo.** `ls -h -l /var/log` da exactamente lo mismo: el orden de las opciones no importa.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - El núcleo trabaja, la shell interpreta y la terminal es la ventana.
+      - Toda orden es: comando, opciones y argumentos, separados por espacios.
+      - La shell **expande** comodines y variables antes de lanzar el programa.
+      - `$` es usuario normal, `#` es root.
+      </div>
 
   - slug: windows-vs-linux
-    titulo: Windows vs GNU/Linux en la terminal
+    titulo: Windows y GNU/Linux, frente a frente
     contenido: |
+      Los dos hacen lo mismo, pero con costumbres distintas. Casi todos los tropiezos al pasar de uno a otro vienen de las diferencias de esta sección.
+
+      ### Las diferencias que notarás en la terminal
+
       | | GNU/Linux (bash) | Windows (cmd) |
       |---|---|---|
-      | Mayúsculas | **Distingue** (`Fichero` ≠ `fichero`) | No distingue |
-      | Separador de rutas | `/` | `\` |
-      | Raíz | Un único árbol que empieza en `/` | Una raíz por unidad (`C:\`, `D:\`) |
-      | Opciones | `-l`, `--help` | `/?`, `/s` |
-      | Ayuda | `man ls`, `ls --help` | `help dir`, `dir /?` |
-      | Separar comandos | `;` | `&` |
-      | Comodines | `*` y `?` | `*` y `?` |
+      | Mayúsculas y minúsculas | **Distingue:** `Notas` y `notas` son dos archivos | No distingue |
+      | Separador de carpetas | `/` | `\` |
+      | Raíz | Una sola: `/` | Una por unidad: `C:\`, `D:\` |
+      | Opciones | `-a`, `--all` | `/a` |
+      | Separar órdenes en una línea | `;` | `&` |
+      | Archivos ocultos | El nombre empieza por punto | Tienen el atributo *oculto* |
+      | Qué hace ejecutable a un archivo | El permiso `x` | La extensión: `.exe`, `.bat`, `.cmd` |
+      | Variables | `$HOME` | `%USERPROFILE%` |
 
-      **Estructura de directorios de Linux (FHS)**: `/home` (usuarios), `/root`
-      (home de root), `/etc` (configuración), `/bin` y `/usr/bin` (programas),
-      `/var` (datos variables y logs en `/var/log`), `/tmp` (temporales),
-      `/dev` (dispositivos), `/mnt` y `/media` (montajes).
+      **El truco para no liarte con las barras:** Linux usa la barra que se inclina hacia delante, `/`, la misma de las direcciones web. En Windows esa barra ya estaba ocupada por las opciones (`/a`, `/s`), así que las carpetas se quedaron con la contraria, `\`.
+
+      ### Las diferencias de fondo
+
+      | | Windows | GNU/Linux |
+      |---|---|---|
+      | Licencia | Propietaria, de pago | Libre, casi siempre GPL y sin coste |
+      | Código fuente | Cerrado | Lo puede leer y modificar cualquiera |
+      | Núcleo | Híbrido | Monolítico, con módulos |
+      | Sistema de archivos habitual | NTFS | ext4 |
+      | Permisos | Listas de control de acceso (ACL) | `rwx` por usuario, grupo y otros. También admite ACL |
+      | Memoria virtual | Archivo `pagefile.sys` | Partición o archivo *swap* |
+      | Programas | Se descargan de cada fabricante o de la tienda | Se instalan desde el **repositorio** de la distribución |
+      | Actualizaciones | A menudo piden reiniciar | Normalmente solo si cambia el núcleo |
+      | Escritorio | Uno | A elegir: Cinnamon, GNOME, KDE… |
+      | Soporte | Del fabricante | De la comunidad, y de pago si lo contratas |
+
+      Hay cientos de **distribuciones** porque cada una junta el mismo núcleo con programas, escritorio y política de actualizaciones diferentes. Linux Mint busca ser cómodo para quien viene de Windows, Debian prioriza la estabilidad y Kali trae herramientas de seguridad.
+
+      > **¿Cuál es mejor?** Depende del uso. En servidores domina Linux por coste, estabilidad y automatización. En el escritorio, Windows gana por compatibilidad con programas comerciales y juegos. En desarrollo web usarás los dos.
+
+      ### Un árbol o varios
+
+      En Windows cada disco es un mundo aparte con su letra. En Linux hay **un único árbol** que empieza en `/`, y los discos se «enganchan» en una carpeta. A eso se le llama **montar**:
+
+      ![A la izquierda, Windows con las unidades C, D y E separadas; a la derecha, Linux con los discos montados dentro de un único árbol](esquema:tema3/unidades-montaje "En Linux, entrar en /media/usb es entrar en la memoria USB.")
+
+      ### Para qué sirve cada carpeta de Linux
+
+      La organización no es caprichosa: la fija un estándar, el **FHS** (*Filesystem Hierarchy Standard*). Gracias a él, en cualquier distribución sabes dónde buscar:
+
+      ![Árbol de directorios de Linux con la función de cada carpeta](esquema:tema3/arbol-fhs "Las carpetas principales que cuelgan de la raíz.")
+
+      Una forma de recordarlas es preguntarte **qué buscas**:
+
+      - ¿Mis cosas? En `/home/tu_usuario`.
+      - ¿Cómo se configura un programa? En `/etc`. Casi todo son archivos de texto.
+      - ¿Qué ha fallado? En `/var/log`, donde se guardan los registros.
+      - ¿Dónde está instalado el comando? En `/usr/bin`.
+      - ¿Un sitio para pruebas? En `/tmp`, que se vacía solo.
+
+      > **Dos «raíces» que no son lo mismo:** `/` es la raíz del árbol y `/root` es la carpeta personal del usuario root. Se llaman igual, pero una contiene a la otra.
+
+      ### Equivalencias rápidas
+
+      | Quiero… | bash | cmd |
+      |---|---|---|
+      | Limpiar la pantalla | `clear` | `cls` |
+      | Ver las órdenes anteriores | `history` | `doskey /history` |
+      | Ver la fecha | `date` | `date /t` y `time /t` |
+      | Ver la versión del sistema | `uname -a` | `ver` |
+      | Saber el nombre del equipo | `hostname` | `hostname` |
+      | Espacio libre en disco | `df -h` | `fsutil volume diskfree c:` |
+      | Lo que ocupa una carpeta | `du -sh carpeta` | `dir /s carpeta` |
+      | Cerrar | `exit` | `exit` |
+
+      `df` y `du` se confunden mucho: **df** (*disk free*) mira el **disco** entero y **du** (*disk usage*) mide **carpetas**.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ejercicio resuelto: ¿puedo crear <code>Fotos</code> y <code>fotos</code> en la misma carpeta?</summary>
+
+      **En Linux, sí.** Compara los nombres carácter a carácter, y `F` y `f` tienen códigos distintos (70 y 102 en ASCII). Para él son tan diferentes como `gato` y `pato`:
+
+      ```bash
+      mkdir Fotos
+      mkdir fotos    # funciona: ahora hay dos carpetas
+      ```
+
+      **En Windows, no.** El sistema guarda el nombre tal como lo escribes, pero al comparar ignora las mayúsculas. El segundo intento falla:
+
+      ```bat
+      md Fotos
+      md fotos
+      ```
+
+      `cmd` contesta que ya existe el subdirectorio o el archivo `fotos`.
+
+      **Por qué importa.** Una web hecha en Windows que enlaza a `Logo.png` cuando el archivo se llama `logo.png` funciona en tu equipo y se rompe al subirla a un servidor Linux. Por eso se recomienda usar siempre minúsculas en los archivos de una web.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Linux distingue mayúsculas, usa `/` y tiene un único árbol. Windows, lo contrario.
+      - Los discos en Linux se **montan** en una carpeta.
+      - Configuración en `/etc`, registros en `/var/log`, usuarios en `/home`.
+      - `df` mide discos y `du` mide carpetas.
+      </div>
+
+  - slug: instalacion-dual
+    titulo: Instalar Linux junto a Windows
+    contenido: |
+      Se pueden tener los dos sistemas en el mismo disco y elegir al encender. Se llama **arranque dual**. Es útil cuando empiezas con Linux y aún necesitas algún programa de Windows.
+
+      La alternativa es una **máquina virtual** (Tema 2). Compáralas antes de decidir:
+
+      | | Arranque dual | Máquina virtual |
+      |---|---|---|
+      | Rendimiento | Todo el equipo para el sistema que arranques | Se reparte entre los dos |
+      | Los dos a la vez | No, hay que reiniciar | Sí |
+      | Riesgo para tus datos | Existe: se tocan particiones | Ninguno |
+      | Ideal para | Usar Linux de verdad en tu portátil | Practicar y romper cosas |
+
+      ### Antes de empezar
+
+      El orden importa, porque varios de estos pasos no se pueden hacer después:
+
+      1. **Copia de seguridad** de tus documentos en otro disco. Vas a modificar particiones, y un corte de luz en mal momento puede dejarte sin datos.
+      2. **Mira si tu equipo usa BIOS o UEFI.** En el Administrador de discos de Windows, si aparece una partición «EFI», es UEFI. Los dos sistemas deben instalarse en el **mismo modo**.
+      3. **Desactiva el inicio rápido** de Windows. Con él, Windows no se apaga del todo: deja el disco a medio cerrar, y Linux no puede escribir en esa partición sin riesgo.
+      4. **Haz hueco:** reduce una partición desde el Administrador de discos.
+      5. **Descarga la imagen ISO** y **verifica su suma** (`sha256sum archivo.iso`). Si no coincide con la de la web oficial, la descarga está dañada o alterada.
+      6. **Grábala en un USB** y arranca en **modo *live***: Linux funciona desde el USB sin tocar el disco. Aprovecha para comprobar la wifi, el sonido y la pantalla.
+
+      ### Las particiones
+
+      ![El disco antes, después de reducir una partición y con Linux instalado en el hueco](esquema:tema3/particiones-dual "Windows no pierde nada: solo cede el espacio que le sobraba.")
+
+      En el instalador hay una opción automática («instalar junto a Windows») y otra manual («más opciones»). En la manual creas tú cada partición y contestas a tres preguntas:
+
+      | Partición | Tamaño | Utilizar como | Punto de montaje |
+      |---|---|---|---|
+      | Sistema | 25 GB o más | ext4 | `/` |
+      | Intercambio | 2 GB o más | Área de intercambio | No tiene |
+      | Datos compartidos | La que ya había | NTFS, **sin formatear** | `/media/DATOS` |
+
+      - **`/`** es imprescindible: ahí va todo el sistema.
+      - **La swap** es disco que se usa como ampliación lenta de la RAM. Las versiones recientes suelen usar un archivo en su lugar, así que ya no es obligatoria.
+      - **La de datos** usa NTFS porque Linux sabe leer y escribir NTFS, pero Windows no entiende ext4 de serie. Si dejas marcada la casilla **«formatear»**, lo borras todo.
+
+      > **¿Y si el equipo es UEFI?** El instalador reutiliza la partición EFI que ya creó Windows. No la formatees: ahí está también el arranque de Windows.
+
+      ### Qué pasa al encender
+
+      ![Arranque dual: el firmware lanza GRUB y GRUB ofrece Linux o Windows](esquema:tema3/arranque-dual "GRUB conoce el núcleo de Linux y le cede el turno al cargador de Windows.")
+
+      En BIOS, el gestor **GRUB** se instala al principio **del disco** (`/dev/sda`), no de una partición (`/dev/sda1`). Es la última casilla que revisar antes de pulsar «instalar».
+
+      > **El orden recomendado es primero Windows y después Linux.** El instalador de Windows pone su propio arranque sin preguntar y deja a Linux escondido. El de Linux, en cambio, detecta Windows y lo añade al menú.
+
+      ### Problemas típicos
+
+      | Síntoma | Causa probable | Solución |
+      |---|---|---|
+      | Arranca directamente Windows | El firmware sigue usando el arranque de Windows | Cambia el orden de arranque, o reinstala GRUB desde el USB *live* |
+      | Linux abre DATOS en solo lectura | Windows se quedó hibernado | Desactiva el inicio rápido y apaga de nuevo |
+      | Windows marca una hora equivocada | Windows guarda la hora local en el reloj y Linux, la UTC | `timedatectl set-local-rtc 1` en Linux |
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ejercicio resuelto: reparte un hueco de 60 GB en un portátil con 8 GB de RAM</summary>
+
+      **Paso 1. Lo obligatorio.** El sistema necesita `/`. Linux Mint pide al menos 20 GB, pero entre programas y actualizaciones es fácil llegar a 30.
+
+      **Paso 2. ¿Separo `/home`?** Si lo hago, puedo reinstalar el sistema sin perder mis archivos. Con 60 GB cabe, así que sí.
+
+      **Paso 3. ¿Swap?** Con 8 GB de RAM no la usaré casi nunca. 4 GB bastan como colchón. Si quisiera hibernar, necesitaría al menos el tamaño de la RAM, porque es ahí donde se guarda su contenido.
+
+      **Paso 4. Cuadro las cuentas:**
+
+      | Partición | Tamaño | Formato | Montaje |
+      |---|---|---|---|
+      | Sistema | 30 GB | ext4 | `/` |
+      | Intercambio | 4 GB | swap | — |
+      | Mis archivos | 26 GB | ext4 | `/home` |
+
+      **Comprobación.** 30 + 4 + 26 = 60. ✔ Y ninguna de ellas toca las de Windows. ✔
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Antes de nada: copia de seguridad, inicio rápido desactivado y USB *live*.
+      - Lo mínimo es una partición ext4 montada en `/`.
+      - La partición de datos compartida va en NTFS y **sin formatear**.
+      - Primero Windows, después Linux. GRUB muestra el menú.
+      </div>
 
   - slug: rutas
     titulo: Rutas absolutas y relativas
     contenido: |
-      - **Absoluta**: empieza en la raíz. `/home/ana/docs/notas.txt` o
-        `C:\Users\Ana\docs\notas.txt`. Funciona desde cualquier sitio.
-      - **Relativa**: parte del directorio actual. `docs/notas.txt`,
-        `../otro`, `./script.sh`.
+      Un comando como `cp foto.jpg copia` necesita saber **exactamente** de qué foto hablas, porque puede haber cien archivos con ese nombre. La **ruta** es la dirección del archivo dentro del árbol, y hay dos formas de darla.
 
-      | Símbolo | Significado |
+      > **La comparación que mejor funciona:** una ruta absoluta es una dirección postal completa («España, Tenerife, Arona, calle…»). Vale para cualquiera, esté donde esté. Una relativa son indicaciones («sal, gira a la derecha, segunda puerta»): más cortas, pero solo sirven si partes del sitio correcto.
+
+      Todos los ejemplos usan este árbol. Ahora mismo estás en `fotos`:
+
+      ![Árbol con la raíz, home, ana y sus carpetas docs, fotos y web](esquema:tema3/arbol-rutas "La carpeta en la que estás se llama directorio de trabajo.")
+
+      Para saber dónde estás: `pwd` en Linux (*print working directory*) y `cd` sin nada en Windows.
+
+      ### Rutas absolutas
+
+      **Empiezan siempre en la raíz** y nombran todas las carpetas del camino:
+
+      - Linux: `/home/ana/docs/notas.txt`
+      - Windows: `C:\Users\ana\docs\notas.txt`
+
+      Dan igual tu posición y el momento: siempre llevan al mismo sitio. En Linux las reconoces porque **empiezan por `/`**.
+
+      El símbolo `~` es un atajo de bash para tu carpeta personal. `~/docs` parece corta, pero la shell la cambia por `/home/ana/docs` antes de ejecutar nada, así que se comporta como una ruta absoluta.
+
+      ### Rutas relativas
+
+      **Empiezan donde estás tú.** Para moverte usas dos nombres especiales que existen en todas las carpetas:
+
+      | Símbolo | Significa | Ejemplo desde `fotos` |
+      |---|---|---|
+      | `.` | Esta misma carpeta | `./playa.jpg` es `playa.jpg` |
+      | `..` | La carpeta que me contiene (el «padre») | `..` es `ana` |
+      | `../..` | El padre del padre | `../..` es `home` |
+
+      En Windows funciona igual cambiando la barra: `..\..`.
+
+      Si ya estás en la raíz, `cd ..` no hace nada: no hay más arriba.
+
+      ### Cómo construir una ruta relativa sin equivocarte
+
+      El método siempre es el mismo: **sube hasta el primer antepasado común y luego baja**.
+
+      ![Camino desde la carpeta css hasta notas.txt: dos subidas y dos bajadas](esquema:tema3/ruta-relativa "Desde css hasta notas.txt: ../../docs/notas.txt")
+
+      Estoy en `/home/ana/web/css` y quiero llegar a `/home/ana/docs/notas.txt`:
+
+      1. Escribo las dos rutas absolutas y marco lo que tienen en común: `/home/ana`.
+      2. Cuento cuántas carpetas me sobran desde donde estoy hasta lo común: `web` y `css`, dos. Son **dos `..`**.
+      3. Añado lo que falta para bajar al destino: `docs/notas.txt`.
+      4. Lo junto: `../../docs/notas.txt`.
+
+      ### La misma copia desde cuatro sitios
+
+      Queremos copiar `playa.jpg` (que está en `fotos`) a `docs`. El resultado es idéntico, pero la orden cambia según dónde estés:
+
+      | Estoy en | Linux | Windows |
+      |---|---|---|
+      | `ana` | `cp fotos/playa.jpg docs` | `copy fotos\playa.jpg docs` |
+      | `fotos` | `cp playa.jpg ../docs` | `copy playa.jpg ..\docs` |
+      | `docs` | `cp ../fotos/playa.jpg .` | `copy ..\fotos\playa.jpg .` |
+      | `web/css` | `cp ../../fotos/playa.jpg ../../docs` | `copy ..\..\fotos\playa.jpg ..\..\docs` |
+      | Cualquier sitio | `cp /home/ana/fotos/playa.jpg /home/ana/docs` | `copy C:\Users\ana\fotos\playa.jpg C:\Users\ana\docs` |
+
+      Fíjate en el tercer caso: el destino es un punto, «aquí mismo». Olvidar ese punto es uno de los errores más frecuentes, porque `cp` necesita siempre un destino.
+
+      ### ¿Cuál uso?
+
+      - **Absoluta** en scripts, tareas programadas y configuraciones, porque no sabes desde dónde se ejecutarán.
+      - **Relativa** en el día a día y dentro de un proyecto. Si mueves la carpeta entera, los enlaces internos siguen funcionando.
+      - **Mezcla** cuando convenga: `cp /etc/hosts .` lleva a tu carpeta un archivo lejano.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1">
+      <summary>Estoy en <code>/var/www/html/img</code>. Ruta relativa a <code>/var/log/syslog</code></summary>
+
+      **Paso 1. Lo común.** `/var/www/html/img` y `/var/log/syslog` solo comparten `/var`.
+
+      **Paso 2. Subidas.** Desde `img` hasta `var` me sobran `img`, `html` y `www`: tres subidas, `../../..`.
+
+      **Paso 3. Bajadas.** Desde `var` bajo a `log/syslog`.
+
+      **Resultado: `../../../log/syslog`**
+
+      **Comprobación.** Hago el recorrido: `img` → `html` → `www` → `var` → `log` → `syslog`. ✔
+
+      En este caso la absoluta (`/var/log/syslog`) es más corta. Cuando el antepasado común está cerca de la raíz, suele compensar.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Dónde acabo? Estoy en <code>/home/ana/web</code> y escribo <code>cd ../docs/../fotos/.</code></summary>
+
+      Voy tramo a tramo, sin saltarme ninguno:
+
+      | Tramo | Dónde estoy |
       |---|---|
-      | `.` | Directorio actual |
-      | `..` | Directorio padre |
-      | `~` | Home del usuario (solo bash) |
-      | `/` | Raíz (en bash) |
+      | (inicio) | `/home/ana/web` |
+      | `..` | `/home/ana` |
+      | `docs` | `/home/ana/docs` |
+      | `..` | `/home/ana` |
+      | `fotos` | `/home/ana/fotos` |
+      | `.` | `/home/ana/fotos` |
 
-      ```mermaid
-      flowchart TB
-        R["/"] --> H[home] --> A[ana] --> D[docs] --> N[notas.txt]
-        A --> F[fotos]
-        R --> E[etc]
-      ```
+      **Resultado: `/home/ana/fotos`.** Entrar en `docs` y salir no sirve de nada, y el punto final tampoco cambia nada: bastaba con `cd ../fotos`.
+      </details>
 
-      Estando en `/home/ana/fotos`, la ruta relativa a `notas.txt` es
-      `../docs/notas.txt`.
+      <details class="ejercicio" markdown="1">
+      <summary>¿Por qué falla <code>cd /docs</code> si la carpeta docs existe?</summary>
+
+      Porque empieza por `/`, y eso significa «desde la raíz». La orden busca una carpeta `docs` colgando directamente de `/`, y la tuya está en `/home/ana/docs`.
+
+      Las tres formas correctas desde tu carpeta personal son:
+
+      - `cd docs` (relativa)
+      - `cd ~/docs` (con el atajo)
+      - `cd /home/ana/docs` (absoluta)
+
+      **Regla:** una barra **al principio** lo cambia todo. Una barra al final (`docs/`) no cambia nada.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Absoluta: desde la raíz, vale siempre. Relativa: desde donde estoy, más corta.
+      - `.` es aquí, `..` es el padre y `~` es mi carpeta personal.
+      - Método: sube hasta lo común y baja al destino.
+      - En scripts, mejor absolutas.
+      </div>
 
   - slug: directorios-ficheros
-    titulo: Gestión de directorios y ficheros
+    titulo: Gestión de carpetas y archivos
     contenido: |
+      Crear, copiar, mover, renombrar y borrar. Son las cinco operaciones que harás a diario y lo primero que cae en un examen práctico.
+
+      ### Mirar
+
+      `ls` lista la carpeta actual. Casi siempre querrás alguna de estas opciones:
+
+      - `ls -l`: formato largo, con permisos, dueño, tamaño y fecha.
+      - `ls -a`: enseña también los **ocultos**, los que empiezan por punto.
+      - `ls -h`: con `-l`, tamaños legibles.
+      - `ls -R`: entra en las subcarpetas.
+      - `ls -lt`: los más recientes primero.
+
+      `tree` dibuja el árbol completo. Si no lo tienes, se instala con `sudo apt install tree`. En Windows, `tree` solo enseña carpetas y necesita **`/f`** para incluir archivos.
+
+      ### Crear
+
+      ```bash
+      mkdir apuntes                  # una carpeta
+      mkdir -p curso/tema1/practica  # crea también las intermedias
+      mkdir -p web/{css,js,img}      # tres carpetas dentro de web
+      touch notas.txt                # archivo vacío
+      echo "Hola" > saludo.txt       # archivo con texto
+      ```
+
+      Sin `-p`, `mkdir curso/tema1/practica` falla si `curso` no existe: intenta crear el último eslabón y no encuentra dónde colgarlo. En Windows, `md` crea los intermedios sin pedírselo.
+
+      Las llaves `{css,js,img}` las expande **la shell**: `mkdir` recibe tres rutas ya escritas.
+
+      ### Copiar, mover y borrar
+
+      ![Qué ocurre con el original al usar cp, mv y rm](esquema:tema3/copiar-mover "Copiar duplica, mover traslada y borrar no perdona.")
+
+      **`cp` tiene dos significados según el destino**, y de ahí salen muchos errores:
+
+      - Si el destino **es una carpeta que existe**, copia *dentro* de ella con el mismo nombre.
+      - Si **no existe**, crea un archivo *con ese nombre*.
+
+      ```bash
+      cp foto.jpg copias/      # copias/foto.jpg
+      cp foto.jpg copias       # si no existe, crea un ARCHIVO «copias»
+      cp -r web web_antigua    # para carpetas hace falta -r (recursivo)
+      ```
+
+      **Acostúmbrate a la barra final.** Con `copias/`, si la carpeta no existe, `cp` da un error en lugar de crear un archivo por sorpresa.
+
+      **`mv` mueve y renombra.** No hay un comando aparte para renombrar porque para Linux es lo mismo: cambiar la ruta del archivo. No necesita `-r`.
+
+      ```bash
+      mv notas.txt docs/          # mover
+      mv notas.txt apuntes.txt    # renombrar
+      mv notas.txt docs/tema3.txt # las dos cosas a la vez
+      ```
+
+      **`rm` borra para siempre.** `rmdir` es más prudente: solo borra carpetas vacías.
+
+      > **Antes de un `rm` con comodín, haz el mismo `ls`.** Escribe `ls *.tmp`, mira la lista y, si es la que esperabas, recupera la orden con la flecha arriba y cambia `ls` por `rm`. Cuidado con los espacios: `rm * .tmp` (con un espacio de más) borra **todo**.
+
+      La opción `-i` pregunta antes de cada paso en `cp`, `mv` y `rm`. `-v` va contando lo que hace.
+
+      ### Ver el contenido
+
+      | Comando | Cuándo usarlo |
+      |---|---|
+      | `cat` | Archivos cortos |
+      | `less` | Archivos largos: se avanza con flechas, se busca con `/` y se sale con `q` |
+      | `head -n 5` | Solo el principio, por ejemplo la cabecera de un CSV |
+      | `tail -n 20` | Solo el final |
+      | `tail -f` | Un registro que sigue creciendo: lo ves en directo |
+
+      ### Nombres con espacios
+
+      La shell separa por espacios, de modo que `mkdir Mis fotos` crea **dos** carpetas. Tienes que indicar que es un solo nombre:
+
+      ```bash
+      mkdir "Mis fotos"
+      mkdir Mis\ fotos     # la barra anula el espacio
+      ```
+
+      En `cmd` solo valen las comillas dobles.
+
+      ### Archivos ocultos
+
+      - **Linux:** basta con que el nombre empiece por punto. Para ocultar un archivo lo **renombras**: `mv secreto.txt .secreto.txt`. No es seguridad, solo evita estorbos.
+      - **Windows:** es un atributo. `attrib +h secreto.txt` lo oculta sin cambiarle el nombre, y `dir /a` lo muestra.
+
+      ### Comodines
+
+      Sirven para referirte a muchos archivos con una sola expresión:
+
+      - `*` cualquier cantidad de caracteres, incluso ninguno
+      - `?` exactamente un carácter
+      - `[12]` uno de los que están en la lista
+      - `[a-m]` uno del rango
+
+      ![Tabla que muestra qué archivos encajan con cada comodín](esquema:tema3/comodines "nota?.txt no encaja con nota.txt, porque ? exige un carácter.")
+
+      Los comodines **no incluyen los ocultos**: `rm *` deja en su sitio los archivos que empiezan por punto.
+
+      ### Tabla de equivalencias
+
       | Acción | bash | cmd |
       |---|---|---|
       | Dónde estoy | `pwd` | `cd` |
-      | Listar | `ls -la` | `dir` |
-      | Árbol | `tree` | `tree /f` |
-      | Cambiar de directorio | `cd ruta` | `cd ruta` |
-      | Crear directorio | `mkdir -p a/b` | `md a\b` |
-      | Borrar directorio vacío | `rmdir d` | `rd d` |
-      | Borrar con contenido | `rm -r d` | `rd /s d` |
-      | Crear fichero vacío | `touch f` | `type nul > f` |
-      | Ver fichero | `cat`, `less`, `head`, `tail` | `type`, `more` |
-      | Copiar fichero | `cp a b` | `copy a b` |
-      | Copiar directorio | `cp -r a b` | `xcopy /e /i a b` |
-      | Mover / renombrar | `mv a b` | `move a b` / `ren a b` |
-      | Borrar fichero | `rm f` | `del f` |
-      | Fichero oculto | Nombre que empieza por `.` | `attrib +h f` |
+      | Listar | `ls -la` | `dir /a` |
+      | Árbol con archivos | `tree` | `tree /f` |
+      | Crear carpeta | `mkdir -p a/b` | `md a\b` |
+      | Borrar carpeta vacía | `rmdir d` | `rd d` |
+      | Borrar con contenido | `rm -r d` | `rd /s /q d` |
+      | Archivo vacío | `touch f` | `type nul > f` |
+      | Ver archivo | `cat f` | `type f` |
+      | Copiar archivo | `cp a b` | `copy a b` |
+      | Copiar carpeta | `cp -r a b` | `xcopy a b /e /i` |
+      | Mover | `mv a b` | `move a b` |
+      | Renombrar | `mv a b` | `ren a b` |
+      | Borrar archivo | `rm f` | `del f` |
 
-      **Nombres con espacios**: entre comillas (`mkdir "Zorin OS"`) o
-      escapando el espacio (`mkdir Zorin\ OS`).
+      Dos detalles de `cmd`: en `ren`, el segundo nombre va **sin ruta**, porque no puede cambiar de carpeta. Y en `xcopy`, `/e` incluye las carpetas vacías e `/i` evita que pregunte si el destino es archivo o carpeta.
 
-      **Comodines**: `*` = cualquier cadena, `?` = un carácter,
-      `[abc]` = uno de esos caracteres. `rm *.tmp` borra todos los `.tmp`.
+      ### Ejercicio completo, paso a paso
+
+      Es del mismo estilo que el simulacro de examen. Hazlo antes de mirar cada solución.
+
+      **Enunciado.** Crea este árbol y realiza las operaciones, respetando mayúsculas y espacios:
+
+      ```
+      Musica
+      ├── Banda Sonora
+      ├── Jazz
+      │   ├── Directo
+      │   └── Fusion
+      ├── Rock
+      │   ├── CLASICO
+      │   └── Indie Pop
+      └── Viejo
+      ```
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>1. Crear el árbol</summary>
+
+      **Paso 1.** Busco las carpetas del final de cada rama: con `-p` se crean solas las que hay por encima. Son `Banda Sonora`, `Directo`, `Fusion`, `CLASICO`, `Indie Pop` y `Viejo`.
+
+      **Paso 2.** Pongo comillas donde hay espacios:
+
+      ```bash
+      mkdir -p Musica/Jazz/{Directo,Fusion}
+      mkdir -p Musica/Rock/{CLASICO,"Indie Pop"}
+      mkdir "Musica/Banda Sonora" Musica/Viejo
+      ```
+
+      En `cmd` no existen las llaves, así que las escribo una a una:
+
+      ```bat
+      md Musica\Jazz\Directo Musica\Jazz\Fusion
+      md Musica\Rock\CLASICO "Musica\Rock\Indie Pop"
+      md "Musica\Banda Sonora" Musica\Viejo
+      ```
+
+      **Comprobación:** `tree Musica` tiene que dar 9 carpetas contando la propia `Musica`. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>2. Crear <code>lista.txt</code> en Directo y <code>mis notas.txt</code> en Banda Sonora</summary>
+
+      Estoy dentro de `Musica`:
+
+      ```bash
+      cd Musica
+      touch Jazz/Directo/lista.txt
+      touch "Banda Sonora/mis notas.txt"
+      ```
+
+      ```bat
+      cd Musica
+      type nul > Jazz\Directo\lista.txt
+      type nul > "Banda Sonora\mis notas.txt"
+      ```
+
+      `nul` es un «archivo» que siempre está vacío: mostrarlo no produce nada, y esa nada es lo que se guarda.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>3. Desde <code>Indie Pop</code>, copiar lista.txt a Fusion con el nombre <code>otra lista.txt</code></summary>
+
+      **Paso 1. Dónde estoy:** `Musica/Rock/Indie Pop`. **Dónde está el origen:** `Musica/Jazz/Directo`. Lo común es `Musica`, a dos niveles por encima.
+
+      **Paso 2. Origen:** `../../Jazz/Directo/lista.txt`
+
+      **Paso 3. Destino, con el nombre nuevo incluido:** `../../Jazz/Fusion/otra lista.txt`
+
+      ```bash
+      cd "Rock/Indie Pop"
+      cp ../../Jazz/Directo/lista.txt "../../Jazz/Fusion/otra lista.txt"
+      ```
+
+      ```bat
+      cd "Rock\Indie Pop"
+      copy ..\..\Jazz\Directo\lista.txt "..\..\Jazz\Fusion\otra lista.txt"
+      ```
+
+      Se copia y se renombra con una sola orden, porque el destino termina en un nombre que no existía.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>4. Copiar Jazz entero dentro de Banda Sonora, y mover Directo dentro de CLASICO</summary>
+
+      Vuelvo a `Musica` con `cd ../..`:
+
+      ```bash
+      cp -r Jazz "Banda Sonora/"
+      mv Jazz/Directo Rock/CLASICO/
+      ```
+
+      ```bat
+      xcopy Jazz "Banda Sonora\Jazz" /e /i
+      move Jazz\Directo Rock\CLASICO
+      ```
+
+      **Cuidado con la diferencia:** `cp -r` a una carpeta que existe crea `Jazz` dentro. `xcopy` copia solo **el contenido**, así que tengo que escribir yo `\Jazz` en el destino.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>5. Renombrar Rock a <code>Rock Total</code>, borrar Viejo y ocultar <code>mis notas.txt</code></summary>
+
+      ```bash
+      mv Rock "Rock Total"
+      rm -r Viejo
+      mv "Banda Sonora/mis notas.txt" "Banda Sonora/.mis notas.txt"
+      ls -a "Banda Sonora"
+      ```
+
+      ```bat
+      ren Rock "Rock Total"
+      rd /s /q Viejo
+      attrib +h "Banda Sonora\mis notas.txt"
+      dir /a "Banda Sonora"
+      ```
+
+      Con un `ls` normal el archivo no saldría. El `-a` (y `/a` en Windows) es lo que demuestra que sigue ahí.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>6. ¿Se puede crear <code>clasico</code> junto a <code>CLASICO</code>?</summary>
+
+      ```bash
+      mkdir "Rock Total/clasico"
+      ```
+
+      **En Linux, sí**, porque distingue mayúsculas y son nombres diferentes. **En Windows, no**: para él ya existe. Si te lo preguntan, la respuesta correcta incluye el **porqué** y la diferencia entre los dos sistemas.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>7. Enlace <code>directo</code> en Banda Sonora que apunte a la carpeta Directo, y guardar el árbol final</summary>
+
+      **Paso 1. ¿Dónde está ahora Directo?** La he movido y además he renombrado a su abuela: `Rock Total/CLASICO/Directo`. Si uso la ruta del principio, el enlace nace roto.
+
+      **Paso 2.** Entro en la carpeta donde quiero el enlace. Así la ruta relativa se escribe tal como la verá él:
+
+      ```bash
+      cd "Banda Sonora"
+      ln -s "../Rock Total/CLASICO/Directo" directo
+      ls directo          # debe aparecer lista.txt
+      cd ..
+      tree -a > ../final.txt
+      ```
+
+      ```bat
+      cd "Banda Sonora"
+      mklink /d directo "..\Rock Total\CLASICO\Directo"
+      cd ..
+      tree /f /a > ..\final.txt
+      ```
+
+      **Fíjate en dos cosas.** El orden de los argumentos es **contrario**: `ln` pide primero el destino y `mklink` primero el nombre. Y guardo `final.txt` **fuera** de `Musica`, porque si no saldría él mismo en el árbol: la shell crea el archivo antes de ejecutar `tree`.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - `mkdir -p` para varias carpetas de golpe, `cp -r` para copiar carpetas.
+      - `mv` mueve y renombra. `rm` no tiene papelera.
+      - Los espacios, siempre entre comillas.
+      - `*` es cualquier cosa y `?` es un solo carácter. Los resuelve la shell.
+      </div>
+
+  - slug: comandos-cmd
+    titulo: La consola de Windows (cmd)
+    contenido: |
+      La mayoría de los comandos de `cmd` ya han salido en las tablas de equivalencias. Aquí están los que no tienen un gemelo claro en Linux o se comportan de un modo particular.
+
+      Para abrirla: menú Inicio, escribe `cmd` y pulsa Intro. Si un comando toca el sistema (`sfc`, `chkdsk`, `diskpart`), ábrela con el botón derecho y **«Ejecutar como administrador»**.
+
+      ### Lo que funciona distinto
+
+      - **Cambiar de unidad no se hace con `cd`.** Se escribe la letra: `D:`. Si quieres cambiar de unidad y de carpeta a la vez, `cd /d D:\fotos`.
+      - **Las opciones van con `/`** y no se juntan: `dir /a /s`, no `dir /as` (eso significaría «archivos con atributo de sistema»).
+      - **`copy con notas.txt`** crea un archivo con lo que escribas a continuación. Se termina con **Ctrl + Z** e Intro.
+      - **`type` no crea archivos:** los muestra. Lo que crea el archivo en `type nul > f` es la redirección.
+      - **`del carpeta`** no borra la carpeta, sino los archivos que hay dentro. Para borrarla entera, `rd /s`.
+
+      ### Atributos
+
+      Con `attrib` ves y cambias cuatro marcas de cada archivo: **H** oculto, **R** solo lectura, **S** sistema y **A** modificado desde la última copia. El signo `+` la pone y el `-` la quita:
+
+      ```bat
+      attrib +h +r notas.txt
+      attrib -h notas.txt
+      ```
+
+      ### Copiar en serio: tres niveles
+
+      | Comando | Qué hace bien | Límite |
+      |---|---|---|
+      | `copy` | Archivos sueltos | No copia carpetas |
+      | `xcopy /e /i` | Carpetas con todo su contenido | No reanuda si se corta |
+      | `robocopy origen destino /e` | Copias grandes: reintenta, reanuda y muestra el progreso | `/mir` hace un espejo y **borra** en destino lo que no esté en origen |
+
+      ### Diagnóstico del equipo
+
+      Cuando algo falla, piensa **qué capa** sospechas y elige el comando:
+
+      | Pregunta | Comando |
+      |---|---|
+      | ¿Qué equipo es este? RAM, procesador, versión | `systeminfo`, `ver` |
+      | ¿Tengo red? ¿Qué IP? | `ipconfig` (`/all` para todo) |
+      | ¿Por dónde se corta el camino hasta un servidor? | `tracert web.es` |
+      | ¿Qué conexiones hay abiertas? | `netstat` |
+      | ¿Cuál es mi dirección MAC? | `getmac` |
+      | ¿Qué controladores hay instalados? | `driverquery` |
+      | ¿Qué programas están en marcha? | `tasklist` |
+      | Cerrar uno que no responde | `taskkill /pid 1234` (`/f` para forzar) |
+      | ¿Hay archivos de Windows dañados? | `sfc /scannow` |
+      | ¿Está bien el disco? | `chkdsk C:` (`/f` para reparar) |
+      | Apagar en 60 segundos, o anularlo | `shutdown /s /t 60`, `shutdown /a` |
+
+      > **Tres que borran de verdad:** `format`, `diskpart` y `robocopy /mir`. Lee dos veces la letra de la unidad antes de pulsar Intro.
+
+      ### Filtrar texto en cmd
+
+      No hay `grep`, pero sí dos comandos parecidos:
+
+      - **`find "texto"`** busca texto literal. `/i` ignora mayúsculas, `/v` invierte y `/c` cuenta.
+      - **`findstr`** admite expresiones regulares **sencillas**: `.`, `*`, `^`, `$` y `[ ]`. No entiende `{5}`, `+` ni `|`.
+
+      Para contar líneas se usa un truco: **`find /c /v ""`**. Significa «cuenta las líneas que *no* contengan nada raro»: ninguna línea se considera igual a la cadena vacía, así que las cuenta todas.
+
+      <details class="ejercicio" markdown="1">
+      <summary>Ejercicio resuelto: contar personas cuyo nombre tiene 5 letras y empieza por D</summary>
+
+      `personas_win.csv` tiene tres columnas separadas por comas: `nombre,apellido,pais`.
+
+      **Paso 1. Empieza por D.** El nombre es lo primero de la línea, así que uso `^`: `^D`. Con eso salen también Daniela y Dominic, que tienen más letras.
+
+      **Paso 2. Que sean cinco letras.** Faltan cuatro, y `findstr` no entiende `{4}`. Repito cuatro veces «algo que no sea una coma»: `[^,][^,][^,][^,]`.
+
+      **Paso 3. Que termine ahí.** Después de la quinta letra tiene que venir la coma que cierra la columna. Sin ella, Daniela también encajaría, porque sus cinco primeras letras cumplen el patrón.
+
+      ```bat
+      findstr /r "^D[^,][^,][^,][^,]," personas_win.csv
+      ```
+
+      **Paso 4. Contar:**
+
+      ```bat
+      findstr /r "^D[^,][^,][^,][^,]," personas_win.csv | find /c /v ""
+      ```
+
+      **Para el apellido**, que es la segunda columna, me salto la primera con `^[^,]*,`:
+
+      ```bat
+      findstr /r "^[^,]*,D[^,][^,][^,][^,]," personas_win.csv | find /c /v ""
+      ```
+
+      **El fallo típico** es quedarse en `^D` y olvidar la longitud: en este archivo salen 62 personas en lugar de 10.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Para cambiar de unidad se escribe la letra: `D:`.
+      - `type` muestra, `attrib` marca y `robocopy` es la copia seria.
+      - `find` busca texto literal y `findstr` admite patrones sencillos.
+      - `find /c /v ""` cuenta líneas.
+      </div>
 
   - slug: redirecciones
     titulo: Redirecciones y tuberías
     contenido: |
-      Todo proceso tiene tres canales: **0 stdin** (teclado), **1 stdout**
-      (pantalla) y **2 stderr** (errores, también a pantalla).
+      Los comandos de Linux son pequeños y cada uno hace una sola cosa. Lo que los hace potentes es que se pueden **conectar**: la salida de uno puede ir a un archivo o a la entrada de otro.
 
-      | Operador | Qué hace |
+      ### Los tres canales
+
+      Todo programa nace con tres «tubos» ya conectados, numerados:
+
+      ![Un proceso con la entrada 0, la salida 1 y los errores 2](esquema:tema3/canales "Los errores tienen su propio tubo, aunque también acaben en la pantalla.")
+
+      ¿Por qué dos salidas si las dos van a la pantalla? Para poder **separarlas**. Si guardas un listado en un archivo, no quieres que los avisos de error se mezclen con los datos.
+
+      ### Enviar la salida a un archivo
+
+      ![Diferencia entre mayor que, que sobrescribe, y doble mayor que, que añade](esquema:tema3/sobrescribir-anadir "Un solo signo empieza de cero; dos signos continúan.")
+
+      | Escribo | Qué hace |
       |---|---|
-      | `cmd > f` | Guarda la salida en `f` (**sobrescribe**) |
-      | `cmd >> f` | Añade la salida al final de `f` |
-      | `cmd 2> f` | Guarda solo los errores |
-      | `cmd > f 2>&1` | Salida y errores al mismo fichero |
-      | `cmd &> f` | Igual que lo anterior (solo bash) |
-      | `cmd 2> /dev/null` | Tira los errores a la basura (`2>nul` en cmd) |
-      | `cmd < f` | Usa `f` como entrada |
-      | `cmd1 \| cmd2` | **Tubería**: la salida de cmd1 es la entrada de cmd2 |
-      | `cmd \| tee f` | Muestra en pantalla **y** guarda en `f` |
-      | `a ; b` | Ejecuta a y luego b (`&` en cmd) |
-      | `a && b` | b solo si a ha ido bien |
-      | `a \|\| b` | b solo si a ha fallado |
+      | `ls > f` | Guarda la salida en `f`, **borrando** lo que hubiera |
+      | `ls >> f` | La añade al final |
+      | `ls 2> f` | Guarda solo los errores |
+      | `ls > f 2>&1` | Guarda las dos cosas en el mismo archivo |
+      | `ls &> f` | Lo mismo, abreviado. Solo en bash |
+      | `ls 2> /dev/null` | Tira los errores |
+      | `sort < f` | Lee `f` en lugar del teclado |
 
-      ⚠️ **El orden importa**: `ls -R / > todo 2>&1` guarda todo en el
-      fichero, pero `ls -R / 2>&1 > todo` manda los errores a la pantalla,
-      porque cuando se procesa `2>&1` la salida aún apunta a la pantalla.
+      Si no pones número delante de `>`, se entiende el 1.
 
-      ```mermaid
-      flowchart LR
-        A["cat ventas.csv"] -- stdout --> B["cut -d';' -f2"] -- stdout --> C["sort"] -- stdout --> D["uniq -c"] --> P[(pantalla)]
+      **`/dev/null`** es un dispositivo que se traga todo lo que le mandes. Es la papelera de los mensajes que no te interesan. En Windows se llama `nul`.
+
+      > **Un clásico que destruye datos:** `sort datos.txt > datos.txt`. La shell vacía el archivo **antes** de lanzar `sort`, que se encuentra con nada que ordenar. Guarda en otro nombre o usa `sort -o datos.txt datos.txt`.
+
+      ### `2>&1` y por qué importa el orden
+
+      `2>&1` se lee: «el canal 2, al mismo sitio al que apunta **ahora** el 1». Ese *ahora* es la clave, porque la shell procesa las redirecciones **de izquierda a derecha**:
+
+      ![Paso a paso de las dos formas de ordenar las redirecciones](esquema:tema3/orden-redirecciones "2>&1 copia el destino del momento. No crea un vínculo permanente.")
+
+      En el segundo caso, cuando se ejecuta `2>&1` el canal 1 todavía apunta a la pantalla, y ahí se queda el 2. Mover después el 1 no lo arrastra.
+
+      ### Entrada desde el teclado o desde el propio texto
+
+      - **`cat > f`** guarda lo que teclees hasta que pulses **Ctrl + D**, que significa «no hay más».
+      - **`<<`** (*here document*) toma las líneas siguientes hasta encontrar una marca que eliges tú:
+
+      ```bash
+      cat > lista.txt << FIN
+      leche
+      pan
+      FIN
       ```
+
+      - **`<<<`** pasa un texto corto: `wc -w <<< "tres palabras aquí"` da 3.
+
+      ### Tuberías
+
+      La barra `|` conecta la salida de un comando con la entrada del siguiente, sin archivos intermedios. Los datos pasan como en una cadena de montaje:
+
+      ![Cadena de cinco comandos que obtiene los cinco países más repetidos](esquema:tema3/tuberia "Cada estación recibe lo que deja la anterior.")
+
+      La mejor manera de escribir una tubería larga es **ir por partes**: ejecuta el primer comando, mira qué sale, añade el siguiente y vuelve a mirar. Si algo falla, sabrás en qué eslabón.
+
+      Solo viaja el canal 1. Los errores siguen saliendo por pantalla, salvo que los unas con `2>&1 |`.
+
+      ### Ver y guardar a la vez: `tee`
+
+      El nombre viene de la **T** de fontanería:
+
+      ![tee envía lo que recibe a la pantalla y a un archivo](esquema:tema3/tee "Con -a añade al final en lugar de sobrescribir.")
+
+      Un uso muy práctico es escribir en archivos del sistema. `sudo echo hola > /etc/prueba` falla, porque la redirección la hace **tu** shell, sin permisos de administrador. Con `echo hola | sudo tee /etc/prueba` funciona: quien abre el archivo es `tee`.
+
+      ### Encadenar órdenes
+
+      Todo comando termina con un **código de salida**: 0 si ha ido bien y otro número si ha fallado. Estos operadores lo aprovechan:
+
+      ![Cuándo se ejecuta la segunda orden con punto y coma, con doble ampersand y con doble barra](esquema:tema3/operadores-logicos "En cmd, el equivalente de ; es & y los otros dos son iguales.")
+
+      ```bash
+      mkdir copia && cp *.txt copia/      # copia si pudo crearla
+      ping -c 1 web.es || echo "Sin red"  # avisa si falla
+      ```
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1">
+      <summary>Lista todo el disco y separa resultados y errores en dos archivos</summary>
+
+      **Paso 1.** El listado recursivo desde la raíz es `ls -lR /`. Como usuario normal dará errores en las carpetas que no puedo leer.
+
+      **Paso 2.** Mando cada canal a un archivo:
+
+      ```bash
+      ls -lR / > listado.txt 2> errores.txt
+      ```
+
+      **Paso 3. Los dos en el mismo:** `ls -lR / > todo.txt 2>&1`
+
+      **Comprobación.** Por pantalla no tiene que salir nada. `head errores.txt` debe mostrar solo líneas de «Permiso denegado». ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué error lógico tiene <code>ls -l -R / 2>&1 > todo</code>?</summary>
+
+      Sigo las redirecciones de izquierda a derecha:
+
+      | Momento | Canal 1 | Canal 2 |
+      |---|---|---|
+      | Al empezar | Pantalla | Pantalla |
+      | Tras `2>&1` | Pantalla | Pantalla (copia del 1) |
+      | Tras `> todo` | `todo` | Pantalla |
+
+      Los errores **siguen saliendo por pantalla**. No da ningún mensaje de fallo, y por eso es un error lógico: hace algo distinto de lo que querías. **Lo correcto es `ls -l -R / > todo 2>&1`.**
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Guarda lo que escribas hasta que teclees la línea ADIOS</summary>
+
+      Hace falta una marca de fin propia, así que uso `<<` con esa palabra:
+
+      ```bash
+      cat > ejemplo.txt << ADIOS
+      ```
+
+      La shell muestra `>` y espera líneas. Cuando recibe una que contiene **solo** `ADIOS`, cierra. Esa última línea no se guarda. Si escribo « ADIOS» con un espacio delante, no la reconoce.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Muestra <code>/etc/group</code> en otra terminal</summary>
+
+      **Paso 1.** En Linux, las terminales también son archivos. En la **segunda** ventana escribo `tty` y me dice cuál es, por ejemplo `/dev/pts/1`.
+
+      **Paso 2.** En la **primera** redirijo hacia ella:
+
+      ```bash
+      cat /etc/group > /dev/pts/1
+      ```
+
+      El texto aparece en la otra ventana. Es el mejor ejemplo de que en Linux «todo es un archivo».
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué hace <code>grep -i '10' /etc/passwd | sort | uniq</code>?</summary>
+
+      1. `grep -i '10' /etc/passwd` deja las líneas que contienen «10» en cualquier posición: en el UID, en el nombre o en la ruta.
+      2. `sort` las ordena alfabéticamente.
+      3. `uniq` quita las repetidas seguidas.
+
+      **Dos cosas que sobran:** `-i` ignora mayúsculas, pero los números no las tienen. Y en `/etc/passwd` no debería haber líneas repetidas, así que `uniq` no quita nada.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Completa <code>cat /etc/group | grep ^a</code> y <code>cat /etc/group | grep :$</code></summary>
+
+      - `^a`: líneas que **empiezan** por a. Son los grupos cuyo nombre empieza por esa letra, como `adm` o `audio`.
+      - `:$`: líneas que **terminan** en dos puntos. El último campo de `/etc/group` es la lista de miembros, así que son los grupos **sin miembros añadidos**.
+
+      El `cat` no es necesario: `grep '^a' /etc/group` hace lo mismo con un proceso menos. Pon siempre comillas al patrón para que la shell no lo toque.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - 0 es la entrada, 1 la salida y 2 los errores.
+      - `>` borra y escribe, `>>` añade.
+      - Para guardar todo: `> f 2>&1`, en ese orden.
+      - `|` conecta comandos, `&&` sigue si va bien y `||` si falla.
+      </div>
 
   - slug: filtros
     titulo: Filtros de texto
     contenido: |
-      | Comando | Para qué | Ejemplo |
-      |---|---|---|
-      | `grep` | Líneas que contienen un patrón | `grep -i error log.txt` |
-      | `cut` | Columnas por delimitador | `cut -d ';' -f 1,3 datos.csv` |
-      | `sort` | Ordenar (`-n` numérico, `-r` inverso, `-u` únicos) | `sort -t ';' -k 2 f` |
-      | `uniq` | Quitar repetidas **consecutivas** (`-c` cuenta) | `sort f \| uniq -c` |
-      | `wc` | Contar líneas (`-l`), palabras (`-w`), bytes (`-c`) | `wc -l f` |
-      | `head` / `tail` | Primeras / últimas N líneas | `tail -n 20 /var/log/syslog` |
-      | `tr` | Cambiar o borrar caracteres | `tr 'a-z' 'A-Z'` |
-      | `split` | Partir un fichero en trozos | `split -l 100 grande.txt parte_` |
+      En Linux casi todo es texto: la configuración, los registros, la salida de los comandos. Los **filtros** leen texto línea a línea, lo transforman y lo sueltan. Combinados con tuberías responden preguntas para las que en otro sitio abrirías una hoja de cálculo.
 
-      Opciones útiles de **grep**: `-i` ignora mayúsculas, `-v` invierte,
-      `-n` número de línea, `-c` cuenta, `-r` recursivo, `-l` solo nombres de
-      fichero, `-E` expresiones regulares extendidas.
+      Los ejemplos usan `personas.csv`, un archivo con datos inventados. La primera línea es la cabecera:
 
-      En cmd el equivalente de grep es `findstr` (o `find "texto"`), y
-      `find /v "" /c` cuenta líneas.
+      ```
+      Nombre,Apellido,Edad,email,Pais,Codigo Postal,Color favorito
+      Marta,Rojas,27,marta@web.es,Francia,,rojo
+      ```
+
+      ### `grep`: quedarse con las líneas que interesan
+
+      `grep patrón archivo` muestra las líneas que contienen el patrón. Viene de un antiguo comando de editor, *global regular expression print*.
+
+      | Opción | Efecto |
+      |---|---|
+      | `-i` | Ignora mayúsculas y minúsculas |
+      | `-v` | Al revés: las que **no** lo contienen |
+      | `-c` | Solo cuenta las líneas |
+      | `-n` | Añade el número de línea |
+      | `-r` | Busca dentro de todas las subcarpetas |
+      | `-l` | Solo los nombres de los archivos |
+      | `-o` | Solo el trozo que coincide |
+      | `-x` | La línea **entera** debe coincidir |
+      | `-w` | Palabra completa |
+      | `-E` | Expresiones regulares extendidas |
+      | `-e` | Permite indicar varios patrones |
+
+      ```bash
+      grep -v '^#' /etc/ssh/ssh_config      # la configuración sin comentarios
+      grep -rn "TODO" proyecto/             # dónde dejé tareas pendientes
+      grep -e BADAJOZ -e HUELVA datos.txt   # una u otra
+      ```
+
+      ### `cut`: quedarse con las columnas que interesan
+
+      ![cut separa una línea por comas y extrae los campos 1 y 5](esquema:tema3/cut-campos "Los campos se numeran desde 1.")
+
+      - `-d ','` indica el **delimitador**. Si no lo pones, usa el tabulador.
+      - `-f 1,5` elige los **campos** 1 y 5. `-f 2-4` es un rango y `-f 3-`, del tercero en adelante.
+      - `-c 1-8` corta por **posición**: los ocho primeros caracteres.
+
+      > **`cut` no entiende las columnas alineadas con espacios** de `ls -l`, porque cada espacio cuenta como un separador. Antes hay que juntarlos con `tr -s ' '`: `ls -l | tr -s ' ' | cut -d ' ' -f 1,3,9`.
+
+      ### `sort` y `uniq`: ordenar y agrupar
+
+      `sort` ordena alfabéticamente. `-n` ordena como números, `-r` al revés, `-u` quita repetidas, y `-t ',' -k 3` ordena por la tercera columna.
+
+      ¿Por qué hace falta `-n`? Porque en orden alfabético «10» va antes que «9»: compara el primer carácter, y 1 es menor que 9.
+
+      `uniq` quita líneas repetidas, pero solo si están **seguidas**. Por eso casi siempre va detrás de `sort`:
+
+      ![uniq solo quita repetidas consecutivas; tras sort, uniq -c cuenta cada grupo](esquema:tema3/sort-uniq "Sin ordenar antes, rojo y azul siguen apareciendo dos veces.")
+
+      La combinación **`sort | uniq -c | sort -rn`** es la receta para «los más frecuentes». Apréndetela: sirve igual para países que para las IP que más visitan una web.
+
+      ### `wc`, `head`, `tail` y `tr`
+
+      - **`wc`** cuenta: `-l` líneas, `-w` palabras, `-c` bytes. `wc -l < f` da solo el número, sin el nombre del archivo.
+      - **`head -n 5`** son las cinco primeras y **`tail -n 5`** las cinco últimas.
+      - **`tail -n +2`** significa «desde la línea 2 hasta el final». Es la forma de **quitar la cabecera** de un CSV.
+      - **`tr`** cambia caracteres: `tr 'a-z' 'A-Z'` pasa a mayúsculas, `tr -d '\r'` borra los retornos de carro de Windows y `tr -s ' '` junta espacios repetidos.
+      - **`shuf -n 5`** elige cinco líneas al azar.
+
+      ### `split`: partir archivos grandes
+
+      Sirve para enviar un archivo que no cabe o para repartir trabajo. Para volver a unirlo basta con `cat`:
+
+      ![split divide un archivo de 5000 líneas en tres trozos y cat los une de nuevo](esquema:tema3/split-cat "El asterisco los devuelve en orden alfabético, que es el orden correcto.")
+
+      - `-l 2000`: por líneas
+      - `-b 240M`: por tamaño
+      - `-n 10`: en diez trozos
+      - `-d -a 4`: sufijos numéricos de cuatro cifras (`0000`, `0001`…) en vez de letras
+
+      `240M` son mebibytes (1024 × 1024) y `240MB`, megabytes (1000 × 1000).
+
+      ### Ejercicios resueltos paso a paso
+
+      Todos parten de `personas.csv` con cabecera. El primer paso siempre es mirarla para saber qué número tiene cada columna:
+
+      ```bash
+      head -n 1 personas.csv
+      ```
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>¿Cuáles son los 5 países donde vive más gente?</summary>
+
+      **Paso 1. Quito la cabecera**, porque «Pais» no es un país: `tail -n +2 personas.csv`
+
+      **Paso 2. Me quedo con la quinta columna:** `| cut -d ',' -f 5`
+
+      **Paso 3. Junto los iguales:** `| sort`
+
+      **Paso 4. Cuento cada grupo:** `| uniq -c`. Sale algo como `192 China`.
+
+      **Paso 5. Ordeno por ese número, de mayor a menor:** `| sort -rn`
+
+      **Paso 6. Me quedo con cinco:** `| head -n 5`
+
+      ```bash
+      tail -n +2 personas.csv | cut -d ',' -f 5 |
+          sort | uniq -c | sort -rn | head -n 5
+      ```
+
+      Una línea que termina en `|` continúa en la siguiente: sirve para que las tuberías largas se lean bien.
+
+      **¿Por qué hay dos `sort`?** El primero agrupa para que `uniq` pueda contar. El segundo ordena el resultado. Hacen trabajos distintos.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Personas que se apellidan exactamente «Rolf»</summary>
+
+      **Primer intento:** `grep "Rolf" personas.csv`. Encuentra la palabra en **cualquier columna**: también a quien se llama Rolf de nombre o vive en una calle Rolf.
+
+      **Paso 1. Obligo a que esté en la segunda columna.** Desde el principio de la línea, me salto un campo (`[^,]*,`, «lo que no sea coma y una coma») y exijo `Rolf` seguido de otra coma:
+
+      ```bash
+      grep -E '^[^,]*,Rolf,' personas.csv
+      ```
+
+      **Paso 2. Cuento** añadiendo `-c`:
+
+      ```bash
+      grep -cE '^[^,]*,Rolf,' personas.csv
+      ```
+
+      La coma final es lo que garantiza el «exactamente»: sin ella también encajaría Rolfson.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Colores favoritos sin repetir, en orden descendente, y cuántos hay</summary>
+
+      El color es la columna 7. `sort -ru` hace las dos cosas: `-r` ordena de la Z a la A y `-u` quita las repetidas:
+
+      ```bash
+      tail -n +2 personas.csv | cut -d ',' -f 7 | sort -ru
+      tail -n +2 personas.csv | cut -d ',' -f 7 | sort -u | wc -l
+      ```
+
+      **Si olvidas quitar la cabecera**, «Color favorito» se cuela como un color más y el total sale con uno de sobra.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Países de exactamente 6 letras, y de al menos 6</summary>
+
+      **Paso 1.** Saco solo la columna del país. Ahora cada línea es un nombre de país, sin nada más.
+
+      **Paso 2.** Pido que **toda** la línea sean seis caracteres. Sin `-x` (o sin `^` y `$`) encajaría cualquier país de seis o más, porque dentro hay seis seguidos:
+
+      ```bash
+      tail -n +2 personas.csv | cut -d ',' -f 5 | grep -xE '.{6}' | wc -l
+      tail -n +2 personas.csv | cut -d ',' -f 5 | grep -xE '.{6}' | head -n 5
+      ```
+
+      **Paso 3.** Para «al menos 6» añado la coma: `.{6,}`, sin tope superior.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Cuántas personas de veintitantos años tienen el rojo como favorito</summary>
+
+      **Paso 1.** Necesito dos columnas, edad (3) y color (7). `cut` las deja como `27,rojo`.
+
+      **Paso 2.** Veintitantos significa un 2 seguido de otra cifra: `^2[0-9]`. Después, la coma y el color hasta el final:
+
+      ```bash
+      tail -n +2 personas.csv | cut -d ',' -f 3,7 | grep -cE '^2[0-9],rojo$'
+      ```
+
+      **El fallo típico** es comprobar solo la edad (`^2[0-9]`) y olvidar el color. Son dos condiciones y el patrón debe incluir ambas.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Parte un archivo de 1 GiB en trozos de 240 MiB y comprueba que se puede recomponer</summary>
+
+      **Paso 1. Creo el archivo de prueba.** `fallocate` reserva el espacio al instante:
+
+      ```bash
+      fallocate -l 1G datos
+      ```
+
+      **Paso 2. ¿Cuántos trozos saldrán?** 1024 ÷ 240 = 4,27, así que cinco: cuatro completos y uno de 1024 − 4 × 240 = 64 MiB.
+
+      **Paso 3. Divido**, con números de cuatro cifras que empiecen en 1:
+
+      ```bash
+      split -b 240M -a 4 --numeric-suffixes=1 datos datosA
+      ```
+
+      Salen `datosA0001` … `datosA0005`.
+
+      **Paso 4. Uno y comparo byte a byte:**
+
+      ```bash
+      cat datosA0* > unido
+      cmp datos unido && echo "Son iguales"
+      ```
+
+      `cmp` no dice nada si coinciden y termina con código 0, que es lo que activa el `&&`.
+
+      **Paso 5. Limpio:** `rm datos unido datosA0*`. Son 3 GiB entre todos.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Usuarios y su UID ordenados por nombre, y cuántos usuarios hay</summary>
+
+      `/etc/passwd` separa sus campos con **dos puntos**: `ana:x:1000:1000:Ana:/home/ana:/bin/bash`. El usuario es el 1 y el UID el 3:
+
+      ```bash
+      cut -d ':' -f 1,3 /etc/passwd | sort
+      wc -l < /etc/passwd
+      ```
+
+      Hay un usuario por línea, así que contar líneas es contar usuarios. No te extrañe que salgan decenas: la mayoría son cuentas de servicios, no personas.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - `grep` elige **filas**, `cut` elige **columnas**.
+      - `sort | uniq -c | sort -rn` responde a «¿cuáles son los más frecuentes?».
+      - `tail -n +2` quita la cabecera.
+      - `split` parte, `cat` une y `cmp` comprueba.
+      </div>
 
   - slug: find-enlaces
-    titulo: Buscar ficheros y enlaces
+    titulo: Buscar archivos y crear enlaces
     contenido: |
-      ### find
-      `find [ruta] [criterios] [acción]`
+      `grep` busca **dentro** de los archivos. `find` busca **los propios archivos**: por nombre, tamaño, dueño, fecha o permisos. Es fácil confundirlos hasta que te haces esa pregunta: ¿busco un texto o busco un archivo?
 
-      | Criterio | Ejemplo |
+      ### Cómo se construye un `find`
+
+      ![Partes de find: dónde, criterios y acción](esquema:tema3/anatomia-find "Se lee como una frase: en /home, los archivos que… y que… , bórralos.")
+
+      `find` recorre la carpeta indicada **y todas las que hay dentro**. Lo que va detrás son condiciones.
+
+      ### Por nombre y tipo
+
+      ```bash
+      find /home -name "*.pdf"      # respeta mayúsculas
+      find /home -iname "*.pdf"     # también .PDF
+      find . -type d -name "e*"     # solo carpetas que empiezan por e
+      ```
+
+      - `-type f` son archivos, `-type d` carpetas y `-type l` enlaces simbólicos.
+      - **`-name` compara el nombre entero.** `-name reporte` no encuentra `reporte_enero.txt`: para «que contenga» hace falta `-name "*reporte*"`.
+      - **Las comillas son obligatorias** con comodines. Sin ellas, la shell cambia `*.pdf` por los PDF de la carpeta actual antes de que `find` empiece.
+
+      ### Por tamaño: `+`, `-` y nada
+
+      En todos los criterios numéricos, **`+n` es más de n, `-n` es menos de n y `n` es exactamente n**.
+
+      ```bash
+      find /var -size +100M             # más de 100 MiB
+      find . -size +1M -size -10M       # más de 1 y hasta 9 MiB
+      find . -empty                     # vacíos
+      ```
+
+      Las unidades son `c` (bytes), `k`, `M` y `G`.
+
+      > **La trampa del redondeo.** `find` redondea el tamaño **hacia arriba** a la unidad que uses. Un archivo de 1 byte cuenta como 1 M, así que `-size -1M` (menos de uno) solo encuentra los **vacíos**. Para «menores de 1 MiB» usa una unidad más pequeña: `-size -1024k` o, exacto al byte, `-size -1048576c`.
+
+      ### Por fecha
+
+      Hay tres relojes en cada archivo:
+
+      - **m** (*modify*): cuándo cambió su **contenido**.
+      - **a** (*access*): cuándo se **leyó** por última vez.
+      - **c** (*change*): cuándo cambiaron sus datos internos, como los permisos. **No es la fecha de creación.**
+
+      Y dos unidades: `-mmin` cuenta minutos y `-mtime`, periodos de 24 horas. Con los días hay que ir con cuidado:
+
+      ![Línea de tiempo con los periodos de 24 horas que usa mtime](esquema:tema3/tiempo-find "-mtime -7 son los modificados en los últimos siete días.")
+
+      ### Combinar condiciones
+
+      Si no pones nada entre ellas, se exige que se cumplan **todas**. También puedes escribir `-and` (o `-a`), `-or` (`-o`) y `-not` (`!`):
+
+      ```bash
+      find /home -name "informe*" -not -user ana
+      find . \( -name "*.jpg" -o -name "*.png" \) -size +5M
+      ```
+
+      Los paréntesis agrupan, y llevan barra invertida para que la shell no los interprete. Sin ellos, el tamaño solo se exigiría a los PNG.
+
+      ### Hacer algo con lo encontrado
+
+      ```bash
+      find . -name "*.tmp" -delete
+      find . -type f -name "*.sh" -exec chmod u+x {} \;
+      ```
+
+      En `-exec`, **`{}`** se sustituye por cada archivo encontrado y **`\;`** marca el final de la orden. Con `-ok` en lugar de `-exec`, pregunta antes de cada uno.
+
+      > **Ejecuta siempre primero sin la acción.** Y nunca pongas `-delete` al principio: las condiciones se evalúan en orden, y borraría todo antes de mirar el nombre.
+
+      ### Enlaces: un archivo con dos nombres
+
+      Para entenderlos hay que saber que en Linux un nombre no «contiene» el archivo. El nombre apunta a un **inodo**, una ficha numerada que guarda los permisos, el dueño y dónde están los datos:
+
+      ![Un enlace duro comparte inodo; uno simbólico tiene el suyo y guarda una ruta](esquema:tema3/enlaces "El simbólico depende del nombre; el duro, del contenido.")
+
+      | | Duro: `ln a b` | Simbólico: `ln -s a b` |
+      |---|---|---|
+      | Qué es | Otro nombre del mismo inodo | Un archivito que guarda una ruta |
+      | Si borro el original | El contenido sigue vivo | Queda **roto** |
+      | ¿Carpetas? | No | Sí |
+      | ¿Entre discos distintos? | No | Sí |
+      | Cómo se reconoce | `ls -li`: mismo número de inodo | `ls -l`: empieza por `l` y muestra `->` |
+
+      El simbólico es el que usarás casi siempre. Es el equivalente a un acceso directo, pero los programas lo tratan como si fuera el archivo.
+
+      **El orden de los argumentos** es el mismo que en `cp`: primero lo que ya existe y después lo nuevo. `ln -s /var/www/html web` crea `web`.
+
+      **Para borrar un enlace**, `rm enlace` o `unlink enlace`. El original no se toca. No escribas la barra final (`rm -r enlace/`), porque entonces hablas de la carpeta a la que apunta.
+
+      En Windows: `mklink enlace destino` para archivos, `mklink /d` para carpetas y `mklink /h` para enlaces duros. El orden es **el contrario** que en Linux, y los simbólicos piden abrir la consola como administrador.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>CSV míos, de más de 10 KB y menos de 2 MB, leídos hace más de 1 hora y modificados hace menos de 15 días</summary>
+
+      Traduzco la frase condición por condición:
+
+      | Lo que dice | Criterio |
       |---|---|
-      | Por nombre | `find /home -name "*.pdf"` (`-iname` sin distinguir mayúsculas) |
-      | Por tipo | `-type f` (fichero), `-type d` (directorio), `-type l` (enlace) |
-      | Por dueño | `-user ana`, `-group rrhh` |
-      | Por tamaño | `-size +100M` (más de 100 MB), `-size -1k` |
-      | Por tiempo | `-mtime -7` (modificado hace menos de 7 días), `-mmin -30` |
-      | Por permisos | `-perm 777` |
-      | Combinar | `-and`, `-or`, `-not` |
-      | Acción | `-exec rm {} \;`, `-delete` |
+      | En mi espacio personal | `~` |
+      | Archivos con extensión .csv | `-type f -name "*.csv"` |
+      | De los que soy propietario | `-user "$USER"` |
+      | Más de 10 KB | `-size +10k` |
+      | Menos de 2 MB | `-size -2048k` |
+      | Leídos hace más de 1 hora | `-amin +60` |
+      | Modificados hace menos de 15 días | `-mtime -15` |
 
-      ### Enlaces
-      - **Simbólico (blando)**: `ln -s destino nombre`. Es un «acceso directo»
-        con su propio inodo. Si borras el destino, queda **roto**. Puede
-        apuntar a directorios y a otros sistemas de archivos.
-      - **Duro**: `ln destino nombre`. Otro nombre para **el mismo inodo**. El
-        fichero existe mientras quede algún enlace. No vale para directorios ni
-        entre particiones.
-      - En Windows: `mklink enlace destino` (fichero) y `mklink /d` (directorio).
+      ```bash
+      find ~ -type f -name "*.csv" -user "$USER" \
+          -size +10k -size -2048k -amin +60 -mtime -15
+      ```
+
+      **Los dos fallos típicos:**
+
+      - `-amin 60`, sin signo, busca los leídos hace **exactamente** 60 minutos. Casi nunca encuentra nada.
+      - `-size -2M` parece correcto, pero por el redondeo deja fuera los que pasan de 1 MiB.
+
+      **Si no sale nada**, quita condiciones de una en una hasta que aparezca algo: la última que quitaste es la que no se cumplía.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Archivos modificados entre hace una hora y hace media hora</summary>
+
+      **Paso 1.** «Hace más de media hora» es `-mmin +30`.
+
+      **Paso 2.** «Hace menos de una hora» es `-mmin -60`.
+
+      **Paso 3.** Se cumplen las dos a la vez, así que las escribo seguidas:
+
+      ```bash
+      find / -type f -mmin +30 -mmin -60 2>/dev/null
+      ```
+
+      El `2>/dev/null` esconde los «Permiso denegado» de las carpetas que no puedes abrir.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Archivos que no son de root y ocupan menos de 2 MB</summary>
+
+      ```bash
+      find / -type f -not -user root -size -2048k 2>/dev/null
+      ```
+
+      `-not` afecta **solo a la condición que tiene detrás** (`-user root`), no a las siguientes.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué pasa si borro el original? Compruébalo con los dos enlaces</summary>
+
+      **Paso 1. Preparo un archivo con un enlace de cada tipo:**
+
+      ```bash
+      echo "hola" > original
+      ln original duro
+      ln -s original simbolico
+      ls -li
+      ```
+
+      `original` y `duro` muestran el **mismo número** al principio y un 2 en la columna de enlaces. `simbolico` tiene otro número.
+
+      **Paso 2. Borro el original y leo los dos:**
+
+      ```bash
+      rm original
+      cat duro         # hola
+      cat simbolico    # No existe el archivo o el directorio
+      ```
+
+      **Por qué.** `rm` quita un **nombre**, no el contenido. Los datos se liberan cuando el contador de enlaces llega a 0, y aún queda `duro`. El simbólico solo sabía la ruta `original`, que ya no existe.
+
+      **Paso 3.** Si creo otro archivo llamado `original`, el simbólico **vuelve a funcionar**, y muestra el contenido nuevo.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - `find` busca archivos y `grep` busca texto dentro de ellos.
+      - `+n` más, `-n` menos y sin signo, exactamente.
+      - Comillas en los comodines, y la acción siempre al final.
+      - Duro: mismo inodo, sobrevive. Simbólico: guarda una ruta y se puede romper.
+      </div>
 
   - slug: variables
     titulo: Variables de entorno y de la shell
     contenido: |
-      - **De shell** (locales): `nombre=Ana` (¡sin espacios alrededor del `=`!).
-        Se leen con `$nombre`.
-      - **De entorno** (se heredan a los procesos hijos): `export VAR=valor`.
-      - Ver: `echo $HOME`, `env`, `printenv` (entorno), `set` (todas).
-        Borrar: `unset VAR`.
+      Una variable es un nombre que guarda un valor. La shell las usa para recordar cosas sobre ti y sobre la sesión: cuál es tu carpeta, qué idioma prefieres o dónde están los programas.
 
-      | Variable | Contenido |
+      ### Crear, leer y borrar
+
+      ```bash
+      saludo="hola que haces"   # crear
+      echo "$saludo"            # leer: con $ delante
+      saludo=                   # vaciar: sigue existiendo, sin valor
+      unset saludo              # borrar del todo
+      ```
+
+      > **Sin espacios alrededor del `=`.** Si escribes `saludo = hola`, bash cree que `saludo` es un **comando** con dos argumentos y contesta «orden no encontrada».
+
+      El `$` solo se usa para **leer**. Al crear o borrar se escribe el nombre a secas. Si pegado detrás hay más texto, delimita con llaves: `${saludo}_2`, porque `$saludo_2` sería otra variable.
+
+      ### De shell o de entorno
+
+      Parecen iguales, pero se diferencian en quién las ve:
+
+      - **De shell (locales):** existen solo en la terminal donde las creaste. Suelen escribirse en minúsculas.
+      - **De entorno:** se **copian** a todos los programas que lances desde ahí. Suelen ir en mayúsculas.
+
+      ![Una shell pasa a sus programas hijos solo las variables exportadas](esquema:tema3/herencia-variables "La herencia va solo hacia abajo: de padres a hijos.")
+
+      `export` convierte una local en una de entorno:
+
+      ```bash
+      CIUDAD=Arona
+      export CIUDAD          # en dos pasos
+      export CIUDAD=Arona    # o en uno
+      ```
+
+      **Una prueba de diez segundos:** crea `x=1`, abre una shell dentro de la actual escribiendo `bash` y haz `echo "$x"`. Sale vacío. Escribe `exit`, haz `export x` y repite: ahora sale 1.
+
+      ### Las que ya existen
+
+      | Variable | Qué guarda |
       |---|---|
-      | `HOME` | Directorio personal |
-      | `USER` | Usuario actual |
-      | `PATH` | Directorios donde se buscan los comandos, separados por `:` |
-      | `PWD` | Directorio actual |
-      | `SHELL` | Shell del usuario |
+      | `HOME` | Tu carpeta personal |
+      | `USER` | Tu usuario |
+      | `PWD` | La carpeta actual. La actualiza `cd` |
+      | `SHELL` | Tu shell por defecto |
+      | `PATH` | Dónde buscar los comandos |
+      | `TERM` | El tipo de terminal |
+      | `LANG` | Idioma y codificación |
 
-      Para que un cambio sea permanente se añade al `~/.bashrc`
-      (`export PATH=$PATH:/opt/miapp/bin`) y se recarga con `source ~/.bashrc`.
-      En cmd: `set VAR=valor`, `echo %VAR%`, y `setx` para hacerlo permanente.
+      Para listarlas: `env` o `printenv` enseñan las de entorno, y `set` enseña **todas**, incluidas las locales y las funciones.
+
+      ### `PATH`: por qué funciona escribir solo `tar`
+
+      Cuando escribes un comando sin ruta, la shell recorre las carpetas de `PATH` **en orden** y ejecuta la primera coincidencia:
+
+      ![La shell busca tar en cada carpeta del PATH hasta encontrarlo](esquema:tema3/busqueda-path "Las carpetas se separan con dos puntos. En Windows, con punto y coma.")
+
+      De aquí salen dos preguntas muy habituales:
+
+      - **«¿Por qué mi script no se ejecuta si estoy en su carpeta?»** Porque la carpeta actual no está en `PATH`. Por eso hay que escribir `./script.sh`, que es una ruta. Es una medida de seguridad: evita que alguien deje un archivo llamado `ls` en una carpeta y lo ejecutes sin querer.
+      - **«¿Cómo añado mi carpeta?»** `export PATH="$PATH:$HOME/bin"`. Fíjate en que incluye el **valor anterior**. Si escribes `export PATH=$HOME/bin`, borras el resto y dejan de funcionar hasta `ls` y `cat`. Tranquilo: cierra la terminal y abre otra.
+
+      ### Que sobreviva al cerrar la terminal
+
+      Lo que haces con `export` se pierde al cerrar. Para que sea permanente, escríbelo al final de `~/.bashrc`, un script que bash ejecuta cada vez que abres una terminal. Para aplicarlo sin reiniciar:
+
+      ```bash
+      source ~/.bashrc
+      ```
+
+      `source` ejecuta el archivo **en la shell actual**. Si lo lanzaras como un script normal, los cambios se harían en un proceso hijo y se perderían con él.
+
+      ### En Windows
+
+      | Quiero… | cmd |
+      |---|---|
+      | Crear para esta ventana | `set CIUDAD=Arona` |
+      | Leer | `echo %CIUDAD%` |
+      | Crear permanente | `setx CIUDAD Arona` (vale para las ventanas **nuevas**) |
+      | Listar todas | `set` |
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1">
+      <summary>Crea <code>saludo</code>, compruébala en otra terminal y conviértela en variable de entorno</summary>
+
+      **Paso 1.** El valor tiene espacios, así que va entre comillas:
+
+      ```bash
+      saludo="hola que haces"
+      echo "$saludo"
+      ```
+
+      **Paso 2.** Abro **otra** terminal y repito el `echo`: sale una línea vacía. No es un error. La variable es local de la primera, y una variable que no existe se lee como vacía.
+
+      **Paso 3.** Creo una de entorno a partir de ella:
+
+      ```bash
+      export SALUDO="$saludo"
+      ```
+
+      **Paso 4. Compruebo:** `printenv SALUDO` la muestra, y `printenv saludo` no muestra nada, porque la minúscula sigue siendo local.
+
+      **Ojo:** la otra terminal que ya estaba abierta sigue sin ver `SALUDO`. Exportar pasa la variable a los **hijos**, no a las demás ventanas.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Muestra solo PATH, HOME y SHELL</summary>
+
+      `printenv` acepta un nombre, o varios:
+
+      ```bash
+      printenv PATH HOME SHELL
+      ```
+
+      Si quiero ver también el nombre de cada una, filtro la lista completa con un patrón que ancle el principio:
+
+      ```bash
+      env | grep -E '^(PATH|HOME|SHELL)='
+      ```
+
+      El `=` final evita que se cuelen otras que empiecen igual, como `SHELL_SESSION`.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - `nombre=valor` sin espacios. `$nombre` para leer.
+      - `export` hace que la hereden los programas hijos.
+      - Para ampliar el `PATH`, incluye siempre `$PATH`.
+      - Permanente: en `~/.bashrc`, y luego `source`.
+      </div>
 
   - slug: comprimir
     titulo: Empaquetar y comprimir
     contenido: |
-      **Empaquetar** = juntar varios ficheros en uno (`tar`). **Comprimir** =
-      reducir su tamaño (`gzip`, `bzip2`, `zip`). Normalmente se hacen las dos
-      cosas a la vez.
+      Son dos operaciones distintas que casi siempre se hacen juntas:
 
-      | Formato | Crear | Extraer |
+      - **Empaquetar** es meter varios archivos en uno solo. No ahorra espacio.
+      - **Comprimir** es reescribir los datos de una forma más corta.
+
+      ![tar junta varios archivos en uno y gzip lo reduce](esquema:tema3/empaquetar-comprimir "Los tamaños son un ejemplo: dependen del contenido.")
+
+      En Linux son dos herramientas porque cada una hace una sola cosa: `tar` empaqueta y `gzip`, `bzip2` o `xz` comprimen. **Por eso existen las extensiones dobles**, como `.tar.gz`. `zip` hace los dos trabajos a la vez, y es el formato más cómodo para enviar algo a quien usa Windows.
+
+      > **Por qué se puede comprimir:** los datos tienen repeticiones. «AAAAAAAA» se puede escribir como «8 veces A». Un texto o un programa se reducen mucho. Una foto JPEG o un vídeo apenas bajan, porque ya vienen comprimidos.
+
+      ### Las letras de `tar`
+
+      Se recuerdan pensando en palabras en inglés:
+
+      | Letra | Palabra | Qué hace |
       |---|---|---|
-      | `.tar` | `tar cvf a.tar dir` | `tar xvf a.tar` |
-      | `.tar.gz` / `.tgz` | `tar czvf a.tar.gz dir` | `tar xzvf a.tar.gz` |
-      | `.tar.bz2` | `tar cjvf a.tar.bz2 dir` | `tar xjvf a.tar.bz2` |
-      | `.gz` | `gzip f` | `gunzip f.gz` |
-      | `.zip` | `zip -r a.zip dir` | `unzip a.zip` |
+      | `c` | *create* | Crear |
+      | `x` | *extract* | Extraer |
+      | `t` | *list* | Ver el contenido sin extraer |
+      | `v` | *verbose* | Mostrar cada archivo |
+      | `f` | *file* | El nombre del archivo viene **justo detrás** |
+      | `z` | *gzip* | `.tar.gz` o `.tgz` |
+      | `j` | *bzip2* | `.tar.bz2` |
+      | `J` | *xz* | `.tar.xz` |
 
-      Letras de `tar`: **c** crear, **x** extraer, **t** listar, **v** ver lo
-      que hace, **f** nombre del archivo (siempre la última), **z** gzip,
-      **j** bzip2. Con `-C dir` se extrae en otro directorio.
+      Elige **una acción** (`c`, `x` o `t`), un **compresor** si hace falta y termina con **`f`**:
+
+      ```bash
+      tar czvf copia.tar.gz docs/     # crear
+      tar tzvf copia.tar.gz           # mirar
+      tar xzvf copia.tar.gz           # extraer aquí
+      tar xzvf copia.tar.gz -C /tmp   # extraer en otra carpeta
+      ```
+
+      `f` va la última porque necesita el nombre a continuación. Si usas guion, el orden importa de verdad: en `tar -cfz copia.tar.gz docs/`, tar entiende que el archivo se llama `z`.
+
+      Al extraer no hace falta indicar el compresor: `tar xf archivo` lo detecta solo.
+
+      > **Mira antes de extraer.** Algunos paquetes no traen una carpeta dentro y desparraman cien archivos en la tuya. Con `t` lo ves antes.
+
+      ### Los demás formatos
+
+      | Formato | Comprimir | Descomprimir | Ver |
+      |---|---|---|---|
+      | `.gz` | `gzip f` | `gunzip f.gz` | `zcat f.gz` |
+      | `.bz2` | `bzip2 f` | `bunzip2 f.bz2` | `bzcat f.bz2` |
+      | `.xz` | `xz f` | `unxz f.xz` | `xzcat f.xz` |
+      | `.zip` | `zip -r f.zip carpeta` | `unzip f.zip` | `unzip -l f.zip` |
+      | `.rar` | `rar a f.rar carpeta` | `unrar x f.rar` | `unrar l f.rar` |
+
+      Dos avisos: `gzip`, `bzip2` y `xz` **sustituyen** el original por el comprimido (con `-k` lo conservan) y **solo trabajan con archivos**, no con carpetas. En `zip`, sin `-r` la carpeta entra vacía.
+
+      ### ¿Cuál elijo? Una prueba real
+
+      Comprimir el código fuente de LibreOffice, 1504 MB, dio estos resultados. Los tiempos cambian según el equipo; fíjate en la proporción:
+
+      | Formato | Tamaño final | Reducción | Comprimir | Descomprimir |
+      |---|---|---|---|---|
+      | `tar.gz` | 341 MB | 77,3 % | **22,8 s** | **10,1 s** |
+      | `zip` | 419 MB | 72,1 % | 27,4 s | 20,4 s |
+      | `rar` | 385 MB | 74,4 % | 57,8 s | 30,4 s |
+      | `tar.bz2` | 302 MB | 79,9 % | 83,8 s | 31,2 s |
+      | `tar.xz` | **250 MB** | **83,4 %** | 241,1 s | 15,3 s |
+
+      La **reducción** se calcula como 1 − final ÷ original. Para gzip: 1 − 341 ÷ 1504 = 0,773, un 77,3 %.
+
+      ¿Qué se aprende de la tabla?
+
+      - **`gzip`** es el equilibrio: muy rápido y con buena reducción. Perfecto para copias diarias.
+      - **`xz`** tarda diez veces más en comprimir, pero ocupa menos y **descomprime rápido**. Es ideal cuando se comprime una vez y se descarga mil: por eso lo usan muchas distribuciones.
+      - **`zip`** es el que menos reduce de la tabla, pero se abre en cualquier parte.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1">
+      <summary>Copia de seguridad de mi carpeta personal en <code>/tmp/seguridad.tar.gz</code></summary>
+
+      **Paso 1. Acción y formato.** Quiero crear (`c`), con gzip (`z`), en un archivo (`f`): `czf`.
+
+      **Paso 2. Primero el paquete y después lo que meto dentro:**
+
+      ```bash
+      tar czf /tmp/seguridad.tar.gz -C /home "$USER"
+      ```
+
+      **¿Qué hace `-C /home`?** Se sitúa en `/home` antes de empezar, y así dentro del paquete la ruta es `ana/docs/…`. Con `tar czf /tmp/seguridad.tar.gz /home/ana` también funciona, pero guarda `home/ana/docs/…` y muestra el aviso «Eliminando la `/` inicial». Es una protección: si guardara la ruta absoluta, al extraer podría machacar los archivos actuales.
+
+      **Paso 3. Compruebo sin extraer:**
+
+      ```bash
+      tar tzf /tmp/seguridad.tar.gz | head
+      ```
+
+      **Paso 4. Con la fecha en el nombre**, para no pisar la copia de ayer: `/tmp/seguridad_$(date +%F).tar.gz`.
+
+      **Y un detalle importante:** `/tmp` se vacía al reiniciar. Vale para practicar, no para una copia de verdad.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué hacen <code>tar tjvf a.tar.bz2</code>, <code>tar xJf b.tar.xz -C /opt</code> y <code>tar czf c.tgz *.log</code>?</summary>
+
+      Leo las letras una a una:
+
+      - **`tjvf`**: listar (`t`), bzip2 (`j`), con detalle (`v`), del archivo (`f`) `a.tar.bz2`. **No extrae nada.**
+      - **`xJf … -C /opt`**: extraer (`x`), xz (`J` mayúscula), dentro de `/opt`.
+      - **`czf c.tgz *.log`**: crear (`c`) con gzip (`z`) un paquete `c.tgz` con todos los `.log` de la carpeta actual. El comodín lo resuelve la shell.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - `tar` junta, `gzip`, `bzip2` y `xz` reducen, y `zip` hace las dos cosas.
+      - `c` crear, `x` extraer, `t` mirar. La `f`, siempre la última.
+      - gzip para ir rápido, xz para ocupar poco y zip para compartir.
+      </div>
 
   - slug: expresiones-regulares
     titulo: Expresiones regulares
     contenido: |
-      Patrones para buscar texto con `grep`, `sed`, `find -regex`, etc.
+      Una **expresión regular** (*regex*) describe **cómo es** un texto sin escribirlo entero. Es útil cuando no puedes enumerar todos los casos, pero sí la regla que cumplen.
 
-      | Símbolo | Significado | Ejemplo |
+      Por ejemplo, para validar un número entre 0 y 9999 no vas a comparar con diez mil valores. Dices la regla: «de una a cuatro cifras». Eso es `[0-9]{1,4}`.
+
+      Las usarás en `grep` y `sed`, y también en JavaScript, PHP, Java o en los formularios de una web. La base es la misma en todos.
+
+      ### Las piezas
+
+      Una regex se monta con cuatro tipos de pieza:
+
+      **1. Qué carácter**
+
+      | Símbolo | Significa | Ejemplo |
       |---|---|---|
-      | `.` | Cualquier carácter | `c.sa` → casa, cosa |
-      | `^` | Inicio de línea | `^root` |
-      | `$` | Fin de línea | `bash$` |
-      | `[abc]` | Uno de esos | `[Cc]asa` |
-      | `[^abc]` | Cualquiera menos esos | `[^0-9]` |
-      | `[a-z]` | Rango | `[0-9]` |
-      | `*` | 0 o más del anterior | `ab*c` |
-      | `+` | 1 o más (`-E`) | `[0-9]+` |
-      | `?` | 0 o 1 (`-E`) | `colou?r` |
-      | `{n,m}` | Entre n y m (`-E`) | `[0-9]{3}` |
-      | `\|` | Alternativa (`-E`) | `error\|fallo` |
+      | `a` | La propia letra | `hola` |
+      | `.` | Un carácter cualquiera | `c.sa`: casa, cosa |
+      | `[aeiou]` | Uno de la lista | Una vocal |
+      | `[a-z]` | Uno del rango | Una minúscula |
+      | `[^0-9]` | Uno que **no** esté en la lista | Lo que no sea cifra |
 
-      Ejemplo: líneas con un DNI → `grep -E '[0-9]{8}[A-Z]' fichero`.
+      **2. Cuántas veces.** Se aplica **a lo que tiene justo a la izquierda**:
 
-      ⚠️ No confundir con los **comodines** de la shell (`*.txt`): en una
-      expresión regular, `*` repite el carácter anterior.
+      | Símbolo | Significa | Ejemplo |
+      |---|---|---|
+      | `?` | 0 o 1 (opcional) | `colou?r`: color, colour |
+      | `*` | 0 o más | `ca*sa`: csa, casa, caasa |
+      | `+` | 1 o más | `[0-9]+`: un número |
+      | `{5}` | Justo 5 | `[0-9]{5}`: código postal |
+      | `{2,4}` | De 2 a 4 | |
+      | `{2,}` | 2 o más | |
+
+      **3. Dónde:** `^` es el principio de la línea y `$` el final.
+
+      **4. Agrupar y elegir:** `( )` trata varios caracteres como uno, y `|` significa «o». `(ja)+` es ja, jaja, jajaja, y `gato|perro` es cualquiera de los dos.
+
+      ### Cómo se lee una
+
+      De izquierda a derecha, pieza a pieza:
+
+      ![Expresión regular de un DNI separada en piezas](esquema:tema3/anatomia-regex "Sin ^ y $ bastaría con que el DNI apareciera en cualquier parte.")
+
+      Los anclajes `^` y `$` marcan una diferencia enorme. `[0-9]{8}` encaja con `123456789012`, porque dentro hay ocho cifras seguidas. Para **validar** se necesitan los dos anclajes. Para **buscar** dentro de un texto, no.
+
+      ### Cuando quieres el símbolo de verdad
+
+      El punto, el dólar o los paréntesis tienen un significado especial. Para buscarlos literalmente, ponles delante una barra invertida:
+
+      - `\.` es un punto de verdad
+      - `[0-9]+\$` es una cantidad en dólares: `1500$`
+      - `[a-z]\.$` son líneas que acaban en minúscula y punto
+
+      Olvidarlo es un fallo silencioso: `web.es` encaja con `web.es`, pero también con `webxes`.
+
+      ### `grep` y `grep -E`
+
+      `grep` a secas usa una sintaxis antigua en la que `+`, `?`, `{ }`, `( )` y `|` son caracteres normales, salvo que lleven barra. Con **`-E`** funcionan como en esta sección:
+
+      ```bash
+      grep -E '(error|fallo) [0-9]{3}' registro.txt
+      grep '\(error\|fallo\) [0-9]\{3\}' registro.txt   # lo mismo sin -E
+      ```
+
+      Usa siempre `-E` y **comillas simples**. Sin comillas, la shell se queda con el `|` y el `$` antes que `grep`.
+
+      ### No las confundas con los comodines
+
+      Se parecen, pero son dos idiomas:
+
+      | | Comodín de la shell | Expresión regular |
+      |---|---|---|
+      | Se aplica a | Nombres de archivo | Texto |
+      | `*` | Cualquier cosa | Repite **lo anterior** |
+      | `?` | Un carácter | Lo anterior es opcional |
+      | Un carácter cualquiera | `?` | `.` |
+      | Cualquier cosa | `*` | `.*` |
+      | Archivos .txt | `*.txt` | `\.txt$` |
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Validar un número entero o decimal, con signo opcional</summary>
+
+      Empiezo por lo más simple y añado una pieza cada vez, comprobando en cada paso:
+
+      | Paso | Regla que añado | Expresión |
+      |---|---|---|
+      | 1 | Una o más cifras | `[0-9]+` |
+      | 2 | Que no haya nada más en la línea | `^[0-9]+$` |
+      | 3 | Signo opcional delante | `^[-+]?[0-9]+$` |
+      | 4 | Parte decimal opcional | `^[-+]?[0-9]+(\.[0-9]+)?$` |
+
+      En el paso 4, el punto y sus cifras van en un **grupo** para que el `?` afecte a todo: o están los dos o no está ninguno.
+
+      **Comprobación:** acepta `7`, `-12` y `+3.14`. Rechaza `3.`, `.5`, `1.2.3` y `--4`. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Teléfono español: 9 cifras que empiezan por 6, 7, 8 o 9, con <code>+34</code> opcional</summary>
+
+      **Paso 1.** La primera cifra: `[6-9]`.
+
+      **Paso 2.** Quedan ocho cualesquiera: `[0-9]{8}`.
+
+      **Paso 3.** El prefijo es opcional y puede llevar un espacio detrás. El `+` es especial, así que lo escapo: `(\+34 ?)?`
+
+      **Resultado: `^(\+34 ?)?[6-9][0-9]{8}$`**
+
+      **Comprobación:** acepta `612345678` y `+34 922000000`. Rechaza `512345678` (empieza por 5) y `61234567` (faltan cifras). ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Extraer la dirección MAC de la salida de un comando</summary>
+
+      Una MAC son seis parejas hexadecimales separadas por dos puntos: `08:00:27:4e:66:a1`.
+
+      **Paso 1.** Una pareja: `[0-9a-f]{2}`.
+
+      **Paso 2.** Las cinco primeras llevan dos puntos detrás, así que agrupo y repito: `([0-9a-f]{2}:){5}`.
+
+      **Paso 3.** La sexta no lleva: `[0-9a-f]{2}`.
+
+      ```bash
+      ip link | grep -oiE '([0-9a-f]{2}:){5}[0-9a-f]{2}'
+      ```
+
+      `-o` muestra **solo el trozo que encaja**, no la línea entera, e `-i` acepta también mayúsculas.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Líneas con una coma, o con la palabra «de» al menos tres veces</summary>
+
+      **Paso 1.** Dos alternativas: `,|(algo)`.
+
+      **Paso 2.** Una aparición de «de» como palabra suelta es ` de ` con espacios, y entre una y otra puede haber cualquier texto: `(.* de .*)`.
+
+      **Paso 3.** Tres o más veces: `{3,}`.
+
+      ```bash
+      grep -E ',|(.* de .*){3,}' datos.txt
+      ```
+
+      **Ojo con los espacios.** En «de de de» el espacio del medio no se puede usar dos veces, así que esas repeticiones pegadas no cuentan como tres.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Primero qué carácter, después cuántas veces.
+      - `^` y `$` obligan a que encaje la línea completa.
+      - Los símbolos especiales se escapan con `\`.
+      - `grep -E` y comillas simples.
+      </div>
 
   - slug: permisos-linux
     titulo: Permisos en GNU/Linux
     contenido: |
-      `ls -l` muestra el tipo de elemento y 9 caracteres de permisos agrupados
-      de 3 en 3: **usuario (u)**, **grupo (g)** y **otros (o)**.
+      Linux nació para que muchas personas compartieran un ordenador, así que cada archivo sabe **de quién es** y **qué puede hacer cada uno** con él.
 
+      ### Leer `ls -l`
+
+      ![La cadena -rwxr-x--- separada en tipo, usuario, grupo y otros](esquema:tema3/permisos-cadena "Un carácter de tipo y tres grupos de tres letras.")
+
+      Cada archivo tiene un **dueño** y un **grupo**, y los permisos se dan a tres clases de personas: **u** (*user*, el dueño), **g** (*group*) y **o** (*others*, los demás). El orden de las letras es siempre `rwx`, y un guion significa que falta ese permiso.
+
+      ### Lo que significa cada letra depende de qué sea
+
+      | | En un archivo | En una carpeta |
+      |---|---|---|
+      | **r** (leer) | Ver el contenido | Listar los nombres (`ls`) |
+      | **w** (escribir) | Modificarlo | Crear, borrar y renombrar **dentro** |
+      | **x** (ejecutar) | Lanzarlo como programa | **Entrar** y llegar a lo que hay dentro |
+
+      Las carpetas son lo que más confunde. Imagínalas como una habitación: `r` es leer la lista que hay pegada en la puerta, `x` es tener la llave y `w` es poder meter y sacar cosas. Por eso `w` sin `x` no sirve de nada: no puedes mover muebles si no entras.
+
+      > **Borrar un archivo no depende de sus permisos, sino de los de la carpeta que lo contiene.** Quien tenga `w` y `x` en la carpeta puede borrar hasta un archivo de solo lectura.
+
+      ### Cómo decide el sistema
+
+      Se mira **una sola** clase, la primera en la que encajas. No se suman:
+
+      ![El sistema comprueba si eres el dueño, luego si estás en el grupo y si no aplica otros](esquema:tema3/quien-soy "Root se salta estas comprobaciones de lectura y escritura.")
+
+      ### De letras a números
+
+      Cada grupo de tres letras es un número binario de tres bits, y cada bit vale 4, 2 o 1. Ya lo hiciste en el Tema 1:
+
+      ![Conversión de rwxr-xr-- a 754](esquema:tema3/permisos-octal "r vale 4, w vale 2 y x vale 1.")
+
+      | Octal | Letras | Uso típico |
+      |---|---|---|
+      | `600` | `rw-------` | Archivo privado, como una clave SSH |
+      | `640` | `rw-r-----` | El grupo lo consulta |
+      | `644` | `rw-r--r--` | Todos lo leen y solo tú lo cambias |
+      | `700` | `rwx------` | Carpeta privada |
+      | `750` | `rwxr-x---` | Carpeta de equipo, de consulta |
+      | `755` | `rwxr-xr-x` | Programas y carpetas públicas |
+
+      ### Cambiarlos: `chmod`
+
+      **Con números** fijas los nueve permisos de una vez: `chmod 640 informe.txt`.
+
+      **Con letras** cambias solo algunos y dejas los demás como estaban. Se escribe *quién*, *operación* y *qué*:
+
+      - **Quién:** `u`, `g`, `o` o `a` (todos)
+      - **Operación:** `+` añade, `-` quita, `=` deja exactamente esos
+      - **Qué:** `r`, `w`, `x`
+
+      ```bash
+      chmod u+x script.sh      # añade ejecución al dueño
+      chmod go-w plan.txt      # quita escritura a grupo y otros
+      chmod u=rw,g=r,o= f      # equivale a 640
       ```
-      -rw-r----- 1 ana contabilidad 21896 jul 12 19:15 nominas.ods
-      │└┬┘└┬┘└┬┘   └┬┘ └────┬─────┘
-      │ u  g  o   dueño   grupo
-      └ tipo: - fichero, d directorio, l enlace
+
+      **¿Números o letras?** Si sabes cómo tiene que quedar, números. Si solo quieres añadir o quitar algo, letras.
+
+      Opciones útiles: `-v` muestra todo lo que toca, `-c` solo lo que cambia y `-R` entra en las subcarpetas.
+
+      ### El peligro de `chmod -R`
+
+      Con `-R` aplicas **el mismo** permiso a archivos y carpetas, pero no necesitan lo mismo: las carpetas requieren `x` para entrar y los documentos no deberían tenerla. Con `chmod -R 644` te quedas fuera de tus carpetas. Con `chmod -R 755` conviertes en ejecutables hasta las fotos.
+
+      Dos soluciones:
+
+      ```bash
+      # Separar por tipo
+      find proyecto -type d -exec chmod 750 {} \;
+      find proyecto -type f -exec chmod 640 {} \;
+
+      # Usar la X mayúscula: solo da x a las carpetas
+      # (y a los archivos que ya la tenían)
+      chmod -R u=rwX,g=rX,o= proyecto
       ```
 
-      | Permiso | En un fichero | En un directorio | Valor |
-      |---|---|---|---|
-      | **r** | Leer | Listar el contenido | 4 |
-      | **w** | Modificar | Crear, borrar y renombrar dentro | 2 |
-      | **x** | Ejecutar | Entrar (acceder) | 1 |
+      > **¿Y un `777` para salir del paso?** Nunca, ni para una prueba de un minuto. Permite que cualquier usuario, o cualquier programa comprometido del servidor, cambie tus archivos. Si una web no puede escribir en una carpeta, lo correcto es dársela a su usuario con `chown` o a su grupo.
 
-      En **octal** se suma cada grupo: `rw-r-----` = 6 4 0 → `640`.
+      ### Dueño y grupo
 
-      | Octal | Uso típico |
-      |---|---|
-      | 600 | Fichero privado |
-      | 640 / 644 | Documento que lee el grupo / todos |
-      | 755 | Script o directorio que todos pueden usar pero solo el dueño modifica |
-      | 750 / 770 | Directorio de equipo |
+      ```bash
+      sudo chown ana informe.txt              # cambia el dueño
+      sudo chown ana:contabilidad informe.txt # dueño y grupo
+      sudo chown -R www-data: /var/www/html   # «:» sin grupo: el suyo
+      chgrp contabilidad informe.txt          # solo el grupo
+      ```
 
-      Se cambian con `chmod` (octal `chmod 640 f` o simbólico `chmod g+r,o-rwx f`),
-      el dueño con `chown usuario:grupo f`, y los permisos por defecto con `umask`.
+      Para dar un archivo a otra persona hace falta `sudo`. `id` te dice quién eres y en qué grupos estás.
+
+      ### Permisos por defecto: `umask`
+
+      Al crear algo, el sistema parte de 666 para archivos y 777 para carpetas. Los archivos nunca nacen ejecutables. La **umask** indica qué permisos se **quitan**:
+
+      ![Con umask 027 los archivos nacen con 640 y las carpetas con 750](esquema:tema3/umask "Se quitan permisos letra a letra. No es una resta normal.")
+
+      Fíjate en que 666 − 027 sería 637, y el resultado real es **640**. La cifra 7 quita `rwx` a los otros, pero `x` no estaba, así que solo desaparece lo que había.
+
+      `umask` a secas muestra la actual y `umask 027` la cambia para esa terminal.
+
+      ### Ver más detalle: `stat`
+
+      ```bash
+      stat -c '%a %U %G %n' *
+      ```
+
+      Muestra los permisos en octal (`%a`), el dueño (`%U`), el grupo (`%G`) y el nombre (`%n`) de todo lo que hay en la carpeta.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>¿Qué permisos doy? Cinco situaciones con archivos</summary>
+
+      El método es rellenar tres huecos (yo, mi grupo y el resto) y traducir cada uno a su cifra.
+
+      | Situación | Yo | Grupo | Otros | Orden |
+      |---|---|---|---|---|
+      | Confidencial, lo edito con mi equipo | `rw-` 6 | `rw-` 6 | `---` 0 | `chmod 660 f` |
+      | Instrucciones que todos leen y solo yo cambio | `rw-` 6 | `r--` 4 | `r--` 4 | `chmod 644 f` |
+      | Muy confidencial, solo para mí | `rw-` 6 | `---` 0 | `---` 0 | `chmod 600 f` |
+      | Mi grupo lo consulta, el resto nada | `rw-` 6 | `r--` 4 | `---` 0 | `chmod 640 f` |
+      | Script que todos ejecutan y solo yo cambio | `rwx` 7 | `r-x` 5 | `r-x` 5 | `chmod 755 f` |
+
+      **En los scripts**, `x` sin `r` no basta: para ejecutar un script, bash tiene que poder leerlo.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Cuando el enunciado solo pide un cambio: usa letras</summary>
+
+      **«Falta que otros puedan leerlo y escribirlo».** No dice nada del dueño ni del grupo, así que no los toco: `chmod o+rw f`.
+
+      **«A partir de ahora solo yo puedo modificarlo».** Quito la escritura a los demás: `chmod go-w f`.
+
+      **«Quiero poder leerlo, pero no modificarlo por accidente».** `chmod u=r f`, o `chmod u-w f` si quiero conservar el resto de mis permisos.
+
+      **Por qué no uso números aquí:** tendría que saber los nueve permisos actuales y volver a escribirlos. Con letras no puedo estropear lo que no menciono.
+
+      **Comprobación.** Un archivo con 666 tras `chmod go-w` queda en 644. Uno con 640 tras `chmod o+rw` queda en 646. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Carpetas: ver sin entrar, y entrar sin ver</summary>
+
+      **Caso 1.** Mi equipo y yo vemos el contenido y entramos, pero no modificamos. Los demás solo entran, sin ver la lista.
+
+      - Yo y mi grupo: `r-x` = 4 + 1 = 5
+      - Otros: `--x` = 1
+
+      `chmod 551 dir`. Quien solo tiene `x` puede abrir un archivo **si ya conoce su nombre**, pero no descubrir qué hay.
+
+      **Caso 2.** Yo tengo control total, mi grupo entra y modifica sin ver la lista, y los demás solo la ven.
+
+      - Yo: `rwx` = 7
+      - Grupo: `-wx` = 2 + 1 = 3
+      - Otros: `r--` = 4
+
+      `chmod 734 dir`. Es como un buzón: el grupo puede dejar archivos, pero no ver los de los demás. Los otros solo consiguen los nombres, sin tamaños ni fechas, porque para eso hay que entrar.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Lee estos permisos: <code>drwxr-x---</code>, <code>-rw-rw----</code>, <code>lrwxrwxrwx</code></summary>
+
+      **`drwxr-x---`** (750). Es una carpeta (`d`). El dueño tiene control total. El grupo entra y ve la lista, pero no crea ni borra. Los demás no pueden nada.
+
+      **`-rw-rw----`** (660). Es un archivo (`-`). El dueño y el grupo lo leen y modifican. Los demás, nada. Nadie lo ejecuta.
+
+      **`lrwxrwxrwx`** (777). Es un enlace simbólico (`l`). **No es un agujero de seguridad:** esos permisos no se usan. Los que cuentan son los del archivo al que apunta.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - Tres clases (u, g, o) y tres permisos: r = 4, w = 2, x = 1.
+      - En una carpeta, `x` es entrar y `w` permite borrar lo de dentro.
+      - Números para fijarlo todo, letras para un retoque.
+      - Nunca `777`, y cuidado con `-R`: usa `X` o `find`.
+      </div>
 
   - slug: scripting
-    titulo: Scripts de bash
+    titulo: "Scripts de bash: lo básico"
     contenido: |
-      Un script es un fichero de texto con comandos. Para ejecutarlo:
+      Un **script** es un archivo de texto con las mismas órdenes que escribirías a mano, una debajo de otra. Si has hecho algo tres veces en la terminal, probablemente merece un script.
+
+      ### El primero, en tres pasos
+
+      **1. Escríbelo** en un archivo `hola.sh`:
 
       ```bash
-      #!/bin/bash          # shebang: con qué intérprete se ejecuta
-      echo "Hola $USER"
+      #!/bin/bash
+      # Saluda a quien lo ejecuta
+      echo "Hola, $USER"
       ```
-      `chmod +x script.sh` y `./script.sh` (o `bash script.sh`).
 
-      ### Comillas
-      | Comillas | Efecto | Ejemplo |
-      |---|---|---|
-      | `'simples'` | Todo literal | `echo '$HOME'` → `$HOME` |
-      | `"dobles"` | Expanden `$variables` | `echo "$HOME"` → `/home/ana` |
-      | `` `cmd` `` o `$(cmd)` | Sustituyen por la salida | `hoy=$(date +%F)` |
+      **2. Dale permiso** de ejecución: `chmod u+x hola.sh`
 
-      ### Parámetros especiales
-      | | |
-      |---|---|
-      | `$0` | Nombre del script |
-      | `$1` … `$9`, `${10}` | Argumentos |
-      | `$#` | Número de argumentos |
-      | `$@` / `$*` | Todos los argumentos |
-      | `$?` | Código de salida del último comando (0 = bien) |
-      | `$$` | PID del script |
+      **3. Ejecútalo:** `./hola.sh`
 
-      ### Aritmética
-      `a=$((a + 1))`, `((a++))`, `let a=a+1`, `expr 3 + 2`.
+      La primera línea se llama ***shebang*** e indica qué programa debe interpretar el archivo. Tiene que ser la primera, sin nada delante. El resto de líneas que empiezan por `#` son comentarios.
 
-      ### Condiciones
+      El `./` hace falta porque la carpeta actual no está en el `PATH`. La extensión `.sh` es solo una pista para ti y para el editor: a Linux le da igual.
+
+      > **¿Y si lo has escrito en Windows?** Puede dar `bad interpreter: /bin/bash^M`. Windows termina las líneas con dos caracteres, y el que sobra se pega al nombre del intérprete. Se arregla con `sed -i 's/\r$//' hola.sh`.
+
+      ### Las tres comillas
+
+      ![Las comillas simples dejan el texto igual, las dobles ponen el valor y el dólar con paréntesis ejecuta](esquema:tema3/comillas "Ante la duda, dobles.")
+
+      - **Simples `' '`:** todo es literal. Útiles para expresiones regulares y contraseñas.
+      - **Dobles `" "`:** sustituyen `$variables` y `$(comandos)`, y mantienen el resultado como **un solo** texto.
+      - **`$(comando)`:** ejecuta y pone la salida en su lugar. La forma antigua, con acentos graves (`` `comando` ``), hace lo mismo pero se lee peor.
+
       ```bash
-      if [ "$#" -ne 1 ]; then
-        echo "Uso: $0 fichero"
-        exit 1
-      elif [ -f "$1" ]; then
-        echo "$1 es un fichero"
+      hoy=$(date +%F)
+      usuarios=$(wc -l < /etc/passwd)
+      echo "El $hoy hay $usuarios usuarios"
+      ```
+
+      **¿Por qué se insiste tanto en las comillas dobles?** Porque sin ellas la shell parte el valor por los espacios:
+
+      ```bash
+      x='10    y 5'
+      echo $x      # 10 y 5        (los espacios se pierden)
+      echo "$x"    # 10    y 5
+      ```
+
+      Con `echo` solo queda feo. Con `rm $archivo`, si vale `mis notas.txt`, intentará borrar `mis` y `notas.txt`.
+
+      ### Recibir datos: los argumentos
+
+      ![Correspondencia entre los argumentos escritos y las variables $0, $1, $2 y $3](esquema:tema3/parametros-script "Lo que escribes detrás del nombre llega en orden.")
+
+      | Variable | Contiene |
+      |---|---|
+      | `$0` | Cómo se ha invocado el script |
+      | `$1` … `$9`, `${10}` | Los argumentos. A partir del 10, con llaves |
+      | `$#` | Cuántos hay |
+      | `"$@"` | Todos, **cada uno por separado** |
+      | `"$*"` | Todos, unidos en **un solo** texto |
+      | `$?` | El código de salida de la última orden |
+      | `$$` | El PID del propio script |
+      | `$!` | El PID del último proceso lanzado en segundo plano |
+
+      `shift` desplaza los argumentos un puesto: `$2` pasa a ser `$1`. Sirve para ir procesándolos de uno en uno.
+
+      **Para preguntar mientras se ejecuta** está `read`:
+
+      ```bash
+      read -p "¿Cómo te llamas? " nombre
+      echo "Hola, $nombre"
+      ```
+
+      ### Hacer cuentas
+
+      bash solo trabaja con **enteros**. La forma recomendada es `$(( ))`:
+
+      ```bash
+      a=7
+      echo $(( a + 3 ))    # 10
+      echo $(( a / 2 ))    # 3: descarta los decimales
+      echo $(( a % 2 ))    # 1: el resto
+      echo $(( a ** 2 ))   # 49
+      (( a++ ))            # suma 1 a la variable
+      ```
+
+      También verás `let a=a+1` y `expr 5 + 3`. `expr` es la más antigua: exige espacios y que escapes el asterisco (`expr 5 \* 3`).
+
+      **Con decimales** hay que pedir ayuda a `bc`, la calculadora. `scale` son los decimales que quieres:
+
+      ```bash
+      echo "scale=2; 7 / 2" | bc    # 3.50
+      ```
+
+      > **La trampa del cero a la izquierda.** bash entiende `010` como **octal**, es decir, 8. Por eso `$(( 010 + 1 ))` da 9, y `$(( 08 + 1 ))` da un error, porque el 8 no existe en octal. Pasa mucho con fechas y números de archivo. Se evita forzando la base 10: `$(( 10#$n + 1 ))`.
+
+      ### El código de salida
+
+      Cada orden termina con un número: **0 es éxito** y cualquier otro, un fallo. Al revés de lo que se espera, porque hay una forma de acertar y muchas de fallar.
+
+      ```bash
+      grep -q "ana" /etc/passwd
+      echo $?     # 0 si la encontró, 1 si no, 2 si no pudo leer el archivo
+      ```
+
+      Tus scripts también deben avisar: termina con `exit 0` si todo va bien y con `exit 1` u otro número si falla. Así se pueden encadenar con `&&` y `||`.
+
+      `$?` cambia con **cada** orden. Si lo necesitas más tarde, guárdalo enseguida: `rc=$?`.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>¿Qué diferencia hay entre <code>"$*"</code> y <code>"$@"</code>?</summary>
+
+      Escribo un script que recorra los dos:
+
+      ```bash
+      #!/bin/bash
+      echo 'Con "$*":'
+      for p in "$*"; do echo "[$p]"; done
+      echo 'Con "$@":'
+      for p in "$@"; do echo "[$p]"; done
+      ```
+
+      Lo lanzo con dos argumentos, el primero con un espacio: `./prueba.sh "dos palabras" tres`
+
+      ```
+      Con "$*":
+      [dos palabras tres]
+      Con "$@":
+      [dos palabras]
+      [tres]
+      ```
+
+      **Qué ha pasado.** Con `"$*"` el bucle da **una** vuelta, porque todo es un único texto. Con `"$@"` da **dos** y respeta el espacio de «dos palabras».
+
+      **Regla:** para recorrer o reenviar argumentos, siempre `"$@"`. `"$*"` sirve para mostrarlos en un mensaje.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Calcula (x − 3) ÷ 3x + (x + 2) ÷ 2x para x = 4</summary>
+
+      **Paso 1.** Hay divisiones que no son exactas, así que `$(( ))` no sirve: daría 0 en cada una. Uso `bc`.
+
+      **Paso 2.** Escribo la fracción en una línea. **Los denominadores necesitan paréntesis**: `/ 3 * x` dividiría entre 3 y luego multiplicaría por x.
+
+      ```bash
+      x=4
+      echo "scale=4; ($x - 3) / (3 * $x) + ($x + 2) / (2 * $x)" | bc
+      ```
+
+      **Resultado: `.8333`.** `bc` no escribe el cero inicial.
+
+      **Comprobación a mano.** 1 ÷ 12 + 6 ÷ 8 = 0,0833 + 0,75 = 0,8333. ✔
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>¿Qué hace <code>grupos=$(cat /etc/group | wc -l); echo $grupos</code>?</summary>
+
+      1. `cat /etc/group` muestra el archivo, con un grupo por línea.
+      2. `wc -l` cuenta las líneas que le llegan.
+      3. `$( )` toma ese número y lo guarda en `grupos`, en lugar de mostrarlo.
+      4. `echo` lo enseña.
+
+      **Resultado:** el número de grupos que hay en el sistema.
+
+      **Versión más corta:** `grupos=$(wc -l < /etc/group)`. El `<` hace que `wc` devuelva solo el número. Con `wc -l /etc/group` saldría también el nombre del archivo.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - `#!/bin/bash`, `chmod u+x` y `./script.sh`.
+      - Variables, siempre entre comillas **dobles**.
+      - `$#` cuántos argumentos, `"$@"` todos y `$?` si ha ido bien.
+      - Enteros con `$(( ))`, decimales con `bc`.
+      </div>
+
+  - slug: scripting-control
+    titulo: "Scripts de bash: decisiones y bucles"
+    contenido: |
+      Hasta ahora los scripts ejecutan sus líneas de arriba abajo. Para que sean útiles tienen que **decidir** y **repetir**.
+
+      ### Decidir: `if`
+
+      ```bash
+      if [ "$edad" -ge 18 ]; then
+          echo "Mayor de edad"
+      elif [ "$edad" -ge 0 ]; then
+          echo "Menor de edad"
       else
-        echo "No existe"
+          echo "Edad no válida"
       fi
       ```
-      | Tipo | Operadores |
-      |---|---|
-      | Números | `-eq -ne -gt -ge -lt -le` |
-      | Texto | `= != -z (vacío) -n (no vacío)` |
-      | Ficheros | `-e existe, -f fichero, -d directorio, -r -w -x permisos, -s no vacío` |
-      | Lógicos | `!`, `&&`, `\|\|` (o `-a`, `-o` dentro de `[ ]`) |
 
-      ### Bucles
+      El corchete `[` **es un comando** (también se llama `test`), y de ahí sale la regla que más cuesta recordar: **necesita espacios** alrededor de todo. `["$a" -eq 1]` falla porque busca un programa llamado `["$a"`.
+
+      En realidad, `if` solo mira el código de salida de una orden. Por eso también se puede escribir sin corchetes:
+
       ```bash
-      for f in *.log; do gzip "$f"; done
-      for i in {1..5}; do echo "$i"; done
-      while read -r linea; do echo "$linea"; done < lista.txt
-      case "$opcion" in
-        1) echo "uno" ;;
-        *) echo "otra" ;;
+      if grep -q "ana" /etc/passwd; then echo "Existe"; fi
+      ```
+
+      ### Las comparaciones
+
+      Los números y los textos usan operadores **distintos**. Los de números son abreviaturas en inglés:
+
+      | Números | Significa | | Textos | Significa |
+      |---|---|---|---|---|
+      | `-eq` | *equal*, igual | | `=` | iguales |
+      | `-ne` | *not equal*, distinto | | `!=` | distintos |
+      | `-gt` | *greater than*, mayor | | `-z` | está vacío |
+      | `-ge` | mayor o igual | | `-n` | no está vacío |
+      | `-lt` | *less than*, menor | | | |
+      | `-le` | menor o igual | | | |
+
+      ¿Por qué no `>` y `<`? Porque dentro de `[ ]` ya significan redirección: `[ 5 > 3 ]` no compara, crea un archivo llamado `3`.
+
+      | Archivos | Verdadero si… |
+      |---|---|
+      | `-e` | existe |
+      | `-f` | es un archivo normal |
+      | `-d` | es una carpeta |
+      | `-r` `-w` `-x` | puedo leerlo, escribirlo, ejecutarlo |
+      | `-s` | no está vacío |
+      | `-L` | es un enlace simbólico |
+
+      Para combinar: `[ -f "$1" ] && [ -r "$1" ]` (y), `||` (o) y `!` (no). Verás también `-a` y `-o` dentro del corchete, pero se desaconsejan porque pueden dar resultados ambiguos.
+
+      > **Comillas también aquí.** Si `nombre` está vacía, `[ $nombre = ana ]` se convierte en `[ = ana ]` y da error. Con `[ "$nombre" = ana ]` compara un texto vacío y funciona.
+
+      ### Elegir entre muchas opciones: `case`
+
+      Cuando comparas **la misma variable** con varios valores, `case` se lee mejor que una cadena de `elif`:
+
+      ```bash
+      read -p "¿Continuar? (s/n) " resp
+      case "$resp" in
+          s|S|si|SI) echo "Seguimos" ;;
+          n|N|no|NO) echo "Hasta luego"; exit 0 ;;
+          *)         echo "No te he entendido"; exit 1 ;;
       esac
       ```
-      `read -p "Nombre: " nombre` pide datos al usuario.
+
+      - `|` separa alternativas y `;;` cierra cada caso.
+      - Admite comodines: `ene*|Ene*)` acepta enero, Enero o ene.
+      - `*)` recoge todo lo demás. Va **siempre al final**, porque se ejecuta el primer patrón que encaja.
+
+      ### Repetir: tres bucles
+
+      ![Diagrama de los bucles for, while y until](esquema:tema3/bucles "while repite mientras se cumpla; until, hasta que se cumpla.")
+
+      **`for`** cuando sabes qué elementos recorrer:
+
+      ```bash
+      # archivos
+      for f in *.log; do gzip "$f"; done
+      # números
+      for i in {1..5}; do echo "Vuelta $i"; done
+      # al estilo de C o Java
+      for (( i=1; i<=5; i++ )); do echo "$i"; done
+      # de 2 en 2, con el límite en una variable
+      for i in $(seq 1 2 "$max"); do echo "$i"; done
+      ```
+
+      `{1..$max}` **no funciona**: la shell expande las llaves antes que las variables. Para eso está `seq`.
+
+      **`while`** cuando dependes de una condición. Su uso estrella es leer un archivo línea a línea:
+
+      ```bash
+      while read -r linea; do
+          echo "→ $linea"
+      done < lista.txt
+      ```
+
+      **`until`** es un `while` con la condición al revés: repite mientras sea **falsa**.
+
+      ```bash
+      until ping -c 1 -W 1 servidor > /dev/null; do
+          echo "Esperando al servidor…"
+          sleep 5
+      done
+      ```
+
+      `break` sale del bucle y `continue` salta a la vuelta siguiente. Si un bucle no termina nunca, revisa si **cambias la variable** de la condición. Para detenerlo, Ctrl + C.
+
+      ### Listas de valores: arrays
+
+      ```bash
+      dias=("lunes" "martes" "viernes")
+      echo "${dias[0]}"      # lunes: se cuenta desde 0
+      echo "${dias[-1]}"     # viernes, el último
+      echo "${#dias[@]}"     # 3, cuántos hay
+      dias+=("domingo")      # añadir uno
+      for d in "${dias[@]}"; do echo "$d"; done
+      ```
+
+      ### Funciones
+
+      Agrupan órdenes bajo un nombre para no repetirlas. Se definen **antes** de usarlas, y sus argumentos llegan en `$1`, `$2`…, igual que en un script:
+
+      ```bash
+      suma() {
+          echo $(( $1 + $2 ))
+      }
+      total=$(suma 3 4)      # 7
+      ```
+
+      Dentro de una función, `$1` es **el argumento de la función**, no el del script. Usa `local nombre=valor` para que una variable no se escape fuera.
+
+      ### Ejercicios resueltos paso a paso
+
+      <details class="ejercicio" markdown="1" open>
+      <summary>Script que comprime lo que le pases: una carpeta con tar o un archivo con gzip</summary>
+
+      **Paso 1. Pienso antes de escribir.** ¿Qué puede pasar? Que no haya argumento, que sea una carpeta, que sea un archivo o que no exista:
+
+      ![Diagrama de decisiones del script: sin argumento, carpeta, archivo o ninguno](esquema:tema3/flujo-if "Primero los errores, después los casos buenos.")
+
+      **Paso 2. Cada pregunta del diagrama es un `if` o un `elif`:**
+
+      ```bash
+      #!/bin/bash
+      # comprime.sh: comprime una carpeta o un archivo
+
+      if [ "$#" -ne 1 ]; then
+          echo "Uso: $0 <archivo o carpeta>" >&2
+          exit 1
+      elif [ -d "$1" ]; then
+          tar czf "${1%/}.tar.gz" "$1"
+      elif [ -f "$1" ]; then
+          gzip -k "$1"
+      else
+          echo "No existe: $1" >&2
+          exit 2
+      fi
+      ```
+
+      **Paso 3. Detalles que merece la pena entender:**
+
+      - `>&2` manda el mensaje al canal de **errores**, que es su sitio.
+      - `${1%/}` quita la barra final si la hay. Sin eso, `docs/` daría `docs/.tar.gz`, un archivo oculto dentro de la carpeta.
+      - Hay dos códigos de error distintos para que quien lo llame sepa qué ha fallado.
+
+      **Paso 4. Pruebo los cuatro caminos**, no solo el bueno: sin argumentos, con una carpeta, con un archivo y con un nombre que no existe.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Calculadora con <code>case</code> y funciones: <code>./calc.sh suma 7 2</code></summary>
+
+      **Paso 1.** Son tres argumentos: la operación y dos números. Les pongo nombre para que el resto se lea solo.
+
+      **Paso 2.** Una única función hace la cuenta con `bc`, así admite decimales. Lo que cambia es el símbolo:
+
+      ```bash
+      #!/bin/bash
+      operacion=$1; a=$2; b=$3
+
+      calcula() { echo "$a $1 $b = $(echo "scale=2; $a $1 $b" | bc)"; }
+
+      case "$operacion" in
+          suma)       calcula "+" ;;
+          resta)      calcula "-" ;;
+          multiplica) calcula "*" ;;
+          divide)
+              if [ "$b" = "0" ]; then
+                  echo "No se puede dividir entre 0" >&2; exit 1
+              fi
+              calcula "/" ;;
+          *)
+              echo "Uso: $0 suma|resta|multiplica|divide A B" >&2
+              exit 1 ;;
+      esac
+      ```
+
+      **Paso 3. ¿En qué orden se ejecuta?** bash lee las funciones y las **recuerda**, pero no las ejecuta. Empieza de verdad en el `case`, que elige una rama, y esa rama llama a la función.
+
+      **Comprobación:** `./calc.sh suma 7 2` muestra `7 + 2 = 9`, y `./calc.sh divide 7 2` muestra `7 / 2 = 3.50`. ✔
+
+      **Los asteriscos van entre comillas.** Sin ellas, `*` se convertiría en la lista de archivos de la carpeta.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Convierte un <code>while</code> en un <code>until</code></summary>
+
+      Este bucle muestra del 0 al 9:
+
+      ```bash
+      i=0
+      while [ "$i" -lt 10 ]; do
+          echo "$i"
+          (( i++ ))
+      done
+      ```
+
+      **Paso 1.** `until` repite mientras la condición es **falsa**, así que necesito la contraria. Lo contrario de «menor que 10» es «mayor **o igual** que 10»: `-ge`.
+
+      **Paso 2.** Solo cambio la línea de la condición: `until [ "$i" -ge 10 ]; do`
+
+      **El fallo típico** es poner `-gt`. Entonces también mostraría el 10, porque 10 no es mayor que 10.
+      </details>
+
+      <details class="ejercicio" markdown="1">
+      <summary>Encuentra los cuatro errores de este script</summary>
+
+      ```bash
+      #!/bin/bash
+      nombre = $1
+      if ["$nombre" -eq "ana"]; then
+          echo 'Hola $nombre'
+      fi
+      ```
+
+      1. **`nombre = $1`**: sobran los espacios. Lo correcto es `nombre=$1`.
+      2. **`["$nombre"`**: faltan los espacios junto a los corchetes.
+      3. **`-eq`** compara números. Para textos es `=`.
+      4. **`'Hola $nombre'`**: con comillas simples muestra literalmente `$nombre`. Necesita dobles.
+
+      ```bash
+      #!/bin/bash
+      nombre=$1
+      if [ "$nombre" = "ana" ]; then
+          echo "Hola $nombre"
+      fi
+      ```
+
+      **Un consejo:** `bash -n script.sh` revisa la sintaxis sin ejecutar nada, y `bash -x script.sh` muestra cada orden ya expandida antes de lanzarla. Con `-x` los errores 3 y 4 se ven enseguida.
+      </details>
+
+      <div class="resumen" markdown="1">
+      **En resumen**
+
+      - `[ ]` siempre con espacios y con las variables entre comillas.
+      - Números con `-eq`, `-lt`…, y textos con `=` y `!=`.
+      - `case` para muchos valores de una misma variable.
+      - `for` recorre, `while` repite mientras y `until`, hasta que.
+      </div>
 
 conceptos:
   - {termino: Kernel, seccion: sistema-operativo, definicion: "Núcleo del SO: gestiona CPU, memoria, dispositivos y sistema de ficheros."}
@@ -385,7 +2472,7 @@ conceptos:
   - {termino: Expresión regular, seccion: expresiones-regulares, definicion: "Patrón para buscar texto: `^` inicio, `$` fin, `.` cualquier carácter, `[ ]` conjunto, `*` repetición."}
   - {termino: chmod, seccion: permisos-linux, definicion: "Cambia los permisos. Octal (`chmod 640 f`) o simbólico (`chmod u+x f`). `-R` recursivo."}
   - {termino: chown, seccion: permisos-linux, definicion: "Cambia el propietario y/o grupo: `chown ana:contabilidad fichero`."}
-  - {termino: umask, seccion: permisos-linux, definicion: "Máscara que se resta a los permisos por defecto al crear ficheros (666) y directorios (777). Con umask 022 → 644 y 755."}
+  - {termino: umask, seccion: permisos-linux, definicion: "Máscara con los permisos que se **quitan** al crear ficheros (parten de 666) y directorios (777). Con umask 022 → 644 y 755. No es una resta: con 027 los ficheros nacen con 640."}
   - {termino: Permiso x en directorio, seccion: permisos-linux, definicion: "Permite **entrar** en el directorio (cd) y acceder a su contenido."}
   - {termino: Permiso X mayúscula, seccion: permisos-linux, definicion: "`chmod a+X` añade x solo a directorios (y a ficheros que ya eran ejecutables). Útil con `-R`."}
   - {termino: Shebang, seccion: scripting, definicion: "Primera línea de un script (`#!/bin/bash`) que indica el intérprete."}
@@ -393,6 +2480,34 @@ conceptos:
   - {termino: "$#", seccion: scripting, definicion: "Número de argumentos que ha recibido el script."}
   - {termino: "$1", seccion: scripting, definicion: "Primer argumento del script (`$2` el segundo...)."}
   - {termino: Comillas simples vs dobles, seccion: scripting, definicion: "Simples: todo literal. Dobles: expanden `$variables` y `$(comandos)`."}
+  - {termino: "Prompt", seccion: sistema-operativo, definicion: "Texto con el que la shell indica que espera una orden. Termina en `$` para un usuario normal y en `#` para root."}
+  - {termino: "Expansión", seccion: sistema-operativo, definicion: "Paso en el que la shell cambia comodines, `~` y `$variables` por su valor **antes** de lanzar el comando."}
+  - {termino: "Montar", seccion: windows-vs-linux, definicion: "Enganchar un disco o partición en una carpeta del árbol de Linux, por ejemplo `/media/usb`."}
+  - {termino: "df y du", seccion: windows-vs-linux, definicion: "`df` muestra el espacio libre de los **discos** y `du`, lo que ocupan las **carpetas**."}
+  - {termino: "Arranque dual", seccion: instalacion-dual, definicion: "Tener dos sistemas instalados en el mismo equipo y elegir uno al encender."}
+  - {termino: "Swap", seccion: instalacion-dual, definicion: "Espacio de disco que Linux usa como ampliación lenta de la RAM. Puede ser una partición o un archivo."}
+  - {termino: "Punto de montaje", seccion: instalacion-dual, definicion: "Carpeta en la que aparece el contenido de una partición. El sistema va en `/`."}
+  - {termino: "Modo live", seccion: instalacion-dual, definicion: "Arrancar Linux desde un USB sin instalarlo, para probarlo o reparar un equipo."}
+  - {termino: "Atributo H, R, S, A", seccion: comandos-cmd, definicion: "Marcas de los archivos en Windows: oculto, solo lectura, sistema y pendiente de copia. Se cambian con `attrib`."}
+  - {termino: "robocopy", seccion: comandos-cmd, definicion: "Copia robusta de Windows: reintenta y reanuda. Con `/mir` hace un espejo y borra lo que sobra en el destino."}
+  - {termino: "stdin", seccion: redirecciones, definicion: "Entrada estándar (descriptor 0). Por defecto, el teclado."}
+  - {termino: "Código de salida", seccion: redirecciones, definicion: "Número con el que termina un comando: 0 si ha ido bien, otro si ha fallado. Lo usan `&&` y `||`."}
+  - {termino: "Here document", seccion: redirecciones, definicion: "`<< MARCA`: toma como entrada las líneas siguientes hasta encontrar una que solo contenga la marca."}
+  - {termino: "tr", seccion: filtros, definicion: "Cambia o borra caracteres. `tr -s ' '` junta los espacios repetidos."}
+  - {termino: "split", seccion: filtros, definicion: "Parte un archivo en trozos por líneas (`-l`), tamaño (`-b`) o número (`-n`). Se unen con `cat`."}
+  - {termino: "Inodo", seccion: find-enlaces, definicion: "Ficha numerada con los datos de un archivo: permisos, dueño y dónde está el contenido. El nombre solo apunta a ella."}
+  - {termino: "mtime, atime y ctime", seccion: find-enlaces, definicion: "Fechas de modificación del contenido, de último acceso y de cambio de los metadatos. Ninguna es la de creación."}
+  - {termino: "source", seccion: variables, definicion: "Ejecuta un archivo en la shell actual, sin crear un proceso hijo. Así se aplican los cambios de `.bashrc`."}
+  - {termino: "xz", seccion: comprimir, definicion: "Compresor que reduce mucho pero tarda más. En `tar` es la letra `J` mayúscula."}
+  - {termino: "Anclajes ^ y $", seccion: expresiones-regulares, definicion: "Obligan a que el patrón empiece o termine donde lo hace la línea. Sin ellos basta con que aparezca dentro."}
+  - {termino: "Escapar", seccion: expresiones-regulares, definicion: "Poner `\\` delante de un símbolo especial para que se tome literalmente: `\\.` es un punto."}
+  - {termino: "Sustitución de comandos", seccion: scripting, definicion: "`$(comando)`: se ejecuta y se sustituye por su salida."}
+  - {termino: "$@ frente a $*", seccion: scripting, definicion: "`\"$@\"` da los argumentos uno a uno. `\"$*\"` los une en un solo texto."}
+  - {termino: "bc", seccion: scripting, definicion: "Calculadora de línea de comandos. Permite decimales, que bash no maneja: `echo 'scale=2; 7/2' | bc`."}
+  - {termino: "test o [ ]", seccion: scripting-control, definicion: "Comando que evalúa una condición. Necesita espacios alrededor de cada parte."}
+  - {termino: "case", seccion: scripting-control, definicion: "Elige una rama según el valor de una variable. Se cierra con `;;` cada caso y con `esac` el bloque."}
+  - {termino: "until", seccion: scripting-control, definicion: "Bucle que repite mientras la condición sea **falsa**. Es el contrario de `while`."}
+  - {termino: "Array", seccion: scripting-control, definicion: "Lista de valores: `dias=(\"lunes\" \"martes\")`. El primero es `${dias[0]}`."}
 
 comandos:
   # ---- directorios y ficheros
@@ -440,6 +2555,15 @@ comandos:
       find . -type f -exec chmod 640 {} \;
   - {sistema: linux, seccion: permisos-linux, nombre: chown, descripcion: "Cambia el propietario y el grupo.", sintaxis: "sudo chown [-R] usuario[:grupo] <fichero>", ejemplo: "sudo chown -R ana:diseno /srv/diseno"}
   - {sistema: linux, seccion: permisos-linux, nombre: stat, descripcion: "Muestra todos los metadatos de un fichero; con `-c` eliges el formato (`%a` = permisos en octal).", sintaxis: "stat [-c formato] <fichero>", ejemplo: "stat -c \"%a %U %G %n\" *"}
+  - {sistema: linux, seccion: windows-vs-linux, nombre: "df / du", descripcion: "`df` muestra el espacio de los discos y `du`, lo que ocupa cada carpeta. `-h` da tamaños legibles y `du -s` solo el total.", sintaxis: "df -h | du -sh carpeta", ejemplo: "df -h /\ndu -sh ~/Descargas"}
+  - {sistema: cmd, seccion: comandos-cmd, nombre: "robocopy", descripcion: "Copia carpetas grandes con reintentos. `/e` incluye subcarpetas. ⚠️ `/mir` borra en destino lo que no esté en origen.", sintaxis: "robocopy origen destino [/e]", ejemplo: "robocopy C:\\fotos D:\\copia /e"}
+  - {sistema: cmd, seccion: comandos-cmd, nombre: "tasklist / taskkill", descripcion: "Lista los procesos y los cierra por PID (`/pid`) o por nombre (`/im`). `/f` fuerza el cierre.", sintaxis: "taskkill /pid N [/f]", ejemplo: "tasklist | findstr /i chrome\ntaskkill /pid 1234 /f"}
+  - {sistema: cmd, seccion: comandos-cmd, nombre: "systeminfo / ver", descripcion: "Datos del equipo y versión de Windows.", sintaxis: "systeminfo", ejemplo: "systeminfo | findstr /i memoria"}
+  - {sistema: cmd, seccion: comandos-cmd, nombre: "sfc / chkdsk", descripcion: "Reparan archivos de Windows (`sfc`) y revisan el disco (`chkdsk`). Piden abrir la consola como administrador.", sintaxis: "sfc /scannow | chkdsk C: [/f]", ejemplo: "sfc /scannow"}
+  - {sistema: linux, seccion: filtros, nombre: "split", descripcion: "Parte un archivo por líneas, tamaño o número de trozos.", sintaxis: "split [-l N|-b TAM|-n N] archivo prefijo", ejemplo: "split -b 240M datos trozo_\ncat trozo_* > unido"}
+  - {sistema: linux, seccion: filtros, nombre: "cmp / diff", descripcion: "`cmp` compara byte a byte y calla si son iguales. `diff` muestra qué líneas cambian.", sintaxis: "cmp archivo1 archivo2", ejemplo: "cmp datos unido && echo iguales"}
+  - {sistema: linux, seccion: filtros, nombre: "tr", descripcion: "Cambia, borra (`-d`) o junta (`-s`) caracteres. Solo lee de la entrada estándar.", sintaxis: "tr [-ds] conjunto1 [conjunto2]", ejemplo: "tr 'a-z' 'A-Z' < notas.txt"}
+  - {sistema: linux, seccion: permisos-linux, nombre: "umask", descripcion: "Muestra o cambia los permisos que se quitan a lo que creas.", sintaxis: "umask [máscara]", ejemplo: "umask 027"}
 
 preguntas:
   - enunciado: ¿Qué diferencia hay entre bash y cmd respecto a las mayúsculas?
@@ -509,6 +2633,87 @@ preguntas:
     correcta: 0
   - enunciado: ¿Qué línea añade un directorio al PATH sin borrar lo que ya tenía?
     opciones: ["export PATH=$PATH:/opt/app/bin", "export PATH=/opt/app/bin", "PATH = $PATH:/opt/app/bin", "set PATH /opt/app/bin"]
+    correcta: 0
+  - enunciado: "Escribes `rm *.tmp`. ¿Qué recibe el comando rm?"
+    opciones: ["La lista de archivos que acaban en .tmp", "El texto *.tmp, y él busca los archivos", "Todos los archivos de la carpeta", "Nada, si no pones comillas"]
+    correcta: 0
+    explicacion: "La shell expande el comodín antes de lanzar el comando."
+  - enunciado: "Vas a instalar Linux junto a Windows. ¿Qué haces con la partición NTFS de datos en el instalador?"
+    opciones: ["Montarla sin marcar «formatear»", "Formatearla como ext4", "Convertirla en swap", "Borrarla para hacer sitio"]
+    correcta: 0
+    explicacion: "Formatear borra todo lo que contiene."
+  - enunciado: "¿Por qué se recomienda instalar Windows antes que Linux?"
+    opciones: ["Porque Windows sobrescribe el arranque sin añadir a Linux", "Porque Linux no funciona si es el primero", "Porque Windows necesita ext4", "Porque ocupa menos"]
+    correcta: 0
+    explicacion: "El instalador de Linux sí detecta Windows y lo añade al menú de GRUB."
+  - enunciado: "Estás en /home/ana/web/css. ¿Dónde te lleva `cd ../../docs`?"
+    opciones: ["/home/ana/docs", "/home/docs", "/home/ana/web/docs", "/docs"]
+    correcta: 0
+    explicacion: "Subes dos niveles, hasta /home/ana, y bajas a docs."
+  - enunciado: "La carpeta copias no existe. ¿Qué hace `cp foto.jpg copias`?"
+    opciones: ["Crea un archivo llamado copias", "Crea la carpeta copias y copia dentro", "Da un error", "No hace nada"]
+    correcta: 0
+    explicacion: "Con `copias/`, con la barra final, sí daría un error."
+  - enunciado: "¿Qué archivos encajan con `nota?.txt`?"
+    opciones: ["nota1.txt y nota2.txt", "nota.txt y nota1.txt", "nota10.txt y nota1.txt", "Todos los que empiezan por nota"]
+    correcta: 0
+    explicacion: "La interrogación exige exactamente un carácter."
+  - enunciado: "¿Cómo cambias de C: a D: en cmd?"
+    opciones: ["D:", "cd D:", "cd ..", "move D:"]
+    correcta: 0
+    explicacion: "`cd` solo cambia de unidad si añades `/d`, como en `cd /d D:\\fotos`."
+  - enunciado: "¿Qué ocurre con `sort datos.txt > datos.txt`?"
+    opciones: ["El archivo queda vacío", "El archivo queda ordenado", "Se duplica el contenido", "Da un error y no toca nada"]
+    correcta: 0
+    explicacion: "La shell vacía el archivo antes de que sort lo lea."
+  - enunciado: "¿Cuándo se ejecuta b en `a || b`?"
+    opciones: ["Solo si a falla", "Solo si a va bien", "Siempre", "Nunca"]
+    correcta: 0
+  - enunciado: "¿Cómo quitas la cabecera de un CSV para procesar el resto?"
+    opciones: ["tail -n +2 datos.csv", "tail -n 2 datos.csv", "head -n 1 datos.csv", "cut -f 2 datos.csv"]
+    correcta: 0
+    explicacion: "`+2` significa «desde la línea 2 hasta el final»."
+  - enunciado: "¿Qué comando encuentra archivos leídos hace más de una hora?"
+    opciones: ["find . -amin +60", "find . -amin 60", "find . -amin -60", "find . -mtime +60"]
+    correcta: 0
+    explicacion: "Sin signo busca exactamente 60 minutos, y con el menos, los de la última hora."
+  - enunciado: "Tienes un enlace duro a un archivo y borras el nombre original. ¿Qué pasa?"
+    opciones: ["El contenido sigue accesible por el enlace", "El enlace queda roto", "Se borran los dos", "El enlace se convierte en simbólico"]
+    correcta: 0
+    explicacion: "Los datos solo se liberan cuando no queda ningún nombre."
+  - enunciado: "¿Por qué hay que escribir ./script.sh si ya estás en su carpeta?"
+    opciones: ["Porque la carpeta actual no está en PATH", "Porque el script no tiene extensión válida", "Porque los scripts son ocultos", "Porque hace falta ser root"]
+    correcta: 0
+  - enunciado: "Creas `x=1` sin export y lanzas un script. ¿Qué ve el script en $x?"
+    opciones: ["Nada, está vacía", "1", "El texto x=1", "Da un error"]
+    correcta: 0
+    explicacion: "Las variables de shell no se heredan. Hace falta `export`."
+  - enunciado: "¿Qué hace `tar tzvf copia.tar.gz`?"
+    opciones: ["Muestra el contenido sin extraerlo", "Extrae el contenido", "Crea el paquete", "Comprueba los permisos"]
+    correcta: 0
+    explicacion: "La t es de *list*."
+  - enunciado: "¿Qué expresión valida una línea con exactamente 5 cifras?"
+    opciones: ["^[0-9]{5}$", "[0-9]{5}", "^[0-9]*$", "[0-9]+"]
+    correcta: 0
+    explicacion: "Sin los anclajes también encajaría un número más largo."
+  - enunciado: "Con umask 027, ¿qué permisos tiene un archivo nuevo?"
+    opciones: ["640", "637", "750", "644"]
+    correcta: 0
+    explicacion: "Se quitan permisos letra a letra, no se resta. Los archivos parten de 666."
+  - enunciado: "¿De qué depende que puedas borrar un archivo?"
+    opciones: ["De tus permisos en la carpeta que lo contiene", "De que el archivo tenga w", "De que el archivo tenga x", "De que seas del grupo del archivo"]
+    correcta: 0
+    explicacion: "Borrar es modificar la carpeta."
+  - enunciado: "¿Cuánto vale `$(( 7 / 2 ))` en bash?"
+    opciones: ["3", "3.5", "4", "Da un error"]
+    correcta: 0
+    explicacion: "bash trabaja con enteros y descarta los decimales."
+  - enunciado: "¿Qué está mal en `if [\"$a\" -eq 1]`?"
+    opciones: ["Faltan los espacios junto a los corchetes", "Debe usarse =", "Sobran las comillas", "Falta un punto y coma dentro"]
+    correcta: 0
+    explicacion: "El corchete es un comando y necesita separarse de lo que le sigue."
+  - enunciado: "¿Cuál recorre bien los argumentos aunque tengan espacios?"
+    opciones: ["for p in \"$@\"", "for p in \"$*\"", "for p in $*", "for p in $#"]
     correcta: 0
 
 retos:

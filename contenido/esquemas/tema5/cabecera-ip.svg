@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <text class="xs" x="26" y="18">0</text>
+  <text class="xs" x="200" y="18">8</text>
+  <text class="xs" x="372" y="18">16</text>
+  <text class="xs" x="544" y="18">24</text>
+  <text class="xs" x="694.5" y="18">31</text>
+  <rect class="gr" x="20" y="26" width="84" height="43" rx="3"/>
+  <text class="xs" x="62" y="52">Versión</text>
+  <rect class="gr" x="106" y="26" width="84" height="43" rx="3"/>
+  <text class="xs" x="148" y="52">Long. cab.</text>
+  <rect class="gr" x="192" y="26" width="170" height="43" rx="3"/>
+  <text class="s2" x="277" y="52">Servicio</text>
+  <rect class="az" x="364" y="26" width="342" height="43" rx="3"/>
+  <text class="s2" x="535" y="52">Longitud total</text>
+  <rect class="ve" x="20" y="72" width="342" height="43" rx="3"/>
+  <text class="s2" x="191" y="98">Identificación</text>
+  <rect class="ve" x="364" y="72" width="62.5" height="43" rx="3"/>
+  <text class="xs" x="395.2" y="98">Ind.</text>
+  <rect class="ve" x="428.5" y="72" width="277.5" height="43" rx="3"/>
+  <text class="s2" x="567.2" y="98">Desplazamiento</text>
+  <rect class="ro" x="20" y="118" width="170" height="43" rx="3"/>
+  <text class="s2" x="105" y="144">TTL</text>
+  <rect class="am" x="192" y="118" width="170" height="43" rx="3"/>
+  <text class="s2" x="277" y="144">Protocolo</text>
+  <rect class="gr" x="364" y="118" width="342" height="43" rx="3"/>
+  <text class="s2" x="535" y="144">Suma de comprobación</text>
+  <rect class="mo" x="20" y="164" width="686" height="43" rx="3"/>
+  <text class="s2" x="363" y="190">IP de origen</text>
+  <rect class="mo" x="20" y="210" width="686" height="43" rx="3"/>
+  <text class="s2" x="363" y="236">IP de destino</text>
+  <rect class="hueco" x="20" y="256" width="514" height="43" rx="3"/>
+  <rect class="marco" x="20" y="256" width="514" height="43" rx="3"/>
+  <text class="s2" x="277" y="282">Opciones (casi nunca se usan)</text>
+  <rect class="hueco" x="536" y="256" width="170" height="43" rx="3"/>
+  <rect class="marco" x="536" y="256" width="170" height="43" rx="3"/>
+  <text class="s2" x="621" y="282">Relleno</text>
+  <text class="s" x="360" y="322">Verde: para fragmentar · Rojo: saltos que le quedan · Amarillo: TCP, UDP o ICMP · Morado: quién y a quién</text>
+</svg>

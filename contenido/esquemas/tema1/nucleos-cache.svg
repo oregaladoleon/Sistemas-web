@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" text-anchor="middle">
+  <defs><marker id="p-nucleos-cache" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="20" y="8" width="680" height="222" rx="12"/>
+  <text class="b" x="80" y="30">Procesador</text>
+  <rect class="az" x="35" y="42" width="155" height="40" rx="8"/>
+  <text class="b" x="112.5" y="67">Núcleo 1</text>
+  <rect class="ro" x="35" y="88" width="75" height="32" rx="5"/>
+  <text class="s2" x="72.5" y="109">L1 instr.</text>
+  <rect class="ro" x="115" y="88" width="75" height="32" rx="5"/>
+  <text class="s2" x="152.5" y="109">L1 datos</text>
+  <rect class="am" x="35" y="126" width="155" height="34" rx="5"/>
+  <text class="b" x="112.5" y="148">L2</text>
+  <rect class="az" x="200" y="42" width="155" height="40" rx="8"/>
+  <text class="b" x="277.5" y="67">Núcleo 2</text>
+  <rect class="ro" x="200" y="88" width="75" height="32" rx="5"/>
+  <text class="s2" x="237.5" y="109">L1 instr.</text>
+  <rect class="ro" x="280" y="88" width="75" height="32" rx="5"/>
+  <text class="s2" x="317.5" y="109">L1 datos</text>
+  <rect class="am" x="200" y="126" width="155" height="34" rx="5"/>
+  <text class="b" x="277.5" y="148">L2</text>
+  <rect class="az" x="365" y="42" width="155" height="40" rx="8"/>
+  <text class="b" x="442.5" y="67">Núcleo 3</text>
+  <rect class="ro" x="365" y="88" width="75" height="32" rx="5"/>
+  <text class="s2" x="402.5" y="109">L1 instr.</text>
+  <rect class="ro" x="445" y="88" width="75" height="32" rx="5"/>
+  <text class="s2" x="482.5" y="109">L1 datos</text>
+  <rect class="am" x="365" y="126" width="155" height="34" rx="5"/>
+  <text class="b" x="442.5" y="148">L2</text>
+  <rect class="az" x="530" y="42" width="155" height="40" rx="8"/>
+  <text class="b" x="607.5" y="67">Núcleo 4</text>
+  <rect class="ro" x="530" y="88" width="75" height="32" rx="5"/>
+  <text class="s2" x="567.5" y="109">L1 instr.</text>
+  <rect class="ro" x="610" y="88" width="75" height="32" rx="5"/>
+  <text class="s2" x="647.5" y="109">L1 datos</text>
+  <rect class="am" x="530" y="126" width="155" height="34" rx="5"/>
+  <text class="b" x="607.5" y="148">L2</text>
+  <rect class="ve" x="35" y="172" width="650" height="44" rx="6"/>
+  <text class="b" x="360" y="199">L3, compartida por todos los núcleos</text>
+  <line class="lin" x1="360" y1="234" x2="360" y2="262" marker-start="url(#p-nucleos-cache)" marker-end="url(#p-nucleos-cache)"/>
+  <rect class="mo" x="150" y="266" width="420" height="46" rx="8"/>
+  <text class="b" x="360" y="294">Memoria RAM (fuera del procesador)</text>
+</svg>

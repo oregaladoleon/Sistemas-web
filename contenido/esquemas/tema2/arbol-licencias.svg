@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-arbol-licencias" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="am" d="M360 8L495 52L360 96L225 52Z"/>
+  <text class="s2" x="360" y="48">¿Da las cuatro</text>
+  <text class="s2" x="360" y="66">libertades?</text>
+  <line class="lin" x1="225" y1="52" x2="140" y2="52"/>
+  <line class="lin" x1="140" y1="52" x2="140" y2="92" marker-end="url(#p-arbol-licencias)"/>
+  <text class="b" x="180" y="44">No</text>
+  <rect class="ro" x="40" y="96" width="200" height="52" rx="8"/>
+  <text class="b" x="140" y="118">Propietaria</text>
+  <text class="s" x="140" y="136">¿gratis o de pago?</text>
+  <line class="lin" x1="360" y1="96" x2="360" y2="118" marker-end="url(#p-arbol-licencias)"/>
+  <text class="b" x="378" y="112">Sí</text>
+  <path class="am" d="M360 120L495 164L360 208L225 164Z"/>
+  <text class="s2" x="360" y="160">¿Puedo cerrar mi</text>
+  <text class="s2" x="360" y="178">versión modificada?</text>
+  <line class="lin" x1="495" y1="164" x2="580" y2="164"/>
+  <line class="lin" x1="580" y1="164" x2="580" y2="188" marker-end="url(#p-arbol-licencias)"/>
+  <text class="b" x="530" y="156">Sí</text>
+  <rect class="ve" x="480" y="192" width="200" height="52" rx="8"/>
+  <text class="b" x="580" y="214">Permisiva</text>
+  <text class="s" x="580" y="232">MIT, BSD, Apache</text>
+  <line class="lin" x1="360" y1="208" x2="360" y2="228" marker-end="url(#p-arbol-licencias)"/>
+  <text class="b" x="380" y="222">No</text>
+  <path class="am" d="M360 228L478 272L360 316L242 272Z"/>
+  <text class="s2" x="360" y="268">¿Alcanza a todo</text>
+  <text class="s2" x="360" y="286">el programa?</text>
+  <line class="lin" x1="242" y1="272" x2="206" y2="272" marker-end="url(#p-arbol-licencias)"/>
+  <text class="b" x="224" y="262">No</text>
+  <rect class="az" x="10" y="246" width="192" height="52" rx="8"/>
+  <text class="b" x="106" y="268">Copyleft débil</text>
+  <text class="s" x="106" y="286">LGPL, MPL, EPL</text>
+  <line class="lin" x1="478" y1="272" x2="514" y2="272" marker-end="url(#p-arbol-licencias)"/>
+  <text class="b" x="496" y="262">Sí</text>
+  <rect class="mo" x="518" y="256" width="192" height="52" rx="8"/>
+  <text class="b" x="614" y="278">Copyleft fuerte</text>
+  <text class="s" x="614" y="296">GPL, AGPL</text>
+</svg>

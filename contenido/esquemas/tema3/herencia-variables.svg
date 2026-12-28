@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" text-anchor="middle">
+  <defs><marker id="p-herencia-variables" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="20" y="20" width="270" height="86" rx="8"/>
+  <text class="b" x="155" y="50">Tu shell (bash)</text>
+  <text class="s" x="155" y="68">curso=DAW</text>
+  <text class="s" x="155" y="86">export CIUDAD=Arona</text>
+  <rect class="gr" x="430" y="20" width="270" height="86" rx="8"/>
+  <text class="b" x="565" y="50">Otra terminal ya abierta</text>
+  <text class="s" x="565" y="68">no ve curso</text>
+  <text class="s" x="565" y="86">no ve CIUDAD</text>
+  <line class="lin" x1="155" y1="110" x2="155" y2="148" marker-end="url(#p-herencia-variables)"/>
+  <text class="s" x="170" y="134" text-anchor="start">lanza un programa y le copia el entorno</text>
+  <rect class="ve" x="20" y="152" width="270" height="86" rx="8"/>
+  <text class="b" x="155" y="182">Programa o script hijo</text>
+  <text class="s" x="155" y="200">CIUDAD vale Arona</text>
+  <text class="s" x="155" y="218">curso no existe</text>
+  <text class="s" x="430" y="190" text-anchor="start">Si el hijo cambia CIUDAD,</text>
+  <text class="s" x="430" y="210" text-anchor="start">tu shell no se entera.</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" text-anchor="middle">
+  <defs><marker id="p-split-cat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="12" y="80" width="140" height="90" rx="8"/>
+  <text class="b" x="82" y="121">libro</text>
+  <text class="s" x="82" y="139">5000 líneas</text>
+  <line class="lin" x1="154" y1="125" x2="196" y2="125" marker-end="url(#p-split-cat)"/>
+  <text class="m b" x="270" y="24">split -l 2000 libro p_</text>
+  <text class="m b" x="560" y="24">cat p_* &gt; copia</text>
+  <rect class="am" x="200" y="44" width="150" height="54" rx="8"/>
+  <text class="b" x="275" y="67">p_aa</text>
+  <text class="s" x="275" y="85">líneas 1 a 2000</text>
+  <line class="lin" x1="352" y1="71" x2="480" y2="125" marker-end="url(#p-split-cat)"/>
+  <rect class="am" x="200" y="108" width="150" height="54" rx="8"/>
+  <text class="b" x="275" y="131">p_ab</text>
+  <text class="s" x="275" y="149">líneas 2001 a 4000</text>
+  <line class="lin" x1="352" y1="135" x2="480" y2="125" marker-end="url(#p-split-cat)"/>
+  <rect class="am" x="200" y="172" width="150" height="54" rx="8"/>
+  <text class="b" x="275" y="195">p_ac</text>
+  <text class="s" x="275" y="213">líneas 4001 a 5000</text>
+  <line class="lin" x1="352" y1="199" x2="480" y2="125" marker-end="url(#p-split-cat)"/>
+  <rect class="ve" x="484" y="80" width="140" height="90" rx="8"/>
+  <text class="b" x="554" y="121">copia</text>
+  <text class="s" x="554" y="139">5000 líneas</text>
+  <text class="m xs" x="554" y="196">cmp libro copia</text>
+  <text class="s" x="554" y="216">sin salida = son iguales</text>
+</svg>

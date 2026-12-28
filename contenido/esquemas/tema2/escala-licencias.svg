@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 235" text-anchor="middle">
+  <defs><marker id="p-escala-licencias" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="ve" x="8" y="60" width="96" height="78" rx="8"/>
+  <text class="b" x="56" y="86">Dominio</text>
+  <text class="b" x="56" y="104">público</text>
+  <text class="xs" x="56" y="126">SQLite</text>
+  <rect class="ve" x="109" y="60" width="96" height="78" rx="8"/>
+  <text class="b" x="157" y="95">Permisiva</text>
+  <text class="xs" x="157" y="126">MIT, BSD</text>
+  <rect class="az" x="210" y="60" width="96" height="78" rx="8"/>
+  <text class="b" x="258" y="86">Copyleft</text>
+  <text class="b" x="258" y="104">débil</text>
+  <text class="xs" x="258" y="126">LGPL, MPL</text>
+  <rect class="az" x="311" y="60" width="96" height="78" rx="8"/>
+  <text class="b" x="359" y="86">Copyleft</text>
+  <text class="b" x="359" y="104">fuerte</text>
+  <text class="xs" x="359" y="126">GPL, AGPL</text>
+  <rect class="am" x="412" y="60" width="96" height="78" rx="8"/>
+  <text class="b" x="460" y="86">Freeware</text>
+  <text class="b" x="460" y="104">shareware</text>
+  <text class="xs" x="460" y="126">IrfanView</text>
+  <rect class="ro" x="513" y="60" width="96" height="78" rx="8"/>
+  <text class="b" x="561" y="95">De pago</text>
+  <text class="xs" x="561" y="126">Windows</text>
+  <rect class="ro" x="614" y="60" width="96" height="78" rx="8"/>
+  <text class="b" x="662" y="86">Secreto</text>
+  <text class="b" x="662" y="104">comercial</text>
+  <text class="xs" x="662" y="126">código interno</text>
+  <text class="s" x="110" y="30"></text>
+  <rect class="ve" x="8" y="150" width="399" height="30" rx="4"/>
+  <text class="s2" x="207" y="170">Software libre (o sin restricciones)</text>
+  <rect class="ro" x="412" y="150" width="298" height="30" rx="4"/>
+  <text class="s2" x="561" y="170">Software propietario</text>
+  <line class="lin" x1="20" y1="40" x2="700" y2="40" marker-start="url(#p-escala-licencias)" marker-end="url(#p-escala-licencias)"/>
+  <text class="s" x="20" y="26" text-anchor="start">Más derechos para ti</text>
+  <text class="s" x="700" y="26" text-anchor="end">Más control del autor</text>
+  <rect class="az" x="210" y="190" width="197" height="30" rx="4"/>
+  <text class="xs" x="308" y="210">Copyleft: la libertad se hereda</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-coaxial-fibra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="8" y="22" text-anchor="start">Cable coaxial</text>
+  <rect class="chip" x="20" y="50" width="230" height="80" rx="8"/>
+  <rect class="metal" x="250" y="58" width="110" height="64" rx="3"/>
+  <path class="lin tenue" d="M255 58l10 64M265 58l-10 64"/>
+  <path class="lin tenue" d="M266 58l10 64M276 58l-10 64"/>
+  <path class="lin tenue" d="M277 58l10 64M287 58l-10 64"/>
+  <path class="lin tenue" d="M288 58l10 64M298 58l-10 64"/>
+  <path class="lin tenue" d="M299 58l10 64M309 58l-10 64"/>
+  <path class="lin tenue" d="M310 58l10 64M320 58l-10 64"/>
+  <path class="lin tenue" d="M321 58l10 64M331 58l-10 64"/>
+  <path class="lin tenue" d="M332 58l10 64M342 58l-10 64"/>
+  <path class="lin tenue" d="M343 58l10 64M353 58l-10 64"/>
+  <path class="lin tenue" d="M354 58l10 64M364 58l-10 64"/>
+  <rect class="hueco" x="360" y="68" width="130" height="44" rx="3"/>
+  <rect class="marco" x="360" y="68" width="130" height="44" rx="3"/>
+  <rect class="oro" x="490" y="84" width="110" height="12" rx="2"/>
+  <text x="135" y="95" style="fill:#fff">Cubierta</text>
+  <text class="s" x="305" y="146">Malla metálica</text>
+  <text class="s2" x="425" y="95">Aislante</text>
+  <text class="s" x="545" y="76">Núcleo de cobre</text>
+  <text class="s" x="545" y="146">lleva la señal</text>
+  <text class="b" x="8" y="190" text-anchor="start">Fibra óptica</text>
+  <rect class="ro" x="20" y="212" width="200" height="80" rx="8"/>
+  <text class="s2" x="120" y="257">Cubierta</text>
+  <rect class="am" x="220" y="226" width="150" height="52" rx="3"/>
+  <text class="s2" x="295" y="257">Refuerzo y barniz</text>
+  <rect class="az" x="370" y="238" width="130" height="28" rx="2"/>
+  <text class="s" x="435" y="226">Revestimiento</text>
+  <rect class="ve" x="500" y="247" width="130" height="10" rx="2"/>
+  <text class="s" x="565" y="238">Núcleo de vidrio</text>
+  <text class="s" x="565" y="282">por aquí va la luz</text>
+  <line class="lin marca" x1="640" y1="252" x2="705" y2="252" marker-end="url(#p-coaxial-fibra)"/>
+</svg>

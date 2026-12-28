@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <line class="lin" x1="95" y1="83" x2="325.6" y2="140"/>
+  <rect class="az" x="15" y="15" width="160" height="66" rx="8"/>
+  <text class="b" x="95" y="44">Ficheros</text>
+  <text class="s" x="95" y="62">carpetas comunes</text>
+  <line class="lin" x1="272" y1="83" x2="348.6" y2="140"/>
+  <rect class="am" x="192" y="15" width="160" height="66" rx="8"/>
+  <text class="b" x="272" y="44">Impresión</text>
+  <text class="s" x="272" y="62">una cola para todos</text>
+  <line class="lin" x1="449" y1="83" x2="371.6" y2="140"/>
+  <rect class="ve" x="369" y="15" width="160" height="66" rx="8"/>
+  <text class="b" x="449" y="44">Web</text>
+  <text class="s" x="449" y="62">páginas</text>
+  <line class="lin" x1="626" y1="83" x2="394.6" y2="140"/>
+  <rect class="mo" x="546" y="15" width="160" height="66" rx="8"/>
+  <text class="b" x="626" y="44">Base de datos</text>
+  <text class="s" x="626" y="62">consultas</text>
+  <line class="lin" x1="95" y1="233" x2="325.6" y2="193"/>
+  <rect class="ro" x="15" y="235" width="160" height="66" rx="8"/>
+  <text class="b" x="95" y="264">Correo</text>
+  <text class="s" x="95" y="282">mensajes</text>
+  <line class="lin" x1="272" y1="233" x2="348.6" y2="193"/>
+  <rect class="am" x="192" y="235" width="160" height="66" rx="8"/>
+  <text class="b" x="272" y="264">DNS</text>
+  <text class="s" x="272" y="282">nombres → IP</text>
+  <line class="lin" x1="449" y1="233" x2="371.6" y2="193"/>
+  <rect class="ve" x="369" y="235" width="160" height="66" rx="8"/>
+  <text class="b" x="449" y="264">Aplicaciones</text>
+  <text class="s" x="449" y="282">programas remotos</text>
+  <line class="lin" x1="626" y1="233" x2="394.6" y2="193"/>
+  <rect class="mo" x="546" y="235" width="160" height="66" rx="8"/>
+  <text class="b" x="626" y="264">Directorio</text>
+  <text class="s" x="626" y="282">usuarios y equipos</text>
+  <path class="az" d="M312 187a20 20 0 0 1 2 -40a28 28 0 0 1 52 -10a23 23 0 0 1 40 12a19 19 0 0 1 0 38z"/>
+  <text class="b" x="360" y="171">Red</text>
+</svg>

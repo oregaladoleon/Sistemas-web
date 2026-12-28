@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" text-anchor="middle">
+  <defs><marker id="p-umask" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="10" y="70" text-anchor="start">Archivo nuevo</text>
+  <rect class="az" x="150" y="40" width="120" height="50" rx="6"/>
+  <text class="g" x="210" y="70">666</text>
+  <text class="s" x="210" y="110">máximo de partida</text>
+  <rect class="ro" x="350" y="40" width="120" height="50" rx="6"/>
+  <text class="g" x="410" y="70">027</text>
+  <text class="s" x="410" y="110">umask: lo que se quita</text>
+  <rect class="ve" x="560" y="40" width="120" height="50" rx="6"/>
+  <text class="g" x="620" y="70">640</text>
+  <text class="s" x="620" y="110">resultado</text>
+  <text class="s" x="310" y="71">quita</text>
+  <line class="lin" x1="488" y1="65" x2="546" y2="65" marker-end="url(#p-umask)"/>
+  <text class="b" x="10" y="170" text-anchor="start">Carpeta nueva</text>
+  <rect class="az" x="150" y="140" width="120" height="50" rx="6"/>
+  <text class="g" x="210" y="170">777</text>
+  <text class="s" x="210" y="210">máximo de partida</text>
+  <rect class="ro" x="350" y="140" width="120" height="50" rx="6"/>
+  <text class="g" x="410" y="170">027</text>
+  <text class="s" x="410" y="210">umask: lo que se quita</text>
+  <rect class="ve" x="560" y="140" width="120" height="50" rx="6"/>
+  <text class="g" x="620" y="170">750</text>
+  <text class="s" x="620" y="210">resultado</text>
+  <text class="s" x="310" y="171">quita</text>
+  <line class="lin" x1="488" y1="165" x2="546" y2="165" marker-end="url(#p-umask)"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-dependencias" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="20" y="130" width="130" height="70" rx="8"/>
+  <text class="b" x="85" y="161">vlc</text>
+  <text class="s" x="85" y="179">lo que pides</text>
+  <rect class="ro" x="215" y="10" width="490" height="92" rx="8"/>
+  <text class="b" x="460" y="32">Dependencias: obligatorias</text>
+  <text class="s2" x="460" y="56">vlc-bin · vlc-plugin-base · vlc-plugin-qt</text>
+  <text class="s2" x="460" y="76">vlc-plugin-video-output</text>
+  <rect class="am" x="215" y="118" width="490" height="92" rx="8"/>
+  <text class="b" x="460" y="140">Recomendaciones: se instalan por defecto</text>
+  <text class="s2" x="460" y="164">vlc-l10n (idiomas) · vlc-plugin-notify (avisos)</text>
+  <text class="s2" x="460" y="184">vlc-plugin-samba (carpetas de red) y otras</text>
+  <rect class="gr" x="215" y="226" width="490" height="92" rx="8"/>
+  <text class="b" x="460" y="248">Sugerencias: solo si las pides</text>
+  <text class="s2" x="460" y="272">vlc-plugin-jack · vlc-plugin-svg</text>
+  <text class="s2" x="460" y="292">y otros extras poco habituales</text>
+  <line class="lin" x1="154" y1="150" x2="211" y2="70" marker-end="url(#p-dependencias)"/>
+  <line class="lin" x1="154" y1="165" x2="211" y2="165" marker-end="url(#p-dependencias)"/>
+  <line class="lin" stroke-dasharray="5 4" x1="154" y1="180" x2="211" y2="262"/>
+</svg>

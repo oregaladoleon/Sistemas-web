@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <text class="b" x="300" y="24">Software libre</text>
+  <text class="b" x="560" y="24">Software no libre</text>
+  <text class="s" x="95" y="90">Lo mantiene</text>
+  <text class="b" x="95" y="110">Canonical</text>
+  <text class="s" x="95" y="205">Lo mantiene</text>
+  <text class="b" x="95" y="225">la comunidad</text>
+  <rect class="ve" x="180" y="40" width="240" height="105" rx="8"/>
+  <text class="m b" x="300" y="75">main</text>
+  <text class="s2" x="300" y="100">Lo principal del sistema</text>
+  <text class="s2" x="300" y="120">Soporte oficial</text>
+  <rect class="am" x="440" y="40" width="240" height="105" rx="8"/>
+  <text class="m b" x="560" y="75">restricted</text>
+  <text class="s2" x="560" y="100">Controladores de hardware,</text>
+  <text class="s2" x="560" y="120">como los de NVIDIA</text>
+  <rect class="az" x="180" y="155" width="240" height="105" rx="8"/>
+  <text class="m b" x="300" y="190">universe</text>
+  <text class="s2" x="300" y="215">Decenas de miles de</text>
+  <text class="s2" x="300" y="235">programas</text>
+  <rect class="ro" x="440" y="155" width="240" height="105" rx="8"/>
+  <text class="m b" x="560" y="190">multiverse</text>
+  <text class="s2" x="560" y="215">Con restricciones de</text>
+  <text class="s2" x="560" y="235">licencia o patentes</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" text-anchor="middle">
+  <defs><marker id="p-permisos-cadena" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="60" y="20" width="54" height="52" rx="6"/>
+  <text class="m b" x="87" y="53">-</text>
+  <rect class="az" x="128" y="20" width="54" height="52" rx="6"/>
+  <text class="m b" x="155" y="53">r</text>
+  <rect class="az" x="188" y="20" width="54" height="52" rx="6"/>
+  <text class="m b" x="215" y="53">w</text>
+  <rect class="az" x="248" y="20" width="54" height="52" rx="6"/>
+  <text class="m b" x="275" y="53">x</text>
+  <rect class="ve" x="316" y="20" width="54" height="52" rx="6"/>
+  <text class="m b" x="343" y="53">r</text>
+  <rect class="ve" x="376" y="20" width="54" height="52" rx="6"/>
+  <text class="m b" x="403" y="53">-</text>
+  <rect class="ve" x="436" y="20" width="54" height="52" rx="6"/>
+  <text class="m b" x="463" y="53">x</text>
+  <rect class="am" x="504" y="20" width="54" height="52" rx="6"/>
+  <text class="m b" x="531" y="53">-</text>
+  <rect class="am" x="564" y="20" width="54" height="52" rx="6"/>
+  <text class="m b" x="591" y="53">-</text>
+  <rect class="am" x="624" y="20" width="54" height="52" rx="6"/>
+  <text class="m b" x="651" y="53">-</text>
+  <line class="lin" x1="87" y1="104" x2="87" y2="80" marker-end="url(#p-permisos-cadena)"/>
+  <text class="b" x="87" y="126">Tipo</text>
+  <text class="s" x="87" y="146">- archivo</text>
+  <text class="s" x="87" y="164">d carpeta, l enlace</text>
+  <line class="lin" x1="215" y1="104" x2="215" y2="80" marker-end="url(#p-permisos-cadena)"/>
+  <text class="b" x="215" y="126">Usuario (u)</text>
+  <text class="s" x="215" y="146">ana, la dueña:</text>
+  <text class="s" x="215" y="164">todo</text>
+  <line class="lin" x1="403" y1="104" x2="403" y2="80" marker-end="url(#p-permisos-cadena)"/>
+  <text class="b" x="403" y="126">Grupo (g)</text>
+  <text class="s" x="403" y="146">contabilidad:</text>
+  <text class="s" x="403" y="164">leer y ejecutar</text>
+  <line class="lin" x1="591" y1="104" x2="591" y2="80" marker-end="url(#p-permisos-cadena)"/>
+  <text class="b" x="591" y="126">Otros (o)</text>
+  <text class="s" x="591" y="146">el resto:</text>
+  <text class="s" x="591" y="164">nada</text>
+  <rect class="gr" x="30" y="190" width="660" height="74" rx="8"/>
+  <text class="m xs" x="360" y="216">-rwxr-x---  1  ana  contabilidad  2189  jul 12 19:15  informe.sh</text>
+  <text class="s" x="360" y="244">permisos · enlaces · dueño · grupo · tamaño en bytes · fecha · nombre</text>
+</svg>

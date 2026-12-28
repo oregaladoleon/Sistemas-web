@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-fragmentacion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="60" y="10" width="90" height="46" rx="4"/>
+  <text class="b" x="105" y="38">Cab. 20</text>
+  <rect class="ve" x="152" y="10" width="508" height="46" rx="4"/>
+  <text class="b" x="406" y="38">3.000 bytes de datos</text>
+  <text class="s" x="360" y="76">Paquete original: 3.020 bytes. No cabe en una MTU de 1.500</text>
+  <line class="lin" x1="360" y1="84" x2="360" y2="106" marker-end="url(#p-fragmentacion)"/>
+  <rect class="az" x="60" y="114" width="90" height="46" rx="4"/>
+  <text class="b" x="105" y="142">Cab. 20</text>
+  <rect class="ve" x="152" y="114" width="250" height="46" rx="4"/>
+  <text class="b" x="277" y="142">1.480</text>
+  <text class="b" x="440" y="134" text-anchor="start">Total 1.500 bytes</text>
+  <text class="s" x="440" y="154" text-anchor="start">Desplazamiento 0 · MF = 1</text>
+  <rect class="az" x="60" y="184" width="90" height="46" rx="4"/>
+  <text class="b" x="105" y="212">Cab. 20</text>
+  <rect class="ve" x="152" y="184" width="250" height="46" rx="4"/>
+  <text class="b" x="277" y="212">1.480</text>
+  <text class="b" x="440" y="204" text-anchor="start">Total 1.500 bytes</text>
+  <text class="s" x="440" y="224" text-anchor="start">Desplazamiento 185 · MF = 1</text>
+  <rect class="az" x="60" y="254" width="90" height="46" rx="4"/>
+  <text class="b" x="105" y="282">Cab. 20</text>
+  <rect class="ve" x="152" y="254" width="60" height="46" rx="4"/>
+  <text class="b" x="182" y="282">40</text>
+  <text class="b" x="440" y="274" text-anchor="start">Total 60 bytes</text>
+  <text class="s" x="440" y="294" text-anchor="start">Desplazamiento 370 · MF = 0</text>
+  <text class="s" x="360" y="326">El desplazamiento va en bloques de 8 bytes: 1.480 ÷ 8 = 185</text>
+</svg>

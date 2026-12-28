@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" text-anchor="middle">
+  <defs><marker id="p-empaquetar-comprimir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="12" y="48" width="110" height="50" rx="4"/>
+  <rect class="az" x="20" y="70" width="110" height="50" rx="4"/>
+  <rect class="az" x="28" y="92" width="110" height="50" rx="4"/>
+  <text class="m b" x="83" y="122">docs/</text>
+  <text class="s" x="75" y="172">3 archivos</text>
+  <text class="b" x="75" y="190">30 MB</text>
+  <line class="lin" x1="145" y1="96" x2="216" y2="96" marker-end="url(#p-empaquetar-comprimir)"/>
+  <text class="m b" x="180" y="84">tar</text>
+  <rect class="am" x="222" y="48" width="150" height="96" rx="8"/>
+  <text class="b" x="297" y="92">docs.tar</text>
+  <text class="s" x="297" y="110">una sola caja</text>
+  <text class="s" x="297" y="172">1 archivo</text>
+  <text class="b" x="297" y="190">30 MB</text>
+  <line class="lin" x1="378" y1="96" x2="450" y2="96" marker-end="url(#p-empaquetar-comprimir)"/>
+  <text class="m b" x="414" y="84">gzip</text>
+  <rect class="ve" x="456" y="66" width="120" height="60" rx="8"/>
+  <text class="b" x="516" y="92">docs.tar.gz</text>
+  <text class="s" x="516" y="110">apretada</text>
+  <text class="s" x="516" y="172">1 archivo</text>
+  <text class="b" x="516" y="190">8 MB</text>
+  <path class="lin" d="M75 40Q75 14 290 14H400Q516 14 516 60" marker-end="url(#p-empaquetar-comprimir)"/>
+  <text class="s" x="330" y="34">tar czf hace los dos pasos</text>
+</svg>

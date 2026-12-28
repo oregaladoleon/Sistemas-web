@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-interruptores-servicio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="10" y="8" width="224" height="284" rx="12"/>
+  <text class="b" x="122" y="34">¿Funciona</text>
+  <text class="b" x="122" y="53">ahora?</text>
+  <rect class="ve" x="32" y="70" width="180" height="44" rx="8"/>
+  <text class="b" x="122" y="97">activo</text>
+  <rect class="gr" x="32" y="182" width="180" height="44" rx="8"/>
+  <text class="b" x="122" y="209">inactivo</text>
+  <line class="lin" x1="80" y1="178" x2="80" y2="118" marker-end="url(#p-interruptores-servicio)"/>
+  <line class="lin" x1="164" y1="118" x2="164" y2="178" marker-end="url(#p-interruptores-servicio)"/>
+  <text class="m" x="72" y="153" text-anchor="end">start</text>
+  <text class="m" x="156" y="153" text-anchor="end">stop</text>
+  <text class="s" x="122" y="254">Se consulta con</text>
+  <text class="m" x="122" y="276">is-active</text>
+  <rect class="marco" x="248" y="8" width="224" height="284" rx="12"/>
+  <text class="b" x="360" y="34">¿Arrancará solo</text>
+  <text class="b" x="360" y="53">la próxima vez?</text>
+  <rect class="ve" x="270" y="70" width="180" height="44" rx="8"/>
+  <text class="b" x="360" y="97">habilitado</text>
+  <rect class="gr" x="270" y="182" width="180" height="44" rx="8"/>
+  <text class="b" x="360" y="209">deshabilitado</text>
+  <line class="lin" x1="318" y1="178" x2="318" y2="118" marker-end="url(#p-interruptores-servicio)"/>
+  <line class="lin" x1="402" y1="118" x2="402" y2="178" marker-end="url(#p-interruptores-servicio)"/>
+  <text class="m" x="310" y="153" text-anchor="end">enable</text>
+  <text class="m" x="394" y="153" text-anchor="end">disable</text>
+  <text class="s" x="360" y="254">Se consulta con</text>
+  <text class="m" x="360" y="276">is-enabled</text>
+  <rect class="marco" x="486" y="8" width="224" height="284" rx="12"/>
+  <text class="b" x="598" y="34">¿Está prohibido</text>
+  <text class="b" x="598" y="53">arrancarlo?</text>
+  <rect class="ro" x="508" y="70" width="180" height="44" rx="8"/>
+  <text class="b" x="598" y="97">enmascarado</text>
+  <rect class="gr" x="508" y="182" width="180" height="44" rx="8"/>
+  <text class="b" x="598" y="209">permitido</text>
+  <line class="lin" x1="556" y1="178" x2="556" y2="118" marker-end="url(#p-interruptores-servicio)"/>
+  <line class="lin" x1="640" y1="118" x2="640" y2="178" marker-end="url(#p-interruptores-servicio)"/>
+  <text class="m" x="548" y="153" text-anchor="end">mask</text>
+  <text class="m" x="632" y="153" text-anchor="end">unmask</text>
+  <text class="s" x="598" y="254">Se consulta con</text>
+  <text class="m" x="598" y="276">is-enabled</text>
+</svg>

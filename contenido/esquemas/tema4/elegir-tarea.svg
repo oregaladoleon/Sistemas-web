@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-elegir-tarea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="265" y="8" width="190" height="50" rx="8"/>
+  <text class="b" x="360" y="38">¿Cuándo se ejecuta?</text>
+  <rect class="am" x="20" y="96" width="190" height="42" rx="8"/>
+  <text class="b" x="115" y="122">Una sola vez</text>
+  <line class="lin" x1="360" y1="60" x2="115" y2="92" marker-end="url(#p-elegir-tarea)"/>
+  <rect class="am" x="265" y="96" width="190" height="42" rx="8"/>
+  <text class="b" x="360" y="122">Se repite</text>
+  <line class="lin" x1="360" y1="60" x2="360" y2="92" marker-end="url(#p-elegir-tarea)"/>
+  <rect class="am" x="510" y="96" width="190" height="42" rx="8"/>
+  <text class="b" x="605" y="122">Cuando pase algo</text>
+  <line class="lin" x1="360" y1="60" x2="605" y2="92" marker-end="url(#p-elegir-tarea)"/>
+  <rect class="az" x="20" y="176" width="190" height="60" rx="8"/>
+  <text class="b" x="115" y="202">at</text>
+  <text class="s" x="115" y="220">a una hora concreta</text>
+  <line class="lin" x1="115" y1="142" x2="115" y2="172" marker-end="url(#p-elegir-tarea)"/>
+  <rect class="ve" x="265" y="176" width="190" height="60" rx="8"/>
+  <text class="b" x="360" y="202">cron</text>
+  <text class="s" x="360" y="220">equipo siempre encendido</text>
+  <rect class="ve" x="265" y="254" width="190" height="60" rx="8"/>
+  <text class="b" x="360" y="280">anacron</text>
+  <text class="s" x="360" y="298">se apaga a menudo</text>
+  <line class="lin" x1="360" y1="142" x2="360" y2="172" marker-end="url(#p-elegir-tarea)"/>
+  <line class="lin" x1="360" y1="238" x2="360" y2="250"/>
+  <rect class="mo" x="510" y="176" width="190" height="138" rx="8"/>
+  <line class="lin" x1="605" y1="142" x2="605" y2="172" marker-end="url(#p-elegir-tarea)"/>
+  <text class="m b" x="522" y="202" text-anchor="start">batch</text>
+  <text class="s2" x="690" y="202" text-anchor="end">poca carga</text>
+  <text class="m b" x="522" y="232" text-anchor="start">@reboot</text>
+  <text class="s2" x="690" y="232" text-anchor="end">al arrancar</text>
+  <text class="m b" x="522" y="262" text-anchor="start">.profile</text>
+  <text class="s2" x="690" y="262" text-anchor="end">al entrar</text>
+  <text class="m b" x="522" y="292" text-anchor="start">incron</text>
+  <text class="s2" x="690" y="292" text-anchor="end">ficheros</text>
+  <text class="s" x="115" y="280">En Windows, todo</text>
+  <text class="s" x="115" y="300">con schtasks</text>
+</svg>

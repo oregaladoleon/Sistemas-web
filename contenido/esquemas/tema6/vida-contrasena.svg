@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" text-anchor="middle">
+  <defs><marker id="p-vida-contrasena" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="ve" x="50" y="75" width="310" height="46" rx="0"/>
+  <rect class="am" x="360" y="75" width="124" height="46" rx="0"/>
+  <rect class="ro" x="484" y="75" width="186" height="46" rx="0"/>
+  <text class="b" x="205" y="103">Normal</text>
+  <text class="b" x="422" y="103">Aviso</text>
+  <text class="s2" x="577" y="103">Solo para cambiarla</text>
+  <line class="lin" x1="50" y1="121" x2="50" y2="129"/>
+  <text class="b" x="50" y="146">0</text>
+  <line class="lin" x1="112" y1="121" x2="112" y2="129"/>
+  <text class="s" x="112" y="146">1</text>
+  <line class="lin" x1="174" y1="121" x2="174" y2="129"/>
+  <text class="s" x="174" y="146">2</text>
+  <line class="lin" x1="236" y1="121" x2="236" y2="129"/>
+  <text class="s" x="236" y="146">3</text>
+  <line class="lin" x1="298" y1="121" x2="298" y2="129"/>
+  <text class="s" x="298" y="146">4</text>
+  <line class="lin" x1="360" y1="121" x2="360" y2="129"/>
+  <text class="b" x="360" y="146">5</text>
+  <line class="lin" x1="422" y1="121" x2="422" y2="129"/>
+  <text class="s" x="422" y="146">6</text>
+  <line class="lin" x1="484" y1="121" x2="484" y2="129"/>
+  <text class="b" x="484" y="146">7</text>
+  <line class="lin" x1="546" y1="121" x2="546" y2="129"/>
+  <text class="s" x="546" y="146">8</text>
+  <line class="lin" x1="608" y1="121" x2="608" y2="129"/>
+  <text class="s" x="608" y="146">9</text>
+  <line class="lin" x1="670" y1="121" x2="670" y2="129"/>
+  <text class="b" x="670" y="146">10</text>
+  <text class="s" x="50" y="170">Cambio</text>
+  <text class="s" x="360" y="170">Empieza el aviso</text>
+  <text class="s" x="494" y="170">Caduca</text>
+  <text class="s" x="670" y="170">Se bloquea</text>
+  <line class="lin" x1="50" y1="38" x2="484" y2="38" marker-start="url(#p-vida-contrasena)" marker-end="url(#p-vida-contrasena)"/>
+  <text class="m b" x="267" y="28">-M 7</text>
+  <line class="lin" x1="484" y1="38" x2="670" y2="38" marker-start="url(#p-vida-contrasena)" marker-end="url(#p-vida-contrasena)"/>
+  <text class="m b" x="577" y="28">-I 3</text>
+  <text class="m b" x="422" y="68">-W 2</text>
+  <text class="s" x="360" y="205">Días desde el último cambio</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" text-anchor="middle">
+  <defs><marker id="p-anatomia-comando" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="20" y="16" width="150" height="38" rx="8"/>
+  <text class="m b" x="95" y="40">ana@pc:~$</text>
+  <rect class="az" x="185" y="16" width="60" height="38" rx="6"/>
+  <text class="m" x="215" y="40">ls</text>
+  <line class="lin" x1="215" y1="92" x2="215" y2="60" marker-end="url(#p-anatomia-comando)"/>
+  <text class="b" x="215" y="112">Comando</text>
+  <text class="s" x="215" y="131">qué hacer</text>
+  <rect class="am" x="260" y="16" width="70" height="38" rx="6"/>
+  <text class="m" x="295" y="40">-lh</text>
+  <line class="lin" x1="295" y1="92" x2="295" y2="60" marker-end="url(#p-anatomia-comando)"/>
+  <text class="b" x="295" y="112">Opciones</text>
+  <text class="s" x="295" y="131">cómo hacerlo</text>
+  <rect class="am" x="345" y="16" width="150" height="38" rx="6"/>
+  <text class="m" x="420" y="40">--color=auto</text>
+  <line class="lin" x1="420" y1="92" x2="420" y2="60" marker-end="url(#p-anatomia-comando)"/>
+  <text class="b" x="420" y="112">Opción larga</text>
+  <text class="s" x="420" y="131">con dos guiones</text>
+  <rect class="ve" x="510" y="16" width="195" height="38" rx="6"/>
+  <text class="m" x="607.5" y="40">/etc /home/ana</text>
+  <line class="lin" x1="607.5" y1="92" x2="607.5" y2="60" marker-end="url(#p-anatomia-comando)"/>
+  <text class="b" x="607.5" y="112">Argumentos</text>
+  <text class="s" x="607.5" y="131">sobre qué hacerlo</text>
+  <line class="lin" x1="95" y1="92" x2="95" y2="60" marker-end="url(#p-anatomia-comando)"/>
+  <text class="b" x="95" y="112">Prompt</text>
+  <text class="s" x="95" y="131">lo escribe la shell</text>
+  <text class="s" x="360" y="172">Cada parte se separa de la siguiente con al menos un espacio</text>
+</svg>

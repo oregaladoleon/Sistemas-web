@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <text class="b" x="250" y="22">Febrero de 2027</text>
+  <text class="b" x="50" y="48">L</text>
+  <text class="b" x="116" y="48">M</text>
+  <text class="b" x="182" y="48">X</text>
+  <text class="b" x="248" y="48">J</text>
+  <text class="b" x="314" y="48">V</text>
+  <text class="b" x="380" y="48">S</text>
+  <text class="b" x="446" y="48">D</text>
+  <rect class="ve" x="20" y="60" width="60" height="50" rx="6"/>
+  <text class="b" x="50" y="91">1</text>
+  <rect class="am" x="86" y="60" width="60" height="50" rx="6"/>
+  <text class="b" x="116" y="91">2</text>
+  <rect class="ve" x="152" y="60" width="60" height="50" rx="6"/>
+  <text class="b" x="182" y="91">3</text>
+  <rect class="am" x="218" y="60" width="60" height="50" rx="6"/>
+  <text class="b" x="248" y="91">4</text>
+  <rect class="ve" x="284" y="60" width="60" height="50" rx="6"/>
+  <text class="b" x="314" y="91">5</text>
+  <rect class="gr" x="350" y="60" width="60" height="50" rx="6"/>
+  <text class="b" x="380" y="91">6</text>
+  <rect class="am" x="416" y="60" width="60" height="50" rx="6"/>
+  <text class="b" x="446" y="91">7</text>
+  <rect class="am" x="20" y="118" width="60" height="50" rx="6"/>
+  <text class="b" x="50" y="149">8</text>
+  <rect class="ve" x="86" y="118" width="60" height="50" rx="6"/>
+  <text class="b" x="116" y="149">9</text>
+  <rect class="am" x="152" y="118" width="60" height="50" rx="6"/>
+  <text class="b" x="182" y="149">10</text>
+  <rect class="ve" x="218" y="118" width="60" height="50" rx="6"/>
+  <text class="b" x="248" y="149">11</text>
+  <rect class="am" x="284" y="118" width="60" height="50" rx="6"/>
+  <text class="b" x="314" y="149">12</text>
+  <rect class="am" x="350" y="118" width="60" height="50" rx="6"/>
+  <text class="b" x="380" y="149">13</text>
+  <rect class="gr" x="416" y="118" width="60" height="50" rx="6"/>
+  <text class="b" x="446" y="149">14</text>
+  <rect class="ve" x="20" y="176" width="60" height="50" rx="6"/>
+  <text class="b" x="50" y="207">15</text>
+  <rect class="am" x="86" y="176" width="60" height="50" rx="6"/>
+  <text class="b" x="116" y="207">16</text>
+  <rect class="am" x="152" y="176" width="60" height="50" rx="6"/>
+  <text class="b" x="182" y="207">17</text>
+  <rect class="am" x="218" y="176" width="60" height="50" rx="6"/>
+  <text class="b" x="248" y="207">18</text>
+  <rect class="am" x="284" y="176" width="60" height="50" rx="6"/>
+  <text class="b" x="314" y="207">19</text>
+  <rect class="gr" x="350" y="176" width="60" height="50" rx="6"/>
+  <text class="b" x="380" y="207">20</text>
+  <rect class="gr" x="416" y="176" width="60" height="50" rx="6"/>
+  <text class="b" x="446" y="207">21</text>
+  <rect class="am" x="20" y="234" width="60" height="50" rx="6"/>
+  <text class="b" x="50" y="265">22</text>
+  <rect class="am" x="86" y="234" width="60" height="50" rx="6"/>
+  <text class="b" x="116" y="265">23</text>
+  <rect class="am" x="152" y="234" width="60" height="50" rx="6"/>
+  <text class="b" x="182" y="265">24</text>
+  <rect class="am" x="218" y="234" width="60" height="50" rx="6"/>
+  <text class="b" x="248" y="265">25</text>
+  <rect class="am" x="284" y="234" width="60" height="50" rx="6"/>
+  <text class="b" x="314" y="265">26</text>
+  <rect class="gr" x="350" y="234" width="60" height="50" rx="6"/>
+  <text class="b" x="380" y="265">27</text>
+  <rect class="gr" x="416" y="234" width="60" height="50" rx="6"/>
+  <text class="b" x="446" y="265">28</text>
+  <rect class="ve" x="500" y="66" width="26" height="26" rx="5"/>
+  <text class="b" x="536" y="78" text-anchor="start">Cumple las dos</text>
+  <text class="s" x="536" y="97" text-anchor="start">6 días: lo que se quería</text>
+  <rect class="am" x="500" y="136" width="26" height="26" rx="5"/>
+  <text class="b" x="536" y="148" text-anchor="start">Cumple solo una</text>
+  <text class="s" x="536" y="167" text-anchor="start">16 días de más</text>
+  <rect class="gr" x="500" y="206" width="26" height="26" rx="5"/>
+  <text class="b" x="536" y="218" text-anchor="start">No cumple ninguna</text>
+  <text class="s" x="536" y="237" text-anchor="start">aquí no se ejecuta</text>
+  <text class="s" x="360" y="318">Día del mes 1-15/2 y día de la semana 1-5: cron ejecuta lo verde y lo amarillo</text>
+</svg>

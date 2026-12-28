@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" text-anchor="middle">
+  <rect class="am" x="10" y="20" width="24" height="90" rx="3"/>
+  <text class="xs" x="22" y="130">MBR</text>
+  <rect class="az" x="38" y="20" width="102" height="90" rx="8"/>
+  <text class="b" x="89" y="61">Primaria 1</text>
+  <text class="s" x="89" y="79">sda1</text>
+  <rect class="az" x="144" y="20" width="102" height="90" rx="8"/>
+  <text class="b" x="195" y="61">Primaria 2</text>
+  <text class="s" x="195" y="79">sda2</text>
+  <rect class="az" x="250" y="20" width="102" height="90" rx="8"/>
+  <text class="b" x="301" y="61">Primaria 3</text>
+  <text class="s" x="301" y="79">sda3</text>
+  <rect class="mo" x="356" y="20" width="354" height="90" rx="6"/>
+  <text class="b" x="533" y="38">Extendida: sda4</text>
+  <rect class="ve" x="364" y="48" width="110" height="54" rx="8"/>
+  <text class="b" x="419" y="71">Lógica 1</text>
+  <text class="s" x="419" y="89">sda5</text>
+  <rect class="ve" x="478" y="48" width="110" height="54" rx="8"/>
+  <text class="b" x="533" y="71">Lógica 2</text>
+  <text class="s" x="533" y="89">sda6</text>
+  <rect class="ve" x="592" y="48" width="110" height="54" rx="8"/>
+  <text class="b" x="647" y="71">Lógica 3</text>
+  <text class="s" x="647" y="89">sda7</text>
+  <text class="s" x="196" y="140">3 entradas de la tabla</text>
+  <text class="s" x="533" y="140">La 4.ª entrada, con tantas lógicas como necesites</text>
+  <path class="lin" d="M40 118V124H352V118"/>
+  <path class="lin" d="M358 118V124H708V118"/>
+  <rect class="gr" x="150" y="164" width="420" height="40" rx="8"/>
+  <text class="s2" x="360" y="189">Las lógicas se numeran desde 5, aunque falten la 2 o la 3</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" text-anchor="middle">
+  <path class="az" d="M28 40H162Q172 40 169 50L156 104Q153 112 144 112H46Q37 112 34 104L21 50Q18 40 28 40Z"/>
+  <circle class="pin" cx="48" cy="58" r="5"/>
+  <circle class="pin" cx="71" cy="58" r="5"/>
+  <circle class="pin" cx="94" cy="58" r="5"/>
+  <circle class="pin" cx="117" cy="58" r="5"/>
+  <circle class="pin" cx="140" cy="58" r="5"/>
+  <circle class="pin" cx="54" cy="77" r="5"/>
+  <circle class="pin" cx="77" cy="77" r="5"/>
+  <circle class="pin" cx="100" cy="77" r="5"/>
+  <circle class="pin" cx="123" cy="77" r="5"/>
+  <circle class="pin" cx="146" cy="77" r="5"/>
+  <circle class="pin" cx="48" cy="96" r="5"/>
+  <circle class="pin" cx="71" cy="96" r="5"/>
+  <circle class="pin" cx="94" cy="96" r="5"/>
+  <circle class="pin" cx="117" cy="96" r="5"/>
+  <circle class="pin" cx="140" cy="96" r="5"/>
+  <rect class="gr" x="205" y="36" width="150" height="80" rx="6"/>
+  <rect class="pin" x="214" y="49" width="8" height="10" rx="1"/>
+  <rect class="pin" x="227" y="49" width="8" height="10" rx="1"/>
+  <rect class="pin" x="240" y="49" width="8" height="10" rx="1"/>
+  <rect class="pin" x="253" y="49" width="8" height="10" rx="1"/>
+  <rect class="pin" x="266" y="49" width="8" height="10" rx="1"/>
+  <rect class="pin" x="279" y="49" width="8" height="10" rx="1"/>
+  <rect class="pin" x="292" y="49" width="8" height="10" rx="1"/>
+  <rect class="pin" x="305" y="49" width="8" height="10" rx="1"/>
+  <rect class="pin" x="214" y="70" width="8" height="10" rx="1"/>
+  <rect class="pin" x="227" y="70" width="8" height="10" rx="1"/>
+  <rect class="pin" x="240" y="70" width="8" height="10" rx="1"/>
+  <rect class="pin" x="253" y="70" width="8" height="10" rx="1"/>
+  <rect class="pin" x="266" y="70" width="8" height="10" rx="1"/>
+  <rect class="pin" x="279" y="70" width="8" height="10" rx="1"/>
+  <rect class="pin" x="292" y="70" width="8" height="10" rx="1"/>
+  <rect class="pin" x="305" y="70" width="8" height="10" rx="1"/>
+  <rect class="pin" x="214" y="91" width="8" height="10" rx="1"/>
+  <rect class="pin" x="227" y="91" width="8" height="10" rx="1"/>
+  <rect class="pin" x="240" y="91" width="8" height="10" rx="1"/>
+  <rect class="pin" x="253" y="91" width="8" height="10" rx="1"/>
+  <rect class="pin" x="266" y="91" width="8" height="10" rx="1"/>
+  <rect class="pin" x="279" y="91" width="8" height="10" rx="1"/>
+  <rect class="pin" x="292" y="91" width="8" height="10" rx="1"/>
+  <rect class="pin" x="305" y="91" width="8" height="10" rx="1"/>
+  <rect class="pin" x="322" y="74" width="28" height="4" rx="0"/>
+  <rect class="pin" x="327" y="60" width="6" height="6" rx="1"/>
+  <rect class="pin" x="341" y="60" width="6" height="6" rx="1"/>
+  <rect class="pin" x="327" y="88" width="6" height="6" rx="1"/>
+  <rect class="pin" x="341" y="88" width="6" height="6" rx="1"/>
+  <path class="gr" d="M392 46H518V84L500 106H410L392 84Z"/>
+  <rect class="pin" x="408" y="64" width="94" height="14" rx="2"/>
+  <path class="gr" d="M560 46H690V106H578L560 88Z"/>
+  <rect class="pin" x="576" y="66" width="98" height="14" rx="2"/>
+  <text class="b" x="95" y="150">VGA</text>
+  <text class="xs" x="95" y="172">15 pines, 3 filas</text>
+  <text class="xs" x="95" y="191">analógico</text>
+  <text class="b" x="280" y="150">DVI</text>
+  <text class="xs" x="280" y="172">rectangular, con pala plana</text>
+  <text class="xs" x="280" y="191">digital o analógico</text>
+  <text class="b" x="455" y="150">HDMI</text>
+  <text class="xs" x="455" y="172">esquinas inferiores en ángulo</text>
+  <text class="xs" x="455" y="191">digital, con audio</text>
+  <text class="b" x="625" y="150">DisplayPort</text>
+  <text class="xs" x="625" y="172">una sola esquina cortada</text>
+  <text class="xs" x="625" y="191">digital, con audio</text>
+</svg>

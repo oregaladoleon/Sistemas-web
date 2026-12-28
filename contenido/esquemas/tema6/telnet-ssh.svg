@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <rect class="az" x="25" y="30" width="70" height="52" rx="6"/>
+  <rect class="gr" x="53" y="82" width="14" height="9" rx="0"/>
+  <rect class="gr" x="36" y="91" width="48" height="6" rx="3"/>
+  <rect class="ve" x="621" y="30" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="633" cy="40" r="3"/>
+  <line class="lin" x1="656" y1="40" x2="689" y2="40"/>
+  <rect class="ve" x="621" y="53" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="633" cy="63" r="3"/>
+  <line class="lin" x1="656" y1="63" x2="689" y2="63"/>
+  <rect class="ve" x="621" y="76" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="633" cy="86" r="3"/>
+  <line class="lin" x1="656" y1="86" x2="689" y2="86"/>
+  <rect class="ro" x="125" y="37" width="470" height="40" rx="20"/>
+  <text class="m" x="360" y="62">usuario: ana  clave: mar123</text>
+  <text class="b" x="360" y="27">Telnet</text>
+  <circle class="gr" cx="360" cy="99" r="9"/>
+  <path class="gr" d="M345 129a15 17 0 0 1 30 0z"/>
+  <text class="s" x="390" y="121" text-anchor="start">Lo lee todo</text>
+  <line class="lin" x1="360" y1="87" x2="360" y2="79"/>
+  <rect class="az" x="25" y="175" width="70" height="52" rx="6"/>
+  <rect class="gr" x="53" y="227" width="14" height="9" rx="0"/>
+  <rect class="gr" x="36" y="236" width="48" height="6" rx="3"/>
+  <rect class="ve" x="621" y="175" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="633" cy="185" r="3"/>
+  <line class="lin" x1="656" y1="185" x2="689" y2="185"/>
+  <rect class="ve" x="621" y="198" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="633" cy="208" r="3"/>
+  <line class="lin" x1="656" y1="208" x2="689" y2="208"/>
+  <rect class="ve" x="621" y="221" width="78" height="20" rx="4"/>
+  <circle class="pin" cx="633" cy="231" r="3"/>
+  <line class="lin" x1="656" y1="231" x2="689" y2="231"/>
+  <rect class="ve" x="125" y="182" width="470" height="40" rx="20"/>
+  <text class="m" x="360" y="207">x9$kQ!7v…zR2#pL0</text>
+  <text class="b" x="360" y="172">SSH</text>
+  <circle class="gr" cx="360" cy="244" r="9"/>
+  <path class="gr" d="M345 274a15 17 0 0 1 30 0z"/>
+  <text class="s" x="390" y="266" text-anchor="start">No entiende nada</text>
+  <line class="lin" x1="360" y1="232" x2="360" y2="224"/>
+</svg>

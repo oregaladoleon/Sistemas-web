@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" text-anchor="middle">
+  <defs><marker id="p-journal-corte" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text class="b" x="80" y="24">El corte llega…</text>
+  <text class="b" x="330" y="24">Qué hay en el diario</text>
+  <text class="b" x="590" y="24">Al arrancar</text>
+  <rect class="gr" x="10" y="38" width="140" height="58" rx="8"/>
+  <text class="s2" x="80" y="64">mientras</text>
+  <text class="b" x="80" y="82">anotaba</text>
+  <rect class="ro" x="210" y="38" width="240" height="58" rx="8"/>
+  <text class="b" x="330" y="63">Anotación incompleta</text>
+  <text class="s" x="330" y="81">no vale</text>
+  <rect class="az" x="490" y="38" width="210" height="58" rx="8"/>
+  <text class="b" x="595" y="63">Se ignora</text>
+  <text class="s" x="595" y="81">el disco no se tocó</text>
+  <line class="lin" x1="154" y1="67" x2="206" y2="67" marker-end="url(#p-journal-corte)"/>
+  <line class="lin" x1="454" y1="67" x2="486" y2="67" marker-end="url(#p-journal-corte)"/>
+  <rect class="gr" x="10" y="108" width="140" height="58" rx="8"/>
+  <text class="s2" x="80" y="134">mientras</text>
+  <text class="b" x="80" y="152">escribía</text>
+  <rect class="am" x="210" y="108" width="240" height="58" rx="8"/>
+  <text class="b" x="330" y="133">Anotación completa</text>
+  <text class="s" x="330" y="151">disco a medias</text>
+  <rect class="az" x="490" y="108" width="210" height="58" rx="8"/>
+  <text class="b" x="595" y="133">Se rehace o se deshace</text>
+  <text class="s" x="595" y="151">todo o nada</text>
+  <line class="lin" x1="154" y1="137" x2="206" y2="137" marker-end="url(#p-journal-corte)"/>
+  <line class="lin" x1="454" y1="137" x2="486" y2="137" marker-end="url(#p-journal-corte)"/>
+  <rect class="gr" x="10" y="178" width="140" height="58" rx="8"/>
+  <text class="s2" x="80" y="204">antes de</text>
+  <text class="b" x="80" y="222">borrar la nota</text>
+  <rect class="ve" x="210" y="178" width="240" height="58" rx="8"/>
+  <text class="b" x="330" y="203">Anotación completa</text>
+  <text class="s" x="330" y="221">disco correcto</text>
+  <rect class="az" x="490" y="178" width="210" height="58" rx="8"/>
+  <text class="b" x="595" y="203">Se repite sin daño</text>
+  <text class="s" x="595" y="221">mismo resultado</text>
+  <line class="lin" x1="154" y1="207" x2="206" y2="207" marker-end="url(#p-journal-corte)"/>
+  <line class="lin" x1="454" y1="207" x2="486" y2="207" marker-end="url(#p-journal-corte)"/>
+</svg>

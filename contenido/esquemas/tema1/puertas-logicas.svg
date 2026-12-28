@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <path class="az" d="M85 15H120A30 30 0 0 1 120 75H85Z"/>
+  <line class="lin" x1="57" y1="30" x2="85" y2="30"/>
+  <line class="lin" x1="57" y1="60" x2="85" y2="60"/>
+  <line class="lin" x1="150" y1="45" x2="185" y2="45"/>
+  <text class="s" x="49" y="35">A</text>
+  <text class="s" x="49" y="65">B</text>
+  <text class="b" x="120" y="107">AND</text>
+  <text class="s" x="120" y="126">todas a 1</text>
+  <path class="az" d="M325 15Q343 45 325 75Q373 75 393 45Q373 15 325 15Z"/>
+  <line class="lin" x1="297" y1="30" x2="331" y2="30"/>
+  <line class="lin" x1="297" y1="60" x2="331" y2="60"/>
+  <line class="lin" x1="393" y1="45" x2="425" y2="45"/>
+  <text class="s" x="289" y="35">A</text>
+  <text class="s" x="289" y="65">B</text>
+  <text class="b" x="360" y="107">OR</text>
+  <text class="s" x="360" y="126">alguna a 1</text>
+  <path class="az" d="M569 17L623 45L569 73Z"/>
+  <circle class="hueco2" cx="629" cy="45" r="5"/>
+  <line class="lin" x1="537" y1="45" x2="569" y2="45"/>
+  <line class="lin" x1="634" y1="45" x2="665" y2="45"/>
+  <text class="s" x="529" y="50">A</text>
+  <text class="b" x="600" y="107">NOT</text>
+  <text class="s" x="600" y="126">la contraria</text>
+  <path class="mo" d="M85 180H120A30 30 0 0 1 120 240H85Z"/>
+  <circle class="hueco2" cx="155" cy="210" r="5"/>
+  <line class="lin" x1="57" y1="195" x2="85" y2="195"/>
+  <line class="lin" x1="57" y1="225" x2="85" y2="225"/>
+  <line class="lin" x1="160" y1="210" x2="185" y2="210"/>
+  <text class="s" x="49" y="200">A</text>
+  <text class="s" x="49" y="230">B</text>
+  <text class="b" x="120" y="272">NAND</text>
+  <text class="s" x="120" y="291">AND negada</text>
+  <path class="mo" d="M325 180Q343 210 325 240Q373 240 393 210Q373 180 325 180Z"/>
+  <circle class="hueco2" cx="398" cy="210" r="5"/>
+  <line class="lin" x1="297" y1="195" x2="331" y2="195"/>
+  <line class="lin" x1="297" y1="225" x2="331" y2="225"/>
+  <line class="lin" x1="403" y1="210" x2="425" y2="210"/>
+  <text class="s" x="289" y="200">A</text>
+  <text class="s" x="289" y="230">B</text>
+  <text class="b" x="360" y="272">NOR</text>
+  <text class="s" x="360" y="291">OR negada</text>
+  <path class="mo" d="M565 180Q583 210 565 240Q613 240 633 210Q613 180 565 180Z"/>
+  <path class="lin" d="M556 180Q574 210 556 240"/>
+  <line class="lin" x1="537" y1="195" x2="562" y2="195"/>
+  <line class="lin" x1="537" y1="225" x2="562" y2="225"/>
+  <line class="lin" x1="633" y1="210" x2="665" y2="210"/>
+  <text class="s" x="529" y="200">A</text>
+  <text class="s" x="529" y="230">B</text>
+  <text class="b" x="600" y="272">XOR</text>
+  <text class="s" x="600" y="291">distintas</text>
+</svg>

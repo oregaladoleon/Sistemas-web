@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" text-anchor="middle">
+  <defs><marker id="p-bucles" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="8" y="8" width="228" height="244" rx="12"/>
+  <text class="m b" x="122" y="34">for</text>
+  <rect class="gr" x="38" y="52" width="150" height="44" rx="8"/>
+  <text class="b" x="113" y="79">¿Quedan elementos?</text>
+  <line class="lin" x1="113" y1="98" x2="113" y2="132" marker-end="url(#p-bucles)"/>
+  <text class="s" x="125" y="120" text-anchor="start">sí</text>
+  <rect class="az" x="38" y="136" width="150" height="44" rx="8"/>
+  <text class="b" x="113" y="163">Comandos</text>
+  <path class="lin" d="M36 158H22V74H34" marker-end="url(#p-bucles)"/>
+  <path class="lin" d="M190 74H214V212H154" marker-end="url(#p-bucles)"/>
+  <text class="s" x="204" y="66">no</text>
+  <text class="s" x="98" y="217">Sigue el script</text>
+  <rect class="marco" x="246" y="8" width="228" height="244" rx="12"/>
+  <text class="m b" x="360" y="34">while</text>
+  <rect class="gr" x="276" y="52" width="150" height="44" rx="8"/>
+  <text class="b" x="351" y="79">¿Es verdadera?</text>
+  <line class="lin" x1="351" y1="98" x2="351" y2="132" marker-end="url(#p-bucles)"/>
+  <text class="s" x="363" y="120" text-anchor="start">sí</text>
+  <rect class="ve" x="276" y="136" width="150" height="44" rx="8"/>
+  <text class="b" x="351" y="163">Comandos</text>
+  <path class="lin" d="M274 158H260V74H272" marker-end="url(#p-bucles)"/>
+  <path class="lin" d="M428 74H452V212H392" marker-end="url(#p-bucles)"/>
+  <text class="s" x="442" y="66">no</text>
+  <text class="s" x="336" y="217">Sigue el script</text>
+  <rect class="marco" x="484" y="8" width="228" height="244" rx="12"/>
+  <text class="m b" x="598" y="34">until</text>
+  <rect class="gr" x="514" y="52" width="150" height="44" rx="8"/>
+  <text class="b" x="589" y="79">¿Es verdadera?</text>
+  <line class="lin" x1="589" y1="98" x2="589" y2="132" marker-end="url(#p-bucles)"/>
+  <text class="s" x="601" y="120" text-anchor="start">no</text>
+  <rect class="am" x="514" y="136" width="150" height="44" rx="8"/>
+  <text class="b" x="589" y="163">Comandos</text>
+  <path class="lin" d="M512 158H498V74H510" marker-end="url(#p-bucles)"/>
+  <path class="lin" d="M666 74H690V212H630" marker-end="url(#p-bucles)"/>
+  <text class="s" x="680" y="66">sí</text>
+  <text class="s" x="574" y="217">Sigue el script</text>
+</svg>

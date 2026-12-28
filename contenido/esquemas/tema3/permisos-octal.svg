@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" text-anchor="middle">
+  <text class="b" x="200" y="20">Usuario</text>
+  <rect class="az" x="110" y="32" width="54" height="42" rx="6"/>
+  <text class="m b" x="137" y="59">r</text>
+  <rect class="az" x="110" y="86" width="54" height="42" rx="6"/>
+  <text class="m b" x="137" y="113">1</text>
+  <rect class="az" x="170" y="32" width="54" height="42" rx="6"/>
+  <text class="m b" x="197" y="59">w</text>
+  <rect class="az" x="170" y="86" width="54" height="42" rx="6"/>
+  <text class="m b" x="197" y="113">1</text>
+  <rect class="az" x="230" y="32" width="54" height="42" rx="6"/>
+  <text class="m b" x="257" y="59">x</text>
+  <rect class="az" x="230" y="86" width="54" height="42" rx="6"/>
+  <text class="m b" x="257" y="113">1</text>
+  <text class="m" x="197" y="156">4 + 2 + 1</text>
+  <rect class="az" x="167" y="170" width="60" height="48" rx="6"/>
+  <text class="g" x="197" y="199">7</text>
+  <text class="b" x="404" y="20">Grupo</text>
+  <rect class="ve" x="314" y="32" width="54" height="42" rx="6"/>
+  <text class="m b" x="341" y="59">r</text>
+  <rect class="ve" x="314" y="86" width="54" height="42" rx="6"/>
+  <text class="m b" x="341" y="113">1</text>
+  <rect class="gr" x="374" y="32" width="54" height="42" rx="6"/>
+  <text class="m b" x="401" y="59">-</text>
+  <rect class="gr" x="374" y="86" width="54" height="42" rx="6"/>
+  <text class="m b" x="401" y="113">0</text>
+  <rect class="ve" x="434" y="32" width="54" height="42" rx="6"/>
+  <text class="m b" x="461" y="59">x</text>
+  <rect class="ve" x="434" y="86" width="54" height="42" rx="6"/>
+  <text class="m b" x="461" y="113">1</text>
+  <text class="m" x="401" y="156">4 + 0 + 1</text>
+  <rect class="ve" x="371" y="170" width="60" height="48" rx="6"/>
+  <text class="g" x="401" y="199">5</text>
+  <text class="b" x="608" y="20">Otros</text>
+  <rect class="am" x="518" y="32" width="54" height="42" rx="6"/>
+  <text class="m b" x="545" y="59">r</text>
+  <rect class="am" x="518" y="86" width="54" height="42" rx="6"/>
+  <text class="m b" x="545" y="113">1</text>
+  <rect class="gr" x="578" y="32" width="54" height="42" rx="6"/>
+  <text class="m b" x="605" y="59">-</text>
+  <rect class="gr" x="578" y="86" width="54" height="42" rx="6"/>
+  <text class="m b" x="605" y="113">0</text>
+  <rect class="gr" x="638" y="32" width="54" height="42" rx="6"/>
+  <text class="m b" x="665" y="59">-</text>
+  <rect class="gr" x="638" y="86" width="54" height="42" rx="6"/>
+  <text class="m b" x="665" y="113">0</text>
+  <text class="m" x="605" y="156">4 + 0 + 0</text>
+  <rect class="am" x="575" y="170" width="60" height="48" rx="6"/>
+  <text class="g" x="605" y="199">4</text>
+  <text class="s" x="12" y="59" text-anchor="start">Letras</text>
+  <text class="s" x="12" y="113" text-anchor="start">Bits</text>
+  <text class="s" x="12" y="156" text-anchor="start">Pesos</text>
+  <text class="s" x="12" y="200" text-anchor="start">Octal</text>
+</svg>

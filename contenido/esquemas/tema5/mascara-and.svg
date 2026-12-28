@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 275" text-anchor="middle">
+  <text class="s" x="394" y="18">Último byte (los tres primeros se quedan igual: 192.168.10)</text>
+  <text class="b" x="8" y="56" text-anchor="start">IP</text>
+  <rect class="az" x="130" y="30" width="62" height="42" rx="5"/>
+  <text class="m b" x="161" y="57">0</text>
+  <rect class="az" x="196" y="30" width="62" height="42" rx="5"/>
+  <text class="m b" x="227" y="57">1</text>
+  <rect class="ve" x="262" y="30" width="62" height="42" rx="5"/>
+  <text class="m b" x="293" y="57">0</text>
+  <rect class="ve" x="328" y="30" width="62" height="42" rx="5"/>
+  <text class="m b" x="359" y="57">0</text>
+  <rect class="ve" x="394" y="30" width="62" height="42" rx="5"/>
+  <text class="m b" x="425" y="57">1</text>
+  <rect class="ve" x="460" y="30" width="62" height="42" rx="5"/>
+  <text class="m b" x="491" y="57">1</text>
+  <rect class="ve" x="526" y="30" width="62" height="42" rx="5"/>
+  <text class="m b" x="557" y="57">0</text>
+  <rect class="ve" x="592" y="30" width="62" height="42" rx="5"/>
+  <text class="m b" x="623" y="57">1</text>
+  <text class="m b" x="686" y="57">77</text>
+  <text class="b" x="8" y="108" text-anchor="start">Máscara /26</text>
+  <rect class="az" x="130" y="82" width="62" height="42" rx="5"/>
+  <text class="m b" x="161" y="109">1</text>
+  <rect class="az" x="196" y="82" width="62" height="42" rx="5"/>
+  <text class="m b" x="227" y="109">1</text>
+  <rect class="ve" x="262" y="82" width="62" height="42" rx="5"/>
+  <text class="m b" x="293" y="109">0</text>
+  <rect class="ve" x="328" y="82" width="62" height="42" rx="5"/>
+  <text class="m b" x="359" y="109">0</text>
+  <rect class="ve" x="394" y="82" width="62" height="42" rx="5"/>
+  <text class="m b" x="425" y="109">0</text>
+  <rect class="ve" x="460" y="82" width="62" height="42" rx="5"/>
+  <text class="m b" x="491" y="109">0</text>
+  <rect class="ve" x="526" y="82" width="62" height="42" rx="5"/>
+  <text class="m b" x="557" y="109">0</text>
+  <rect class="ve" x="592" y="82" width="62" height="42" rx="5"/>
+  <text class="m b" x="623" y="109">0</text>
+  <text class="m b" x="686" y="109">192</text>
+  <line class="lin" x1="125" y1="134" x2="690" y2="134"/>
+  <text class="b" x="8" y="170" text-anchor="start">AND = red</text>
+  <rect class="az" x="130" y="144" width="62" height="42" rx="5"/>
+  <text class="m b" x="161" y="171">0</text>
+  <rect class="az" x="196" y="144" width="62" height="42" rx="5"/>
+  <text class="m b" x="227" y="171">1</text>
+  <rect class="ve" x="262" y="144" width="62" height="42" rx="5"/>
+  <text class="m b" x="293" y="171">0</text>
+  <rect class="ve" x="328" y="144" width="62" height="42" rx="5"/>
+  <text class="m b" x="359" y="171">0</text>
+  <rect class="ve" x="394" y="144" width="62" height="42" rx="5"/>
+  <text class="m b" x="425" y="171">0</text>
+  <rect class="ve" x="460" y="144" width="62" height="42" rx="5"/>
+  <text class="m b" x="491" y="171">0</text>
+  <rect class="ve" x="526" y="144" width="62" height="42" rx="5"/>
+  <text class="m b" x="557" y="171">0</text>
+  <rect class="ve" x="592" y="144" width="62" height="42" rx="5"/>
+  <text class="m b" x="623" y="171">0</text>
+  <text class="m b" x="686" y="171">64</text>
+  <path class="lin" d="M130 196V206H258V196M262 196V206H654V196"/>
+  <text class="b" x="194" y="228">red</text>
+  <text class="b" x="458" y="228">host: queda todo a 0</text>
+  <text class="m b" x="360" y="264">Resultado: 192.168.10.64</text>
+</svg>

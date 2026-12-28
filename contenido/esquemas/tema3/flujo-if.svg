@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-flujo-if" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="270" y="8" width="180" height="46" rx="8"/>
+  <text class="b" x="360" y="36">¿Hay un argumento?</text>
+  <line class="lin" x1="360" y1="56" x2="360" y2="90" marker-end="url(#p-flujo-if)"/>
+  <text class="s" x="372" y="78" text-anchor="start">sí</text>
+  <line class="lin" x1="452" y1="31" x2="518" y2="31" marker-end="url(#p-flujo-if)"/>
+  <text class="s" x="484" y="24">no</text>
+  <rect class="ro" x="522" y="8" width="190" height="46" rx="8"/>
+  <text class="b" x="617" y="27">Muestra el uso</text>
+  <text class="s" x="617" y="45">exit 1</text>
+  <rect class="gr" x="270" y="94" width="180" height="46" rx="8"/>
+  <text class="b" x="360" y="122">¿Es una carpeta?</text>
+  <line class="lin" x1="452" y1="117" x2="518" y2="117" marker-end="url(#p-flujo-if)"/>
+  <text class="s" x="484" y="110">sí</text>
+  <rect class="ve" x="522" y="94" width="190" height="46" rx="8"/>
+  <text class="b" x="617" y="113">La empaqueta</text>
+  <text class="s" x="617" y="131">con tar</text>
+  <line class="lin" x1="360" y1="142" x2="360" y2="176" marker-end="url(#p-flujo-if)"/>
+  <text class="s" x="372" y="164" text-anchor="start">no</text>
+  <rect class="gr" x="270" y="180" width="180" height="46" rx="8"/>
+  <text class="b" x="360" y="208">¿Es un archivo?</text>
+  <line class="lin" x1="452" y1="203" x2="518" y2="203" marker-end="url(#p-flujo-if)"/>
+  <text class="s" x="484" y="196">sí</text>
+  <rect class="ve" x="522" y="180" width="190" height="46" rx="8"/>
+  <text class="b" x="617" y="199">Lo comprime</text>
+  <text class="s" x="617" y="217">con gzip</text>
+  <line class="lin" x1="360" y1="228" x2="360" y2="250" marker-end="url(#p-flujo-if)"/>
+  <text class="s" x="372" y="244" text-anchor="start">no</text>
+  <rect class="ro" x="270" y="252" width="180" height="42" rx="8"/>
+  <text class="b" x="360" y="278">Avisa y exit 2</text>
+  <text class="m b" x="200" y="36">if</text>
+  <text class="m b" x="200" y="122">elif</text>
+  <text class="m b" x="200" y="208">elif</text>
+  <text class="m b" x="200" y="278">else</text>
+</svg>

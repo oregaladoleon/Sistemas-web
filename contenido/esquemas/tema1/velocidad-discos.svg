@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" text-anchor="middle">
+  <text class="b" x="140" y="36" text-anchor="end">Disco duro</text>
+  <rect class="mo" x="155" y="12" width="12.6" height="36" rx="4"/>
+  <text class="m" x="177.6" y="36" text-anchor="start">200 MB/s</text>
+  <text class="b" x="140" y="86" text-anchor="end">SSD SATA</text>
+  <rect class="az" x="155" y="62" width="34.6" height="36" rx="4"/>
+  <text class="m" x="199.7" y="86" text-anchor="start">550 MB/s</text>
+  <text class="b" x="140" y="136" text-anchor="end">NVMe PCIe 3.0</text>
+  <rect class="ve" x="155" y="112" width="220.5" height="36" rx="4"/>
+  <text class="m" x="385.5" y="136" text-anchor="start">3.500 MB/s</text>
+  <text class="b" x="140" y="186" text-anchor="end">NVMe PCIe 4.0</text>
+  <rect class="am" x="155" y="162" width="441" height="36" rx="4"/>
+  <text class="m" x="606" y="186" text-anchor="start">7.000 MB/s</text>
+  <line class="lin" x1="155" y1="4" x2="155" y2="206"/>
+</svg>

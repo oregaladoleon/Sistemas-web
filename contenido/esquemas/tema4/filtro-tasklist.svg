@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" text-anchor="middle">
+  <text class="m b" x="62" y="60" text-anchor="start">tasklist /fi</text>
+  <text class="m b" x="196" y="60">&quot;</text>
+  <rect class="az" x="206" y="36" width="130" height="38" rx="5"/>
+  <text class="m b" x="271" y="60">MEMUSAGE</text>
+  <line class="lin" x1="271" y1="76" x2="271" y2="94"/>
+  <text class="b" x="271" y="112">Campo</text>
+  <text class="s" x="271" y="130">qué miro</text>
+  <rect class="am" x="346" y="36" width="60" height="38" rx="5"/>
+  <text class="m b" x="376" y="60">gt</text>
+  <line class="lin" x1="376" y1="76" x2="376" y2="94"/>
+  <text class="b" x="376" y="112">Operador</text>
+  <text class="s" x="376" y="130">comparación</text>
+  <rect class="ve" x="416" y="36" width="100" height="38" rx="5"/>
+  <text class="m b" x="466" y="60">51200</text>
+  <line class="lin" x1="466" y1="76" x2="466" y2="94"/>
+  <text class="b" x="466" y="112">Valor</text>
+  <text class="s" x="466" y="130">con qué (KB)</text>
+  <text class="m b" x="526" y="60">&quot;</text>
+  <text class="s" x="620" y="60">más de 50 MB</text>
+  <rect class="gr" x="20" y="156" width="106" height="52" rx="6"/>
+  <text class="m b" x="73" y="178">eq</text>
+  <text class="s2" x="73" y="198">igual</text>
+  <rect class="gr" x="136" y="156" width="106" height="52" rx="6"/>
+  <text class="m b" x="189" y="178">ne</text>
+  <text class="s2" x="189" y="198">distinto</text>
+  <rect class="gr" x="252" y="156" width="106" height="52" rx="6"/>
+  <text class="m b" x="305" y="178">gt</text>
+  <text class="s2" x="305" y="198">mayor</text>
+  <rect class="gr" x="368" y="156" width="106" height="52" rx="6"/>
+  <text class="m b" x="421" y="178">lt</text>
+  <text class="s2" x="421" y="198">menor</text>
+  <rect class="gr" x="484" y="156" width="106" height="52" rx="6"/>
+  <text class="m b" x="537" y="178">ge</text>
+  <text class="s2" x="537" y="198">mayor o igual</text>
+  <rect class="gr" x="600" y="156" width="106" height="52" rx="6"/>
+  <text class="m b" x="653" y="178">le</text>
+  <text class="s2" x="653" y="198">menor o igual</text>
+</svg>

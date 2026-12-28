@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <defs><marker id="p-ciclo-instruccion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="265" y="8" width="190" height="64" rx="8"/>
+  <text class="b" x="360" y="36">1. Búsqueda</text>
+  <text class="s" x="360" y="54">trae la instrucción</text>
+  <rect class="mo" x="500" y="118" width="190" height="64" rx="8"/>
+  <text class="b" x="595" y="146">2. Decodificación</text>
+  <text class="s" x="595" y="164">averigua qué pide</text>
+  <rect class="ro" x="265" y="228" width="190" height="64" rx="8"/>
+  <text class="b" x="360" y="256">3. Ejecución</text>
+  <text class="s" x="360" y="274">la ALU opera</text>
+  <rect class="ve" x="30" y="118" width="190" height="64" rx="8"/>
+  <text class="b" x="125" y="146">4. Almacenamiento</text>
+  <text class="s" x="125" y="164">guarda el resultado</text>
+  <path class="lin" d="M459 40Q570 45 592 112" marker-end="url(#p-ciclo-instruccion)"/>
+  <path class="lin" d="M592 186Q570 255 461 260" marker-end="url(#p-ciclo-instruccion)"/>
+  <path class="lin" d="M261 260Q150 255 127 188" marker-end="url(#p-ciclo-instruccion)"/>
+  <path class="lin" d="M127 114Q150 45 259 40" marker-end="url(#p-ciclo-instruccion)"/>
+  <text class="s" x="360" y="145">El PC ya apunta</text>
+  <text class="s" x="360" y="163">a la instrucción siguiente</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" text-anchor="middle">
+  <defs><marker id="p-niveles" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="ve" x="60" y="8" width="600" height="45" rx="8"/>
+  <text class="b" x="90" y="36">5</text>
+  <text class="b" x="125" y="36" text-anchor="start">Aplicaciones</text>
+  <text class="s" x="350" y="36" text-anchor="start">Lo que usa la persona</text>
+  <rect class="ve" x="60" y="59" width="600" height="45" rx="8"/>
+  <text class="b" x="90" y="87">4</text>
+  <text class="b" x="125" y="87" text-anchor="start">Lenguajes de alto nivel</text>
+  <text class="s" x="350" y="87" text-anchor="start">Python, Java, JavaScript</text>
+  <rect class="am" x="60" y="110" width="600" height="45" rx="8"/>
+  <text class="b" x="90" y="138">3</text>
+  <text class="b" x="125" y="138" text-anchor="start">Sistema operativo</text>
+  <text class="s" x="350" y="138" text-anchor="start">Reparte recursos y da servicios</text>
+  <rect class="am" x="60" y="161" width="600" height="45" rx="8"/>
+  <text class="b" x="90" y="189">2</text>
+  <text class="b" x="125" y="189" text-anchor="start">Lenguaje máquina</text>
+  <text class="s" x="350" y="189" text-anchor="start">Las instrucciones que entiende la CPU</text>
+  <rect class="az" x="60" y="212" width="600" height="45" rx="8"/>
+  <text class="b" x="90" y="240">1</text>
+  <text class="b" x="125" y="240" text-anchor="start">Microprogramación</text>
+  <text class="s" x="350" y="240" text-anchor="start">Los pasos internos de cada instrucción</text>
+  <rect class="az" x="60" y="263" width="600" height="45" rx="8"/>
+  <text class="b" x="90" y="291">0</text>
+  <text class="b" x="125" y="291" text-anchor="start">Lógica digital</text>
+  <text class="s" x="350" y="291" text-anchor="start">Puertas y circuitos reales</text>
+  <line class="lin" x1="30" y1="20" x2="30" y2="300" marker-end="url(#p-niveles)"/>
+  <text class="s" x="20" y="160" transform="rotate(-90 20 160)">Más cerca del hardware</text>
+  <line class="lin" x1="690" y1="300" x2="690" y2="20" marker-end="url(#p-niveles)"/>
+  <text class="s" x="706" y="160" transform="rotate(90 706 160)">Más abstracto</text>
+</svg>

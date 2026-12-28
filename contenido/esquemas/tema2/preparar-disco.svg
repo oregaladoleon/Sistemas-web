@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 215" text-anchor="middle">
+  <defs><marker id="p-preparar-disco" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="8" y="8" width="130" height="56" rx="8"/>
+  <text class="b" x="73" y="32">Disco vacío</text>
+  <text class="s" x="73" y="50">solo sectores</text>
+  <line class="lin" x1="139" y1="36" x2="150" y2="36" marker-end="url(#p-preparar-disco)"/>
+  <rect class="gr" x="8" y="90" width="130" height="70" rx="6"/>
+  <rect class="am" x="151" y="8" width="130" height="56" rx="8"/>
+  <text class="b" x="216" y="32">1. Tabla</text>
+  <text class="s" x="216" y="50">MBR o GPT</text>
+  <line class="lin" x1="282" y1="36" x2="293" y2="36" marker-end="url(#p-preparar-disco)"/>
+  <rect class="gr" x="151" y="90" width="130" height="70" rx="6"/>
+  <rect class="am" x="155" y="94" width="12" height="62" rx="2"/>
+  <rect class="az" x="294" y="8" width="130" height="56" rx="8"/>
+  <text class="b" x="359" y="32">2. Particiones</text>
+  <text class="s" x="359" y="50">cortar en zonas</text>
+  <line class="lin" x1="425" y1="36" x2="436" y2="36" marker-end="url(#p-preparar-disco)"/>
+  <rect class="gr" x="294" y="90" width="130" height="70" rx="6"/>
+  <rect class="am" x="298" y="94" width="12" height="62" rx="2"/>
+  <rect class="az" x="314" y="94" width="62" height="62" rx="3"/>
+  <rect class="az" x="379" y="94" width="42" height="62" rx="3"/>
+  <rect class="ve" x="437" y="8" width="130" height="56" rx="8"/>
+  <text class="b" x="502" y="32">3. Formato</text>
+  <text class="s" x="502" y="50">sistema de archivos</text>
+  <line class="lin" x1="568" y1="36" x2="579" y2="36" marker-end="url(#p-preparar-disco)"/>
+  <rect class="gr" x="437" y="90" width="130" height="70" rx="6"/>
+  <rect class="am" x="441" y="94" width="12" height="62" rx="2"/>
+  <rect class="ve" x="457" y="94" width="62" height="62" rx="3"/>
+  <rect class="ve" x="522" y="94" width="42" height="62" rx="3"/>
+  <text class="xs" x="488" y="129">NTFS</text>
+  <text class="xs" x="543" y="129">ext4</text>
+  <rect class="mo" x="580" y="8" width="130" height="56" rx="8"/>
+  <text class="b" x="645" y="32">4. Montar</text>
+  <text class="s" x="645" y="50">letra o carpeta</text>
+  <rect class="gr" x="580" y="90" width="130" height="70" rx="6"/>
+  <rect class="am" x="584" y="94" width="12" height="62" rx="2"/>
+  <rect class="ve" x="600" y="94" width="62" height="62" rx="3"/>
+  <rect class="ve" x="665" y="94" width="42" height="62" rx="3"/>
+  <text class="xs" x="631" y="129">NTFS</text>
+  <text class="xs" x="686" y="129">ext4</text>
+  <text class="m b" x="631" y="182">D:</text>
+  <text class="s2" x="686" y="182">/datos</text>
+  <text class="s" x="73" y="182">no se ve</text>
+  <text class="s" x="216" y="182">no se ve</text>
+  <text class="s" x="359" y="182">no se ve</text>
+  <text class="s" x="502" y="182">listo, sin puerta</text>
+  <text class="s" x="645" y="205">ya se puede usar</text>
+</svg>

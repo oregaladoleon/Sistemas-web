@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" text-anchor="middle">
+  <defs><marker id="p-programa-proceso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="10" y="95" width="150" height="80" rx="8"/>
+  <text class="b" x="85" y="122">Disco</text>
+  <text class="s" x="85" y="140">firefox: un fichero</text>
+  <text class="s" x="85" y="158">quieto</text>
+  <rect class="marco" x="235" y="10" width="250" height="245" rx="12"/>
+  <text class="b" x="360" y="32">Memoria RAM</text>
+  <rect class="az" x="250" y="44" width="220" height="94" rx="8"/>
+  <text class="b" x="360" y="66">PID 2310</text>
+  <text class="s2" x="360" y="87">código y datos propios</text>
+  <text class="s2" x="360" y="106">ficheros abiertos</text>
+  <text class="s2" x="360" y="125">usuario y prioridad</text>
+  <rect class="ve" x="250" y="148" width="220" height="94" rx="8"/>
+  <text class="b" x="360" y="170">PID 5127</text>
+  <text class="s2" x="360" y="191">código y datos propios</text>
+  <text class="s2" x="360" y="210">ficheros abiertos</text>
+  <text class="s2" x="360" y="229">usuario y prioridad</text>
+  <rect class="ro" x="560" y="95" width="150" height="80" rx="8"/>
+  <text class="b" x="635" y="122">CPU</text>
+  <text class="s" x="635" y="140">ejecuta un poco</text>
+  <text class="s" x="635" y="158">de cada uno</text>
+  <line class="lin" x1="164" y1="125" x2="246" y2="92" marker-end="url(#p-programa-proceso)"/>
+  <line class="lin" x1="164" y1="145" x2="246" y2="195" marker-end="url(#p-programa-proceso)"/>
+  <line class="lin" x1="474" y1="92" x2="556" y2="125" marker-start="url(#p-programa-proceso)" marker-end="url(#p-programa-proceso)"/>
+  <line class="lin" x1="474" y1="195" x2="556" y2="145" marker-start="url(#p-programa-proceso)" marker-end="url(#p-programa-proceso)"/>
+  <text class="s" x="198" y="82">ejecutar</text>
+  <text class="s" x="520" y="82">turnos</text>
+</svg>

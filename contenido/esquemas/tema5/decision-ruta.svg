@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-decision-ruta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="230" y="8" width="260" height="48" rx="8"/>
+  <text class="b" x="360" y="28">Llega un paquete</text>
+  <text class="s" x="360" y="46">miro su IP de destino</text>
+  <line class="lin" x1="360" y1="58" x2="360" y2="84" marker-end="url(#p-decision-ruta)"/>
+  <rect class="mo" x="200" y="88" width="320" height="52" rx="8"/>
+  <text class="b" x="360" y="110">Aplico la máscara de cada fila</text>
+  <text class="s" x="360" y="128">¿coincide con su red de destino?</text>
+  <line class="lin" x1="252" y1="142" x2="120" y2="186" marker-end="url(#p-decision-ruta)"/>
+  <rect class="ve" x="20" y="190" width="200" height="54" rx="8"/>
+  <text class="b" x="120" y="213">Coincide una</text>
+  <text class="s" x="120" y="231">uso esa fila</text>
+  <line class="lin" x1="120" y1="246" x2="170" y2="276" marker-end="url(#p-decision-ruta)"/>
+  <line class="lin" x1="360" y1="142" x2="360" y2="186" marker-end="url(#p-decision-ruta)"/>
+  <rect class="am" x="260" y="190" width="200" height="54" rx="8"/>
+  <text class="b" x="360" y="213">Coinciden varias</text>
+  <text class="s" x="360" y="231">gana la máscara más larga</text>
+  <line class="lin" x1="360" y1="246" x2="360" y2="276" marker-end="url(#p-decision-ruta)"/>
+  <line class="lin" x1="468" y1="142" x2="600" y2="186" marker-end="url(#p-decision-ruta)"/>
+  <rect class="gr" x="500" y="190" width="200" height="54" rx="8"/>
+  <text class="b" x="600" y="213">No coincide ninguna</text>
+  <text class="s" x="600" y="231">uso la ruta por defecto</text>
+  <line class="lin" x1="600" y1="246" x2="550" y2="276" marker-end="url(#p-decision-ruta)"/>
+  <rect class="gr" x="130" y="280" width="460" height="44" rx="8"/>
+  <text class="b" x="360" y="307">Envío por la interfaz de esa fila, a su puerta de enlace</text>
+</svg>

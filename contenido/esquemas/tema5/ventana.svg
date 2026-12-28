@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" text-anchor="middle">
+  <defs><marker id="p-ventana" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="az" x="95" y="8" width="150" height="42" rx="8"/>
+  <text class="b" x="170" y="34">Emisor</text>
+  <rect class="ve" x="475" y="8" width="150" height="42" rx="8"/>
+  <text class="b" x="550" y="34">Receptor</text>
+  <line class="lin tenue" x1="170" y1="52" x2="170" y2="302"/>
+  <line class="lin tenue" x1="550" y1="52" x2="550" y2="302"/>
+  <line class="lin marca" x1="174" y1="82" x2="546" y2="104" marker-end="url(#p-ventana)"/>
+  <text class="b" x="360" y="81">bytes 1 a 1.000</text>
+  <line class="lin marca" x1="174" y1="116" x2="546" y2="138" marker-end="url(#p-ventana)"/>
+  <text class="b" x="360" y="115">bytes 1.001 a 2.000</text>
+  <line class="lin marca" x1="174" y1="150" x2="546" y2="172" marker-end="url(#p-ventana)"/>
+  <text class="b" x="360" y="149">bytes 2.001 a 3.000</text>
+  <line class="lin" x1="546" y1="212" x2="174" y2="234" marker-end="url(#p-ventana)"/>
+  <text class="b" x="360" y="211">ACK 3.001 · ventana 3.000</text>
+  <line class="lin marca" x1="174" y1="264" x2="546" y2="286" marker-end="url(#p-ventana)"/>
+  <text class="b" x="360" y="263">bytes 3.001 a 4.000</text>
+  <text class="s" x="155" y="205" text-anchor="end">Ventana llena:</text>
+  <text class="s" x="155" y="223" text-anchor="end">espera el ACK</text>
+  <text class="s" x="565" y="190" text-anchor="start">Un solo ACK</text>
+  <text class="s" x="565" y="208" text-anchor="start">confirma los tres</text>
+</svg>

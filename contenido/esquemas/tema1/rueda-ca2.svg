@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" text-anchor="middle">
+  <path class="ve suave" d="M360 215V35A180 180 0 0 1 360 395Z"/>
+  <path class="ro suave" d="M360 215V395A180 180 0 0 1 360 35Z"/>
+  <circle class="fondo" cx="360" cy="215" r="92"/>
+  <rect class="ve" x="335" y="36" width="50" height="26" rx="5"/>
+  <text class="m" x="360" y="54">0000</text>
+  <text class="b" x="360" y="108">0</text>
+  <rect class="ve" x="398.5" y="48.6" width="50" height="26" rx="5"/>
+  <text class="m" x="423.5" y="66.6">0001</text>
+  <text class="b" x="403.2" y="116.6">1</text>
+  <rect class="ve" x="452.4" y="84.6" width="50" height="26" rx="5"/>
+  <text class="m" x="477.4" y="102.6">0010</text>
+  <text class="b" x="439.9" y="141.1">2</text>
+  <rect class="ve" x="488.4" y="138.5" width="50" height="26" rx="5"/>
+  <text class="m" x="513.4" y="156.5">0011</text>
+  <text class="b" x="464.4" y="177.8">3</text>
+  <rect class="ve" x="501" y="202" width="50" height="26" rx="5"/>
+  <text class="m" x="526" y="220">0100</text>
+  <text class="b" x="473" y="221">4</text>
+  <rect class="ve" x="488.4" y="265.5" width="50" height="26" rx="5"/>
+  <text class="m" x="513.4" y="283.5">0101</text>
+  <text class="b" x="464.4" y="264.2">5</text>
+  <rect class="ve" x="452.4" y="319.4" width="50" height="26" rx="5"/>
+  <text class="m" x="477.4" y="337.4">0110</text>
+  <text class="b" x="439.9" y="300.9">6</text>
+  <rect class="ve" x="398.5" y="355.4" width="50" height="26" rx="5"/>
+  <text class="m" x="423.5" y="373.4">0111</text>
+  <text class="b" x="403.2" y="325.4">7</text>
+  <rect class="ro" x="335" y="368" width="50" height="26" rx="5"/>
+  <text class="m" x="360" y="386">1000</text>
+  <text class="b" x="360" y="334">−8</text>
+  <rect class="ro" x="271.5" y="355.4" width="50" height="26" rx="5"/>
+  <text class="m" x="296.5" y="373.4">1001</text>
+  <text class="b" x="316.8" y="325.4">−7</text>
+  <rect class="ro" x="217.6" y="319.4" width="50" height="26" rx="5"/>
+  <text class="m" x="242.6" y="337.4">1010</text>
+  <text class="b" x="280.1" y="300.9">−6</text>
+  <rect class="ro" x="181.6" y="265.5" width="50" height="26" rx="5"/>
+  <text class="m" x="206.6" y="283.5">1011</text>
+  <text class="b" x="255.6" y="264.2">−5</text>
+  <rect class="ro" x="169" y="202" width="50" height="26" rx="5"/>
+  <text class="m" x="194" y="220">1100</text>
+  <text class="b" x="247" y="221">−4</text>
+  <rect class="ro" x="181.6" y="138.5" width="50" height="26" rx="5"/>
+  <text class="m" x="206.6" y="156.5">1101</text>
+  <text class="b" x="255.6" y="177.8">−3</text>
+  <rect class="ro" x="217.6" y="84.6" width="50" height="26" rx="5"/>
+  <text class="m" x="242.6" y="102.6">1110</text>
+  <text class="b" x="280.1" y="141.1">−2</text>
+  <rect class="ro" x="271.5" y="48.6" width="50" height="26" rx="5"/>
+  <text class="m" x="296.5" y="66.6">1111</text>
+  <text class="b" x="316.8" y="116.6">−1</text>
+  <line class="lin corte" x1="378.7" y1="309.2" x2="401.4" y2="422.9"/>
+  <text class="s" x="360" y="205">Sumar 1:</text>
+  <text class="s" x="360" y="224">un paso a</text>
+  <text class="s" x="360" y="243">la derecha</text>
+  <text class="b" x="640" y="206">Positivos:</text>
+  <text class="s" x="640" y="226">empiezan por 0</text>
+  <text class="b" x="80" y="206">Negativos:</text>
+  <text class="s" x="80" y="226">empiezan por 1</text>
+  <text class="s" x="412" y="424" text-anchor="start">frontera: desbordamiento</text>
+</svg>

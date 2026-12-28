@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" text-anchor="middle">
+  <rect class="gr" x="10" y="8" width="700" height="344" rx="16"/>
+  <text class="b" x="360" y="30">Física: sala cerrada, BIOS con clave</text>
+  <rect class="az" x="52" y="40" width="616" height="294" rx="16"/>
+  <text class="b" x="360" y="62">Red: cortafuegos del router, DMZ</text>
+  <rect class="ve" x="94" y="72" width="532" height="244" rx="16"/>
+  <text class="b" x="360" y="94">Equipo: ufw, sin servicios de más, actualizado</text>
+  <rect class="am" x="136" y="104" width="448" height="194" rx="16"/>
+  <text class="b" x="360" y="126">Acceso: claves SSH, 2FA, lista blanca</text>
+  <rect class="mo" x="178" y="136" width="364" height="144" rx="16"/>
+  <text class="b" x="360" y="158">Aplicación: permisos mínimos, TCP Wrappers</text>
+  <rect class="ro" x="270" y="176" width="180" height="64" rx="8"/>
+  <text class="b" x="360" y="204">Datos</text>
+  <text class="s" x="360" y="222">cifrados y con copia</text>
+</svg>

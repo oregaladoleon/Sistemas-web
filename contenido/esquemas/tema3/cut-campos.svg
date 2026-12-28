@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" text-anchor="middle">
+  <defs><marker id="p-cut-campos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="ve" x="12" y="60" width="90" height="44" rx="6"/>
+  <text class="m" x="57" y="87">Marta</text>
+  <text class="b" x="57" y="46">campo 1</text>
+  <text class="g" x="108" y="90">,</text>
+  <line class="lin" x1="57" y1="108" x2="250" y2="170" marker-end="url(#p-cut-campos)"/>
+  <rect class="gr" x="114" y="60" width="90" height="44" rx="6"/>
+  <text class="m" x="159" y="87">Rojas</text>
+  <text class="s" x="159" y="46">campo 2</text>
+  <text class="g" x="210" y="90">,</text>
+  <rect class="gr" x="216" y="60" width="56" height="44" rx="6"/>
+  <text class="m" x="244" y="87">27</text>
+  <text class="s" x="244" y="46">campo 3</text>
+  <text class="g" x="278" y="90">,</text>
+  <rect class="gr" x="284" y="60" width="190" height="44" rx="6"/>
+  <text class="m" x="379" y="87">marta@web.es</text>
+  <text class="s" x="379" y="46">campo 4</text>
+  <text class="g" x="480" y="90">,</text>
+  <rect class="ve" x="486" y="60" width="120" height="44" rx="6"/>
+  <text class="m" x="546" y="87">Francia</text>
+  <text class="b" x="546" y="46">campo 5</text>
+  <text class="g" x="612" y="90">,</text>
+  <line class="lin" x1="546" y1="108" x2="430" y2="170" marker-end="url(#p-cut-campos)"/>
+  <rect class="gr" x="618" y="60" width="90" height="44" rx="6"/>
+  <text class="m" x="663" y="87">rojo</text>
+  <text class="s" x="663" y="46">campo 6</text>
+  <text class="m b" x="360" y="20">cut -d &#x27;,&#x27; -f 1,5</text>
+  <rect class="ve" x="200" y="174" width="100" height="44" rx="6"/>
+  <text class="m" x="250" y="201">Marta</text>
+  <text class="g" x="312" y="206">,</text>
+  <rect class="ve" x="324" y="174" width="140" height="44" rx="6"/>
+  <text class="m" x="394" y="201">Francia</text>
+  <text class="s" x="490" y="201" text-anchor="start">← resultado</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <defs><marker id="p-disco-duro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="gr" x="150" y="10" width="420" height="300" rx="14"/>
+  <circle class="metal" cx="315" cy="160" r="132"/>
+  <circle class="lin tenue" cx="315" cy="160" r="112"/><circle class="lin" cx="315" cy="160" r="88"/><circle class="lin tenue" cx="315" cy="160" r="62"/>
+  <path class="ro" d="M224.8 127.2A96 96 0 0 1 253.3 86.5L263.6 98.7A80 80 0 0 0 239.8 132.6Z"/>
+  <circle class="gr" cx="315" cy="160" r="24"/>
+  <circle class="pin" cx="315" cy="160" r="6"/>
+  <path class="az" d="M520 262L392 186L386 198L506 284Z"/>
+  <circle class="az" cx="514" cy="270" r="20"/>
+  <circle class="pin" cx="514" cy="270" r="6"/>
+  <rect class="ro" x="376" y="182" width="22" height="16" rx="2"/>
+  <path class="lin gorda" d="M340 45A118 118 0 0 1 415 98" marker-end="url(#p-disco-duro)"/>
+  <line class="lin" x1="110" y1="120" x2="226" y2="122" marker-end="url(#p-disco-duro)"/>
+  <text class="b" x="104" y="124" text-anchor="end">Sector</text>
+  <line class="lin" x1="110" y1="185" x2="228" y2="178" marker-end="url(#p-disco-duro)"/>
+  <text class="b" x="104" y="189" text-anchor="end">Pista</text>
+  <line class="lin" x1="110" y1="250" x2="212" y2="226" marker-end="url(#p-disco-duro)"/>
+  <text class="b" x="104" y="254" text-anchor="end">Plato</text>
+  <line class="lin" x1="610" y1="120" x2="402" y2="184" marker-end="url(#p-disco-duro)"/>
+  <text class="b" x="616" y="124" text-anchor="start">Cabezal</text>
+  <line class="lin" x1="610" y1="230" x2="470" y2="232" marker-end="url(#p-disco-duro)"/>
+  <text class="b" x="616" y="234" text-anchor="start">Brazo</text>
+  <text class="s" x="616" y="58" text-anchor="start">El plato</text>
+  <text class="s" x="616" y="76" text-anchor="start">gira</text>
+  <line class="lin" x1="610" y1="62" x2="424" y2="86" marker-end="url(#p-disco-duro)"/>
+</svg>

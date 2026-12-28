@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <defs><marker id="p-orden-reglas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="5" y="5" width="345" height="280" rx="12"/>
+  <text class="b" x="177" y="30">Mal: primero la general</text>
+  <rect class="az" x="77" y="46" width="200" height="38" rx="8"/>
+  <text class="b" x="177" y="70">Llega 192.168.1.32</text>
+  <line class="lin" x1="177" y1="86" x2="177" y2="106" marker-end="url(#p-orden-reglas)"/>
+  <rect class="ve" x="30" y="110" width="295" height="40" rx="8"/>
+  <text class="s2" x="177" y="135">1. permitir 192.168.1.0/24</text>
+  <rect class="gr" x="30" y="160" width="295" height="40" rx="8"/>
+  <text class="s2" x="177" y="185">2. denegar 192.168.1.32</text>
+  <path class="lin" d="M325 130H339V240H315" marker-end="url(#p-orden-reglas)"/>
+  <rect class="ro" x="45" y="218" width="266" height="46" rx="8"/>
+  <text class="b" x="178" y="246">Entra: la regla 2 no se lee</text>
+  <rect class="marco" x="370" y="5" width="345" height="280" rx="12"/>
+  <text class="b" x="542" y="30">Bien: primero la específica</text>
+  <rect class="az" x="442" y="46" width="200" height="38" rx="8"/>
+  <text class="b" x="542" y="70">Llega 192.168.1.32</text>
+  <line class="lin" x1="542" y1="86" x2="542" y2="106" marker-end="url(#p-orden-reglas)"/>
+  <rect class="ro" x="395" y="110" width="295" height="40" rx="8"/>
+  <text class="s2" x="542" y="135">1. denegar 192.168.1.32</text>
+  <rect class="gr" x="395" y="160" width="295" height="40" rx="8"/>
+  <text class="s2" x="542" y="185">2. permitir 192.168.1.0/24</text>
+  <path class="lin" d="M690 130H704V240H680" marker-end="url(#p-orden-reglas)"/>
+  <rect class="ve" x="410" y="218" width="266" height="46" rx="8"/>
+  <text class="b" x="543" y="246">Bloqueado en la regla 1</text>
+</svg>

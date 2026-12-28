@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" text-anchor="middle">
+  <text class="b" x="52" y="24">Simple</text>
+  <rect class="marco" x="22" y="38" width="60" height="122" rx="6"/>
+  <rect class="az" x="24" y="42" width="56" height="26" rx="4"/>
+  <text class="s2" x="52" y="60">1</text>
+  <rect class="az" x="24" y="71" width="56" height="26" rx="4"/>
+  <text class="s2" x="52" y="89">2</text>
+  <rect class="az" x="24" y="100" width="56" height="26" rx="4"/>
+  <text class="s2" x="52" y="118">3</text>
+  <rect class="az" x="24" y="129" width="56" height="26" rx="4"/>
+  <text class="s2" x="52" y="147">4</text>
+  <text class="xs" x="52" y="180">Disco 1</text>
+  <text class="b" x="165" y="24">Distribuido</text>
+  <rect class="marco" x="105" y="38" width="60" height="122" rx="6"/>
+  <rect class="az" x="107" y="42" width="56" height="26" rx="4"/>
+  <text class="s2" x="135" y="60">1</text>
+  <rect class="az" x="107" y="71" width="56" height="26" rx="4"/>
+  <text class="s2" x="135" y="89">2</text>
+  <rect class="az" x="107" y="100" width="56" height="26" rx="4"/>
+  <text class="s2" x="135" y="118">3</text>
+  <rect class="az" x="107" y="129" width="56" height="26" rx="4"/>
+  <text class="s2" x="135" y="147">4</text>
+  <text class="xs" x="135" y="180">Disco 1</text>
+  <rect class="marco" x="165" y="38" width="60" height="122" rx="6"/>
+  <rect class="az" x="167" y="42" width="56" height="26" rx="4"/>
+  <text class="s2" x="195" y="60">5</text>
+  <rect class="az" x="167" y="71" width="56" height="26" rx="4"/>
+  <text class="s2" x="195" y="89">6</text>
+  <rect class="gr" x="167" y="100" width="56" height="26" rx="3"/>
+  <rect class="gr" x="167" y="129" width="56" height="26" rx="3"/>
+  <text class="xs" x="195" y="180">Disco 2</text>
+  <text class="b" x="306" y="24">Seccionado</text>
+  <rect class="marco" x="246" y="38" width="60" height="122" rx="6"/>
+  <rect class="az" x="248" y="42" width="56" height="26" rx="4"/>
+  <text class="s2" x="276" y="60">1</text>
+  <rect class="az" x="248" y="71" width="56" height="26" rx="4"/>
+  <text class="s2" x="276" y="89">3</text>
+  <rect class="az" x="248" y="100" width="56" height="26" rx="4"/>
+  <text class="s2" x="276" y="118">5</text>
+  <rect class="gr" x="248" y="129" width="56" height="26" rx="3"/>
+  <text class="xs" x="276" y="180">Disco 1</text>
+  <rect class="marco" x="306" y="38" width="60" height="122" rx="6"/>
+  <rect class="az" x="308" y="42" width="56" height="26" rx="4"/>
+  <text class="s2" x="336" y="60">2</text>
+  <rect class="az" x="308" y="71" width="56" height="26" rx="4"/>
+  <text class="s2" x="336" y="89">4</text>
+  <rect class="az" x="308" y="100" width="56" height="26" rx="4"/>
+  <text class="s2" x="336" y="118">6</text>
+  <rect class="gr" x="308" y="129" width="56" height="26" rx="3"/>
+  <text class="xs" x="336" y="180">Disco 2</text>
+  <text class="b" x="447" y="24">Reflejado</text>
+  <rect class="marco" x="387" y="38" width="60" height="122" rx="6"/>
+  <rect class="az" x="389" y="42" width="56" height="26" rx="4"/>
+  <text class="s2" x="417" y="60">1</text>
+  <rect class="az" x="389" y="71" width="56" height="26" rx="4"/>
+  <text class="s2" x="417" y="89">2</text>
+  <rect class="az" x="389" y="100" width="56" height="26" rx="4"/>
+  <text class="s2" x="417" y="118">3</text>
+  <rect class="gr" x="389" y="129" width="56" height="26" rx="3"/>
+  <text class="xs" x="417" y="180">Disco 1</text>
+  <rect class="marco" x="447" y="38" width="60" height="122" rx="6"/>
+  <rect class="az" x="449" y="42" width="56" height="26" rx="4"/>
+  <text class="s2" x="477" y="60">1</text>
+  <rect class="az" x="449" y="71" width="56" height="26" rx="4"/>
+  <text class="s2" x="477" y="89">2</text>
+  <rect class="az" x="449" y="100" width="56" height="26" rx="4"/>
+  <text class="s2" x="477" y="118">3</text>
+  <rect class="gr" x="449" y="129" width="56" height="26" rx="3"/>
+  <text class="xs" x="477" y="180">Disco 2</text>
+  <text class="b" x="618" y="24">RAID-5</text>
+  <rect class="marco" x="528" y="38" width="60" height="122" rx="6"/>
+  <rect class="az" x="530" y="42" width="56" height="26" rx="4"/>
+  <text class="s2" x="558" y="60">1</text>
+  <rect class="az" x="530" y="71" width="56" height="26" rx="4"/>
+  <text class="s2" x="558" y="89">3</text>
+  <rect class="ro" x="530" y="100" width="56" height="26" rx="4"/>
+  <text class="s2" x="558" y="118">P</text>
+  <rect class="gr" x="530" y="129" width="56" height="26" rx="3"/>
+  <text class="xs" x="558" y="180">Disco 1</text>
+  <rect class="marco" x="588" y="38" width="60" height="122" rx="6"/>
+  <rect class="az" x="590" y="42" width="56" height="26" rx="4"/>
+  <text class="s2" x="618" y="60">2</text>
+  <rect class="ro" x="590" y="71" width="56" height="26" rx="4"/>
+  <text class="s2" x="618" y="89">P</text>
+  <rect class="az" x="590" y="100" width="56" height="26" rx="4"/>
+  <text class="s2" x="618" y="118">5</text>
+  <rect class="gr" x="590" y="129" width="56" height="26" rx="3"/>
+  <text class="xs" x="618" y="180">Disco 2</text>
+  <rect class="marco" x="648" y="38" width="60" height="122" rx="6"/>
+  <rect class="ro" x="650" y="42" width="56" height="26" rx="4"/>
+  <text class="s2" x="678" y="60">P</text>
+  <rect class="az" x="650" y="71" width="56" height="26" rx="4"/>
+  <text class="s2" x="678" y="89">4</text>
+  <rect class="az" x="650" y="100" width="56" height="26" rx="4"/>
+  <text class="s2" x="678" y="118">6</text>
+  <rect class="gr" x="650" y="129" width="56" height="26" rx="3"/>
+  <text class="xs" x="678" y="180">Disco 3</text>
+  <text class="s" x="52" y="210">Todo en</text>
+  <text class="s" x="52" y="228">uno</text>
+  <text class="s" x="165" y="210">Uno detrás</text>
+  <text class="s" x="165" y="228">de otro</text>
+  <text class="s" x="306" y="210">Alternando:</text>
+  <text class="s" x="306" y="228">rápido</text>
+  <text class="s" x="447" y="210">Copia:</text>
+  <text class="s" x="447" y="228">seguro</text>
+  <text class="s" x="618" y="210">Datos y paridad:</text>
+  <text class="s" x="618" y="228">seguro y con espacio</text>
+  <rect class="az" x="12" y="250" width="16" height="16" rx="3"/>
+  <text class="s" x="36" y="263" text-anchor="start">Trozo del fichero</text>
+  <rect class="ro" x="180" y="250" width="16" height="16" rx="3"/>
+  <text class="s" x="204" y="263" text-anchor="start">P: paridad</text>
+  <rect class="gr" x="300" y="250" width="16" height="16" rx="3"/>
+  <text class="s" x="324" y="263" text-anchor="start">Libre</text>
+</svg>

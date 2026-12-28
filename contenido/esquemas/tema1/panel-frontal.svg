@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" text-anchor="middle">
+  <rect class="placa" x="200" y="90" width="320" height="110" rx="8"/>
+  <rect class="ro" x="218" y="96" width="104" height="46" rx="6"/>
+  <rect class="am" x="338" y="96" width="104" height="46" rx="6"/>
+  <rect class="ve" x="218" y="148" width="104" height="46" rx="6"/>
+  <rect class="az" x="338" y="148" width="104" height="46" rx="6"/>
+  <circle class="pin" cx="240" cy="119" r="9"/>
+  <circle class="pin" cx="240" cy="171" r="9"/>
+  <circle class="pin" cx="300" cy="119" r="9"/>
+  <circle class="pin" cx="300" cy="171" r="9"/>
+  <circle class="pin" cx="360" cy="119" r="9"/>
+  <circle class="pin" cx="360" cy="171" r="9"/>
+  <circle class="pin" cx="420" cy="119" r="9"/>
+  <circle class="pin" cx="420" cy="171" r="9"/>
+  <circle class="pin" cx="480" cy="119" r="9"/>
+  <circle class="agujero" cx="480" cy="171" r="9"/>
+  <text class="b" x="240" y="84">+</text>
+  <text class="b" x="300" y="84">−</text>
+  <text class="b" x="240" y="216">+</text>
+  <text class="b" x="300" y="216">−</text>
+  <text class="b" x="270" y="40">Luz del disco</text>
+  <text class="m" x="270" y="59">HDD LED</text>
+  <text class="b" x="395" y="40">Reinicio</text>
+  <text class="m" x="395" y="59">RESET SW</text>
+  <text class="b" x="270" y="246">Luz de encendido</text>
+  <text class="m" x="270" y="266">POWER LED</text>
+  <text class="b" x="410" y="246">Encendido</text>
+  <text class="m" x="410" y="266">POWER SW</text>
+  <text class="s" x="530" y="124" text-anchor="start">sin uso</text>
+  <text class="s" x="530" y="176" text-anchor="start">hueco: sirve de guía</text>
+</svg>

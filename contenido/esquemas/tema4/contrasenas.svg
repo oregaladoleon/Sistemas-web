@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <text class="b" x="60" y="30">Longitud</text>
+  <text class="b" x="195" y="22">Solo números</text>
+  <text class="s" x="195" y="40">10 posibles</text>
+  <text class="b" x="341" y="22">Minúsculas</text>
+  <text class="s" x="341" y="40">26 posibles</text>
+  <text class="b" x="487" y="22">Mayús. y minús.</text>
+  <text class="s" x="487" y="40">52 posibles</text>
+  <text class="b" x="633" y="22">Todo + símbolos</text>
+  <text class="s" x="633" y="40">95 posibles</text>
+  <text class="b" x="60" y="75">6</text>
+  <rect class="ro" x="125" y="50" width="140" height="40" rx="5"/>
+  <text class="s2" x="195" y="75">Al instante</text>
+  <rect class="ro" x="271" y="50" width="140" height="40" rx="5"/>
+  <text class="s2" x="341" y="75">Al instante</text>
+  <rect class="ro" x="417" y="50" width="140" height="40" rx="5"/>
+  <text class="s2" x="487" y="75">2 s</text>
+  <rect class="ro" x="563" y="50" width="140" height="40" rx="5"/>
+  <text class="s2" x="633" y="75">1 min</text>
+  <text class="b" x="60" y="120">8</text>
+  <rect class="ro" x="125" y="95" width="140" height="40" rx="5"/>
+  <text class="s2" x="195" y="120">Al instante</text>
+  <rect class="ro" x="271" y="95" width="140" height="40" rx="5"/>
+  <text class="s2" x="341" y="120">21 s</text>
+  <rect class="ro" x="417" y="95" width="140" height="40" rx="5"/>
+  <text class="s2" x="487" y="120">1 hora</text>
+  <rect class="am" x="563" y="95" width="140" height="40" rx="5"/>
+  <text class="s2" x="633" y="120">8 días</text>
+  <text class="b" x="60" y="165">10</text>
+  <rect class="ro" x="125" y="140" width="140" height="40" rx="5"/>
+  <text class="s2" x="195" y="165">1 s</text>
+  <rect class="ro" x="271" y="140" width="140" height="40" rx="5"/>
+  <text class="s2" x="341" y="165">4 horas</text>
+  <rect class="am" x="417" y="140" width="140" height="40" rx="5"/>
+  <text class="s2" x="487" y="165">167 días</text>
+  <rect class="ve" x="563" y="140" width="140" height="40" rx="5"/>
+  <text class="s2" x="633" y="165">190 años</text>
+  <text class="b" x="60" y="210">12</text>
+  <rect class="ro" x="125" y="185" width="140" height="40" rx="5"/>
+  <text class="s2" x="195" y="210">2 min</text>
+  <rect class="am" x="271" y="185" width="140" height="40" rx="5"/>
+  <text class="s2" x="341" y="210">110 días</text>
+  <rect class="ve" x="417" y="185" width="140" height="40" rx="5"/>
+  <text class="s2" x="487" y="210">1 mil años</text>
+  <rect class="ve" x="563" y="185" width="140" height="40" rx="5"/>
+  <text class="s2" x="633" y="210">Millones de años</text>
+  <text class="b" x="60" y="255">14</text>
+  <rect class="ro" x="125" y="230" width="140" height="40" rx="5"/>
+  <text class="s2" x="195" y="255">3 horas</text>
+  <rect class="ve" x="271" y="230" width="140" height="40" rx="5"/>
+  <text class="s2" x="341" y="255">204 años</text>
+  <rect class="ve" x="417" y="230" width="140" height="40" rx="5"/>
+  <text class="s2" x="487" y="255">Millones de años</text>
+  <rect class="ve" x="563" y="230" width="140" height="40" rx="5"/>
+  <text class="s2" x="633" y="255">Millones de años</text>
+  <text class="b" x="60" y="300">16</text>
+  <rect class="am" x="125" y="275" width="140" height="40" rx="5"/>
+  <text class="s2" x="195" y="300">12 días</text>
+  <rect class="ve" x="271" y="275" width="140" height="40" rx="5"/>
+  <text class="s2" x="341" y="300">138 mil años</text>
+  <rect class="ve" x="417" y="275" width="140" height="40" rx="5"/>
+  <text class="s2" x="487" y="300">Millones de años</text>
+  <rect class="ve" x="563" y="275" width="140" height="40" rx="5"/>
+  <text class="s2" x="633" y="300">Millones de años</text>
+</svg>

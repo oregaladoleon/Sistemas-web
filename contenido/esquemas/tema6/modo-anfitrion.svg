@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" text-anchor="middle">
+  <defs><marker id="p-modo-anfitrion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="marco" x="10" y="15" width="520" height="230" rx="14"/>
+  <text class="b" x="24" y="37" text-anchor="start">Tu equipo (anfitrión)</text>
+  <rect class="az" x="30" y="85" width="150" height="66" rx="8"/>
+  <text class="b" x="105" y="114">Tarjeta virtual</text>
+  <text class="s" x="105" y="132">192.168.56.1</text>
+  <rect class="ve" x="225" y="92" width="90" height="52" rx="8"/>
+  <text class="b" x="270" y="114">Switch</text>
+  <text class="s" x="270" y="132">virtual</text>
+  <rect class="mo" x="383" y="40" width="84" height="52" rx="6"/>
+  <rect class="gr" x="418" y="92" width="14" height="9" rx="0"/>
+  <rect class="gr" x="401" y="101" width="48" height="6" rx="3"/>
+  <text class="b" x="478" y="70" text-anchor="start">VM 1</text>
+  <rect class="mo" x="383" y="140" width="84" height="52" rx="6"/>
+  <rect class="gr" x="418" y="192" width="14" height="9" rx="0"/>
+  <rect class="gr" x="401" y="201" width="48" height="6" rx="3"/>
+  <text class="b" x="478" y="170" text-anchor="start">VM 2</text>
+  <line class="lin" x1="184" y1="118" x2="221" y2="118" marker-start="url(#p-modo-anfitrion)" marker-end="url(#p-modo-anfitrion)"/>
+  <line class="lin" x1="319" y1="108" x2="378" y2="70" marker-start="url(#p-modo-anfitrion)" marker-end="url(#p-modo-anfitrion)"/>
+  <line class="lin" x1="319" y1="128" x2="378" y2="165" marker-start="url(#p-modo-anfitrion)" marker-end="url(#p-modo-anfitrion)"/>
+  <text class="s" x="105" y="180">Así entras tú</text>
+  <path class="gr" d="M597 142a20 20 0 0 1 2 -40a28 28 0 0 1 52 -10a23 23 0 0 1 40 12a19 19 0 0 1 0 38z"/>
+  <text class="b" x="645" y="126">Internet</text>
+  <line class="lin corte" x1="534" y1="120" x2="576" y2="120"/>
+  <circle class="ro" cx="555" cy="120" r="11"/>
+  <line class="corte" x1="550" y1="115" x2="560" y2="125"/>
+  <line class="corte" x1="550" y1="125" x2="560" y2="115"/>
+</svg>

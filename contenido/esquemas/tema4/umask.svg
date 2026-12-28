@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" text-anchor="middle">
+  <text class="b" x="225" y="22">Fichero (máximo 666)</text>
+  <text class="s" x="136" y="48">dueño</text>
+  <text class="s" x="228" y="48">grupo</text>
+  <text class="s" x="320" y="48">otros</text>
+  <text class="s" x="85" y="80" text-anchor="end">máximo</text>
+  <rect class="ve" x="95" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="108" y="80">1</text>
+  <rect class="ve" x="123" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="136" y="80">1</text>
+  <rect class="gr" x="151" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="164" y="80">0</text>
+  <rect class="ve" x="187" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="200" y="80">1</text>
+  <rect class="ve" x="215" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="228" y="80">1</text>
+  <rect class="gr" x="243" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="256" y="80">0</text>
+  <rect class="ve" x="279" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="292" y="80">1</text>
+  <rect class="ve" x="307" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="320" y="80">1</text>
+  <rect class="gr" x="335" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="348" y="80">0</text>
+  <text class="s" x="85" y="130" text-anchor="end">umask</text>
+  <rect class="gr" x="95" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="108" y="130">0</text>
+  <rect class="gr" x="123" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="136" y="130">0</text>
+  <rect class="gr" x="151" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="164" y="130">0</text>
+  <rect class="gr" x="187" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="200" y="130">0</text>
+  <rect class="ro" x="215" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="228" y="130">1</text>
+  <rect class="gr" x="243" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="256" y="130">0</text>
+  <rect class="gr" x="279" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="292" y="130">0</text>
+  <rect class="ro" x="307" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="320" y="130">1</text>
+  <rect class="ro" x="335" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="348" y="130">1</text>
+  <line class="lin" x1="95" y1="152" x2="363" y2="152"/>
+  <text class="s" x="85" y="186" text-anchor="end">queda</text>
+  <rect class="ve" x="95" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="108" y="186">1</text>
+  <rect class="ve" x="123" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="136" y="186">1</text>
+  <rect class="gr" x="151" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="164" y="186">0</text>
+  <rect class="ve" x="187" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="200" y="186">1</text>
+  <rect class="gr" x="215" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="228" y="186">0</text>
+  <rect class="gr" x="243" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="256" y="186">0</text>
+  <rect class="ve" x="279" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="292" y="186">1</text>
+  <rect class="gr" x="307" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="320" y="186">0</text>
+  <rect class="gr" x="335" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="348" y="186">0</text>
+  <text class="s" x="85" y="236" text-anchor="end"></text>
+  <rect class="ve" x="95" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="108" y="236">r</text>
+  <rect class="ve" x="123" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="136" y="236">w</text>
+  <rect class="gr" x="151" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="164" y="236">-</text>
+  <rect class="ve" x="187" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="200" y="236">r</text>
+  <rect class="gr" x="215" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="228" y="236">-</text>
+  <rect class="gr" x="243" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="256" y="236">-</text>
+  <rect class="ve" x="279" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="292" y="236">r</text>
+  <rect class="gr" x="307" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="320" y="236">-</text>
+  <rect class="gr" x="335" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="348" y="236">-</text>
+  <text class="g b" x="225" y="282">644</text>
+  <text class="b" x="575" y="22">Directorio (máximo 777)</text>
+  <text class="s" x="486" y="48">dueño</text>
+  <text class="s" x="578" y="48">grupo</text>
+  <text class="s" x="670" y="48">otros</text>
+  <text class="s" x="435" y="80" text-anchor="end">máximo</text>
+  <rect class="ve" x="445" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="458" y="80">1</text>
+  <rect class="ve" x="473" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="486" y="80">1</text>
+  <rect class="ve" x="501" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="514" y="80">1</text>
+  <rect class="ve" x="537" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="550" y="80">1</text>
+  <rect class="ve" x="565" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="578" y="80">1</text>
+  <rect class="ve" x="593" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="606" y="80">1</text>
+  <rect class="ve" x="629" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="642" y="80">1</text>
+  <rect class="ve" x="657" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="670" y="80">1</text>
+  <rect class="ve" x="685" y="58" width="26" height="32" rx="4"/>
+  <text class="m b" x="698" y="80">1</text>
+  <text class="s" x="435" y="130" text-anchor="end">umask</text>
+  <rect class="gr" x="445" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="458" y="130">0</text>
+  <rect class="gr" x="473" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="486" y="130">0</text>
+  <rect class="gr" x="501" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="514" y="130">0</text>
+  <rect class="gr" x="537" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="550" y="130">0</text>
+  <rect class="ro" x="565" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="578" y="130">1</text>
+  <rect class="gr" x="593" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="606" y="130">0</text>
+  <rect class="gr" x="629" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="642" y="130">0</text>
+  <rect class="ro" x="657" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="670" y="130">1</text>
+  <rect class="ro" x="685" y="108" width="26" height="32" rx="4"/>
+  <text class="m b" x="698" y="130">1</text>
+  <line class="lin" x1="445" y1="152" x2="713" y2="152"/>
+  <text class="s" x="435" y="186" text-anchor="end">queda</text>
+  <rect class="ve" x="445" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="458" y="186">1</text>
+  <rect class="ve" x="473" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="486" y="186">1</text>
+  <rect class="ve" x="501" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="514" y="186">1</text>
+  <rect class="ve" x="537" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="550" y="186">1</text>
+  <rect class="gr" x="565" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="578" y="186">0</text>
+  <rect class="ve" x="593" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="606" y="186">1</text>
+  <rect class="ve" x="629" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="642" y="186">1</text>
+  <rect class="gr" x="657" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="670" y="186">0</text>
+  <rect class="gr" x="685" y="164" width="26" height="32" rx="4"/>
+  <text class="m b" x="698" y="186">0</text>
+  <text class="s" x="435" y="236" text-anchor="end"></text>
+  <rect class="ve" x="445" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="458" y="236">r</text>
+  <rect class="ve" x="473" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="486" y="236">w</text>
+  <rect class="ve" x="501" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="514" y="236">x</text>
+  <rect class="ve" x="537" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="550" y="236">r</text>
+  <rect class="gr" x="565" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="578" y="236">-</text>
+  <rect class="ve" x="593" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="606" y="236">x</text>
+  <rect class="ve" x="629" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="642" y="236">r</text>
+  <rect class="gr" x="657" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="670" y="236">-</text>
+  <rect class="gr" x="685" y="214" width="26" height="32" rx="4"/>
+  <text class="m b" x="698" y="236">-</text>
+  <text class="g b" x="575" y="282">754</text>
+  <text class="s" x="360" y="318">umask 023: un 1 en la máscara (rojo) apaga ese permiso</text>
+</svg>

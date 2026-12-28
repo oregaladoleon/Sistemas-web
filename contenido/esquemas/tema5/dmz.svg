@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" text-anchor="middle">
+  <defs><marker id="p-dmz" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="gr" d="M310 67C280 67 280 34 308 34C310 4 352 0 360 22C378 2 412 14 407 38C438 38 438 67 410 67Z"/>
+  <text class="b" x="360" y="50">Internet</text>
+  <rect class="ro" x="290" y="140" width="140" height="60" rx="8"/>
+  <text class="b" x="360" y="175">Cortafuegos</text>
+  <rect class="am suave" x="20" y="210" width="240" height="120" rx="12"/>
+  <rect class="ve suave" x="460" y="210" width="240" height="120" rx="12"/>
+  <text class="b" x="140" y="322">DMZ</text>
+  <text class="b" x="580" y="322">LAN</text>
+  <rect class="am" x="70" y="220" width="40" height="54" rx="4"/>
+  <path class="lin" d="M78 232H94"/>
+  <circle class="pin" cx="101" cy="232" r="2"/>
+  <path class="lin" d="M78 244H94"/>
+  <circle class="pin" cx="101" cy="244" r="2"/>
+  <path class="lin" d="M78 256H94"/>
+  <circle class="pin" cx="101" cy="256" r="2"/>
+  <rect class="am" x="170" y="220" width="40" height="54" rx="4"/>
+  <path class="lin" d="M178 232H194"/>
+  <circle class="pin" cx="201" cy="232" r="2"/>
+  <path class="lin" d="M178 244H194"/>
+  <circle class="pin" cx="201" cy="244" r="2"/>
+  <path class="lin" d="M178 256H194"/>
+  <circle class="pin" cx="201" cy="256" r="2"/>
+  <text class="s2" x="90" y="292">web</text>
+  <text class="s2" x="190" y="292">correo</text>
+  <rect class="az" x="502" y="228" width="56" height="34" rx="5"/>
+  <path class="lin" d="M530 262V270M516 270H544"/>
+  <rect class="az" x="602" y="228" width="56" height="34" rx="5"/>
+  <path class="lin" d="M630 262V270M616 270H644"/>
+  <line class="lin marca" x1="345" y1="70" x2="345" y2="136" marker-start="url(#p-dmz)" marker-end="url(#p-dmz)"/>
+  <line class="lin marca" x1="288" y1="185" x2="238" y2="222" marker-start="url(#p-dmz)" marker-end="url(#p-dmz)"/>
+  <line class="lin marca" x1="500" y1="216" x2="434" y2="176" marker-end="url(#p-dmz)"/>
+  <text class="s" x="190" y="160">permitido:</text>
+  <text class="s" x="190" y="178">solo 443 y 25</text>
+  <text class="s" x="530" y="160">permitido:</text>
+  <text class="s" x="530" y="178">de dentro hacia fuera</text>
+  <path class="lin corte" d="M264 285H456" marker-end="url(#p-dmz)"/>
+  <text class="s2" x="360" y="276">de la DMZ a la LAN: no</text>
+  <path class="lin corte" d="M430 52Q680 45 675 204" marker-end="url(#p-dmz)"/>
+  <text class="s2" x="585" y="40">de Internet a la LAN: no</text>
+</svg>

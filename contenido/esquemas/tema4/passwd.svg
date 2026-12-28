@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" text-anchor="middle">
+  <rect class="az" x="10" y="90" width="43" height="40" rx="5"/>
+  <text class="m b" x="31.5" y="115">ana</text>
+  <line class="lin" x1="31.5" y1="134" x2="31.5" y2="154"/>
+  <text class="b" x="31.5" y="172">Nombre</text>
+  <text class="m b" x="62" y="116">:</text>
+  <rect class="gr" x="71" y="90" width="25" height="40" rx="5"/>
+  <text class="m b" x="83.5" y="115">x</text>
+  <line class="lin" x1="83.5" y1="86" x2="83.5" y2="66"/>
+  <text class="b" x="83.5" y="38">Contraseña</text>
+  <text class="s" x="83.5" y="56">en shadow</text>
+  <text class="m b" x="105" y="116">:</text>
+  <rect class="ve" x="114" y="90" width="52" height="40" rx="5"/>
+  <text class="m b" x="140" y="115">1001</text>
+  <line class="lin" x1="140" y1="134" x2="140" y2="154"/>
+  <text class="b" x="140" y="172">UID</text>
+  <text class="s" x="140" y="190">usuario</text>
+  <text class="m b" x="175" y="116">:</text>
+  <rect class="am" x="184" y="90" width="52" height="40" rx="5"/>
+  <text class="m b" x="210" y="115">1001</text>
+  <line class="lin" x1="210" y1="86" x2="210" y2="66"/>
+  <text class="b" x="210" y="38">GID</text>
+  <text class="s" x="210" y="56">grupo primario</text>
+  <text class="m b" x="245" y="116">:</text>
+  <rect class="gr" x="254" y="90" width="97" height="40" rx="5"/>
+  <text class="m b" x="302.5" y="115">Ana López</text>
+  <line class="lin" x1="302.5" y1="134" x2="302.5" y2="154"/>
+  <text class="b" x="302.5" y="172">Comentario</text>
+  <text class="s" x="302.5" y="190">(GECOS)</text>
+  <text class="m b" x="360" y="116">:</text>
+  <rect class="mo" x="369" y="90" width="97" height="40" rx="5"/>
+  <text class="m b" x="417.5" y="115">/home/ana</text>
+  <line class="lin" x1="417.5" y1="86" x2="417.5" y2="66"/>
+  <text class="b" x="417.5" y="38">Directorio</text>
+  <text class="s" x="417.5" y="56">personal</text>
+  <text class="m b" x="475" y="116">:</text>
+  <rect class="ro" x="484" y="90" width="97" height="40" rx="5"/>
+  <text class="m b" x="532.5" y="115">/bin/bash</text>
+  <line class="lin" x1="532.5" y1="134" x2="532.5" y2="154"/>
+  <text class="b" x="532.5" y="172">Shell</text>
+  <text class="s" x="360" y="228">Siete campos separados por dos puntos</text>
+</svg>

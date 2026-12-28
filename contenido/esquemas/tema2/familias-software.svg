@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" text-anchor="middle">
+  <rect class="ve" x="60" y="10" width="600" height="66" rx="8"/>
+  <text class="b" x="360" y="39">Software de aplicación</text>
+  <text class="s" x="360" y="57">navegador, ofimática, juegos, facturación</text>
+  <rect class="mo" x="60" y="86" width="290" height="66" rx="8"/>
+  <text class="b" x="205" y="115">Software de programación</text>
+  <text class="s" x="205" y="133">editores, compiladores, Python</text>
+  <rect class="gr" x="370" y="86" width="290" height="66" rx="8"/>
+  <text class="b" x="515" y="115">Bibliotecas y servicios</text>
+  <text class="s" x="515" y="133">lo que comparten los programas</text>
+  <rect class="az" x="60" y="162" width="600" height="42" rx="8"/>
+  <text class="b" x="360" y="188">Software de sistema: SO, controladores, firmware</text>
+  <rect class="metal" x="60" y="212" width="600" height="32" rx="8"/>
+  <text class="b" x="360" y="233">Hardware</text>
+</svg>

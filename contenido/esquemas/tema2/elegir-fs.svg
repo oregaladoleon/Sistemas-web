@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" text-anchor="middle">
+  <defs><marker id="p-elegir-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="am" d="M360 8L490 50L360 92L230 50Z"/>
+  <text class="s2" x="360" y="46">¿Es para instalar</text>
+  <text class="s2" x="360" y="64">un sistema operativo?</text>
+  <line class="lin" x1="230" y1="50" x2="120" y2="50"/>
+  <line class="lin" x1="120" y1="50" x2="120" y2="88" marker-end="url(#p-elegir-fs)"/>
+  <text class="b" x="175" y="42">Sí</text>
+  <rect class="az" x="10" y="92" width="214" height="104" rx="8"/>
+  <text class="b" x="117" y="116">El suyo</text>
+  <text class="s2" x="120" y="138">Windows: NTFS</text>
+  <text class="s2" x="120" y="158">Linux: ext4</text>
+  <text class="s2" x="120" y="178">macOS: APFS</text>
+  <line class="lin" x1="360" y1="92" x2="360" y2="112" marker-end="url(#p-elegir-fs)"/>
+  <text class="b" x="380" y="106">No</text>
+  <path class="am" d="M360 114L485 156L360 198L235 156Z"/>
+  <text class="s2" x="360" y="152">¿Lo usan sistemas</text>
+  <text class="s2" x="360" y="170">distintos?</text>
+  <line class="lin" x1="485" y1="156" x2="600" y2="156"/>
+  <line class="lin" x1="600" y1="156" x2="600" y2="182" marker-end="url(#p-elegir-fs)"/>
+  <text class="b" x="540" y="148">No</text>
+  <rect class="ve" x="500" y="186" width="205" height="56" rx="8"/>
+  <text class="b" x="602.5" y="210">El nativo, con diario</text>
+  <text class="s" x="602.5" y="228">NTFS, ext4 o APFS</text>
+  <line class="lin" x1="360" y1="198" x2="360" y2="218" marker-end="url(#p-elegir-fs)"/>
+  <text class="b" x="378" y="212">Sí</text>
+  <path class="am" d="M360 218L478 264L360 310L242 264Z"/>
+  <text class="s2" x="360" y="260">¿Aparato antiguo y</text>
+  <text class="s2" x="360" y="278">menos de 4 GiB?</text>
+  <line class="lin" x1="242" y1="264" x2="206" y2="264" marker-end="url(#p-elegir-fs)"/>
+  <text class="b" x="224" y="254">Sí</text>
+  <rect class="am" x="10" y="238" width="192" height="56" rx="8"/>
+  <text class="b" x="106" y="262">FAT32</text>
+  <text class="s" x="106" y="280">tele, coche, impresora</text>
+  <line class="lin" x1="478" y1="264" x2="514" y2="264" marker-end="url(#p-elegir-fs)"/>
+  <text class="b" x="496" y="254">No</text>
+  <rect class="mo" x="518" y="250" width="192" height="56" rx="8"/>
+  <text class="b" x="614" y="274">exFAT</text>
+  <text class="s" x="614" y="292">sin el límite de 4 GiB</text>
+  <text class="s" x="360" y="338">Solo Windows y Linux, con datos importantes: NTFS</text>
+</svg>
